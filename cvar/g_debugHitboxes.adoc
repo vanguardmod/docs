@@ -1,0 +1,62 @@
+[[cvar.g_debugHitboxes]]
+=== g_debugHitboxes
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `0`
+| Type          | int, or an entity classname
+| Flags         | `CVAR_CHEAT`
+| Origin        | Game ({etl-name})
+| In cup mode   | unavailable on a normal server: `CVAR_CHEAT` needs `sv_cheats 1` (a map loaded with `devmap`)
+| Scope         | server
+|===
+
+Draws the engine's axis-aligned bounding box (AABB) of selected entities
+as rail-trail outlines, so a developer can see the box the server traces
+against. The outlines are real temporary entities sent to every client,
+which costs bandwidth; the mod stops drawing when fewer than 64 free
+entity slots are left.
+
+This is the *engine* box, not the {vg-name} multi-region capsules. For
+the capsule hit test use <<cvar.vanguard_hitbox_debug>> and the
+`VG_DIAG:` output described in <<multiregion-diagnostics>>. On a player
+the AABB is still what splash damage and the first, coarse trace hit; the
+capsules decide the body region only after that box is hit.
+
+A number selects one entity type (only one at a time):
+
+[cols="1,3",options="header",frame=all]
+|===
+| Value | Entities outlined
+
+| `0`  | none (default)
+| `3`  | players and corpses (top clipped to the real hitbox height)
+| `4`  | missiles (grenades, rockets, ...)
+| `5`  | explosive map objects
+| `6`  | items (weapons, ammo and health packs on the ground)
+| `7`  | movers (doors, lifts)
+| `8`  | MG42 barrels
+| `9`  | constructibles and their markers
+| `10` | triggers (teleporters, objective and flag triggers)
+| `11` | health and ammo cabinets, healers, suppliers
+| `12` | alarm boxes, props, traps
+| `13` | game models
+| `14` | general entities
+| `15` | airstrike planes
+|===
+
+Any other number draws nothing. A value that starts with a letter is
+read as a classname instead: only entities of that class are outlined,
+for example `g_debugHitboxes func_explosive`.
+
+.Example (local test server only)
+[source,console]
+----
+devmap goldrush
+set g_debugHitboxes 3
+----
+
+==== See also
+
+* <<cvar.vanguard_hitbox_debug>>
+* <<multiregion-hitbox>>
