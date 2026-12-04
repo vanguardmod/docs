@@ -34,27 +34,23 @@ See <<cvar.vg_fun>> for the full reference. In short:
   the **fun leaderboard**, which is rendered separately on player profiles.
 |===
 
-The server announces the active mode to every connecting client. The
-announcement is informational — the mode is set server-side via
-<<cvar.vg_fun>> and cannot be changed by clients.
+The mode is set server-side via <<cvar.vg_fun>> and cannot be changed
+by clients. `vg_fun` is latched: switching takes effect at the next
+`map_restart`, so a match can never change mode halfway through.
 
-=== Mode announcement
+=== How players see the mode
 
-A connecting client is told which mode the server is running so they
-know in advance whether the session counts toward the cup leaderboard or
-the fun leaderboard.
+* `vg_fun` is a server-info cvar, so the mode is visible in the server
+  browser and via `serverstatus` *before* connecting.
+* The server console banner prints `Mode: cup-orthodox` or
+  `Mode: fun-public` at startup, and every map start logs
+  `VG_Fun: mode=cup|fun (...)`.
+* Admins can run `vg_status` on the server console for the mode and the
+  full list of sub-cvars with their cup defaults.
 
 [NOTE]
 ====
-**TODO** — quote the exact announcement format (chat line, console
-print, centerprint, or connect-time `print` packet) and the trigger
-moment (on `ClientBegin`, on first spawn, or on every map_restart).
-The placeholder shape is something like:
-
-  This server is running {vg-name} in **Cup Mode** — stats count toward the cup leaderboard.
-
-Update this section once the announcement is finalised in the v0.5.3
-release notes.
+There is no in-game chat or centerprint announcement on connect yet.
 ====
 
 == Stats integrity
@@ -66,25 +62,61 @@ cup ranking is never mixed with fun-mode kills.
 
 == Locked sub-cvars
 
-When `vg_fun 0` is active, every cvar in the `vg_fun_*` family is forced
-to its cup-default regardless of `cfg` or `rcon` writes. Attempts to set
-a locked cvar from a config file or via `rcon` are silently ignored
-(the cvar value snaps back to its cup-default).
+When `vg_fun 0` is active, every cvar in the `vg_fun_*` family is
+ignored: the game uses the cup default (the engine value) no matter what
+a config file or `rcon` sets. The cvar itself keeps the value you wrote,
+so admins can stage fun-mode tweaks in advance; they take effect once
+`vg_fun 1` is active after a `map_restart`.
 
 The table below is the contract: each row is one locked cvar, its
-cup-default value, and the range it is allowed to take when `vg_fun 1`
-unlocks it.
+cup default, and what it does when `vg_fun 1` unlocks it. Versions marked
+_upcoming_ are merged but not yet in a tagged release.
 
 [cols="2,1,3",options="header",frame=all]
 |===
-| Cvar               | Cup default | Fun-mode range / notes
+| Cvar               | Cup default | Fun mode
 
-| _example row_      | `0`         | `0` or `1` — example only; replace with real entries.
+| <<cvar.vg_fun_doublejump,`vg_fun_doublejump`>> | `0` | `1` allows one extra jump in mid-air (v0.7.2)
+
+| <<cvar.vg_fun_doublejump_classes,`vg_fun_doublejump_classes`>> | `0` | `0` all classes, else bitmask: 1 soldier, 2 medic, 4 engineer, 8 field ops, 16 covert ops
+
+| <<cvar.vg_fun_doublejump_height,`vg_fun_doublejump_height`>> | `270` | vertical speed of the second jump
+
+| <<cvar.vg_fun_doublejump_stamina,`vg_fun_doublejump_stamina`>> | `0` | sprint-bar cost per second jump (units of 100)
+
+| <<cvar.vg_fun_falldmg_delta_10,`vg_fun_falldmg_delta_10`>> | `38.75` | landing threshold for the DMG_10 band (v0.7.3, upcoming)
+
+| <<cvar.vg_fun_falldmg_delta_15,`vg_fun_falldmg_delta_15`>> | `48` | landing threshold for the DMG_15 band (v0.7.3, upcoming)
+
+| <<cvar.vg_fun_falldmg_delta_25,`vg_fun_falldmg_delta_25`>> | `58` | landing threshold for the DMG_25 band (v0.7.3, upcoming)
+
+| <<cvar.vg_fun_falldmg_delta_50,`vg_fun_falldmg_delta_50`>> | `67` | landing threshold for the DMG_50 band (v0.7.3, upcoming)
+
+| <<cvar.vg_fun_falldmg_delta_die,`vg_fun_falldmg_delta_die`>> | `77` | landing threshold for a lethal fall (v0.7.3, upcoming)
+
+| <<cvar.vg_fun_falldmg_delta_short,`vg_fun_falldmg_delta_short`>> | `7` | threshold for the landing sound (v0.7.3, upcoming)
+
+| <<cvar.vg_fun_falldmg_dmg_10,`vg_fun_falldmg_dmg_10`>> | `10` | damage, moderate fall (v0.7.1); public suggestion `8`
+
+| <<cvar.vg_fun_falldmg_dmg_15,`vg_fun_falldmg_dmg_15`>> | `15` | damage, high fall; public suggestion `12`
+
+| <<cvar.vg_fun_falldmg_dmg_25,`vg_fun_falldmg_dmg_25`>> | `25` | damage, severe fall; public suggestion `20`
+
+| <<cvar.vg_fun_falldmg_dmg_50,`vg_fun_falldmg_dmg_50`>> | `50` | damage, near-death fall; public suggestion `40`
+
+| <<cvar.vg_fun_falldmg_gib_health,`vg_fun_falldmg_gib_health`>> | `-175` | gib threshold on a lethal fall; `-300` = no gib
+
+| <<cvar.vg_fun_falldmg_kb_10,`vg_fun_falldmg_kb_10`>> | `1000` | stun in ms, DMG_10 band (v0.7.3, upcoming)
+
+| <<cvar.vg_fun_falldmg_kb_15,`vg_fun_falldmg_kb_15`>> | `1000` | stun in ms, DMG_15 band (v0.7.3, upcoming)
+
+| <<cvar.vg_fun_falldmg_kb_25,`vg_fun_falldmg_kb_25`>> | `250` | stun in ms, DMG_25 band (v0.7.3, upcoming)
+
+| <<cvar.vg_fun_falldmg_kb_50,`vg_fun_falldmg_kb_50`>> | `1000` | stun in ms, DMG_50 band (v0.7.3, upcoming)
+
+| <<cvar.vg_fun_fastreload_multiplier,`vg_fun_fastreload_multiplier`>> | `1.0` | reload time factor, `0.1`–`1.0` (v0.7.4, upcoming)
 |===
 
-[NOTE]
-====
-**TODO** — populate this table from the v0.5.3 release that ships the
-master switch. New rows should be appended in alphabetical order on the
-`vg_fun_*` cvar name. Track open entries in the v0.5.3 release notes.
-====
+New rows go in alphabetical order on the cvar name. The `public` profile
+of the {vg-name} config-builder ({vg-tools-repo}) applies the public
+fall-damage suggestions above.

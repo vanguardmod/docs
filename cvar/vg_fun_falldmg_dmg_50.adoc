@@ -1,0 +1,28 @@
+[[cvar.vg_fun_falldmg_dmg_50]]
+=== vg_fun_falldmg_dmg_50
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `50`
+| Type          | int
+| Flags         | `CVAR_ARCHIVE`
+| Origin        | {vg-name}
+| In cup mode   | ignored; the engine value `50` applies while <<cvar.vg_fun>> is `0`
+| Range         | `0` – `200` (config-builder range)
+| Since         | v0.7.1
+| Scope         | server
+|===
+
+Damage dealt for a *near-death* fall, i.e. a landing in the `EV_FALL_DMG_50` band. Which landings fall into that band is set by <<cvar.vg_fun_falldmg_delta_50>>.
+
+.Example
+[source,console]
+----
+set vg_fun 1
+set vg_fun_falldmg_dmg_50 40    // public profile: -20%
+----
+
+==== See also
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_falldmg_gib_health>>

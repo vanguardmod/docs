@@ -1,0 +1,20 @@
+[[cvar.vg_fun_falldmg_kb_50]]
+=== vg_fun_falldmg_kb_50
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `1000`
+| Type          | int (ms)
+| Flags         | `CVAR_ARCHIVE`
+| Origin        | {vg-name}
+| In cup mode   | ignored; the engine value `1000` applies while <<cvar.vg_fun>> is `0`
+| Range         | `0` – `5000`
+| Since         | v0.7.3 (upcoming)
+| Scope         | server
+|===
+
+How long the player is stunned (`PMF_TIME_KNOCKBACK`) after a landing in the `EV_FALL_DMG_50` band.
+
+==== See also
+
+* <<cvar.vg_fun>>

@@ -38,14 +38,52 @@ include::../cvar/vanguard_hitbox_strict.adoc[]
 
 include::../cvar/vg_fun.adoc[]
 
+include::../cvar/vg_fun_doublejump.adoc[]
+
+include::../cvar/vg_fun_doublejump_classes.adoc[]
+
+include::../cvar/vg_fun_doublejump_height.adoc[]
+
+include::../cvar/vg_fun_doublejump_stamina.adoc[]
+
+include::../cvar/vg_fun_falldmg_delta_10.adoc[]
+
+include::../cvar/vg_fun_falldmg_delta_15.adoc[]
+
+include::../cvar/vg_fun_falldmg_delta_25.adoc[]
+
+include::../cvar/vg_fun_falldmg_delta_50.adoc[]
+
+include::../cvar/vg_fun_falldmg_delta_die.adoc[]
+
+include::../cvar/vg_fun_falldmg_delta_short.adoc[]
+
+include::../cvar/vg_fun_falldmg_dmg_10.adoc[]
+
+include::../cvar/vg_fun_falldmg_dmg_15.adoc[]
+
+include::../cvar/vg_fun_falldmg_dmg_25.adoc[]
+
+include::../cvar/vg_fun_falldmg_dmg_50.adoc[]
+
+include::../cvar/vg_fun_falldmg_gib_health.adoc[]
+
+include::../cvar/vg_fun_falldmg_kb_10.adoc[]
+
+include::../cvar/vg_fun_falldmg_kb_15.adoc[]
+
+include::../cvar/vg_fun_falldmg_kb_25.adoc[]
+
+include::../cvar/vg_fun_falldmg_kb_50.adoc[]
+
+include::../cvar/vg_fun_fastreload_multiplier.adoc[]
+
 [NOTE]
 ====
-**TODO** — port and expand the {vg-name} cvar list as Phase 7.x and
-beyond add new configuration knobs. Existing cvars to document next:
+**TODO** — still to document:
 
 * `vanguard_falldamage_profile` (Phase 7.3)
 * `g_debugHitboxes` (renderer AABB visualisation)
-* `vg_fun_*` family (per-feature toggles, populated in v0.5.3)
 ====
 
 [[cvars-inherited]]

@@ -1,0 +1,29 @@
+[[cvar.vg_fun_fastreload_multiplier]]
+=== vg_fun_fastreload_multiplier
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `1.0`
+| Type          | float
+| Flags         | `CVAR_ARCHIVE`
+| Origin        | {vg-name}
+| In cup mode   | ignored; the engine value `1.0` applies while <<cvar.vg_fun>> is `0`
+| Range         | `0.1` – `1.0` (clamped by the mod)
+| Since         | v0.7.4 (upcoming)
+| Scope         | server
+|===
+
+Multiplies the time until a reloaded weapon can fire again. It stacks with the light-weapons "faster reload" skill (`0.65 × 0.75 ≈ 0.49` of the base time). Values outside the range are clamped, so the feature can only make reloads faster.
+
+The reload animation and sound are not sped up. The value is mirrored to clients so their prediction agrees with the server.
+
+.Example
+[source,console]
+----
+set vg_fun 1
+set vg_fun_fastreload_multiplier 0.75   // 25% faster
+----
+
+==== See also
+
+* <<cvar.vg_fun>>
