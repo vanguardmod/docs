@@ -9,7 +9,7 @@
 | Origin        | {vg-name}
 | In cup mode   | ignored; the engine value `1000` applies while <<cvar.vg_fun>> is `0`
 | Range         | `0` – `5000`
-| Since         | v0.7.3 (upcoming)
+| Since         | v0.7.4 (built as v0.7.3; no v0.7.3 was released)
 | Scope         | server
 |===
 
