@@ -552,7 +552,11 @@ something else).
 == Upgrading from a previous version
 
 {vg-name} versions follow `vMAJOR.MINOR.PATCH[.HOTFIX]` semantics
-(see <<intro,Introduction>>):
+(see <<intro,Introduction>>). What changed in each release is collected
+on the website's news page, {vg-website}/en/news, together with the
+release notes of this manual and the config builder; add `?source=mod`
+to see only the mod releases ({vg-website}/en/news?source=mod). The same
+notes are on each GitHub release at {vg-repo}/releases.
 
 * **Patch and hotfix releases** (`vX.Y.Z` → `vX.Y.Z+1`, or `vX.Y.Z` →
   `vX.Y.Z.HOTFIX`) are drop-in compatible. No `server.cfg` changes are
