@@ -15,6 +15,15 @@
 
 Allows one extra jump while airborne. The credit is restored on landing. Client prediction is exact: the server mirrors the double-jump cvars into a dedicated configstring that cgame reads.
 
+[NOTE]
+====
+The cvar exists since v0.7.2, but in v0.7.2 to v0.7.2.3 the second jump
+was effectively unreachable in mid-air and the client did not predict it.
+Both were fixed in v0.7.4 (the planned v0.7.2.4 and v0.7.2.5 fixes were
+never released on their own). Run v0.7.4 or later if you enable
+double-jump.
+====
+
 .Example
 [source,console]
 ----

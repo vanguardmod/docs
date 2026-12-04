@@ -17,8 +17,7 @@ note on any non-obvious behavioural difference.
 == What {vg-name} offers on the target side
 
 Whatever mod you come from, its settings can only map onto what
-{vg-name} actually has. Checked against the mod source (v0.7.4
-development line), that is:
+{vg-name} actually has. Checked against the mod source (v0.7.4), that is:
 
 [cols="2,3",options="header",frame=all]
 |===

@@ -29,7 +29,7 @@ The capsules are defined in `etmain/animations/human_base.hit` in the
 mod source. Each capsule reports one of nine impactpoints (the
 `animScriptImpactPoint_t` enum shared with {etl-name}); the impactpoint
 selects the damage multiplier. Values below are taken from the mod
-source (v0.7.4 development line):
+source (v0.7.4):
 
 [cols="2,1,4,2",options="header",frame=all]
 |===
