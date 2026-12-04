@@ -22,12 +22,29 @@ the release workflow uses it as the GitHub Release description.
   damage (mod v0.7.1), double-jump (v0.7.2), Tier-2 landing thresholds and
   stun (v0.7.3, upcoming), fast reload (v0.7.4, upcoming) (PR #1).
 - Session end rule in `CLAUDE.md` (PR #3).
+- Command pages under `cmd/` for the VanguardMod server console commands
+  `vg_status` and `wg_status`, with their real output; chapter 07 now
+  includes them and lists all inherited ETLegacy server console commands.
+- Cvar pages for `vanguard_netcode_profile`, `vanguard_dev`,
+  `vanguard_hitbox_mode` and the ten `vanguard_dmg_*` multipliers (not yet
+  included in chapter 06, to avoid a conflict with PR #1).
+- Chapter 02: the exact boot banner (community and protected build) and the
+  `VG_Hitbox` / `VG_Netcode` / `VG_Fun` start-up lines; the `mode=` tags in
+  the game log.
+- Chapter 04: lag compensation (bone state is rewound, history window per
+  `sv_fps`, netcode profiles) and the real `VG_DIAG:` / `VG_DIAG_DUMP:` line
+  formats.
+- Chapter 09: table of what VanguardMod offers on the target side of a
+  migration.
 
 ### Changed
 
 - Chapter 05 (Cup vs Fun Mode): the locked sub-cvar table is filled in; the
   connect-announcement placeholder now describes what the mod actually does
   (server-info cvar, console banner, `VG_Fun` log line, `vg_status`) (PR #1).
+- Open TODOs in chapters 02, 03, 08 and 09 that need a decision or data from
+  the project owner now say exactly what is missing.
+- `Makefile`: `cmd/` pages are build dependencies.
 
 ### Fixed
 
@@ -35,6 +52,22 @@ the release workflow uses it as the GitHub Release description.
   flag added, the non-existent `vg_fun_lowgravity` example removed (PR #1).
 - Locked sub-cvars are *ignored* while `vg_fun 0`; they do not snap back to
   the cup default (PR #1).
+- Chapter 03: states that VanguardMod has no `!`-command admin system and no
+  admin-file cvar (release builds also have no Lua, so no WolfAdmin); lists
+  what admins use instead (rcon, server console commands, referees).
+- Chapters 01, 02, 03, 07, 09 and `g_motd`: removed references to the
+  non-existent `!admintest`, `!help`, `!levedit` and `!ready`; the rcon
+  example uses `/rconPassword` instead of the non-existent `/rcon login`.
+- Chapter 02: stats endpoints are marked as not implemented; `VG_DIAG` lines
+  go to the server console / `etconsole.log`, not to `g_log`.
+- Chapter 04: the impactpoint table now matches the mod's enum and
+  `human_base.hit` (there is no NECK or ARMS impactpoint; values were off by
+  one); strict mode off applies `vanguard_dmg_default`, not the legacy AABB.
+- `vanguard_hitbox_debug`, `vanguard_diag_dump`, `vanguard_hitbox_strict`:
+  output location, dump re-arm behaviour, and strict mode is not locked by
+  `vg_fun`.
+- Chapter 08: notes the actual rejection text `WolfGuard: connection
+  rejected` and the three-vs-four ban tier mismatch with `WOLFGUARD.md`.
 
 ## [0.0.1] — 2026-05-05
 

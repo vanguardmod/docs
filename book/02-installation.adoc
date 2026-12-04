@@ -111,21 +111,22 @@ $ ~/etlserver/etlded \
     +map oasis                # any stock ET map; oasis ships with the engine
 ----
 +
-Watch the console for the {vg-name} boot banner. A successful boot
-writes one line containing `{vg-name-colored}` and the version string.
+Watch the console for the {vg-name} boot banner: a framed block that
+starts with `VANGUARDMOD` and the version string (the exact text is
+quoted in <<verifying-the-installation>>).
 
 . **Verify the install.** Connect a client to your server, open the
   in-game console (default key: kbd:[\]), and run:
 +
 [source,console]
 ----
-] /rcon login YOUR-RCON-PASSWORD
-] /rcon !admintest
+] /rconPassword YOUR-RCON-PASSWORD
+] /rcon vg_status
 ----
 +
-A successful `!admintest` reply confirms the admin system is wired up.
-The full verification checklist lives in
-<<verifying-the-installation>>.
+A `VG_FUN STATE` block in the reply confirms that rcon works and that
+the {vg-name} game module is loaded. The full verification checklist
+lives in <<verifying-the-installation>>.
 
 [[config-walkthrough]]
 == Annotated `server.cfg` walkthrough
@@ -177,7 +178,7 @@ server where new players rotate through.
 
 // --- SERVER IDENTITY ---------------------------------------------
 set sv_hostname  "{vg-name-colored} ^7Public Server"   // shows in browser
-set g_motd       "Welcome — type !help in chat for commands"
+set g_motd       "Welcome to a {vg-name} server"
 
 // --- CAPACITY & ACCESS -------------------------------------------
 set sv_maxclients       24                  // total slots incl. spectators
@@ -267,7 +268,7 @@ strict by default.
 
 // --- SERVER IDENTITY ---------------------------------------------
 set sv_hostname  "{vg-name-colored} ^7Cup Server #1"
-set g_motd       "Cup match server — refs only via !levedit"
+set g_motd       "Cup match server"
 
 // --- CAPACITY & ACCESS -------------------------------------------
 set sv_maxclients       14                  // 6v6 + 2 ref/spec slots
@@ -299,7 +300,7 @@ set g_warmup            10                  // short warmup
 set g_doWarmup          1
 set g_friendlyFire      1                   // ON — orthodox cup setting
 set match_minplayers    6                   // both teams full before match
-set match_readypercent  100                 // every player must !ready
+set match_readypercent  100                 // every player must /ready
 set match_warmupDamage  1                   // damage on during warmup
 set match_timeoutcount  3                   // tactical timeouts per side
 set g_complaintlimit    6                   // complaint kicks at 6 incidents
@@ -439,16 +440,50 @@ the listings here can be brought back in line.
 Five smoke tests, in order. If all five pass, you have a working
 {vg-name} server.
 
-. **Boot banner.** Watch the server console at startup. A successful
-  boot prints a single line containing `{vg-name-colored}` and the mod
-  version, identifying the loaded gamecode unambiguously.
+. **Boot banner.** Watch the server console at startup. The game module
+  prints a framed banner once per map load, from `G_InitGame`. On a
+  **community build** it reads:
 +
-[NOTE]
-====
-**TODO** — quote the exact boot-banner format once it is finalised.
-The shape may shift across alpha releases; the literal text is
-intentionally not pinned here yet.
-====
+[source]
+----
+========================================================
+  VANGUARDMOD v0.7.2.3
+--------------------------------------------------------
+  WolfGuard:    [ NOT INCLUDED ]
+  Protection:   disabled
+  Info:         https://vanguardmod.com
+  Mode:         cup-orthodox
+  Build mode:   community
+========================================================
+----
++
+On a **protected build** the middle block reads instead:
++
+[source]
+----
+  WolfGuard:    [ ACTIVE ]  v<provider-version>
+  Protection:   enabled
+  Backend:      api.vanguardmod.com
+  Mode:         cup-orthodox
+  Build mode:   protected
+----
++
+The version after `VANGUARDMOD` is the build version taken from the git
+tag (`v0.7.2.3` above is an example). `Mode:` shows `cup-orthodox` when
+<<cvar.vg_fun>> is `0` and `fun-public` when it is `1`. The banner is
+printed with {et-name-abbr} colour codes; a plain-text log shows them as
+raw `^` sequences (for example `^8VANGUARD^7MOD`). The same banner can be printed again at any time with the server
+console command <<cmd.wg_status>>.
++
+Directly after the banner, each {vg-name} subsystem confirms its
+start-up state (values shown for a default configuration):
++
+[source]
+----
+VG_Hitbox: initialized (mode=1, strict=1)
+VG_Netcode: profile=public
+VG_Fun: mode=cup (vg_fun=0, cup-orthodox — sub-cvars locked to cup-defaults)
+----
 
 . **`serverinfo` reports the right `gamename`.** From a connected
   client:
@@ -462,41 +497,52 @@ Look for `gamename "vanguard"` (matching the value of
 <<cvar.fs_game>>). If `gamename` is `etmain` or `legacy`, your
 `+set fs_game vanguard` did not take.
 
-. **`!admintest` reports your level.** With your rcon password set:
+. **`vg_status` answers.** With your rcon password set:
 +
 [source,console]
 ----
-] /rcon login YOUR-RCON-PASSWORD
-] /rcon !admintest
+] /rconPassword YOUR-RCON-PASSWORD
+] /rcon vg_status
 ----
 +
-On a fresh install with no users defined, `!admintest` reports level
-`0`. Once you have created levels and assigned yourself one (see
-<<server-admin>>), the same command reports your assigned level.
+The reply is the `VG_FUN STATE` block described in <<cmd.vg_status>>. It
+confirms that rcon works and shows whether the server runs in Cup Mode
+or Fun Mode.
 
 . **Multi-region hitbox is live.** Enable the diagnostic stream
-  (<<cvar.vanguard_hitbox_debug>>), fire one shot at any target, and
-  grep the log:
+  (<<cvar.vanguard_hitbox_debug>>), hit another player (a bot is fine)
+  with a bullet weapon, and watch the server console:
 +
 [source,console]
 ----
-$ tail -f vanguard-public.log | grep '^VG_DIAG:'
+] /rcon vanguard_hitbox_debug 1
 ----
 +
-A `VG_DIAG:` line per shot confirms the multi-region capsule
-subsystem is initialised. Switch the cvar back to `0` after the
-test — the per-shot stream is verbose.
+A `VG_DIAG: mdx_hit_test -> ...` line per damaging hit confirms the
+multi-region capsule subsystem is active (see <<multiregion-diagnostics>>
+for the format). The `VG_DIAG` lines are console output, not
+<<cvar.g_log>> output: read them on the server's standard output or in
+`etconsole.log` when the engine cvar `logfile` is set. Switch the cvar
+back to `0` after the test — the per-hit stream is verbose.
 
 . **{wg-name} is active (protected build only).** On a protected
-  build, the boot banner additionally prints a `{wg-name} active`
-  acknowledgement once the registration handshake with {vg-website}
-  completes. If the handshake fails the server falls back to
-  unregistered mode and is **not** cup-eligible until the handshake
-  succeeds.
+  build, the boot banner shows `WolfGuard:    [ ACTIVE ]` followed by
+  the provider version, and `Build mode:   protected`. On a community
+  build the same line reads `WolfGuard:    [ NOT INCLUDED ]`; such a
+  server is **not** cup-eligible.
 +
 [NOTE]
 ====
-**TODO** — quote the exact `{wg-name} active` log line once finalised.
+The banner only shows which build is running: `[ ACTIVE ]` means a
+{wg-name} provider was linked into the game module. It does not report
+whether the registration handshake with {vg-website} succeeded. The
+handshake is handled by the closed {wg-name} provider, and the public
+{vg-name} source prints no handshake line.
+
+**TODO** (owner) — quote the log line(s) the protected provider prints
+on handshake success and failure, and state what the server does when
+the handshake fails (keep running unregistered, refuse connects, or
+something else).
 ====
 
 == Upgrading from a previous version
@@ -546,14 +592,31 @@ batches events asynchronously and applies per-endpoint timeout and retry
 policies; a privacy mode anonymises player identifiers before dispatch
 where required.
 
-[NOTE]
+[IMPORTANT]
 ====
-**TODO** — the multi-endpoint dispatcher is the planned shape for v0.6.0;
-v0.5.4 is targeted for the single-endpoint precursor. Until the
-implementation lands, the cvar surface and the file format documented
-here are forward-looking and should be treated as a design note, not a
-configuration reference. Verify against the cvar list of the actual
-release you are running.
+**Not implemented yet.** As of mod v0.7.4 (current development line) the {vg-name} game module
+contains no stats dispatcher: there is no `stats_endpoints.cfg` parser,
+no endpoint cvar and no HTTP client for stats, neither the
+single-endpoint precursor nor the multi-endpoint design. Everything
+below the line is a design note, not a configuration reference.
+
+What does ship today is mode tagging in the game log (<<cvar.g_log>>),
+added in v0.7.0 so a later endpoint can split events by mode. Five log
+lines carry a trailing `mode=cup` or `mode=fun` (after the usual log
+timestamp, which is omitted here):
+
+[source]
+----
+InitGame: <serverinfo> mode=cup
+ClientConnect: <slot> mode=cup
+ClientDisconnect: <slot> mode=cup
+Kill: <killer> <victim> <mod>: ^7<killer name>^7 killed <victim name>^7 by <MOD_NAME> mode=cup
+WeaponStats: <stats> mode=cup
+----
+
+**TODO** (owner) — the release that will ship the dispatcher, and its
+final cvar names and file format. Replace this note once the code
+lands.
 ====
 
 A representative shape of `stats_endpoints.cfg`:

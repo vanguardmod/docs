@@ -1,0 +1,85 @@
+[[cmd.vg_status]]
+=== vg_status
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Privilege     | rcon password or server console
+| Source        | server console, `/rcon`
+| Since         | v0.7.0
+| Scope         | server
+|===
+
+Prints the state of the Cup/Fun mode switch: the value of
+<<cvar.vg_fun>>, the resulting mode, and every `vg_fun_*` sub-cvar the
+game module has registered, each with its cup-default. The cup-default
+is the value the game uses while <<cvar.vg_fun>> is `0`, whatever the
+cvar itself is set to.
+
+The command takes no arguments. It only reads state and changes
+nothing, so it is safe to run on a live match server. The output goes
+to the server console (and back to the client when sent through
+`/rcon`).
+
+==== Output
+
+On a v0.7.4 server in Cup Mode (`vg_fun 0`):
+
+[source]
+----
+========================================================
+  VG_FUN STATE
+--------------------------------------------------------
+  Master:           vg_fun = 0 (cup)
+  Registered:       20 sub-cvars
+    vg_fun_falldmg_dmg_10                (cup-default: 10)
+    vg_fun_falldmg_dmg_15                (cup-default: 15)
+    vg_fun_falldmg_dmg_25                (cup-default: 25)
+    vg_fun_falldmg_dmg_50                (cup-default: 50)
+    vg_fun_falldmg_gib_health            (cup-default: -175)
+    vg_fun_falldmg_delta_short           (cup-default: 7)
+    vg_fun_falldmg_delta_10              (cup-default: 38.75)
+    vg_fun_falldmg_delta_15              (cup-default: 48)
+    vg_fun_falldmg_delta_25              (cup-default: 58)
+    vg_fun_falldmg_delta_50              (cup-default: 67)
+    vg_fun_falldmg_delta_die             (cup-default: 77)
+    vg_fun_falldmg_kb_10                 (cup-default: 1000)
+    vg_fun_falldmg_kb_15                 (cup-default: 1000)
+    vg_fun_falldmg_kb_25                 (cup-default: 250)
+    vg_fun_falldmg_kb_50                 (cup-default: 1000)
+    vg_fun_doublejump                    (cup-default: 0)
+    vg_fun_doublejump_height             (cup-default: 270)
+    vg_fun_doublejump_classes            (cup-default: 0)
+    vg_fun_doublejump_stamina            (cup-default: 0)
+    vg_fun_fastreload_multiplier         (cup-default: 1.0)
+========================================================
+----
+
+The `Master:` line shows `(fun)` instead of `(cup)` when
+<<cvar.vg_fun>> is `1`. `Registered:` counts the sub-cvars known to the
+game module; the list grows with each release that adds a Fun Mode
+feature (v0.7.0 shipped the command with an empty registry and printed
+a `(none ...)` placeholder line instead of the list).
+
+The list shows cup-defaults, not current values. To see what a
+sub-cvar is set to, query it directly, e.g. `/rcon vg_fun_doublejump`.
+
+==== Examples
+
+.From a connected client
+[source,console]
+----
+] /rconPassword YOUR-RCON-PASSWORD
+] /rcon vg_status
+----
+
+.At the dedicated server console
+[source,console]
+----
+vg_status
+----
+
+==== See also
+
+* <<cvar.vg_fun>> — the Cup/Fun master switch.
+* <<cup-vs-fun-mode>> — what the two modes lock and unlock.
+* <<cmd.wg_status>> — the matching command for the {wg-name} banner.

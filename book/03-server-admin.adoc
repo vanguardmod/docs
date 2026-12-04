@@ -8,14 +8,42 @@ influenced by the {et-name-abbr} mod community's familiarity with
 shrubbot-style commands, and {vg-name} maintains some cosmetic familiarity for
 admins migrating from {mod-jaymod}, {mod-noquarter}, or {mod-silent}.
 
-[NOTE]
+[IMPORTANT]
 ====
-The cvar names, command names, and privilege flags described in this chapter
-follow the conventions established by {mod-jaymod} and the broader
-shrubbot-derived mod family. The exact spelling of a given cvar or command
-may differ in your specific {vg-name} version — verify against the cvar list
-exposed by the running server (`cvarlist`) and the output of `!help` if in
-doubt.
+**The `!`-command admin system described in this chapter is not part of
+{vg-name} today.** Checked against the mod source (v0.7.4 development
+line):
+
+* The game module registers no admin-file cvar (no `g_admin`,
+  `g_adminLog`, `vg_admin` or similar) and contains no parser for `!`
+  commands, levels, user records or ACL grants. `!help`, `!admintest`,
+  `!readconfig`, `!levadd`, `!setlevel`, `!banuser` and the other
+  commands below do not exist.
+* {etl-name} can add a shrubbot-style system through Lua (WolfAdmin),
+  but {vg-name} release builds are configured without Lua support
+  (`FEATURE_LUA=OFF`) and without the bundled extras
+  (`INSTALL_EXTRA=OFF`), so WolfAdmin cannot be loaded on them.
+
+What a {vg-name} admin has today:
+
+* **rcon and the server console.** Everyone who knows
+  <<cvar.rconPassword>> can run every server console command, including
+  `kick`, `ban`, `mute`, `forceteam`, `makeReferee` and the {vg-name}
+  commands `vg_status` and `wg_status`. The full list is in
+  <<commands>>.
+* **Referees and shoutcasters** from {etl-name}: players who know
+  `refereePassword` (or are promoted with `makeReferee`) can use the
+  `/ref` commands in game; `shoutcastPassword` and `makeShoutcaster`
+  work the same way for shoutcasters.
+
+The rest of this chapter describes the shrubbot-style model familiar
+from {mod-jaymod}. It is kept as a reference for admins coming from
+those mods and as a possible design target; it does not describe
+current {vg-name} behaviour.
+
+**TODO** (owner) — decide whether {vg-name} gets an admin system
+(own implementation, a supported Lua suite with a Lua-enabled build, or
+none). Rewrite or remove the sections below accordingly.
 ====
 
 == Synopsis
@@ -69,22 +97,12 @@ referenced by a cvar:
 
 [NOTE]
 ====
-The {etl-name} engine does **not** ship a stock `g_admin` / `g_adminLog`
-cvar pair — upstream {etl-name} bundles WolfAdmin (a Lua-scripted
-shrubbot equivalent) instead. The cvar names above follow the
-shrubbot-derived convention adopted by {mod-jaymod}, {mod-noquarter},
-and {mod-silent}; the actual cvar exposed by {vg-name} on the running
-server may differ.
-
-**TODO** — pin the spelling and default path of the {vg-name}-side
-admin-config cvar (`g_admin` vs `vg_admin` vs other) against the
-shipped mod. Until then, verify on your install with:
-
-[source,console]
-----
-] /rcon cvarlist g_admin*
-] /rcon cvarlist vg_admin*
-----
+Neither cvar exists in {vg-name}; the mod registers no admin-config cvar
+under any name (see the note at the top of this chapter). Upstream
+{etl-name} also has no such cvar in its game module; its shrubbot
+equivalent, WolfAdmin, is a Lua add-on configured through its own
+files, and it cannot run on {vg-name} release builds because they are
+built without Lua.
 ====
 
 Reload the admin file in-place without a server restart:
@@ -114,7 +132,7 @@ Restart the server. From a client, log in:
 +
 [source,console]
 ----
-] /rcon login CHANGEME
+] /rconPassword CHANGEME
 ----
 
 . **Verify the admin system is alive.** From the client console:
@@ -224,10 +242,10 @@ Commands::
 
 [NOTE]
 ====
-**TODO** — produce the exhaustive behaviour and command list for the
-running {vg-name} version. The lists above are representative, not
-authoritative; the full enumeration belongs in <<commands>> once the
-per-command pages exist.
+There is no exhaustive list to give: {vg-name} implements none of the
+behaviours or `C/` grants above. The commands {vg-name} does answer to
+are server console commands, listed in <<commands>>; they are guarded
+only by the rcon password.
 ====
 
 [[managing-acls]]
@@ -302,7 +320,8 @@ Two common patterns:
 
 [NOTE]
 ====
-**TODO** — once <<commands>> is fully populated, replace the inline command
-references in this chapter (`!banuser`, `!setlevel`, etc.) with `<<…>>`
-cross-references to the corresponding command pages.
+The `!` commands in these examples have no pages in <<commands>>,
+because {vg-name} does not implement them. The nearest existing
+equivalents are the server console commands `ban`, `kick`, `mute` and
+`makeReferee` (see <<commands>>).
 ====

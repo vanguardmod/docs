@@ -1,0 +1,22 @@
+[[cvar.vanguard_dmg_knee_r]]
+=== vanguard_dmg_knee_r
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `0.6`
+| Type          | float (multiplier)
+| Flags         | `CVAR_ARCHIVE`
+| Since         | v0.3.3
+| Scope         | server
+|===
+
+Damage multiplier for hits that resolve to impactpoint
+`KNEE_RIGHT` (7), right thigh (see <<multiregion-hitbox>>). The weapon's damage is multiplied by
+this value. Not latched: a change applies to the next hit.
+
+Only used while `vanguard_hitbox_mode` is `1`.
+
+==== See also
+
+* <<cvar.vanguard_dmg_default>>
+* <<multiregion-hitbox>>

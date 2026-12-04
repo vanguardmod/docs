@@ -59,10 +59,14 @@ invalidated on the next handshake.
 
 [NOTE]
 ====
-**TODO** — exact filename and on-disk path for the server-key file once
-the registration UI is finalised. The placeholder is something like
-`vanguard/wolfguard.key`. Update this section when the v0.5.x server
-launches.
+The public {vg-name} source does not read any key file or key cvar:
+the server key is handled entirely inside the closed {wg-name}
+provider. The file name and location can therefore only come from the
+{wg-name} team.
+
+**TODO** (owner) — the file name and path of the server key (relative to
+`fs_homepath`/`fs_game`, or a cvar that points to it), its file format,
+and what the console shows when the key is missing or invalid.
 ====
 
 A server may be unregistered at any time from the operator dashboard.
@@ -102,6 +106,19 @@ local, time-bounded ban issued by either the server's admin team or the
 issued by the {wg-name} review team after a confirmed detection or after
 manual evidence review; it propagates to every protected server.
 
+[NOTE]
+====
+The mod's design document (`docs/WOLFGUARD.md` in {vg-repo}) describes
+four tiers instead of three: *observed* (logged for review, the player
+notices nothing), *kick* (removed from the match, may rejoin), *temp ban*
+and *global ban*. The public mod code implements none of these tiers
+itself; it only rejects a connecting client when the provider says so.
+
+**TODO** (owner) — confirm the tier model (three or four tiers), the
+default durations and the public-ban-list rules, and align this table
+and `WOLFGUARD.md`.
+====
+
 === Appeals
 
 Every ban — warn, temp, or global — carries a unique ban-id (see
@@ -116,10 +133,10 @@ at {vg-website}. The appeal flow is:
 
 [NOTE]
 ====
-**TODO** — pin the canonical appeal-response SLA once the review team's
-process is finalised. The placeholder target is "first response within
-seven days" but should be replaced with whatever the operator
-agreement guarantees.
+**TODO** (owner) — the guaranteed first-response time for appeals, per
+tier, and the URL of the appeal form. Neither is defined in the mod
+source or the published operator documents yet; nothing in this
+section promises a response time until it is.
 ====
 
 [[banned-user-view]]
@@ -147,9 +164,21 @@ in support tickets and on the public ban list.
 
 [NOTE]
 ====
-**TODO** — pin the exact ban-id alphabet, segment lengths, and whether
-the check segment is verifiable client-side. Until the format is
-frozen, the example above is illustrative only.
+The kick message above is **illustrative**. The public {vg-name} code
+has a single rejection path today: when the {wg-name} provider rejects a
+connecting client, the engine shows the player the fixed text
+
+[source]
+----
+WolfGuard: connection rejected
+----
+
+Tier, ban-id, reason and appeal URL are not part of that text yet; any
+richer message has to come from the provider or a later mod release.
+
+**TODO** (owner) — the final kick-message text, and the ban-id format:
+prefix, alphabet, segment lengths, and whether the check segment can be
+verified without the backend.
 ====
 
 == Privacy and logging
@@ -189,9 +218,11 @@ visible to the operator and to the player.
 
 [NOTE]
 ====
-**TODO** — pin the exact retention windows and the privacy-policy URL on
-{vg-website} once the operator agreement is finalised. Replace this
-section with a link to the canonical policy when it is published.
+**TODO** (owner, legal) — the retention period for each data type in
+the table above (GUID, IP, name, ban events, warn-tier summaries), the
+legal basis for processing, and the URL of the privacy policy on
+{vg-website}. Replace the table with a link to that policy once it is
+published.
 ====
 
 [CAUTION]

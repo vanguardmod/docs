@@ -27,8 +27,8 @@ reports, typos, and pull requests are welcome.
 The manual is structured for three primary audiences:
 
 Server admins::
-  Chapters 2–3 cover installation, the admin command system, and the cup/fun
-  mode switch. Chapters 6–7 are the day-to-day reference (cvars and !commands).
+  Chapters 2–3 cover installation and server administration. Chapters 6–7
+  are the day-to-day reference (cvars and server console commands).
 
 Competitive players::
   Chapters 4–5 explain the hit-detection model and the orthodox cup ruleset
@@ -48,8 +48,8 @@ Throughout this manual:
   prefix).
 * Cvar names are linked to their reference page on first use in each chapter,
   e.g. <<cvar.vg_fun>>.
-* Command names appear in fixed-width and will link to their reference page
-  once the command reference is fleshed out, e.g. `!banuser`.
+* {vg-name} command names link to their reference page, e.g.
+  <<cmd.vg_status>>.
 * `UPPERCASE` placeholders inside listings indicate values you must substitute
   (e.g. `SLOT`, `PASSWORD`).
 

@@ -13,15 +13,50 @@ a pull request against {vg-docs-repo} with additional rows and a short
 note on any non-obvious behavioural difference.
 ====
 
+[[migration-targets]]
+== What {vg-name} offers on the target side
+
+Whatever mod you come from, its settings can only map onto what
+{vg-name} actually has. Checked against the mod source (v0.7.4
+development line), that is:
+
+[cols="2,3",options="header",frame=all]
+|===
+| Area | {vg-name} equivalent
+
+| Admin system (shrubbot, levels, `!` commands)
+| None built in. rcon, server console commands and {etl-name}
+  referees only — see <<server-admin>> and <<commands>>.
+
+| Hit detection, headshot and body-region tweaks
+| Multi-region capsules: `vanguard_hitbox_mode`,
+  <<cvar.vanguard_hitbox_strict>> and the per-region `vanguard_dmg_*`
+  multipliers (see <<multiregion-hitbox>>).
+
+| Antilag, server frame rate
+| {etl-name} `g_antilag` / `g_antiwarp` and <<cvar.sv_fps>>, optionally
+  set by `vanguard_netcode_profile` (see <<multiregion-hitbox>>).
+
+| Fun and public-server toggles
+| The `vg_fun_*` family under <<cvar.vg_fun>> `1`: fall damage,
+  double-jump, fast reload. Nothing else yet.
+
+| Everything else
+| {etl-name} cvars and commands, unchanged.
+|===
+
+Settings from another mod that fall outside this table have no
+{vg-name} equivalent and should be dropped from the ported config.
+
 [[migration-jaymod]]
 == From {mod-jaymod}
 
-{mod-jaymod} is the closest cosmetic ancestor of the {vg-name} admin
-system. The shrubbot-style command grammar, the level-and-user model, and
-the privilege ACL syntax (`+`/`-`/`!`) carry over almost unchanged. The
-biggest behavioural deltas are the multi-region hit model
-(see <<multiregion-hitbox>>) and the cup/fun mode split
-(see <<cup-vs-fun-mode>>) — neither has a {mod-jaymod} equivalent.
+{mod-jaymod}'s shrubbot-style admin system (levels, user records,
+`!` commands and the `+`/`-`/`!` ACL grammar) has **no** counterpart in
+{vg-name}: the admin file, levels and ACLs cannot be ported, and admin
+work moves to rcon and referees (see <<server-admin>>). The other big
+differences are the multi-region hit model (see <<multiregion-hitbox>>)
+and the cup/fun mode split (see <<cup-vs-fun-mode>>).
 
 [cols="2,2,3",options="header",frame=all]
 |===
@@ -39,8 +74,11 @@ biggest behavioural deltas are the multi-region hit model
 
 [NOTE]
 ====
-**TODO** — populate the tables with the full {mod-jaymod} cvar and command
-inventory.
+**TODO** — fill the tables from a verified {mod-jaymod} cvar and command list.
+What is missing is the source side: the cvar and command names of a
+named {mod-jaymod} release, taken from that release's own documentation or
+default configs, not from memory. Each row should map onto an entry of
+<<migration-targets>> or say "no equivalent".
 ====
 
 [[migration-noquarter]]
@@ -70,18 +108,20 @@ profile.
 
 [NOTE]
 ====
-**TODO** — populate the tables with the full {mod-noquarter} cvar and
-command inventory, separating items that map cleanly from items that
-only re-emerge in Fun Mode.
+**TODO** — fill the tables from a verified {mod-noquarter} cvar and command list.
+What is missing is the source side: the cvar and command names of a
+named {mod-noquarter} release, taken from that release's own documentation or
+default configs, not from memory. Each row should map onto an entry of
+<<migration-targets>> or say "no equivalent".
 ====
 
 [[migration-silent]]
 == From {mod-silent}
 
 {mod-silent} is widely deployed for public servers and ships its own
-admin extensions on top of the shrubbot lineage. Most administrative
-concepts (levels, user records, ACL grants) port across with minor
-syntax adjustments. {mod-silent}'s competitive feature toggles
+admin extensions on top of the shrubbot lineage. These do **not** port:
+{vg-name} has no level, user-record or ACL system (see
+<<server-admin>>). {mod-silent}'s competitive feature toggles
 (weapon-tweak family, hit-detection tweaks) collapse into the {vg-name}
 multi-region capsule model and the cup/fun split — there is no
 per-feature toggle for hit detection, because every region is "real" by
@@ -103,16 +143,19 @@ default (see <<multiregion-hitbox>>).
 
 [NOTE]
 ====
-**TODO** — populate the tables with the {mod-silent} cvar and command
-inventory.
+**TODO** — fill the tables from a verified {mod-silent} cvar and command list.
+What is missing is the source side: the cvar and command names of a
+named {mod-silent} release, taken from that release's own documentation or
+default configs, not from memory. Each row should map onto an entry of
+<<migration-targets>> or say "no equivalent".
 ====
 
 [[migration-etpub]]
 == From {mod-etpub}
 
 {mod-etpub} occupies similar ground to {mod-silent} for public-server
-admins. Its admin model is shrubbot-derived and ports naturally; its
-gameplay tuning cvars need to be re-evaluated against the cup-defaults
+admins. Its shrubbot-derived admin model has no {vg-name} counterpart
+(see <<server-admin>>); its gameplay tuning cvars need to be re-evaluated against the cup-defaults
 locked by <<cvar.vg_fun>>.
 
 [cols="2,2,3",options="header",frame=all]
@@ -131,8 +174,11 @@ locked by <<cvar.vg_fun>>.
 
 [NOTE]
 ====
-**TODO** — populate the tables with the {mod-etpub} cvar and command
-inventory.
+**TODO** — fill the tables from a verified {mod-etpub} cvar and command list.
+What is missing is the source side: the cvar and command names of a
+named {mod-etpub} release, taken from that release's own documentation or
+default configs, not from memory. Each row should map onto an entry of
+<<migration-targets>> or say "no equivalent".
 ====
 
 [[migration-etpro]]
@@ -171,10 +217,13 @@ No {mod-etpro} code, decompiled or otherwise, is incorporated into
 
 [NOTE]
 ====
-**TODO** — populate the spec-mapping tables with the public {mod-etpro}
-cvar and command names. Behavioural notes should describe how {vg-name}
-matches or diverges from the documented {mod-etpro} behaviour, not how
-{mod-etpro} implements it internally.
+**TODO** — fill the tables from a verified {mod-etpro} cvar and command list.
+What is missing is the source side: the cvar and command names of a
+named {mod-etpro} release, taken from that release's own documentation or
+default configs, not from memory. Each row should map onto an entry of
+<<migration-targets>> or say "no equivalent".
+Also verify the `g_realBody` row above: the cvar name and its meaning
+are not confirmed against {mod-etpro} documentation.
 ====
 
 [[migration-nitmod]]
@@ -202,7 +251,11 @@ individually rather than trying to enumerate them on a Cup Mode profile.
 
 [NOTE]
 ====
-**TODO** — populate the tables with the {mod-nitmod} cvar and command
-inventory, focusing on the public-server feature toggles likely to be
-re-enabled under `vg_fun 1`.
+**TODO** — fill the tables from a verified {mod-nitmod} cvar and command list.
+What is missing is the source side: the cvar and command names of a
+named {mod-nitmod} release, taken from that release's own documentation or
+default configs, not from memory. Each row should map onto an entry of
+<<migration-targets>> or say "no equivalent".
+Only fall damage, double-jump and fast reload exist under `vg_fun 1`
+today; every other {mod-nitmod} toggle maps to "no equivalent".
 ====

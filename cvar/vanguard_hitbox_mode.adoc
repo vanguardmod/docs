@@ -1,0 +1,32 @@
+[[cvar.vanguard_hitbox_mode]]
+=== vanguard_hitbox_mode
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `1`
+| Type          | integer (`0` or `1`)
+| Flags         | `CVAR_LATCH`, `CVAR_ARCHIVE`, `CVAR_SERVERINFO`
+| Since         | v0.3.3
+| Scope         | server
+|===
+
+Switches the multi-region hit detection on or off. Latched: a change
+takes effect on the next map load.
+
+`vanguard_hitbox_mode 1` *(default)*::
+  Bullet hits on players are resolved against the multi-region capsules
+  and scaled by the `vanguard_dmg_*` multipliers (see
+  <<multiregion-hitbox>>).
+
+`vanguard_hitbox_mode 0`::
+  The multi-region path is skipped entirely; the stock {etl-name} hit
+  detection applies unchanged. <<cvar.vanguard_hitbox_strict>> and the
+  `vanguard_dmg_*` cvars have no effect.
+
+At map start the console prints
+`VG_Hitbox: initialized (mode=<mode>, strict=<strict>)`.
+
+==== See also
+
+* <<cvar.vanguard_hitbox_strict>>
+* <<multiregion-hitbox>>

@@ -1,0 +1,22 @@
+[[cvar.vanguard_dmg_gut]]
+=== vanguard_dmg_gut
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `1.1`
+| Type          | float (multiplier)
+| Flags         | `CVAR_ARCHIVE`
+| Since         | v0.3.3
+| Scope         | server
+|===
+
+Damage multiplier for hits that resolve to impactpoint
+`GUT` (3) (see <<multiregion-hitbox>>). The weapon's damage is multiplied by
+this value. Not latched: a change applies to the next hit.
+
+Only used while `vanguard_hitbox_mode` is `1`.
+
+==== See also
+
+* <<cvar.vanguard_dmg_default>>
+* <<multiregion-hitbox>>

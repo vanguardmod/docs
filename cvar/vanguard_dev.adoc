@@ -1,0 +1,49 @@
+[[cvar.vanguard_dev]]
+=== vanguard_dev
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `0`
+| Type          | bool (`0` or `1`)
+| Flags         | `CVAR_SERVERINFO`
+| Since         | v0.1.1
+| Scope         | server
+|===
+
+Developer mode, for hitbox tuning on test servers. **Never enable it on
+a public or match server.**
+
+`vanguard_dev 0` *(default)*::
+  Off.
+
+`vanguard_dev 1`::
+  * Saves the current `sv_cheats` value and sets `sv_cheats 1`, so the
+    engine's cheat-protected tools (noclip, third person, …) work.
+  * Allows every client to draw the hitbox overlay locally (client cvar
+    `cg_vanguardDevHitboxes`, default `1`). The overlay is drawn by the
+    client from normal snapshot data; it adds no network traffic.
+  * Prints a red `VanguardMod: DEV MODE ACTIVE — do not run on public servers`
+    banner, and repeats it every five minutes while dev mode stays on.
+    If the server is publishing itself to a master server (`dedicated 2`
+    and an `sv_master*` slot set), the banner adds a
+    `WARNING: DEV MODE ON A PUBLIC SERVER` block.
+  * Enables extra `VG_DJ` double-jump debug lines on the server console.
+
+Setting it back to `0` restores the saved `sv_cheats` value and prints
+`VanguardMod: dev mode disabled (sv_cheats restored)`. The cvar is not
+latched; it takes effect within one server frame.
+
+==== Examples
+
+.Switch dev mode off on a match server
+[source,console]
+----
+] /rcon vanguard_dev 0
+----
+
+The shipped `configs/vanguard_competitive.cfg` sets `vanguard_dev 0`
+together with the other debug switches.
+
+==== See also
+
+* <<cvar.vanguard_hitbox_debug>>

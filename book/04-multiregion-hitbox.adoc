@@ -25,46 +25,76 @@ the damage scaling and the impactpoint reported to the client.
 
 == Hit regions
 
-The current capsule set covers nine logical regions:
+The capsules are defined in `etmain/animations/human_base.hit` in the
+mod source. Each capsule reports one of nine impactpoints (the
+`animScriptImpactPoint_t` enum shared with {etl-name}); the impactpoint
+selects the damage multiplier. Values below are taken from the mod
+source (v0.7.4 development line):
 
-[cols="1,1,3",options="header",frame=all]
+[cols="2,1,4,2",options="header",frame=all]
 |===
-| Region   | Impactpoint | Notes
+| Impactpoint | Value | Capsules in `human_base.hit` | Damage multiplier cvar (default)
 
-| HEAD     | 1
-| Sphere on the skull (Bip01 Head bone), `+6.5` Z-offset to skull centre,
-  radius `7` (was `6` prior to v0.5.2.3).
+| `HEAD`           | 1
+| Sphere, radius `7`, on `Bip01 Head`, offset `6.5 0 0` in the bone's
+  local frame (towards the top of the skull).
+| `vanguard_dmg_head` (`2.0`)
 
-| NECK     | 2
-| Sphere with radius `4`, bridging head and chest (gap-fill added in
-  v0.5.2.3 to close the "neck-shot pass-through" gap).
+| `CHEST`          | 2
+| Neck sphere (radius `4`, on `Bip01 Neck`) and a box from `Bip01 Spine1`
+  to `Bip01 Neck`.
+| `vanguard_dmg_chest` (`1.3`)
 
-| CHEST    | 3
-| Capsule from sternum to upper-abdomen.
+| `GUT`            | 3
+| Box from `Bip01 Pelvis` to `Bip01 Spine2`.
+| `vanguard_dmg_gut` (`1.1`)
 
-| GUT      | 4
-| Capsule from upper-abdomen to pelvis.
+| `GROIN`          | 4
+| Sphere, radius `7`, on `Bip01 Pelvis`.
+| `vanguard_dmg_groin` (`1.2`)
 
-| GROIN    | 5
-| Sphere at the pelvis (groin-hit capsule).
+| `SHOULDER_RIGHT` | 5
+| Right arm: clavicle to upper arm (radius `5`), upper arm to forearm and
+  forearm to hand (radius `4`).
+| `vanguard_dmg_shoulder_r` (`0.8`)
 
-| SHOULDER | 6
-| Two capsules, one per shoulder, bridging neck and upper-arm bones.
+| `SHOULDER_LEFT`  | 6
+| Left arm, same three capsules as the right arm.
+| `vanguard_dmg_shoulder_l` (`0.8`)
 
-| ARMS     | 7
-| Four capsules — UpperArm and Forearm, left and right (added in v0.5.2.3).
+| `KNEE_RIGHT`     | 7
+| Right thigh to calf, radius `6`.
+| `vanguard_dmg_knee_r` (`0.6`)
 
-| KNEE     | 8
-| Two capsules, one per leg, around the knee bone.
+| `KNEE_LEFT`      | 8
+| Left thigh to calf, radius `6`.
+| `vanguard_dmg_knee_l` (`0.6`)
 
-| LEGS     | 9
-| Two capsules, one per leg, from hip to ankle.
+| `LEGS`           | 9
+| Calf to foot, left and right, radius `6`.
+| `vanguard_dmg_legs` (`0.7`)
 |===
 
-Impactpoint `0` (`IMPACTPOINT_UNUSED`) is reserved for "no region matched".
-With <<cvar.vanguard_hitbox_strict>> at its default `1`, a shot that
-resolves to impactpoint `0` deals no damage; with strict disabled, a shot
-that resolves to `0` falls back to the legacy AABB.
+The neck has no impactpoint of its own: the neck sphere reports `CHEST`.
+The whole arm, down to the hand, reports the matching `SHOULDER_*`
+impactpoint.
+
+Impactpoint `0` (`IMPACTPOINT_UNUSED`) means "no capsule matched". With
+<<cvar.vanguard_hitbox_strict>> at its default `1`, such a hit deals no
+damage. With strict disabled, it deals damage scaled by
+`vanguard_dmg_default` (`1.0`). Splash damage (grenades, Panzerfaust,
+rifle grenades, dynamite, satchel, mortar, airstrike, landmines) is
+exempt from the strict reject and always uses `vanguard_dmg_default`,
+because its impact point is the explosion origin, not a point on the
+body.
+
+A `HEAD` hit keeps the stock {et-name-abbr} side effects: the first head
+hit knocks the helmet off and is reduced to 80 % (except with the scoped
+K43 and Garand), and it counts as a headshot in the stats.
+
+The whole multi-region path is switched by `vanguard_hitbox_mode`
+(default `1`, latched). At `0` the game uses the stock {etl-name} hit
+detection unchanged.
 
 == Strict vs legacy mode
 
@@ -74,9 +104,10 @@ capsule fall back to the legacy AABB:
 * `vanguard_hitbox_strict 1` *(default, cup-orthodox)* — capsule miss = no
   damage. There is no fallback. This is the only correct setting for
   competitive play.
-* `vanguard_hitbox_strict 0` — capsule miss falls back to the legacy AABB.
-  This is provided for legacy-compatibility testing only; cup matches **must
-  not** run with this setting.
+* `vanguard_hitbox_strict 0` — a hit inside the player's bounding box
+  that misses every capsule still deals damage, scaled by
+  `vanguard_dmg_default`. This is provided for legacy-compatibility
+  testing only; cup matches **must not** run with this setting.
 
 == Lag compensation and multi-region
 
@@ -94,50 +125,177 @@ crouch transition, weapon swap). A naive origin-only rewind correctly
 predicts torso hits but mispredicts limb hits whenever the limb has
 moved relative to the torso during the lag-comp window.
 
+{vg-name} uses the {etl-name} lag compensation (`g_antilag`) and
+rewinds the full animation state, not only the origin:
+
+* Every server frame, `G_StoreClientPosition` (`g_antilag.c`) stores per
+  client the origin, bounding box, view angles, flags, view height, and
+  the complete torso and legs animation state (frame, old frame, frame
+  model, frame times, yaw and pitch).
+* When a shot is traced, `G_AdjustSingleClientPosition` moves each
+  target back to the shooter's time: continuous fields are interpolated
+  between the two stored markers around that time, discrete fields are
+  taken from the nearer marker.
+* The multi-region test then builds the skeleton from this rewound state
+  (at the target's `timeShiftTime`), so every capsule sits where the
+  shooter saw it.
+
+The rewind history is a ring of 40 stored positions per client
+(`MAX_CLIENT_MARKERS`). Its length in time depends on <<cvar.sv_fps>>:
+
+[cols="1,1,2",options="header",frame=all]
+|===
+| `sv_fps` | History | Typical use
+
+| `20`     | 2 s     | {etl-name} default; `vanguard_netcode_profile public`
+| `40`     | 1 s     | `vanguard_netcode_profile cup`
+|===
+
+One second covers the rewind needed for any playable ping (rewinding is
+needed for roughly half the round-trip time, so the 1 s window only
+runs out at about 500 ms ping). The mod's documentation treats this as
+an accepted limit of the cup profile.
+
+The netcode profile is chosen with the server cvar
+`vanguard_netcode_profile` (latched; takes effect on the next map
+load):
+
+`public` *(default)*::
+  Changes nothing; engine defaults apply (`sv_fps 20`).
+`cup`::
+  Sets `sv_fps 40` and re-asserts `g_antilag 1` and `g_antiwarp 1` at
+  map start, then reads each value back. If the host refuses a change
+  (some managed hosts lock `sv_fps`), the console shows a warning such
+  as the one below. In that case set the cvars in `server.cfg` and use
+  `custom`.
++
+[source]
+----
+VG_Netcode: WARNING sv_fps set to 40 but engine reports 20 — host may
+lock the cvar. Set in server.cfg and switch profile to "custom" to
+avoid this warning.
+----
++
+(The warning is a single line on the console; it is wrapped here.)
+`custom`::
+  {vg-name} does not touch `sv_fps`, `g_antilag` or `g_antiwarp`; the
+  values from `server.cfg` apply.
+
+At map start the console confirms the profile, for example:
+
+[source]
+----
+VG_Netcode: profile=cup
+VG_Netcode: applying "cup" preset (sv_fps 40, g_antilag 1, g_antiwarp 1)
+VG_Netcode: applied sv_fps=40
+VG_Netcode: applied g_antilag=1
+VG_Netcode: applied g_antiwarp=1
+----
+
 [NOTE]
 ====
-**TODO** — document the concrete lag-compensation strategy
-({vg-name}-specific window, whether bone state is rewound or only the
-origin, and the impact on Cup Mode `sv_fps` profiles) once Phase 7.2
-(Netcode Tuning) lands. Until then, treat the netcode behaviour as
-shipped — the chapter will be updated when the new tuning hits a release.
+`sv_fps 40` has known side effects in the {et-name-abbr} engine, which
+was tuned for 20 Hz (tracked upstream as {etl-name} issue #1637):
+covert-ops uniform stealing, flamethrower range, some scripted movers
+and the pause timer behave differently. Cup rulesets that require
+`sv_fps 20` use the `custom` profile.
 ====
 
+[[multiregion-diagnostics]]
 == Diagnostics
 
 When debugging hit-detection in production, the cvar
-<<cvar.vanguard_hitbox_debug>> emits `VG_DIAG:` log lines for every shot,
-including bone resolution and capsule-test results. A separate one-shot
-diagnostic dump (<<cvar.vanguard_diag_dump>>) gives a full bone-axis
-world-projection at the next eligible shot.
+<<cvar.vanguard_hitbox_debug>> emits `VG_DIAG:` lines for every damage
+event that goes through the multi-region path. A separate one-shot
+dump (`VG_DIAG_DUMP:`) gives the full bone and capsule world positions
+for one hit.
 
-The two log prefixes are:
+Both are printed to the **server console**, not to the game log
+(<<cvar.g_log>>). Read them on the server's standard output, or set the
+engine cvar `logfile` to `1` (or `2`) so the engine also writes the
+console to `etconsole.log`.
 
-`VG_DIAG:`::
-  One per shot, written for every bullet trace while
-  <<cvar.vanguard_hitbox_debug>> is `1`. Includes the shooter slot, the
-  victim slot, the resolved capsule (or "none" for a strict-mode reject),
-  and the impactpoint number that will be reported back to the client.
+=== `VG_DIAG:` lines
 
-`VG_DIAG_DUMP:`::
-  Multi-line burst, written once when <<cvar.vanguard_diag_dump>> is
-  armed and a subsequent eligible shot fires. Contains the full
-  bone-axis world-projection at the moment of the shot — useful for
-  reconstructing the capsule geometry against a demo timeline.
+With <<cvar.vanguard_hitbox_debug>> at `1`, every bullet hit on a player
+prints one line:
+
+[source]
+----
+VG_DIAG: mdx_hit_test -> hit_type=<n> impactpoint=<0-9> fraction=<0.000> mod=<n>
+----
+
+`impactpoint` uses the values from <<multiregion-hitbox>> (`0` = no
+capsule matched), `fraction` is the position of the hit along the
+trace, and `mod` is the means-of-death number of the weapon.
+
+When a hit matches no capsule, a second line explains what happened:
+
+[source]
+----
+VG_DIAG: strict-hitbox reject (AABB hit but no capsule) attacker=<slot> target=<slot> weapon=<n> mod=<n>
+VG_DIAG: strict-hitbox BYPASS (splash/self mod=<n>) attacker=<slot> target=<slot> weapon=<n>
+----
+
+`reject` means the hit was discarded by strict mode; `BYPASS` means it
+was a splash-damage hit that strict mode lets through.
+
+=== `VG_DIAG_DUMP:` block
+
+The dump fires once, on the next bullet hit on a player after either
+
+* <<cvar.vanguard_hitbox_debug>> changes from `0` to `1`, or
+* <<cvar.vanguard_diag_dump>> is set to `1` (the cvar resets itself to
+  `0`, so set it again before each further dump).
+
+The block has this shape (numbers replaced by placeholders):
+
+[source]
+----
+VG_DIAG_DUMP: capsule diagnostic (Phase 7.0.1 recon)
+VG_DIAG_DUMP:   trigger=manual (vanguard_diag_dump 1)
+VG_DIAG_DUMP:   resolve_status head=0 neck=0 spine_mid=0 pelvis=0 clav_l=0 clav_r=0 (0=ok, -1=tag not in model)
+VG_DIAG_DUMP:   attacker=<slot> target=<slot> weapon=<n> mod=<n> level.time=<ms>
+VG_DIAG_DUMP:   targ->r.currentOrigin = (x, y, z)
+VG_DIAG_DUMP:   targ->client->ps.viewangles = (pitch, yaw, roll)
+VG_DIAG_DUMP:   targ->timeShiftTime = <ms> (lagcomp ACTIVE|off)
+VG_DIAG_DUMP:   refent.origin    = (x, y, z)
+VG_DIAG_DUMP:   refent.axis[0] (fwd)  = (x, y, z)
+VG_DIAG_DUMP:   refent.axis[1] (left) = (x, y, z)
+VG_DIAG_DUMP:   refent.axis[2] (up)   = (x, y, z)
+VG_DIAG_DUMP:   head_bone.axis[0] (bone-local +X = up-the-skull) = (x, y, z)
+VG_DIAG_DUMP:   head_bone.axis[1] (bone-local +Y)               = (x, y, z)
+VG_DIAG_DUMP:   head_bone.axis[2] (bone-local +Z)               = (x, y, z)
+VG_DIAG_DUMP:   refent.torsoFrameModel=<n> torsoFrame=<n> torsoOldFrame=<n> torsoBacklerp=<0.000>
+VG_DIAG_DUMP:   refent.frameModel=<n> frame=<n> oldframe=<n> backlerp=<0.000>
+VG_DIAG_DUMP:   _vg_head      (Bip01 Head + 6.5,0,0)        = (x, y, z)
+VG_DIAG_DUMP:   _vg_neck      (Bip01 Neck, no offset)       = (x, y, z)
+VG_DIAG_DUMP:   _vg_spine_mid (Bip01 Spine1, no offset)     = (x, y, z)
+VG_DIAG_DUMP:   _vg_pelvis    (Bip01 Pelvis, no offset)     = (x, y, z)
+VG_DIAG_DUMP:   _vg_clav_l    (Bip01 L Clavicle, no offset) = (x, y, z)
+VG_DIAG_DUMP:   _vg_clav_r    (Bip01 R Clavicle, no offset) = (x, y, z)
+VG_DIAG_DUMP:   delta head-neck = (x, y, z) |delta|=<len>
+VG_DIAG_DUMP:   muzzleTrace = (x, y, z)
+VG_DIAG_DUMP:   trace endpoint (point) = (x, y, z)
+VG_DIAG_DUMP: end of dump (re-arm: vanguard_hitbox_debug 0->1, OR set vanguard_diag_dump 1)
+----
+
+The `trigger=` line reads `manual (vanguard_diag_dump 1)` or
+`auto (vanguard_hitbox_debug 0->1 re-arm)`. A `resolve_status` of `-1`
+means the bone tag was not found in the player model.
 
 [NOTE]
 ====
-**TODO** — paste a representative `VG_DIAG:` and `VG_DIAG_DUMP:` block
-from a current build once the on-disk format is frozen. The shape of the
-log lines is intentionally `grep`-friendly but is not yet a stable
-machine-parseable contract.
+These lines are a debugging aid, not a stable machine-readable format.
+The field set may change between releases; the `VG_DIAG:` and
+`VG_DIAG_DUMP:` prefixes are kept so the lines stay easy to `grep`.
 ====
 
-To extract just the diagnostic stream from a busy server log:
+To extract just the diagnostic stream from the console log:
 
 [source,console]
 ----
-$ grep -E '^VG_DIAG(_DUMP)?:' server.log
+$ grep -E 'VG_DIAG(_DUMP)?:' etconsole.log
 ----
 
 [CAUTION]
