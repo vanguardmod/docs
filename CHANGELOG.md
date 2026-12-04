@@ -15,6 +15,25 @@ the release workflow uses it as the GitHub Release description.
 
 ### Added
 
+- Appendix B, *Generated reference*: every cvar (name, default, flags,
+  module) and console command VanguardMod registers, read from the source
+  of the latest mod release by `tools/gen_reference.py` (`make reference`),
+  with the developer comments from the code as collapsible source notes.
+  Builds without network fall back to a placeholder appendix.
+- Coverage check: CI, the release and the web-bundle workflow report cvars
+  and commands without a page in `cvar/` / `cmd/` (and pages without code)
+  as warning annotations; they never fail a build.
+- Website bundle `vanguardmod-manual-vX.Y.Z-web.zip` (`make web`,
+  `tools/web_bundle.rb`): per-chapter HTML fragments, `manifest.json`,
+  `search-index.json`, `reference.json`, attached to every release for
+  vanguardmod.com's `/docs` pages.
+- `web-bundle.yml`: daily (and manual) check of the latest mod release;
+  when it changed, the latest published docs release gets a rebuilt
+  bundle, PDF and HTML so Appendix B matches the mod.
+- Links to the website's news page ({vg-website}/en/news) in chapter 01 and in
+  the upgrade section of chapter 02, including the `?source=mod` filter for
+  mod release notes.
+
 - Cvar pages for the six cvars in the v0.7.4 code that had none (found by
   the reference generator's coverage check): the client overlay filters
   `cg_vanguardDevAlpha`, `cg_vanguardDevHitboxes`, `cg_vanguardDevMultibox`
@@ -55,6 +74,12 @@ the release workflow uses it as the GitHub Release description.
   error), `--warnings-as-errors`, the new text and JSON output, and which
   release files to expect (Linux x64 and Windows x64 always, macOS ARM64 only
   when its build finished; macOS quarantine; Windows GUI-subsystem output).
+
+### Fixed
+
+- The web bundle and the daily refresh printed the manual version as
+  "vv0.2.0" in the preface; they now pass the bare number like the release
+  build.
 
 ## [0.2.0] — 2026-12-04
 

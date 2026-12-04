@@ -1,0 +1,126 @@
+# Keep the latest manual release in step with the latest MOD release.
+#
+# The manual's Appendix B (generated reference) and the website bundle are
+# built from the newest published release of vanguardmod/vanguard. When the
+# mod ships a new release, the docs release does not change by itself, so
+# this workflow checks once a day (and on demand) and, if the mod tag differs
+# from the one recorded in the release's web bundle, rebuilds the bundle,
+# PDF and HTML of the latest published docs release and replaces those
+# release assets. vanguardmod.com's `docs:sync` then picks up the new bundle.
+#
+# Polling instead of a push from the mod repo: a cross-repo trigger needs a
+# token with write access to this repo stored as a secret in vanguardmod/
+# vanguard. That is an owner decision; README.md ("Website bundle") shows the
+# one-step repository_dispatch hook that would make this instant. This
+# workflow already accepts that event (types: mod-release).
+name: Web bundle
+
+on:
+  schedule:
+    - cron: '23 4 * * *'          # daily, off the hour (GitHub cron is best effort)
+  workflow_dispatch:
+    inputs:
+      docs_tag:
+        description: 'Docs release tag to rebuild (default: latest published release)'
+        required: false
+        type: string
+      force:
+        description: 'Rebuild even if the mod release did not change'
+        required: false
+        type: boolean
+        default: false
+  repository_dispatch:
+    types: [mod-release]
+
+permissions:
+  contents: write                  # replace assets on the docs release
+
+# Never two uploads to the same release at once (release.yml uses the same group).
+concurrency:
+  group: docs-release-assets
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    name: Refresh web bundle
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      # Tooling (Makefile, tools/, Gemfile) comes from the default branch,
+      # the book content from the release tag (exported in "Export content").
+      - name: Checkout tooling
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0           # tags are needed to export the release content
+
+      - name: Resolve releases and decide
+        id: plan
+        run: |
+          set -euo pipefail
+          # Docs release: input, else the latest *published* release (drafts
+          # are not visible to the website, so there is nothing to refresh).
+          DOCS_TAG="${{ inputs.docs_tag }}"
+          if [ -z "$DOCS_TAG" ]; then
+            DOCS_TAG=$(gh api "repos/${GITHUB_REPOSITORY}/releases/latest" --jq .tag_name)
+          fi
+          MOD_TAG=$(gh api repos/vanguardmod/vanguard/releases/latest --jq .tag_name)
+          ZIP="vanguardmod-manual-${DOCS_TAG}-web.zip"
+          # Mod tag recorded in the bundle that is attached right now ("" if none).
+          CURRENT=""
+          mkdir -p old
+          if gh release download "$DOCS_TAG" -p "$ZIP" -D old 2>/dev/null; then
+            CURRENT=$(unzip -p "old/$ZIP" manifest.json | python3 -c 'import json,sys; m=json.load(sys.stdin); print((m.get("mod") or {}).get("tag",""))')
+          fi
+          echo "docs release: $DOCS_TAG, mod release: $MOD_TAG, bundle built from: ${CURRENT:-<none>}"
+          BUILD=false
+          if [ "$CURRENT" != "$MOD_TAG" ] || [ "${{ inputs.force }}" = "true" ]; then BUILD=true; fi
+          {
+            echo "docs_tag=$DOCS_TAG"
+            echo "mod_tag=$MOD_TAG"
+            echo "build=$BUILD"
+          } >> "$GITHUB_OUTPUT"
+          echo "### Web bundle: docs $DOCS_TAG, mod $MOD_TAG (attached: ${CURRENT:-none}), rebuild: $BUILD" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Export content of the docs release
+        if: steps.plan.outputs.build == 'true'
+        run: |
+          set -euo pipefail
+          mkdir content
+          git archive "${{ steps.plan.outputs.docs_tag }}" book cvar cmd images theme | tar -x -C content
+          # Releases older than the generated reference (v0.2.0 and before)
+          # do not include Appendix B yet; add the same include line the
+          # current book/master.adoc has, so every refreshed release gets it.
+          if ! grep -q 'vg-reference' content/book/master.adoc; then
+            cp book/appendix-b-generated-reference-stub.adoc content/book/
+            printf '\n:vg-reference: appendix-b-generated-reference-stub.adoc\ninclude::{vg-reference}[leveloffset=+1]\n' >> content/book/master.adoc
+          fi
+
+      - name: Setup Ruby
+        if: steps.plan.outputs.build == 'true'
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.2'
+          bundler-cache: true
+
+      - name: Build reference, PDF, HTML and web bundle
+        if: steps.plan.outputs.build == 'true'
+        run: |
+          set -euo pipefail
+          V="${{ steps.plan.outputs.docs_tag }}"
+          make reference CONTENT=content MOD_TAG="${{ steps.plan.outputs.mod_tag }}" REF_FLAGS=--github-annotations
+          # pdf/html get the bare number like release.yml does (the book
+          # prints "v{vg-version}"); web takes the tag for its file name.
+          make pdf html CONTENT=content VERSION="${V#v}"
+          make web CONTENT=content VERSION="$V"
+          mkdir dist
+          cp build/vanguardmod-manual.pdf  "dist/vanguardmod-manual-${V}.pdf"
+          cp build/vanguardmod-manual.html "dist/vanguardmod-manual-${V}.html"
+          cp "build/vanguardmod-manual-${V}-web.zip" dist/
+          ls -la dist
+
+      # --clobber replaces assets of the same name; the release text and the
+      # tag stay untouched.
+      - name: Replace release assets
+        if: steps.plan.outputs.build == 'true'
+        run: gh release upload "${{ steps.plan.outputs.docs_tag }}" dist/* --clobber
