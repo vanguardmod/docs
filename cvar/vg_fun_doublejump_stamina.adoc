@@ -1,0 +1,20 @@
+[[cvar.vg_fun_doublejump_stamina]]
+=== vg_fun_doublejump_stamina
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `0`
+| Type          | int
+| Flags         | `CVAR_ARCHIVE`
+| Origin        | {vg-name}
+| In cup mode   | ignored; the engine value `0` applies while <<cvar.vg_fun>> is `0`
+| Range         | `0` – `200`
+| Since         | v0.7.2
+| Scope         | server
+|===
+
+Sprint-bar cost of each second jump, in units of 100 on the 0–20000 sprint scale. `0` makes the double-jump free; `50` drains a quarter of a full bar.
+
+==== See also
+
+* <<cvar.vg_fun>>

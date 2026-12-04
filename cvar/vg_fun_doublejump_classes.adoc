@@ -1,0 +1,27 @@
+[[cvar.vg_fun_doublejump_classes]]
+=== vg_fun_doublejump_classes
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `0`
+| Type          | int (bitmask)
+| Flags         | `CVAR_ARCHIVE`
+| Origin        | {vg-name}
+| In cup mode   | ignored; the engine value `0` applies while <<cvar.vg_fun>> is `0`
+| Range         | `0` – `31`
+| Since         | v0.7.2
+| Scope         | server
+|===
+
+Which classes may double-jump. `0` means all classes; otherwise add up the bits: `1` soldier, `2` medic, `4` engineer, `8` field ops, `16` covert ops.
+
+.Example
+[source,console]
+----
+set vg_fun 1
+set vg_fun_doublejump_classes 5   // soldier + engineer only
+----
+
+==== See also
+
+* <<cvar.vg_fun>>

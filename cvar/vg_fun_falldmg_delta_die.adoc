@@ -1,0 +1,24 @@
+[[cvar.vg_fun_falldmg_delta_die]]
+=== vg_fun_falldmg_delta_die
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `77`
+| Type          | float
+| Flags         | `CVAR_ARCHIVE`
+| Origin        | {vg-name}
+| In cup mode   | ignored; the engine value `77` applies while <<cvar.vg_fun>> is `0`
+| Range         | `0` – `1000`
+| Since         | v0.7.3 (upcoming)
+| Scope         | server
+|===
+
+Landing-impact threshold. A landing whose impact `delta` (roughly the squared landing speed / 10000) is *above* this value triggers `EV_FALL_NDIE` — lethal fall.
+
+The thresholds are checked from `die` downwards and the first match wins, so keep them ascending: `short < 10 < 15 < 25 < 50 < die`. Raising all of them by about 20% pairs well with a higher <<cvar.vg_fun_doublejump_height>>.
+
+Only the server evaluates landings, so no client sync is involved.
+
+==== See also
+
+* <<cvar.vg_fun>>

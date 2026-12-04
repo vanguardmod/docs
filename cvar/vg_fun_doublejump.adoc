@@ -1,0 +1,30 @@
+[[cvar.vg_fun_doublejump]]
+=== vg_fun_doublejump
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `0`
+| Type          | bool (`0` or `1`)
+| Flags         | `CVAR_ARCHIVE`
+| Origin        | {vg-name}
+| In cup mode   | ignored; the engine value `0` applies while <<cvar.vg_fun>> is `0`
+| Range         | `0` or `1`
+| Since         | v0.7.2
+| Scope         | server
+|===
+
+Allows one extra jump while airborne. The credit is restored on landing. Client prediction is exact: the server mirrors the double-jump cvars into a dedicated configstring that cgame reads.
+
+.Example
+[source,console]
+----
+set vg_fun 1
+set vg_fun_doublejump 1
+----
+
+==== See also
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_doublejump_height>>
+* <<cvar.vg_fun_doublejump_classes>>
+* <<cvar.vg_fun_doublejump_stamina>>

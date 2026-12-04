@@ -5,8 +5,9 @@
 |===
 | Default       | `0`
 | Type          | bool (`0` or `1`)
-| Flags         | `CVAR_ARCHIVE` `CVAR_LATCH`
-| Since         | v0.5.3
+| Flags         | `CVAR_ARCHIVE` `CVAR_LATCH` `CVAR_SERVERINFO`
+| Origin        | {vg-name}
+| Since         | v0.7.0
 | Scope         | server
 |===
 
@@ -14,25 +15,32 @@ Master switch between **Cup Mode** and **Fun Mode** (see <<cup-vs-fun-mode>>).
 This is the single most important configuration cvar on a {vg-name} server.
 
 `vg_fun 0` *(default — Cup Mode)*::
-  Strict, ESL-orthodox profile. All `vg_fun_*` sub-cvars are locked to their
-  cup-defaults regardless of `cfg` or `rcon` writes. Stats events are tagged
+  Strict, ESL-orthodox profile. Every `vg_fun_*` sub-cvar is ignored and the
+  engine value applies, whatever `cfg` or `rcon` set. Stats events are tagged
   `mode=cup` and feed the cup leaderboard.
 
 `vg_fun 1` *(Fun Mode)*::
-  Public-server feature set unlocked. All `vg_fun_*` sub-cvars become
-  tunable. Stats events are tagged `mode=fun` and feed the fun leaderboard,
+  Public-server feature set unlocked. All `vg_fun_*` sub-cvars take effect.
+  Stats events are tagged `mode=fun` and feed the fun leaderboard,
   which is rendered separately on player profiles at {vg-website}.
+
+The cvar is **latched**: a change takes effect at the next `map_restart`
+or map change, never in the middle of a running match.
 
 [IMPORTANT]
 ====
 {wg-name} is **active in both modes**. There is no "fun" without anti-cheat.
 ====
 
-==== Mode announcement
+==== How the mode is visible
 
-The server announces the active mode to every connecting client. The
-announcement is informational; the mode itself is set server-side and
-cannot be changed by clients.
+* The server console banner at startup shows `Mode: cup-orthodox` or
+  `Mode: fun-public`, and the log line
+  `VG_Fun: mode=cup|fun (...)` is printed on every map start.
+* `vg_fun` is a `CVAR_SERVERINFO` cvar, so players see it in the server
+  browser and via `serverstatus` before they connect.
+* The server console command `vg_status` prints the mode and every
+  registered sub-cvar with its cup default.
 
 ==== Examples
 
@@ -47,9 +55,17 @@ set vg_fun 0
 ----
 set vg_fun 1
 set vg_fun_doublejump 1
-set vg_fun_lowgravity 0
+set vg_fun_falldmg_dmg_50 40
+set vg_fun_falldmg_gib_health -300
+----
+
+.Switching a running server
+[source,console]
+----
+rcon vg_fun 1
+rcon map_restart
 ----
 
 ==== See also
 
-* <<cup-vs-fun-mode>>
+* <<cup-vs-fun-mode>> — the full list of sub-cvars
