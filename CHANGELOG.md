@@ -38,6 +38,13 @@ the release workflow uses it as the GitHub Release description.
   have an end date, migrated ones may not. The ban-id format is now
   `WG-XXXX-XXXX` (Crockford base32). Appeals describe today's Discord route;
   the website form is announced but not linked until it is live.
+- Chapter 08: appeals now go through the live website form
+  ({vg-website}/<locale>/appeal: verified account, ban-id, 30–5000 character
+  statement, optional evidence link, one open appeal per ban, no kicks, no
+  guaranteed response time) instead of Discord. Ban detail pages use the
+  `WG-XXXX-XXXX` id (old numeric URLs are gone), id lookup is tolerant of
+  case, dashes and I/L/O. New "Public ban API" section for
+  `/api/v1/bans`.
 
 ### Removed
 
