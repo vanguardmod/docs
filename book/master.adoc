@@ -53,6 +53,9 @@ include::06-cvars.adoc[leveloffset=+1]
 include::07-commands.adoc[leveloffset=+1]
 include::08-wolfguard.adoc[leveloffset=+1]
 include::09-migration.adoc[leveloffset=+1]
+// Chapter 10 comes after Migration so the existing chapter numbers that
+// the book and the website refer to (e.g. "Chapter 9") stay the same.
+include::10-website.adoc[leveloffset=+1]
 
 // Appendices come after the last chapter; the [appendix] style is set inside
 // each appendix file, so only the include goes here.

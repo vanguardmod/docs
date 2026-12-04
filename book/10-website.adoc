@@ -1,0 +1,150 @@
+// Player-facing parts of the website: the account page and clans. Written
+// against the website repo (origin/staging, 2026-12-04: AccountController,
+// PlayerLinking, AccountDeletion, ClanController, ClanService and the
+// ClanAdmin Filament panel) and smoke-checked with curl on the staging host.
+// URLs are {vg-website} + path so a staging build can override the host.
+// Server operators are covered in the WolfGuard chapter
+// (<<wolfguard-registration>>), because their keys belong to the agent.
+[[website]]
+= The website: account and clans
+
+Everything on {vg-website} can be read without an account: the server
+list, the leaderboards, player profiles, the ban list, clans and this
+manual. An account is needed to link your in-game player, to found or
+join a clan, to appeal a ban, to report issues in the tracker and to
+register servers (see <<wolfguard-registration>>). Every page exists in
+English (`/en/...`) and German (`/de/...`).
+
+[[website-account]]
+== Your account
+
+Sign up at {vg-website}/register. After signing in, your account page is
+{vg-website}/en/account. It has these sections:
+
+Profile::
+  Your display name and e-mail address. A new e-mail address has to be
+  confirmed before it counts; most actions below need a verified address.
+
+Password::
+  Change the password (the current one is required).
+
+Two-factor authentication::
+  Turn on one-time codes from an authenticator app. Scan the QR code (or
+  type the setup key), then confirm with a code from the app. The site
+  then shows recovery codes once; store them safely -- each one signs you
+  in once if you lose the device. Two-factor applies to every sign-in,
+  including the server and clan admin panels.
+
+Linked player::
+  Connect your in-game player to the account; see <<website-player-link>>.
+
+Clan::
+  Your clan, or the form to found one; see <<website-clans>>.
+
+Ban appeals::
+  The status of appeals you submitted (see <<appeals>>).
+
+Server operator::
+  The way into the server admin panel; see <<wolfguard-become-operator>>.
+
+Delete account::
+  See <<website-account-delete>>.
+
+[[website-player-link]]
+=== Linking your player
+
+Your stats are kept under an in-game player, identified by the game, not
+by your website account. To connect the two:
+
+. On the account page, choose *Get a link code* under *Linked player*
+  (verified e-mail address required). The code is valid for 30 minutes and
+  works once.
+. Join a {vg-name} server with the player you want to link and type the
+  code in the console:
++
+[source,console]
+----
+] /vg_link CODE
+----
+. Reload the account page once the server has confirmed the link.
+
+[IMPORTANT]
+====
+The in-game half does not work yet. The `/vg_link` command and the
+confirmation are carried out by a {wg-name}-enabled server, which needs a
+future {wg-name} release; no released {vg-name} version has the command.
+The website part (code, *Withdraw code*, *Unlink player*) is already in
+place.
+====
+
+The player's stats stay public on the player profile; who linked it is
+not shown to others.
+
+[[website-account-delete]]
+=== Deleting your account
+
+*Delete account* removes the account permanently after you confirm with
+your password. Deleted: profile, sign-in data, ban appeals, tracker
+votes, pending link codes and clan memberships. Kept, without your name:
+issues and comments you posted in the tracker, and your in-game player
+with its stats (unlinked from you).
+
+Deletion is blocked while
+
+* you own servers, including deleted ones -- ask the {vg-name} team to
+  hand them over or remove them;
+* you are the captain of a tournament team -- hand the captaincy over;
+* you lead a clan that still has other members -- hand the leadership
+  over or remove the members.
+
+[[website-clans]]
+== Clans
+
+{vg-website}/en/clans lists every clan with its tag, member count and a
+*Recruiting* marker, with a search over name and tag. Each clan has a
+profile at `/<locale>/clans/<slug>` (the slug comes from the clan name)
+with its description, website and Discord links and the roster: each
+member's display name, role (*Leader*, *Officer*, *Member*) and join date.
+
+A player can be in one clan at a time.
+
+=== Founding a clan
+
+On the account page, the *Clan* section has *Found a clan* (verified
+e-mail address required):
+
+* *Clan name*: 3–64 characters, unique.
+* *Tag*: 2–12 characters, unique, no spaces. Letters, digits and
+  `[ ] ( ) - _ . | = + * ! # ^ :` are allowed, so {et-name-abbr} colour
+  codes such as `^1` work.
+
+You become the clan's leader.
+
+=== Managing a clan: /clan-admin
+
+Leaders and officers manage their clan at {vg-website}/clan-admin (the
+account page links it as *Open clan admin*):
+
+My clan::
+  Name, tag, description, website and Discord invite (both must be
+  `https://` links) and the *Recruiting* switch.
+
+Members::
+  The roster. The leader can make members officers and officers members,
+  remove anyone, and *Hand over leadership* to another member (the old
+  leader becomes an officer). Officers can only remove plain members.
+  Nobody changes their own entry here.
+
+Invite links::
+  *Create invite link* gives a link that works once and for 7 days. It is
+  shown only at creation -- send it to the player straight away. The list
+  shows whether each link is open, used (and by whom), revoked or
+  expired; open links can be revoked. The invited player opens the link
+  while signed in (verified e-mail address) and joins as a member.
+
+=== Leaving a clan
+
+Members and officers leave with *Leave clan* on the account page. The
+leader can leave only as the last member; the button then reads *Dissolve
+clan* and deletes the clan with its roster and invite links. A leader of
+a clan with other members has to hand the leadership over first.
