@@ -102,7 +102,7 @@ step run locally. Merge order for the stack: #12 → #13 → #15 → #16; #18 si
 
 - ✅ Subtree architecture (`upstream/` = vanguard @ `2063f9e`), `build.sh`, `update-upstream.sh`, `verify-clean-upstream.sh`, smoke test, CI
 - ✅ Hook injector `dev/hooks/apply-hooks.py` with idempotent `/* vanguard-dev: ... */` markers
-- ⬜ `dev/hooks/README.md` documenting the marker convention (does not exist yet)
+- 🔀 `dev/hooks/README.md` documenting the marker convention; flaky `smoke.sh` symbol check fixed (PR #1)
 - ⬜ Sync upstream to the latest vanguard (the subtree is at v0.7.2.3 minus the two follow-up chore commits)
 
 ---
@@ -152,9 +152,11 @@ which is **22+ commits ahead of `main`**.
 
 ### Open / next
 
+- 🚧 Seeder: stop creating the local dev admin account on `staging`; removing existing dev accounts there
+  waits for the owner's OK
+- 🚧 `system:seed` command and issue tracker: being built on `staging` (2026-12-04)
 - ⬜ Merge `staging` → `main` (needs an explicit "merge to main")
 - ⬜ Cleanup migration for leftover `.test` users (e.g. `admin@vanguardmod.test`), called "next ticket" in the backfill migration
-- ⬜ `system:seed` artisan command (does not exist; `app/Console/Commands/` is empty)
 - ⬜ Replace the real legal copy in Impressum and Datenschutz (currently placeholders)
 - ⬜ **Next major feature: issue tracker with bidirectional GitHub sync** (decisions are documented in
   the website's CLAUDE.md on staging; no code yet)
