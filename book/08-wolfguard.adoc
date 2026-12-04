@@ -156,6 +156,10 @@ What the list shows, and what it never shows:
   the admin who issued the ban. The public ban API returns exactly the
   same subset as the web page, no more.
 
+While a ban is listed, the player is also hidden from the cup and fun
+leaderboards; their profile page shows a *Banned* note linking to the ban
+(see <<cup-vs-fun-mode>>).
+
 Every temp ban created from now on must have an end date; the admin form
 and the website's data model both refuse a temp ban without one. Older
 temp bans that were migrated from the former "soft ban" tier may still

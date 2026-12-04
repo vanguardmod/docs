@@ -40,8 +40,9 @@ database and the same profiles.
 
 === Download
 
-Releases are published on the GitHub Releases page of the server-tools
-repository:
+The website's download page links the current version directly:
+{vg-website}/en/downloads#config-builder. All versions are published on
+the GitHub Releases page of the server-tools repository:
 
 {vg-tools-repo}/releases
 
