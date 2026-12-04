@@ -55,13 +55,31 @@ jobs:
           cp build/vanguardmod-manual.html dist/vanguardmod-manual-v${{ steps.ver.outputs.version }}.html
           ls -la dist/
 
+      - name: Extract release notes from CHANGELOG.md
+        run: |
+          VERSION="${{ steps.ver.outputs.version }}"
+          # Section from "## [VERSION]" up to the next "## [" heading or the
+          # link-reference block ("[x]: https://...") at the end of the file.
+          awk -v v="${VERSION}" '
+            index($0, "## [" v "]") == 1 { on = 1; next }
+            on && /^## \[/                { exit }
+            on && /^\[[^]]+\]: /          { exit }
+            on                            { print }
+          ' CHANGELOG.md > dist/RELEASE_NOTES.md
+          if [ ! -s dist/RELEASE_NOTES.md ]; then
+            echo "::error::CHANGELOG.md has no section '## [${VERSION}]'."
+            echo "::error::Rename [Unreleased] to [${VERSION}] — <date> before tagging."
+            exit 1
+          fi
+          cat dist/RELEASE_NOTES.md
+
       - name: Create GitHub Release (draft)
         uses: softprops/action-gh-release@v2
         with:
           name: VanguardMod Manual v${{ steps.ver.outputs.version }}
           tag_name: v${{ steps.ver.outputs.version }}
           draft: true
-          generate_release_notes: true
+          body_path: dist/RELEASE_NOTES.md
           files: |
             dist/vanguardmod-manual-v${{ steps.ver.outputs.version }}.pdf
             dist/vanguardmod-manual-v${{ steps.ver.outputs.version }}.html
