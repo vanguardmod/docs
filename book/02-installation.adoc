@@ -393,7 +393,11 @@ set rconPassword        "CHANGEME-rcon"     // strong; rotate per cup
 set g_password          ""                  // teams join via private slots
 
 // --- NETWORKING --------------------------------------------------
-set sv_fps              40                  // cup tick rate (40 Hz)
+// The cup netcode profile sets sv_fps 40 + g_antilag/g_antiwarp 1 at every
+// map start and (v0.8.1+) applies the cup client cvar rules. Setting
+// sv_fps 40 by hand instead would skip those rules.
+set vanguard_netcode_profile "cup"         // sv_fps 40 + client cvar rules
+set vanguard_cup_cvarrules  1               // default; 0 = no client cvar rules
 set sv_maxRate          45000               // higher per-client uplink
 set sv_minRate          15000               // higher floor for cup play
 set sv_pure             1                   // strict pak match
@@ -443,6 +447,7 @@ set vanguard_hitbox_strict 1                // strict; no AABB fallback (cup-req
 ----
 
 Cvars introduced here that did not appear in Profile 1:
+<<cvar.vanguard_netcode_profile>>, <<cvar.vanguard_cup_cvarrules>>,
 <<cvar.sv_minPing>>, <<cvar.sv_maxPing>>, <<cvar.match_minplayers>>,
 <<cvar.match_readypercent>>, <<cvar.match_warmupDamage>>,
 <<cvar.match_timeoutcount>>, <<cvar.g_complaintlimit>>.

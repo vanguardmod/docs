@@ -33,6 +33,9 @@ the release workflow uses it as the GitHub Release description.
 
 ### Changed
 
+- Chapter 02, profile 2 (`cup-eslruleset.cfg`): uses
+  `vanguard_netcode_profile "cup"` instead of a bare `sv_fps 40`, so the
+  example also gets the v0.8.1 client cvar rules.
 - Start-up banner and `wg_status` (chapter 02, chapter 08, `wg_status`
   page): quoted as printed by mod v0.8.1, `WolfGuard: phase 1 (log-only
   signal collection)` and `Provider: null (no enforcement)`, with a note
