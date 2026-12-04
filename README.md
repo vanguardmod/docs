@@ -14,8 +14,8 @@ asciidoctor-pdf and to a single HTML file with Asciidoctor.
 
 ## Status
 
-- **Latest release: [v0.3.0](https://github.com/vanguardmod/docs/releases/tag/v0.3.0)**
-  (2026-12-04), assets `vanguardmod-manual-v0.3.0.pdf` and `.html`.
+- **Latest release: [v0.4.0](https://github.com/vanguardmod/docs/releases/tag/v0.4.0)**
+  (2026-12-04), assets `vanguardmod-manual-v0.4.0.pdf` and `.html`.
 - Changes since then: see `[Unreleased]` in [`CHANGELOG.md`](CHANGELOG.md).
 - Cross-repo plan and progress: [`ROADMAP.md`](ROADMAP.md).
 
@@ -49,7 +49,7 @@ Appendix B, so offline builds still work. Run `make reference` before
 generated file up automatically.
 
 The version printed in the manual comes from `git describe --tags`;
-override it with `make pdf VERSION=0.3.0`.
+override it with `make pdf VERSION=0.4.0`.
 
 ## Repository layout
 
