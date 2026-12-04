@@ -451,7 +451,7 @@ Five smoke tests, in order. If all five pass, you have a working
 [source]
 ----
 ========================================================
-  VANGUARDMOD v0.7.2.3
+  VANGUARDMOD v0.7.4
 --------------------------------------------------------
   WolfGuard:    [ NOT INCLUDED ]
   Protection:   disabled
@@ -473,7 +473,7 @@ On a **protected build** the middle block reads instead:
 ----
 +
 The version after `VANGUARDMOD` is the build version taken from the git
-tag (`v0.7.2.3` above is an example). `Mode:` shows `cup-orthodox` when
+tag (`v0.7.4` above is an example). `Mode:` shows `cup-orthodox` when
 <<cvar.vg_fun>> is `0` and `fun-public` when it is `1`. The banner is
 printed with {et-name-abbr} colour codes; a plain-text log shows them as
 raw `^` sequences (for example `^8VANGUARD^7MOD`). The same banner can be printed again at any time with the server

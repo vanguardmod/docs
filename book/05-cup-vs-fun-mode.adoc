@@ -90,13 +90,16 @@ The table below is the contract: each row is one locked cvar, its
 cup default, and what it does when `vg_fun 1` unlocks it. The version in
 brackets is the first mod release that has the cvar. The Tier-2 fall-damage
 cvars (`vg_fun_falldmg_delta_*`, `vg_fun_falldmg_kb_*`) were developed as
-v0.7.3, but no v0.7.3 was released, so they first ship with v0.7.4.
+v0.7.3, but no v0.7.3 was released, so they first ship with v0.7.4
+(released 2026-12-04). The same release also makes the double-jump work
+in mid-air with client prediction: in v0.7.2 to v0.7.2.3 the second jump
+was effectively unreachable, so use v0.7.4 or later for double-jump too.
 
 [cols="2,1,3",options="header",frame=all]
 |===
 | Cvar               | Cup default | Fun mode
 
-| <<cvar.vg_fun_doublejump,`vg_fun_doublejump`>> | `0` | `1` allows one extra jump in mid-air (v0.7.2)
+| <<cvar.vg_fun_doublejump,`vg_fun_doublejump`>> | `0` | `1` allows one extra jump in mid-air (v0.7.2; works reliably from v0.7.4)
 
 | <<cvar.vg_fun_doublejump_classes,`vg_fun_doublejump_classes`>> | `0` | `0` all classes, else bitmask: 1 soldier, 2 medic, 4 engineer, 8 field ops, 16 covert ops
 

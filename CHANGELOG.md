@@ -46,7 +46,10 @@ the release workflow uses it as the GitHub Release description.
 - Mod v0.7.4 is released: the "upcoming" marks on the Tier-2 fall-damage and
   fast-reload cvars are gone (chapter 05 and the cvar pages), and their
   "Since" now says v0.7.4, because v0.7.3 was never released. Chapters 02, 03,
-  04 and 09 name v0.7.4 instead of "the v0.7.4 development line".
+  04 and 09 name v0.7.4 instead of "the v0.7.4 development line"; the boot
+  banner examples (chapter 02, `wg_status`) show v0.7.4.
+- Double-jump (chapter 05 and `vg_fun_doublejump`): notes that it only
+  works mid-air, with client prediction, from v0.7.4 on.
 
 ## [0.2.0] — 2026-12-04
 
