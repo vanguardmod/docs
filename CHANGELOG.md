@@ -13,6 +13,12 @@ the release workflow uses it as the GitHub Release description.
 
 ## [Unreleased]
 
+### Added
+
+- Chapter 06 now includes the 13 cvar pages written in PR #5
+  (`vanguard_dev`, `vanguard_dmg_*`, `vanguard_hitbox_mode`,
+  `vanguard_netcode_profile`), sorted into the `vanguard_*` section.
+
 ### Changed
 
 - Chapter 08: ban tiers now follow the canonical five-tier model
