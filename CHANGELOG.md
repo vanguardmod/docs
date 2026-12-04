@@ -13,6 +13,12 @@ the release workflow uses it as the GitHub Release description.
 
 ## [Unreleased]
 
+### Changed
+
+- Chapter 08: ban tiers now follow the canonical five-tier model
+  (observed, flagged, kick, temp ban, global ban) shared with the mod and
+  the website; the old three-tier table and the tier-model TODO are gone.
+
 ## [0.1.0] — 2026-12-04
 
 ### Added

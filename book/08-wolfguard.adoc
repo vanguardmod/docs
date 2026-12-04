@@ -75,60 +75,71 @@ non-cup-eligible until a new registration is completed.
 
 == Ban tiers
 
-{wg-name} bans are issued in three tiers. The tier sets the duration,
-the scope (this server vs every {wg-name}-protected server), and how the
-ban is surfaced in the public ban list at {vg-website}.
+{wg-name} uses five tiers. The tier sets whether the player notices
+anything, the scope (this server vs every {wg-name}-protected server) and
+how the ban is surfaced in the public ban list at {vg-website}. The same
+five tiers, in the same order, are used by the mod (`wg_ban_tier_t` in
+`wolfguard/wolfguard.h`), `docs/WOLFGUARD.md` and the website's ban
+database.
 
 [cols="1,1,1,3",options="header",frame=all]
 |===
-| Tier   | Default duration  | Scope            | Public ban list
+| Tier        | Effect on the player     | Scope                         | Public ban list
 
-| Warn
-| One session
-| Local — this server, this map rotation
+| Observed
+| None
+| -- (log entry only)
 | Not listed
 
-| Temp
-| Hours to days
-| Local — this server only
+| Flagged
+| None yet
+| -- (queued for human review)
+| Not listed
+
+| Kick
+| Removed from the current match, may rejoin
+| Local -- this server
+| Not listed
+
+| Temp ban
+| Cannot join for a limited time
+| Local -- this server only
 | Listed for the duration of the ban
 
-| Global
-| Permanent unless overturned
+| Global ban
+| Cannot join any protected server
 | Every {wg-name}-protected server
 | Always listed
 |===
 
-A **warn** is the lightest action: the player is removed for the rest of
-the current session and may rejoin on the next map. A **temp** ban is a
-local, time-bounded ban issued by either the server's admin team or the
-{wg-name} backend. A **global** ban is the heaviest action and is only
-issued by the {wg-name} review team after a confirmed detection or after
-manual evidence review; it propagates to every protected server.
+*Observed* and *flagged* never affect the player: observed is a plain
+log entry, flagged puts the case in front of a human reviewer. A *kick*
+removes the player from the running match only. A *temp ban* is a local,
+time-bounded ban issued by the server's admin team or the {wg-name}
+backend. A *global ban* is the heaviest action and is only issued after a
+confirmed detection or manual evidence review; it propagates to every
+protected server.
+
+A hardware-based "network ban" is deliberately not part of the model for
+now.
 
 [NOTE]
 ====
-The mod's design document (`docs/WOLFGUARD.md` in {vg-repo}) describes
-four tiers instead of three: *observed* (logged for review, the player
-notices nothing), *kick* (removed from the match, may rejoin), *temp ban*
-and *global ban*. The public mod code implements none of these tiers
-itself; it only rejects a connecting client when the provider says so.
-
-**TODO** (owner) — confirm the tier model (three or four tiers), the
-default durations and the public-ban-list rules, and align this table
-and `WOLFGUARD.md`.
+**TODO** (owner) -- default durations of temp bans, which tiers may be
+issued automatically and which only after human review, and the rules
+for the public ban list.
 ====
 
 === Appeals
 
-Every ban — warn, temp, or global — carries a unique ban-id (see
+Every enforcing action -- kick, temp ban or global ban -- carries a unique ban-id (see
 <<banned-user-view>>) that the affected player can use to file an appeal
 at {vg-website}. The appeal flow is:
 
 . Visit {vg-website} and open the appeal form.
 . Submit the ban-id, your contact address, and a written statement.
 . The {wg-name} review team responds via the contact address. Reviews
-  for global bans are handled by humans; warn and temp tiers may be
+  for global bans are handled by humans; kick and temp-ban tiers may be
   delegated to the issuing server's admin team.
 
 [NOTE]
@@ -212,14 +223,14 @@ visible to the operator and to the player.
 | Ban events
 | Tier, ban-id, GUID, IP at time of ban, server-id, timestamp, and the
   short public reason string. Retained by the {wg-name} backend for as
-  long as the ban is in force; warn-tier events are summarised after a
+  long as the ban is in force; observed, flagged and kick events are summarised after a
   short window.
 |===
 
 [NOTE]
 ====
 **TODO** (owner, legal) — the retention period for each data type in
-the table above (GUID, IP, name, ban events, warn-tier summaries), the
+the table above (GUID, IP, name, ban events, summaries of the non-ban tiers), the
 legal basis for processing, and the URL of the privacy policy on
 {vg-website}. Replace the table with a link to that policy once it is
 published.
