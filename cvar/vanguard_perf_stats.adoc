@@ -1,0 +1,36 @@
+[[cvar.vanguard_perf_stats]]
+=== vanguard_perf_stats
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `0`
+| Type          | bool (`0` or `1`)
+| Flags         | `CVAR_TEMP` (not saved)
+| Origin        | {vg-name}
+| Since         | v0.7.1.1
+| Scope         | server
+|===
+
+Performance diagnostics for the multi-region hit test. With `1`, the
+server prints one line per second to its console, as long as at least
+one hit test ran in that second:
+
+[source]
+----
+VG_Perf: <n> traces in 1s, bone-cache hits/miss <h>/<m>, tag-cache hit-rate <p>% (<hits>/<lookups>)
+----
+
+* `traces` -- multi-region hit tests in the last second;
+* `bone-cache` -- how often a player's skeleton pose was reused instead
+  of being computed again;
+* `tag-cache` -- the same for the attachment points the capsules hang
+  on, as a percentage.
+
+High hit rates mean the caches are saving work. The line is meant for
+stress tests (for example many bots on a test server), not for match
+servers. Not saved, so it is `0` again after a restart.
+
+==== See also
+
+* <<multiregion-hitbox>>
+* <<cvar.vanguard_hitbox_debug>>

@@ -451,7 +451,7 @@ Five smoke tests, in order. If all five pass, you have a working
 [source]
 ----
 ========================================================
-  VANGUARDMOD v0.7.2.3
+  VANGUARDMOD v0.7.4
 --------------------------------------------------------
   WolfGuard:    [ NOT INCLUDED ]
   Protection:   disabled
@@ -473,7 +473,7 @@ On a **protected build** the middle block reads instead:
 ----
 +
 The version after `VANGUARDMOD` is the build version taken from the git
-tag (`v0.7.2.3` above is an example). `Mode:` shows `cup-orthodox` when
+tag (`v0.7.4` above is an example). `Mode:` shows `cup-orthodox` when
 <<cvar.vg_fun>> is `0` and `fun-public` when it is `1`. The banner is
 printed with {et-name-abbr} colour codes; a plain-text log shows them as
 raw `^` sequences (for example `^8VANGUARD^7MOD`). The same banner can be printed again at any time with the server
@@ -552,7 +552,11 @@ something else).
 == Upgrading from a previous version
 
 {vg-name} versions follow `vMAJOR.MINOR.PATCH[.HOTFIX]` semantics
-(see <<intro,Introduction>>):
+(see <<intro,Introduction>>). What changed in each release is collected
+on the website's news page, {vg-website}/en/news, together with the
+release notes of this manual and the config builder; add `?source=mod`
+to see only the mod releases ({vg-website}/en/news?source=mod). The same
+notes are on each GitHub release at {vg-repo}/releases.
 
 * **Patch and hotfix releases** (`vX.Y.Z` → `vX.Y.Z+1`, or `vX.Y.Z` →
   `vX.Y.Z.HOTFIX`) are drop-in compatible. No `server.cfg` changes are
@@ -598,7 +602,7 @@ where required.
 
 [IMPORTANT]
 ====
-**Not implemented yet.** As of mod v0.7.4 (current development line) the {vg-name} game module
+**Not implemented yet.** As of mod v0.7.4 the {vg-name} game module
 contains no stats dispatcher: there is no `stats_endpoints.cfg` parser,
 no endpoint cvar and no HTTP client for stats, neither the
 single-endpoint precursor nor the multi-endpoint design. Everything

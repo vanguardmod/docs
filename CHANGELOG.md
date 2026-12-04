@@ -30,6 +30,15 @@ the release workflow uses it as the GitHub Release description.
 - `web-bundle.yml`: daily (and manual) check of the latest mod release;
   when it changed, the latest published docs release gets a rebuilt
   bundle, PDF and HTML so Appendix B matches the mod.
+- Links to the website's news page ({vg-website}/en/news) in chapter 01 and in
+  the upgrade section of chapter 02, including the `?source=mod` filter for
+  mod release notes.
+
+- Cvar pages for the six cvars in the v0.7.4 code that had none (found by
+  the reference generator's coverage check): the client overlay filters
+  `cg_vanguardDevAlpha`, `cg_vanguardDevHitboxes`, `cg_vanguardDevMultibox`
+  (new client group in chapter 06) and the diagnostics `vanguard_diag_branding`,
+  `vanguard_diag_movement`, `vanguard_perf_stats`.
 
 - Links to the website's public pages: downloads (chapter 02, chapter 01,
   appendix A), server list and player profiles (chapter 01), and the cup and
@@ -53,6 +62,13 @@ the release workflow uses it as the GitHub Release description.
   `WG-XXXX-XXXX` id (old numeric URLs are gone), id lookup is tolerant of
   case, dashes and I/L/O. New "Public ban API" section for
   `/api/v1/bans`.
+- Mod v0.7.4 is released: the "upcoming" marks on the Tier-2 fall-damage and
+  fast-reload cvars are gone (chapter 05 and the cvar pages), and their
+  "Since" now says v0.7.4, because v0.7.3 was never released. Chapters 02, 03,
+  04 and 09 name v0.7.4 instead of "the v0.7.4 development line"; the boot
+  banner examples (chapter 02, `wg_status`) show v0.7.4.
+- Double-jump (chapter 05 and `vg_fun_doublejump`): notes that it only
+  works mid-air, with client prediction, from v0.7.4 on.
 
 ## [0.2.0] — 2026-12-04
 
