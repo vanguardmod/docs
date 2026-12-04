@@ -30,15 +30,40 @@ What this means in practice:
 * Changing or deleting the salt starts a new set of pseudonyms: old and
   new hashes no longer match.
 * Players without a GUID (bots) get an empty `guid_hash`.
+* The same pseudonym appears in the `WolfGuard: check=...` lines of the
+  game log (<<wolfguard-checks>>), where a missing GUID is written as `-`.
+  Findings can therefore be matched with telemetry.
 
 You normally leave this cvar alone. If it is empty at map start, the
 server creates a random 32-character hex value, saves it (the cvar is
-archived to the server's config) and prints only
+archived; a dedicated server writes it to `etconfig_server.cfg` in
+`<fs_homepath>/<fs_game>/`) and prints only
 
 [source]
 ----
 WolfGuard: generated a new telemetry salt (wg_telemetry_salt, archived)
 ----
+
+// vanguard#28 / docs/WG_TELEMETRY.md: hosts without a persistent
+// fs_homepath lose the archived salt on every restart.
+[IMPORTANT]
+====
+*Containers, game-server panels and any other setup where `fs_homepath`
+does not survive a restart* lose the archived value: on every restart the
+server generates a new salt and all pseudonyms change, so players can no
+longer be followed across restarts. On such hosts set a fixed value in
+`server.cfg` instead:
+
+[source,console]
+----
+$ openssl rand -hex 16
+----
+
+[source]
+----
+set wg_telemetry_salt "<the 32 hex characters from above>"
+----
+====
 
 The value itself is never printed, never written to telemetry and never
 published in the serverinfo. Treat it like a password: an admin who sets

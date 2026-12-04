@@ -492,7 +492,9 @@ VG_Netcode: profile=public
 VG_Fun: mode=cup (vg_fun=0, cup-orthodox — sub-cvars locked to cup-defaults)
 ----
 +
-From v0.8.0 the first server frame of every map adds the
+// v0.8.0 (vanguard#28): evaluated 1 s into the map, not in the first
+// frame (the engine resets sv_cheats only after its settle frames).
+From v0.8.0, one second after every map start the server adds the
 {wg-name} config-integrity line (see <<wolfguard-integrity>>):
 +
 [source]

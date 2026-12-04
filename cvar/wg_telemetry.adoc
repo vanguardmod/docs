@@ -35,7 +35,22 @@ a {wg-name} provider.
   permanent use.
 
 The value is re-read every second, so it can be changed in the middle of a
-map; switching to `0` closes the file cleanly.
+map; switching to `0` closes the file cleanly. Switching between `1` and
+`2` keeps the file open and writes a marker record, so an analysis can
+tell from which moment on per-command lines are (or no longer are)
+written:
+
+// v0.8.0 (vanguard#28, wg_telemetry.c wg_TelUpdateCvar): a new record type
+// without a format bump; docs/WG_TELEMETRY.md says readers must skip
+// unknown types.
+[source]
+----
+{"type":"level","t":<level time in ms>,"level":2,"prev":1}
+----
+
+The file header still says format `2`. New record types and fields are
+added without changing the format number, so tools that read these
+files should skip record types they do not know.
 
 ==== Files
 

@@ -13,7 +13,8 @@
 
 A read-only status that the server publishes in its serverinfo: whether
 four basic security settings are in place. Admins cannot set it; the mod
-computes it at the start of every map and again every five seconds:
+computes it one second after the start of every map and again every five
+seconds:
 
 [cols="1,1,3",options="header",frame=all]
 |===
@@ -27,8 +28,9 @@ computes it at the start of every map and again every five seconds:
 
 The value is `ok` when all four hold, otherwise `weak:` followed by the
 names of the settings that do not, separated by commas, for example
-`weak:sv_cheats,sv_wh_active`. Every change is logged (see
-<<wolfguard-integrity>>), and <<cmd.wg_status>> lists each setting with
+`weak:sv_cheats,sv_wh_active`. The log gets one line per game start (map
+load, `map_restart`, restart after warmup) and one per change, never one
+per check (see <<wolfguard-integrity>>), and <<cmd.wg_status>> lists each setting with
 its current and required value.
 
 [NOTE]
