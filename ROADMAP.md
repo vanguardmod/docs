@@ -8,7 +8,7 @@ is done across all `vanguardmod` repositories.
 > `docs/notes/*`) live in `vanguard/.notes-private/`. That folder is local-only and was never
 > committed, so this file does not include them. Merge their content here once they are recovered.
 
-Legend: ✅ done · 🚧 in progress / partially done · ⬜ open · 💤 deferred
+Legend: ✅ done · 🔀 done, PR open (waiting for merge) · 🚧 in progress / partially done · ⬜ open · 💤 deferred
 
 ---
 
@@ -49,17 +49,37 @@ progress badge. Both are stale. It links to this file as "the full roadmap".
 
 Tooling: ✅ `scripts/release.sh` supports four-part versions (`vX.Y.Z.H`).
 
+### Done, waiting for merge (2026-12-04)
+
+All tested on a local etlded + client test rig (screenshots, rcon, bots) and with every `ci.yml`
+step run locally. Merge order for the stack: #12 → #13 → #15 → #16; #18 sits on #14.
+
+- 🔀 **v0.7.2.4** — airborne double-jump fixed (PR #12). Root cause: `PM_CheckJump` was only
+  reached from `PM_WalkMove`, so mid-air presses never got there.
+- 🔀 **v0.7.2.5** — cgame prediction for double-jump (PR #13). The `vg_fun_*` values reach cgame
+  through a dedicated configstring `CS_VG_FUN` (45), not `CS_SERVERINFO` (that one overflowed in
+  v0.7.2.1/.2). Prediction error during a double-jump dropped from ~120 units to ~0.
+- 🔀 **v0.7.3** — Tier-2 fall damage: `vg_fun_falldmg_delta_*`, `vg_fun_falldmg_kb_*` (PR #15).
+  Server-only, so no configstring sync needed.
+- 🔀 **v0.7.4** — fast reload: `vg_fun_fastreload_multiplier` (PR #16), predicted on both sides.
+- 🔀 Test server launcher works as documented: executable bit, `vanguard/` symlink, `omnibot_path`,
+  no WET paks in `build/vanguard/` (PR #14).
+- 🔀 `VANGUARD_VERSION` synced to v0.7.2.3 (PR #17).
+- 🔀 `docs/BUILDING.md` rewritten from the real CI/release flow (PR #18).
+- 🔀 Profile dialog: VanguardMod logo and text instead of ET Legacy (PR #19).
+
 ### Open / next
 
-- ⬜ **v0.7.2.4**: run the v0.7.2.3 live-test plan, then pick the fix from the `VG_DJ[A]` decision
-  tree in `docs/RELEASE_NOTES.md`. At minimum, remove the diag code.
-- ⬜ cgame cvar visibility for `vg_fun_*`: switch from `trap_Cvar_VariableStringBuffer` to
-  `Info_ValueForKey(CS_SERVERINFO, ...)`.
-- ⬜ Tier 2 fall-damage cvars (`delta_*`, `kb_*` in `PM_CrashLand`, need configstring sync), planned for v0.7.x.
+- ⬜ Tag releases for the merged stack (v0.7.2.4 … v0.7.4) via `scripts/release.sh` and write their
+  release notes.
+- ⬜ Remove the `VG_DJ` diagnostic prints once the double-jump fix is confirmed on a live server.
+- ⬜ `scripts/bootstrap.sh` and `scripts/release.sh` are committed without the executable bit.
+- ⬜ XP-save (`vg_fun_xpsave_persist_across_maps`) and class modifiers (`vg_fun_classmod_*`) — vg_fun backlog.
+- ⬜ In-game announcement of cup/fun mode on connect (today only serverinfo, console banner, `vg_status`).
+- 💤 Client warning `CG_EntityEvent() es->eventParm < GAMESOUND_MAX` seen once; comes from
+  unmodified upstream code, not reproduced.
 - ⬜ **BOOTSTRAP Step 3**: wire WolfGuard hooks into `qagame` and include `cmake/WolfGuard.cmake` in the active root CMakeLists.
 - ⬜ **BOOTSTRAP Step 4**: protected (native) build.
-- ⬜ Make `docs/BUILDING.md` match reality (QVM output in `build/vanguard/`, `-DVANGUARD_WITH_WOLFGUARD`).
-- ⬜ `VANGUARD_VERSION` is stuck at `v0.6.0`: release.sh writes it, but later releases never committed it.
 - ⬜ `CHANGELOG.yml` upcoming: "Fade in first-person weapon when being revived".
 - ⬜ Release notes for v0.7.2.2 and v0.7.2.3 still say "(TBD)" for the date.
 
@@ -100,9 +120,11 @@ Tooling: ✅ `scripts/release.sh` supports four-part versions (`vX.Y.Z.H`).
 
 - ✅ v0.1.0 (2026-05-01)
 - ✅ v0.2.0 / Phase 2 (2026-05-03): cvar database and profiles moved out to YAML, pydantic schema, CLI, GUI split, package layout, admin docs (M4–M11)
-- 🚧 **The GitHub Release for v0.2.0 is missing.** The release workflow fails because awk reads
-  `config-builder/CHANGELOG.md` while the job already runs in `working-directory: config-builder`.
-  Fix: point awk at `CHANGELOG.md`, then re-run for the tag.
+- 🔀 **The GitHub Release for v0.2.0 is missing.** The release workflow read
+  `config-builder/CHANGELOG.md` from inside `working-directory: config-builder`. Fixed in PR #2;
+  after the merge the tag needs a re-run (or a new tag).
+- 🔀 All 21 `vg_fun` cvars in a new "Fun Mode" tab, new `float` cvar type, `public` profile turns on
+  fun mode with the recommended fall damage (PR #3).
 - ⬜ Planned (CHANGELOG "Unreleased"):
   - Tooltips with full doc and default value on every cvar field
   - GUI: tkinter → customtkinter
@@ -143,11 +165,11 @@ which is **22+ commits ahead of `main`**.
 ## docs (this repo)
 
 - ✅ AsciiDoc book skeleton (9 chapters), cvar pages for inherited ETL cvars, installation walkthrough
-- ⬜ 22 open TODOs in `book/`:
+- 🔀 vg_fun reference: 20 sub-cvar pages, chapter 05 table filled, wrong facts fixed (PR #1)
+- ⬜ Remaining open TODOs in `book/` (chapter 05 ones are solved by PR #1):
   - 02 installation: boot banner text, `WolfGuard active` log line, multi-endpoint dispatcher
   - 03 server-admin: admin-config cvar name/path, full command list, cross-links
   - 04 hitbox: lag-compensation strategy, sample `VG_DIAG` output
-  - 05 cup-vs-fun: announcement format, master-switch table
   - 06 cvars: document VG-specific cvars (Phase 7.x+)
   - 07 commands: per-command pages
   - 08 wolfguard: server-key file path, appeal SLA, ban-id format, retention and privacy URL
@@ -160,4 +182,5 @@ which is **22+ commits ahead of `main`**.
 - ⬜ Fill or delete the three empty GitHub Projects on the personal account
 - ⬜ Track the open items above as GitHub issues or milestones (all repos currently have zero)
 - ⬜ Update the org profile phase and progress badge
+- ⬜ Code comments: review and extend explanatory comments in VanguardMod-specific code (requested 2026-12-04)
 - ⬜ Merge the `wip/session-end-rule-20261204` branches (docs, vanguard, vanguard-dev, server-tools, wolfguard)
