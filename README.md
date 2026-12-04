@@ -14,8 +14,8 @@ asciidoctor-pdf and to a single HTML file with Asciidoctor.
 
 ## Status
 
-- **Latest release: [v0.2.0](https://github.com/vanguardmod/docs/releases/tag/v0.2.0)**
-  (2026-12-04), assets `vanguardmod-manual-v0.2.0.pdf` and `.html`.
+- **Latest release: [v0.3.0](https://github.com/vanguardmod/docs/releases/tag/v0.3.0)**
+  (2026-12-04), assets `vanguardmod-manual-v0.3.0.pdf` and `.html`.
 - Changes since then: see `[Unreleased]` in [`CHANGELOG.md`](CHANGELOG.md).
 - Cross-repo plan and progress: [`ROADMAP.md`](ROADMAP.md).
 
