@@ -140,14 +140,15 @@ The website publishes the bans that currently keep a player out:
 * {vg-website}/en/bans (English)
 * {vg-website}/de/bans (German)
 
-These are the only two languages. Each entry opens a detail page under the same path plus
-the entry's number, `/<locale>/bans/<number>`; for example
-{vg-website}/en/bans/42.
+These are the only two languages. Each entry opens a detail page whose
+address ends in the ban-id, `/<locale>/bans/WG-XXXX-XXXX`; for example
+{vg-website}/en/bans/WG-7K3D-QX9M (a made-up id). The older numeric
+detail addresses (`/en/bans/42`) no longer work and return "not found".
 
 What the list shows, and what it never shows:
 
-* **Listed:** every temp ban that is still running, and every global
-  ban that has been neither revoked nor reached its expiry date. A global
+* **Listed:** every temp ban and every global ban that has been neither
+  revoked nor reached its end date. A global
   ban whose expiry lies in the past drops off the list.
 * **Never listed:** observed, flagged and kick events. They are internal
   steps of the review process, not sanctions.
@@ -161,29 +162,84 @@ temp bans that were migrated from the former "soft ban" tier may still
 have no end date. They stay listed and show *No end date* until an admin
 lifts them or gives them one.
 
+// The JSON API is part of the website, not the mod. Document only the public,
+// unauthenticated contract here; the planned authenticated endpoint for
+// registered servers gets its own section once it exists.
+[[public-ban-api]]
+==== Public ban API
+
+The same data is available as JSON for bots, league tools and server
+scripts, without an account:
+
+* `GET {vg-website}/api/v1/bans` -- the list;
+* `GET {vg-website}/api/v1/bans/WG-XXXX-XXXX` -- one ban.
+
+The API returns exactly what the web list shows, no more. Each entry has
+these fields:
+
+[cols="1,3",options="header",frame=all]
+|===
+| Field        | Content
+
+| `public_id`  | The ban-id, `WG-XXXX-XXXX`.
+| `player`     | The player's name at the time of the ban.
+| `tier`       | `TEMP_BAN` or `GLOBAL_BAN`.
+| `reason`     | The short public reason.
+| `server`     | Host name of the server that issued the ban, or `null` when that server is not public.
+| `banned_at`  | Start of the ban, ISO-8601.
+| `expires_at` | End of the ban, ISO-8601; `null` means no end date.
+|===
+
+Optional query parameters for the list:
+
+* `?tier=` -- `TEMP_BAN`, `GLOBAL_BAN`, or both separated by a comma;
+* `?search=` -- a player name, the beginning of a GUID, or a ban-id (the
+  GUID is accepted as a search term but never returned);
+* `?per_page=` -- entries per page, at most 100.
+
+Numeric ids, GUIDs and observed, flagged or kick entries are not part of
+the API. Earlier test versions accepted `?source=` and `?active=`; both
+are gone. Registered {wg-name} servers will later get the full data
+through a separate, authenticated endpoint, which does not exist yet.
+
+[[appeals]]
 === Appeals
 
-Every enforcing action -- kick, temp ban or global ban -- carries a unique
-ban-id (see <<banned-user-view>>) that the affected player quotes when
-appealing.
+A player who thinks a temp ban or a global ban is wrong can appeal on the
+website:
 
-Today the website has no appeal form yet. The detail page of a ban on the
-public ban list (<<public-ban-list>>) sends the player to the {vg-name}
-Discord and asks them to quote the ban number shown there (`#42`). The
-{wg-name} review team answers there. Reviews for global bans are handled by
-humans; kick and temp-ban cases may be handed to the issuing server's
-admin team.
+* {vg-website}/en/appeal (English)
+* {vg-website}/de/appeal (German)
+
+How it works:
+
+. Sign in to {vg-website}. The account needs a verified e-mail address.
+. Open the appeal form. If you come to it from a ban's detail page in the
+  public ban list, the ban-id is already filled in (the form's address
+  then ends in `?ban=WG-...`); otherwise type it in.
+. Write a statement of 30 to 5000 characters. Optionally add an `https`
+  link to evidence, such as a demo or a video.
+. Submit. The status of your appeals is shown at
+  `/<locale>/appeal/mine` on the website, for example
+  {vg-website}/en/appeal/mine; the review team answers through
+  your account there. The site does not send e-mail notifications yet, so
+  check that page.
+
+Rules of the form:
+
+* Only temp bans and global bans that have not been revoked can be
+  appealed. A kick cannot be appealed -- the player can simply rejoin.
+* Each player can have only one open appeal per ban.
+* At most five submissions per ten minutes are accepted.
+* Global bans are always reviewed by a human.
 
 [NOTE]
 ====
-An appeal form on the website is decided but not live yet: a signed-in
-player submits the ban-id and a written statement, and each ban can have
-only one open appeal at a time. This section will point to it once it is
-published.
+No response time is guaranteed. The {wg-name} team has not defined one,
+so nothing in this manual promises a time.
 
-**TODO** (owner) — the guaranteed first-response time for appeals, per
-tier. Nothing in this section promises a response time until it is
-defined.
+**TODO** (owner) — the first-response time per tier, if one is ever
+committed to.
 ====
 
 [[banned-user-view]]
@@ -207,11 +263,18 @@ To appeal this decision, visit {vg-website}/en/appeal
 and quote your Ban-ID.
 ----
 
-The public ban-id has the fixed shape `WG-XXXX-XXXX`: the prefix `WG-`
-and eight characters of Crockford base32 in two groups of four. Crockford
-base32 uses the digits `0`–`9` and the letters `A`–`Z` without `I`, `L`,
-`O` and `U`, so the id survives being read aloud or typed from a
-screenshot. The example above is made up.
+The ban-id has the fixed shape `WG-XXXX-XXXX`: the prefix `WG-` and
+eight random characters of Crockford base32 in two groups of four.
+Crockford base32 uses the digits `0`–`9` and the letters `A`–`Z` without
+`I`, `L`, `O` and `U`, so the id survives being read aloud or typed from a
+screenshot. Ids are random, unique, and never change; every ban on the
+website, including the ones from before this format, has one. The example
+above is made up.
+
+The website is forgiving when an id is typed in: upper or lower case,
+with or without the dashes and with or without the `WG` prefix all work,
+and `I` or `L` are read as `1`, `O` as `0`. `wg7k3dqx9m` finds the same
+ban as `WG-7K3D-QX9M`.
 
 [NOTE]
 ====
@@ -226,10 +289,6 @@ WolfGuard: connection rejected
 
 Tier, ban-id, reason and appeal URL are not part of that text yet; any
 richer message has to come from the provider or a later mod release.
-
-The `WG-` id is not displayed on the website yet: the public ban list
-currently identifies an entry by its number (`#42`, the last part of the
-detail-page URL).
 
 **TODO** (owner) — the final kick-message text.
 ====
