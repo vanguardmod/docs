@@ -72,6 +72,12 @@ The two boards also rank differently:
 Player profile pages live at `/<locale>/players/<number>`, where the number
 is the website's own player id, not the {et-name-abbr} GUID.
 
+A player with a ban that is on the public ban list (a running temp ban, or
+a global ban that is neither revoked nor expired; see <<public-ban-list>>)
+is left out of *both* leaderboards for as long as the ban is listed. Their
+profile page stays reachable and shows a *Banned* note that links to the
+ban's entry.
+
 == Locked sub-cvars
 
 When `vg_fun 0` is active, every cvar in the `vg_fun_*` family is

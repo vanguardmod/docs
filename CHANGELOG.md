@@ -20,6 +20,10 @@ the release workflow uses it as the GitHub Release description.
   fun leaderboards (chapters 01 and 05). Chapter 05 now says how each board
   ranks: cup by a single ELO rating from rated cup matches, fun by total
   score.
+- Players with a publicly listed ban are hidden from both leaderboards and
+  get a *Banned* note on their profile (chapters 05 and 08); the server list
+  shows each verified server's address with a copy button and an `et://`
+  connect link (chapter 01).
 
 ## [0.2.0] — 2026-12-04
 
