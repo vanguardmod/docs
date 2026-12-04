@@ -21,22 +21,17 @@ The command takes no arguments and changes nothing.
 On every current server (the built-in `null` provider is linked; see
 <<wolfguard-parts>>):
 
-// TODO(banner): v0.8.0 prints the lines quoted here. The first mod release
-// after v0.8.0 changes two banner lines (same text in wg_status):
-//   "WolfGuard:    [ NOT INCLUDED ]" -> "WolfGuard:    phase 1 (log-only signal collection)"
-//   "Protection:   disabled"         -> "Provider:     null (no enforcement)"
-// Info / Mode / "Build mode:   community" stay. Active-provider form becomes
-// "WolfGuard:    phase 1 + active provider" / "Provider:     active v<ver>".
-// When that release is out: update 02-installation.adoc (banner + step 5),
-// 08-wolfguard.adoc (wolfguard-parts note) and cmd/wg_status.adoc, and add
-// "v0.8.0 prints WolfGuard: [ NOT INCLUDED ] -- it means the same thing".
+// Banner text as printed by vanguard v0.8.1 (src/game/wolfguard/wg_banner.c,
+// WG_PrintStartupBanner; colour codes removed). v0.8.1 reworded the two
+// WolfGuard lines; the v0.8.0 wording is quoted below the examples so an
+// admin on an older build recognises it.
 [source]
 ----
 ========================================================
-  VANGUARDMOD v0.8.0
+  VANGUARDMOD v0.8.1
 --------------------------------------------------------
-  WolfGuard:    [ NOT INCLUDED ]
-  Protection:   disabled
+  WolfGuard:    phase 1 (log-only signal collection)
+  Provider:     null (no enforcement)
   Info:         https://vanguardmod.com
   Mode:         cup-orthodox
   Build mode:   community
@@ -48,12 +43,17 @@ planned bridge to the {wg-name} agent), reads in the middle block:
 
 [source]
 ----
-  WolfGuard:    [ ACTIVE ]  v<provider-version>
-  Protection:   enabled
+  WolfGuard:    phase 1 + active provider
+  Provider:     active v<provider-version>
   Backend:      api.vanguardmod.com
   Mode:         cup-orthodox
   Build mode:   protected
 ----
+
+Up to v0.8.0 the two {wg-name} lines of the banner read
+`WolfGuard: [ NOT INCLUDED ]` and `Protection: disabled` (active form:
+`WolfGuard: [ ACTIVE ]`, `Protection: enabled`). v0.8.1 reworded them to
+say what actually runs; the meaning is unchanged.
 
 From v0.8.0, `wg_status` prints four more blocks below the banner, one
 per {wg-name} component (example: telemetry on, one setting missing):

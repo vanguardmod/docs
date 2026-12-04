@@ -39,6 +39,8 @@ include::../cvar/cg_vanguardDevMultibox.adoc[]
 
 == I-V (vanguard_*)
 
+include::../cvar/vanguard_cup_cvarrules.adoc[]
+
 include::../cvar/vanguard_dev.adoc[]
 
 include::../cvar/vanguard_diag_branding.adoc[]
