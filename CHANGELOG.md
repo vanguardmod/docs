@@ -26,6 +26,12 @@ the release workflow uses it as the GitHub Release description.
 - Chapter 08: ban tiers now follow the canonical five-tier model
   (observed, flagged, kick, temp ban, global ban) shared with the mod and
   the website; the old three-tier table and the tier-model TODO are gone.
+- Chapter 08: links the public ban list ({vg-website}/en/bans and /de/bans)
+  and says what it shows (running temp bans, global bans in force) and never
+  shows (observed/flagged/kick, IP, GUID, admin data); new temp bans always
+  have an end date, migrated ones may not. The ban-id format is now
+  `WG-XXXX-XXXX` (Crockford base32). Appeals describe today's Discord route;
+  the website form is announced but not linked until it is live.
 
 ### Removed
 
