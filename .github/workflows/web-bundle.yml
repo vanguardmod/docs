@@ -109,7 +109,10 @@ jobs:
           set -euo pipefail
           V="${{ steps.plan.outputs.docs_tag }}"
           make reference CONTENT=content MOD_TAG="${{ steps.plan.outputs.mod_tag }}" REF_FLAGS=--github-annotations
-          make pdf html web CONTENT=content VERSION="$V"
+          # pdf/html get the bare number like release.yml does (the book
+          # prints "v{vg-version}"); web takes the tag for its file name.
+          make pdf html CONTENT=content VERSION="${V#v}"
+          make web CONTENT=content VERSION="$V"
           mkdir dist
           cp build/vanguardmod-manual.pdf  "dist/vanguardmod-manual-${V}.pdf"
           cp build/vanguardmod-manual.html "dist/vanguardmod-manual-${V}.html"

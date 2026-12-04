@@ -70,6 +70,12 @@ the release workflow uses it as the GitHub Release description.
 - Double-jump (chapter 05 and `vg_fun_doublejump`): notes that it only
   works mid-air, with client prediction, from v0.7.4 on.
 
+### Fixed
+
+- The web bundle and the daily refresh printed the manual version as
+  "vv0.2.0" in the preface; they now pass the bare number like the release
+  build.
+
 ## [0.2.0] — 2026-12-04
 
 ### Added
