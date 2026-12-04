@@ -167,7 +167,8 @@ load):
   map start, then reads each value back. If the host refuses a change
   (some managed hosts lock `sv_fps`), the console shows a warning such
   as the one below. In that case set the cvars in `server.cfg` and use
-  `custom`.
+  `custom`. From v0.8.1 `cup` also applies the client cvar rules
+  (<<cup-cvar-rules>>), switchable with <<cvar.vanguard_cup_cvarrules>>.
 +
 [source]
 ----
@@ -190,7 +191,12 @@ VG_Netcode: applying "cup" preset (sv_fps 40, g_antilag 1, g_antiwarp 1)
 VG_Netcode: applied sv_fps=40
 VG_Netcode: applied g_antilag=1
 VG_Netcode: applied g_antiwarp=1
+VG_Netcode: applying cup client cvar rules (configs/vanguard_cvarrules_cup.cfg, vanguard_cup_cvarrules 0 to disable)
 ----
+
+// The last line is new in v0.8.1 (vanguard g_vanguard.c,
+// vg_Netcode_ApplyCupProfile); v0.8.0 and older stop after g_antiwarp.
+The last line appears from v0.8.1 on (see <<cup-cvar-rules>>).
 
 [NOTE]
 ====

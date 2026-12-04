@@ -1,0 +1,74 @@
+// Source: vanguard v0.8.1, src/game/g_vanguard.c (vg_Netcode_Init /
+// vg_Netcode_ApplyCupProfile) and docs/CVAR_RULES.md. Registered with
+// CVAR_ARCHIVE only (not latched): the mod reads it once per map load, so
+// a change still only takes effect at the next map. Registered for every
+// profile so it can be set before switching to cup; only the cup branch
+// reads it. The rule table itself lives in <<cup-cvar-rules>> (chapter 05)
+// so it is not duplicated here.
+[[cvar.vanguard_cup_cvarrules]]
+=== vanguard_cup_cvarrules
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `1`
+| Type          | bool (`0` or `1`)
+| Flags         | `CVAR_ARCHIVE`
+| Origin        | {vg-name}
+| Since         | v0.8.1
+| Scope         | server
+|===
+
+Decides whether a server with <<cvar.vanguard_netcode_profile>> `cup`
+also applies the shipped *client cvar rules*: 30 restrictions on player
+settings such as `cg_fov`, `rate`, `snaps` or `cl_timenudge`, read from
+`configs/vanguard_cvarrules_cup.cfg` inside the mod PK3. The rules, the
+reason for each one and what players notice are described in
+<<cup-cvar-rules>>.
+
+`1` *(default)*::
+  On a cup server the rules are applied on every map load and every
+  `map_restart`. The console shows
++
+[source]
+----
+VG_Netcode: applying cup client cvar rules (configs/vanguard_cvarrules_cup.cfg, vanguard_cup_cvarrules 0 to disable)
+----
+
+`0`::
+  The cup profile runs without the rules (`sv_fps 40`, `g_antilag 1`
+  and `g_antiwarp 1` still apply). The console shows
++
+[source]
+----
+VG_Netcode: cup client cvar rules disabled (vanguard_cup_cvarrules 0)
+----
++
+Use this to run your own rule set instead (see <<cup-cvar-rules-custom>>)
+or none at all.
+
+The cvar has no effect with the `public` or `custom` profile: those
+never apply the rules automatically. It is not latched, but the mod only
+reads it at map load, so a change takes effect on the next map. To drop
+the rules on the current map right away, run `rcon sv_cvarempty`
+(this removes *all* client cvar rules, including those of a `.config`).
+
+==== Examples
+
+.Cup server with the shipped rules (the default)
+[source,console]
+----
+set vanguard_netcode_profile "cup"
+set vanguard_cup_cvarrules   1
+----
+
+.Cup server with its own rules from a `.config` file
+[source,console]
+----
+set vanguard_netcode_profile "cup"
+set vanguard_cup_cvarrules   0
+----
+
+==== See also
+
+* <<cup-cvar-rules>> -- the rule table, what players see, pitfalls.
+* <<cvar.vanguard_netcode_profile>> -- the profile that turns the rules on.

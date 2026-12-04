@@ -13,6 +13,32 @@ the release workflow uses it as the GitHub Release description.
 
 ## [Unreleased]
 
+### Added
+
+- Cup client cvar rules (mod v0.8.1): new section "Client cvar rules (cup
+  servers)" in chapter 05 -- the `sv_cvar` mechanism, turning the rules on
+  and off (`vanguard_netcode_profile cup`, `vanguard_cup_cvarrules`,
+  `rcon exec`, a `.config` `init` block, `sv_cvarempty`) and why an exec in
+  `server.cfg` is not enough, what happens on a violation (silent reset, no
+  report yet), the full rule table (tripwires, visual, network and input)
+  with reasons, custom rule sets, and the pitfalls (`0` in `IN`/`OUT`, the
+  1024-byte limit and the new warnings, `EQ` string compare). A short
+  player-facing list "Settings a cup server enforces" in the same chapter,
+  and a pointer from chapter 08.
+- Cvar page for `vanguard_cup_cvarrules`; `vanguard_netcode_profile` and the
+  cup-profile console example in chapter 04 mention the rules.
+- Chapter 02: "Upgrading from v0.8.0 to v0.8.1", and the licence files in
+  the release archives (`COPYING.txt` and `ACKNOWLEDGEMENTS.md` since
+  v0.8.1).
+
+### Changed
+
+- Start-up banner and `wg_status` (chapter 02, chapter 08, `wg_status`
+  page): quoted as printed by mod v0.8.1, `WolfGuard: phase 1 (log-only
+  signal collection)` and `Provider: null (no enforcement)`, with a note
+  that v0.8.0's `WolfGuard: [ NOT INCLUDED ]` / `Protection: disabled`
+  meant the same. Removes the `TODO(banner)` notes.
+
 ## [0.3.0] — 2026-12-04
 
 ### Added

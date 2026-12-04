@@ -54,6 +54,62 @@ by clients. `vg_fun` is latched: switching takes effect at the next
 There is no in-game chat or centerprint announcement on connect yet.
 ====
 
+// Player-facing summary of the v0.8.1 cup client cvar rules. Deliberately
+// short and phrased for players; the admin view with every rule and its
+// reason is <<cup-cvar-rules>> at the end of this chapter. The list
+// follows vanguard docs/RELEASE_NOTES.md v0.8.1 ("Noticeable for players").
+[[cup-cvar-rules-players]]
+=== Settings a cup server enforces
+
+From v0.8.1 a cup server (one with
+<<cvar.vanguard_netcode_profile,`vanguard_netcode_profile cup`>>) sets
+some of your client settings for you while you are connected. If your
+value is outside the allowed range, your game silently sets it back --
+you are not kicked and nothing is reported. The ones you may notice:
+
+[cols="2,3",options="header",frame=all]
+|===
+| Setting | Allowed on a cup server
+
+| `cg_fov`
+| `75` to `130`
+
+| `cl_timenudge`
+| `0`
+
+| `com_maxfps`
+| `40` to `250` (`0`, unlimited, becomes `40`)
+
+| `snaps`
+| `40`
+
+| `rate`
+| `25000` to `45000`
+
+| `cl_maxpackets`
+| `100` to `125`
+
+| `cg_autoAction`
+| bit 1 (record a demo of every match) is always on; the other bits stay your choice
+
+| `m_pitch`
+| at least `0.015` in either direction (inverted mouse with a negative value is allowed)
+
+| `m_yaw`
+| between `-0.022` and `0.022`
+
+| `cl_yawspeed`, `cl_pitchspeed`, `cl_freelook`
+| `0`, `0` and `1`: no turning with the keyboard
+
+| `cg_shadows`, `r_mapOverBrightBits`
+| at most `1` and at most `2`
+|===
+
+When you disconnect, your own values come back (the console shows
+`Restoring CVARS forced by server`). `r_mapOverBrightBits` only changes
+after your next `vid_restart`. The full list and the reasons are in
+<<cup-cvar-rules>>.
+
 == Stats integrity
 
 Cup integrity is protected by the leaderboard separation: a player's cup
@@ -143,3 +199,227 @@ was effectively unreachable, so use v0.7.4 or later for double-jump too.
 New rows go in alphabetical order on the cvar name. The `public` profile
 of the {vg-name} config-builder ({vg-tools-repo}) applies the public
 fall-damage suggestions above.
+
+// Source of truth: vanguard docs/CVAR_RULES.md (v0.8.1) and the rule file
+// etmain/configs/vanguard_cvarrules_cup.cfg. The rule tables below follow
+// CVAR_RULES.md in substance; when the mod changes a rule, update them
+// from there. Note the trigger is the *netcode* profile
+// (vanguard_netcode_profile cup), not vg_fun: a Fun Mode server can run
+// the cup netcode profile and then gets the rules too.
+[[cup-cvar-rules]]
+== Client cvar rules (cup servers)
+
+From v0.8.1 a server with <<cvar.vanguard_netcode_profile>> `cup`
+applies a vetted set of 30 restrictions on client cvars on every map
+load. The rules are in `configs/vanguard_cvarrules_cup.cfg` inside the
+mod PK3; every rule there has a comment with its reason.
+
+The mechanism is {etl-name}'s, the "mod-side `sv_cvar`" that {vg-name}
+inherits from the {etl-name} game code: the server command
+`sv_cvar <cvar> <mode> <value1> [<value2>]` adds a rule, `sv_cvarempty`
+removes all rules, the whole set travels to every client in one
+configstring (`CS_SVCVAR`), and the client checks its values every
+frame. {vg-name} adds the rule set, re-applies it on every map, and
+guards the configstring's byte limit. The modes are `EQ` (equal), `GE`
+/ `LE` (at least / at most), `IN` / `OUT` (inside / outside a range)
+and `WB` (bit is set).
+
+[IMPORTANT]
+====
+The rules are **honest-client enforcement**: the player's own game
+polices itself. They stop old configs, accidents and naive scripts, not
+a modified client. They are not a {wg-name} detection, and violations
+are not reported anywhere yet (see <<cup-cvar-rules-violations>>).
+====
+
+[[cup-cvar-rules-switch]]
+=== Turning the rules on and off
+
+[cols="2,3",options="header",frame=all]
+|===
+| Setting | Effect
+
+| `vanguard_netcode_profile cup` + <<cvar.vanguard_cup_cvarrules>> `1` (default)
+| Rules applied on **every** map load and `map_restart`.
+
+| `vanguard_cup_cvarrules 0`
+| Cup profile without the rules, from the next map.
+
+| `vanguard_netcode_profile public` or `custom`
+| Rules never applied automatically.
+
+| `rcon exec configs/vanguard_cvarrules_cup.cfg`
+| Apply the rules by hand, on any profile. Lasts until the next map load.
+
+| `command "exec configs/vanguard_cvarrules_cup.cfg"` in the `init` block of a `.config` file (`g_customConfig`)
+| The rules on every map, without the cup profile.
+
+| `rcon sv_cvarempty`
+| Remove **all** rules for the current map only (including those of a `.config`).
+|===
+
+At map load the console shows one of these two lines:
+
+[source]
+----
+VG_Netcode: applying cup client cvar rules (configs/vanguard_cvarrules_cup.cfg, vanguard_cup_cvarrules 0 to disable)
+VG_Netcode: cup client cvar rules disabled (vanguard_cup_cvarrules 0)
+----
+
+[WARNING]
+====
+An `exec configs/vanguard_cvarrules_cup.cfg` in `server.cfg` is **not
+enough**. The rules live in the game module's per-map state, which is
+wiped on every map load, so such an exec only covers the first map (and
+fails before the first map, when the game module is not loaded yet).
+That is why the cup profile re-applies them on every map, and why manual
+use belongs in a `.config` `init` block.
+====
+
+The rule file does not call `sv_cvarempty`. Rules from a `.config` (for
+example the four network rules of {etl-name}'s default
+`defaultpublic.config`) stay, and a rule for the same cvar is replaced
+by the cup rule: `snaps EQ 20` from `defaultpublic.config` becomes
+`snaps EQ 40`.
+
+[[cup-cvar-rules-violations]]
+=== What happens on a violation
+
+* A value outside a rule is **silently set back** to a compliant value,
+  every frame. No kick, no warning, no message to the player.
+* Nothing is logged on the server, and the server does not learn about
+  it at all.
+* When the player disconnects, their own values are restored (console:
+  `Restoring CVARS forced by server`).
+* Latched renderer cvars (`r_mapOverBrightBits`, `r_subdivisions`,
+  `r_colorMipLevels`) are set, but only take effect after the player's
+  next `vid_restart`; until then the console shows
+  `latched: "<value>"`.
+
+Planned: reporting of violations as `cvar_violation` log lines in
+v0.9.x, and in v0.9.0 a {wg-name} cvar `wg_cvarrules` plus a
+server-side check of `rate` and `snaps`, which the server can verify
+itself.
+
+[[cup-cvar-rules-table]]
+=== The rules
+
+**A. Tripwires.** A stock {etl-name} client cannot change these at all
+(they are cheat-protected while `sv_cheats` is `0`), so honest players
+never notice them. They are there for a later version that reports
+clients still showing them off their default -- only a modified engine
+or memory patching can do that.
+
+[cols="2,3",options="header",frame=all]
+|===
+| Rule | Why
+
+| `r_drawworld EQ 1`, `r_drawentities EQ 1`
+| world off / models only is a wallhack
+
+| `r_showtris EQ 0`, `r_shownormals EQ 0`
+| wireframe overlays draw players through walls
+
+| `r_lightmap EQ 0`, `r_ambientScale EQ 0.5`
+| full-bright and lighting changes remove the shadows players hide in
+
+| `r_nocull EQ 0`, `r_novis EQ 0`, `r_lockpvs EQ 0`, `r_clear EQ 0`
+| visibility debug switches reveal geometry behind walls
+
+| `r_znear EQ 3`, `r_zfar EQ 0`
+| near-plane abuse looks through walls while leaning ({etl-name} chose `3` "because of lean/fov cheats")
+
+| `r_drawfoliage EQ 1`
+| foliage off removes cover on outdoor maps
+|===
+
+**B. Visual advantage.** A stock client may change these.
+
+[cols="2,3",options="header",frame=all]
+|===
+| Rule | Why
+
+| `r_mapOverBrightBits LE 2`
+| `3` brightens every lightmap and dark corner (latched)
+
+| `r_lodCurveError GE 60`, `r_subdivisions IN 1 20`
+| coarse curves open see-through gaps (values from {etl-name}'s `legacy1.config`; `r_subdivisions` is latched)
+
+| `r_colorMipLevels EQ 0`
+| debug mip colouring makes distant models stand out (latched)
+
+| `cg_shadows LE 1`
+| only off and blob shadows; `LE`, not `IN 0 1` (see <<cup-cvar-rules-pitfalls>>)
+
+| `cg_fov IN 75 130`
+| a very wide field of view is a peripheral-vision advantage
+
+| `r_picmip LE 2`
+| **not active** (commented out in the file): the engine already clamps picmip to 0-3, and low-detail textures are a long-standing player preference
+|===
+
+**C. Network and input.**
+
+[cols="2,3",options="header",frame=all]
+|===
+| Rule | Why
+
+| `snaps EQ 40`
+| matches the `sv_fps 40` of the cup profile
+
+| `rate IN 25000 45000`, `cl_maxpackets IN 100 125`, `com_maxfps IN 40 250`
+| fair, stable netcode (values from `legacy1.config`); `com_maxfps 0` (unlimited) becomes `40`
+
+| `cl_timenudge EQ 0`
+| a negative nudge extrapolates other players
+
+| `cl_freelook EQ 1`, `cl_yawspeed EQ 0`, `cl_pitchspeed EQ 0`
+| blocks keyboard-turn scripts (instant 180° turns)
+
+| `m_pitch OUT -0.015 0.015`
+| a tiny vertical sensitivity damps recoil; inverted mice (negative values) stay allowed, a value inside the band becomes about `0.0151`
+
+| `m_yaw IN -0.022 0.022`
+| stops turn-macro sensitivities
+
+| `cg_autoAction WB 1`
+| every client records a demo of each match (evidence for disputes); the other `cg_autoAction` bits stay the player's choice
+|===
+
+The whole set takes 633 of the 1024 bytes the configstring allows.
+
+[[cup-cvar-rules-custom]]
+=== Your own rules
+
+Do **not** edit the file inside the PK3: that changes the PK3's
+checksum, which every client has to match. Instead set
+<<cvar.vanguard_cup_cvarrules>> to `0` and put your own `sv_cvar` lines
+into the `init` block of a `.config` file (or copy the file under
+another name into `vanguard/configs/` and exec that from the `.config`).
+
+[[cup-cvar-rules-pitfalls]]
+=== Pitfalls when writing rules
+
+* **`0` means "no bound" in `IN` and `OUT`.** `IN 0 1` does not stop
+  `-1`. Whenever a bound would be `0`, use `GE` or `LE` instead (as the
+  `cg_shadows` rule does).
+* **Byte limit.** The whole rule set is one string of at most 1024
+  bytes (`CS_SVCVAR`). From v0.8.1 the server warns once when the set
+  grows past 960 bytes, and **drops** a rule that does not fit, naming
+  the cvar, instead of silently breaking the whole set:
++
+[source]
+----
+sv_cvar: WARNING client cvar rules use <n> of 1024 bytes (CS_SVCVAR) - nearly full, further rules may be dropped.
+sv_cvar: WARNING rule for <cvar> dropped - CS_SVCVAR would exceed 1024 bytes. Remove rules or use a smaller set.
+----
++
+This applies to every `sv_cvar` use. The cup file together with a full
+{etl-name} competition `.config` (30-38 rules of its own) can hit the
+limit.
+* **`EQ` compares strings.** Write the value exactly as the engine
+  stores its default (`0.5`, not `.5`).
+* **No spaces in values.**
+* **Only cvars that exist in {etl-name}.** Cvars from the vanilla
+  {et-name-abbr} era (`r_ati_*`, `r_nv_*`, `r_depthbits`, ...) produce
+  false violations on {etl-name} clients.

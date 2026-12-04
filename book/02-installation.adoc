@@ -115,6 +115,20 @@ The release has two archives:
   for players who want the mod before they connect. Players do not need
   it on a server with auto-download.
 
+// vanguard .github/workflows/build-all.yml ("Legal + install metadata",
+// commit 18dc80e, first shipped in v0.8.1; v0.8.0 shipped LICENSE,
+// COPYRIGHT, NOTICE in the server ZIP and only LICENSE in the client
+// ZIP): both ZIPs carry the full GPL
+// text and the attribution files next to the vanguard/ folder, because
+// both contain GPL binaries (the client ZIP via cgame/ui in the PK3).
+Next to the `vanguard/` folder both archives contain `INSTALL.md` and the
+licence files `LICENSE` (summary), `COPYING.txt` (full text of the GNU
+GPL version 3), `COPYRIGHT`, `NOTICE` (third-party attributions) and
+`ACKNOWLEDGEMENTS.md` (credits). `COPYING.txt` and
+`ACKNOWLEDGEMENTS.md` are included since v0.8.1; up to v0.8.0 the client
+archive had only `LICENSE` and `INSTALL.md`. None of these files is
+needed to run the mod.
+
 The PK3 carries only the client modules (`cgame`, `ui`) for all seven
 platforms plus the mod's assets. Up to v0.7.x it also contained the server
 modules, and the server archive had loose `cgame`/`ui` files; both are
@@ -545,22 +559,17 @@ Five smoke tests, in order. If all five pass, you have a working
   prints a framed banner once per map load, from `G_InitGame`. On every
   current server it reads:
 +
-// TODO(banner): v0.8.0 prints the lines quoted here. The first mod release
-// after v0.8.0 changes two banner lines (same text in wg_status):
-//   "WolfGuard:    [ NOT INCLUDED ]" -> "WolfGuard:    phase 1 (log-only signal collection)"
-//   "Protection:   disabled"         -> "Provider:     null (no enforcement)"
-// Info / Mode / "Build mode:   community" stay. Active-provider form becomes
-// "WolfGuard:    phase 1 + active provider" / "Provider:     active v<ver>".
-// When that release is out: update 02-installation.adoc (banner + step 5),
-// 08-wolfguard.adoc (wolfguard-parts note) and cmd/wg_status.adoc, and add
-// "v0.8.0 prints WolfGuard: [ NOT INCLUDED ] -- it means the same thing".
+// Banner text as printed by vanguard v0.8.1 (src/game/wolfguard/wg_banner.c,
+// WG_PrintStartupBanner; colour codes removed). v0.8.1 reworded the two
+// WolfGuard lines; the v0.8.0 wording is quoted below the examples so an
+// admin on an older build recognises it.
 [source]
 ----
 ========================================================
-  VANGUARDMOD v0.8.0
+  VANGUARDMOD v0.8.1
 --------------------------------------------------------
-  WolfGuard:    [ NOT INCLUDED ]
-  Protection:   disabled
+  WolfGuard:    phase 1 (log-only signal collection)
+  Provider:     null (no enforcement)
   Info:         https://vanguardmod.com
   Mode:         cup-orthodox
   Build mode:   community
@@ -573,15 +582,20 @@ it is reserved for the planned bridge to the {wg-name} agent:
 +
 [source]
 ----
-  WolfGuard:    [ ACTIVE ]  v<provider-version>
-  Protection:   enabled
+  WolfGuard:    phase 1 + active provider
+  Provider:     active v<provider-version>
   Backend:      api.vanguardmod.com
   Mode:         cup-orthodox
   Build mode:   protected
 ----
 +
+Up to v0.8.0 the two {wg-name} lines read `WolfGuard: [ NOT INCLUDED ]`
+and `Protection: disabled` (active form: `WolfGuard: [ ACTIVE ]` and
+`Protection: enabled`). The meaning is the same: the open collectors
+run, the `null` provider enforces nothing.
++
 The version after `VANGUARDMOD` is the build version taken from the git
-tag (`v0.8.0` above is an example). `Mode:` shows `cup-orthodox` when
+tag (`v0.8.1` above is an example). `Mode:` shows `cup-orthodox` when
 <<cvar.vg_fun>> is `0` and `fun-public` when it is `1`. The banner is
 printed with {et-name-abbr} colour codes; a plain-text log shows them as
 raw `^` sequences (for example `^8VANGUARD^7MOD`). The same banner can be printed again at any time with the server
@@ -652,9 +666,11 @@ for the format). The `VG_DIAG` lines are console output, not
 back to `0` after the test — the per-hit stream is verbose.
 
 . **{wg-name} state.** Run <<cmd.wg_status>>. On every current server the
-// TODO(banner): see the TODO at step 1 -- banner text quoted here.
-  banner shows `WolfGuard:    [ NOT INCLUDED ]` and `Build mode:   community`
-  -- that is expected: since v0.8.0 every server runs the same open build
+// Banner text per v0.8.1 (see the comment at step 1).
+  banner shows `WolfGuard:    phase 1 (log-only signal collection)`,
+  `Provider:     null (no enforcement)` and `Build mode:   community`
+  (v0.8.0: `WolfGuard:    [ NOT INCLUDED ]`, same meaning) -- that is
+  expected: since v0.8.0 every server runs the same open build
   with the built-in `null` provider, and the closed {wg-name} agent is
   not available yet (see <<wolfguard-parts>>). From v0.8.0, check the
   lines below the banner instead: `Provider: null (running)`, the
@@ -747,6 +763,24 @@ does this for you (it moves them into its backup).
 
 Server configs need no change: the new {wg-name} cvars of v0.8.0
 (<<wolfguard-collectors>>) have safe defaults.
+
+// RELEASE_NOTES v0.8.1. A patch release: no layout change, no config
+// change required; the one behaviour change is for cup-profile servers.
+[[upgrading-to-0.8.1]]
+=== Upgrading from v0.8.0 to v0.8.1
+
+v0.8.1 is a drop-in patch release: replace the files as described above
+(remove `vanguard/vanguard_v0.8.0.pk3`) and restart. Two things change:
+
+* Servers with `vanguard_netcode_profile cup` now apply the client cvar
+  rules of <<cup-cvar-rules>> on every map. Players on such a server
+  notice some enforced settings (field of view, `rate`, `snaps`,
+  `com_maxfps` and others). To keep the v0.8.0 behaviour, set
+  `vanguard_cup_cvarrules 0` (<<cvar.vanguard_cup_cvarrules>>). Public
+  and custom profiles are unchanged.
+* The two {wg-name} lines of the start-up banner and of <<cmd.wg_status>>
+  are worded differently (see <<verifying-the-installation>>); nothing
+  else about {wg-name} changed.
 
 [CAUTION]
 ====

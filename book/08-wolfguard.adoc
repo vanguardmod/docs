@@ -61,13 +61,15 @@ ban list will depend on a registered server that runs the agent.
 Versions up to v0.7.4 described two builds, a free *community build* and
 a *protected build* with a closed {wg-name} part linked in. No protected
 build was ever released, and v0.8.0 removed that build option. The boot
-// TODO(banner): v0.8.0 text quoted below; the next mod release prints
-// "WolfGuard:    phase 1 (log-only signal collection)" instead -- see the
-// TODO(banner) note in 02-installation.adoc.
-banner still uses the old labels: until the bridge provider and the agent
-exist, every server shows `WolfGuard: [ NOT INCLUDED ]` and
+// Banner wording per vanguard v0.8.1 src/game/wolfguard/wg_banner.c
+// (null-provider branch). v0.8.0 still printed the old labels, hence the
+// explicit "same meaning" sentence for servers that have not upgraded.
+banner says what runs today: until the bridge provider and the agent
+exist, every server shows `WolfGuard: phase 1 (log-only signal
+collection)`, `Provider: null (no enforcement)` and
 `Build mode: community` (see <<verifying-the-installation>>). That is
-expected and not an error.
+expected and not an error. v0.8.0 printed `WolfGuard: [ NOT INCLUDED ]`
+and `Protection: disabled` instead; it means the same thing.
 ====
 
 // Server registration as the website actually implements it (staging,
@@ -501,6 +503,18 @@ changes anything.
 <<cmd.wg_status>> shows the state of all three below the start-up banner.
 The closed {wg-name} agent is separate from these collectors; what it
 detects stays undocumented, as explained at the top of this chapter.
+
+// v0.8.1 cup client cvar rules (WolfGuard design MOD-11). Mentioned here
+// because admins look for "anti-cheat" settings in this chapter; they are
+// not a WolfGuard collector and report nothing yet, so the details stay
+// in chapter 05.
+Related, but not part of {wg-name}: from v0.8.1 cup servers restrict
+some client cvars (field of view, network settings, renderer debug
+switches and more; see <<cup-cvar-rules>>). The player's own game
+enforces those rules silently, and the server learns nothing about
+violations yet. A {wg-name} cvar `wg_cvarrules` and a server-side check
+of `rate` and `snaps` are planned for v0.9.0, reporting of violations
+for v0.9.x.
 
 [[wolfguard-checks]]
 === Plausibility checks
