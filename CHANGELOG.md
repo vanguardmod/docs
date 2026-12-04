@@ -13,6 +13,12 @@ the release workflow uses it as the GitHub Release description.
 
 ## [Unreleased]
 
+### Changed
+
+- Appendix A: config builder v0.5.0 (WolfGuard tab, `vanguard_cup_cvarrules`,
+  the expected "unknown cvar" warning for `wg_telemetry_salt`); download
+  examples point at v0.5.0.
+
 ## [0.4.0] — 2026-12-04
 
 ### Added

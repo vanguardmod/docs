@@ -40,6 +40,18 @@ It runs as a desktop program with a graphical editor, or on the command
 line for scripts, Ansible and CI pipelines. Both modes use the same cvar
 database and the same profiles.
 
+// Facts from server-tools CHANGELOG [0.5.0] and PR #12/#16 (2026-12-04).
+Since `config-builder-v0.5.0` the editor has a *WolfGuard* tab with
+<<cvar.wg_telemetry>> and <<cvar.wg_checks>> ({vg-name} v0.8.0), and the
+network tab has <<cvar.vanguard_cup_cvarrules>> ({vg-name} v0.8.1;
+default `1`, only has an effect with `vanguard_netcode_profile cup`). The
+cup and scrim profiles set it to `1`, and validation warns
+(`cup-without-cvarrules`) when the cup netcode profile runs with it set to
+`0`. The builder deliberately does not offer <<cvar.wg_telemetry_salt>>:
+the server generates that secret itself, so validating a `server.cfg`
+that sets it shows an "unknown cvar" warning. That warning is expected,
+not an error.
+
 === Download
 
 The website's download page links the current version directly:
@@ -50,7 +62,7 @@ the GitHub Releases page of the server-tools repository:
 
 Pick the newest release whose tag starts with `config-builder-` (the
 repository holds more than one tool, so each tool's tags carry its name;
-the current version is `config-builder-v0.4.0`). Each release has one
+the current version is `config-builder-v0.5.0`). Each release has one
 stand-alone file per platform, named
 `vanguard-config-builder-<platform>-v<version>` (plus `.exe` on Windows);
 no Python installation is needed.
@@ -79,9 +91,10 @@ no Python installation is needed.
 | `macos-x64`     | if its build succeeded | Macs with an Intel processor
 |===
 
-// Checked with `gh release view config-builder-v0.4.0`: all nine assets
-// are attached to the published v0.4.0 release.
-`config-builder-v0.4.0` is the first release with all nine files. In
+// Checked with `gh release view config-builder-v0.5.0` (2026-12-04): all
+// nine assets are attached to the published v0.5.0 release.
+`config-builder-v0.4.0` was the first release with all nine files;
+`config-builder-v0.5.0` has them too. In
 general only `linux-x64` and `windows-x64` are guaranteed in every release. The
 other files are built in the same release run and attached when their
 build succeeds; a missing one can be added to an existing release later.
@@ -90,7 +103,7 @@ other system -- BSD, Alpine or other musl-based Linux, a Linux with an
 older glibc, other processors -- run the tool from source (see below).
 
 On Linux and macOS, make the file executable after downloading, for
-example `chmod +x vanguard-config-builder-linux-x64-v0.4.0`. The macOS
+example `chmod +x vanguard-config-builder-linux-x64-v0.5.0`. The macOS
 builds are not notarized by Apple; remove the download quarantine once
 with `xattr -d com.apple.quarantine <file>` before the first start (or
 allow the file under System Settings -> Privacy & Security).
@@ -100,7 +113,7 @@ subcommand (see <<config-builder-cli>>) it runs on the command line and
 exits. On Windows the `.exe` files are built as graphical programs: the
 subcommands work, but their output does not appear in an interactive
 `cmd` or PowerShell window. Redirecting it works, for example
-`vanguard-config-builder-windows-x64-v0.4.0.exe validate server.cfg > result.txt`.
+`vanguard-config-builder-windows-x64-v0.5.0.exe validate server.cfg > result.txt`.
 
 Administrators who prefer Python can also run it from a checkout of the
 repository (Python 3.10 or newer, with Tkinter for the editor); the
