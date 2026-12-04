@@ -13,6 +13,8 @@ the release workflow uses it as the GitHub Release description.
 
 ## [Unreleased]
 
+## [0.4.0] — 2026-12-04
+
 ### Added
 
 - Cup client cvar rules (mod v0.8.1): new section "Client cvar rules (cup
@@ -278,7 +280,8 @@ First manual skeleton (released as a draft only).
 - Build: `Makefile` (`make pdf`, `make html`), PDF theme, `bin/setup`,
   CI that builds the PDF on every push, tag-triggered release workflow.
 
-[Unreleased]: https://github.com/vanguardmod/docs/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/vanguardmod/docs/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/vanguardmod/docs/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/vanguardmod/docs/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/vanguardmod/docs/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/vanguardmod/docs/compare/v0.0.1...v0.1.0
