@@ -15,6 +15,14 @@ the release workflow uses it as the GitHub Release description.
 
 ### Added
 
+- WolfGuard phase 1 (mod v0.8.0): cvar pages for `wg_telemetry`, `wg_checks`
+  and `wg_integrity` in a new `wg_*` section of chapter 06; chapter 08 gets
+  "Open signal collection" (telemetry, the five plausibility checks with
+  their limits and log line, config integrity, the `WolfGuard: act` line)
+  and two privacy rows; chapter 02 shows the integrity line at boot and the
+  `[ALERT]` lines for a rejected provider; `wg_status` documents its new
+  Provider/Telemetry/Checks/Integrity blocks.
+
 - Links to the website's public pages: downloads (chapter 02, chapter 01,
   appendix A), server list and player profiles (chapter 01), and the cup and
   fun leaderboards (chapters 01 and 05). Chapter 05 now says how each board

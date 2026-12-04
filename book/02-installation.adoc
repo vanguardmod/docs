@@ -488,6 +488,18 @@ VG_Hitbox: initialized (mode=1, strict=1)
 VG_Netcode: profile=public
 VG_Fun: mode=cup (vg_fun=0, cup-orthodox — sub-cvars locked to cup-defaults)
 ----
++
+From v0.8.0 the first server frame of every map adds the
+{wg-name} config-integrity line (see <<wolfguard-integrity>>):
++
+[source]
+----
+WolfGuard: integrity ok
+----
++
+If it reads `integrity weak:<list>` instead, one of `sv_pure 1`,
+`sv_cheats 0`, `g_antiwarp 1` or `sv_wh_active 1` is not set; a cup
+server should fix that before the first match.
 
 . **`serverinfo` reports the right `gamename`.** From a connected
   client:
@@ -542,6 +554,19 @@ The banner only shows which build is running: `[ ACTIVE ]` means a
 whether the registration handshake with {vg-website} succeeded. The
 handshake is handled by the closed {wg-name} provider, and the public
 {vg-name} source prints no handshake line.
+
+From v0.8.0 the mod itself logs one case: if the linked provider is
+incompatible or fails to start, the game log shows
+
+[source]
+----
+WolfGuard: [ALERT] provider rejected (<reason>) - running without WolfGuard on this map
+WolfGuard: [ALERT] provider "<name>" failed to start - running without WolfGuard on this map
+----
+
+and the server keeps running for that map without the provider; the
+open collectors (<<wolfguard-collectors>>) keep working. <<cmd.wg_status>>
+then shows the provider as `not running`.
 
 **TODO** (owner) — quote the log line(s) the protected provider prints
 on handshake success and failure, and state what the server does when

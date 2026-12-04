@@ -1,0 +1,35 @@
+[[cvar.wg_checks]]
+=== wg_checks
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `1`
+| Type          | bool (`0` or `1`)
+| Flags         | none
+| Origin        | {vg-name} ({wg-name} host side)
+| In cup mode   | tunable; works the same in Cup and Fun Mode
+| Since         | v0.8.0
+| Scope         | server
+|===
+
+Switches the {wg-name} *user-command plausibility checks*. With `1`, the
+server looks at every command a human player sends (bots are skipped) and
+writes a `WolfGuard: check=...` line to the console and the game log when
+a command is physically implausible for a stock client: a clock running
+ahead, impossibly fast turns, a fire rhythm too regular for a human, and
+similar. The five checks, their limits and the log format are listed in
+<<wolfguard-checks>>.
+
+The checks are **log only**. They never kick, block or change anything,
+and a single line is not proof of cheating -- lag, a broken client or a
+very unusual setup can trigger them too. They are signals for an admin
+and for later analysis. When <<cvar.wg_telemetry>> is on, every finding
+is also written to the telemetry file.
+
+`wg_checks 0` turns them off; <<cmd.wg_status>> then shows
+`Checks: off (wg_checks 0)`.
+
+==== See also
+
+* <<wolfguard-checks>>
+* <<cvar.wg_telemetry>>

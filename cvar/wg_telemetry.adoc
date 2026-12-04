@@ -1,0 +1,83 @@
+[[cvar.wg_telemetry]]
+=== wg_telemetry
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `0`
+| Type          | int (`0`, `1` or `2`)
+| Flags         | none (not archived)
+| Origin        | {vg-name} ({wg-name} host side)
+| In cup mode   | tunable; works the same in Cup and Fun Mode
+| Since         | v0.8.0
+| Scope         | server
+|===
+
+Switches the {wg-name} *telemetry recorder*. It writes what players do --
+aim movement, shots, hits, session events -- to a file, so the behaviour
+can be analysed later, offline. The recorder only collects; nothing in the
+mod judges the data or acts on it. It runs in every build, with or without
+a {wg-name} provider.
+
+`wg_telemetry 0` *(default)*::
+  Off. No file is opened and the server behaves and performs exactly as
+  without the feature.
+
+`wg_telemetry 1`::
+  Session events (a player enters, changes userinfo, leaves), every shot,
+  every hit on a player, and one aim summary per player about once per
+  second. Roughly 1–2 lines per player per second plus one per shot and
+  hit.
+
+`wg_telemetry 2`::
+  Everything from level 1, plus every single user command of every player
+  (about 125 lines per player per second at `com_maxfps 125`, around
+  10{nbsp}KB/s per player). Meant for short recording sessions, not for
+  permanent use.
+
+The value is re-read every second, so it can be changed in the middle of a
+map; switching to `0` closes the file cleanly.
+
+==== Files
+
+One file per map load (a map change or `map_restart` starts a new one):
+
+[source]
+----
+<fs_homepath>/<fs_game>/wolfguard/telemetry/YYYYMMDD-HHMMSS_<map>.jsonl
+----
+
+The time stamp is the server's local time when the file was opened. The
+format is JSON Lines -- one JSON object per line -- and is specified in
+`docs/WG_TELEMETRY.md` in the mod repository ({vg-repo}). Records are
+buffered and written about once per second, so a crash loses at most
+about one second of data. If the buffer ever overflows, records are
+dropped (never reordered) and the count is reported.
+
+[IMPORTANT]
+====
+Telemetry files contain player *names and GUIDs*. They do not contain IP
+addresses: the recorder strips the IP from the userinfo before writing.
+The files are personal data of your players; keep them private, delete
+them when you no longer need them, and tell your players that you record
+(see <<wolfguard-privacy>>).
+====
+
+The cvar is deliberately not archived: recording should be a visible
+decision in `server.cfg`, not a value that silently survives in
+`etconfig_server.cfg`.
+
+<<cmd.wg_status>> shows the current level, the number of lines written,
+the number of dropped records and the file being written.
+
+.Record one session in full detail
+[source,console]
+----
+rcon wg_telemetry 2
+// ... play ...
+rcon wg_telemetry 0
+----
+
+==== See also
+
+* <<wolfguard-collectors>> -- what {wg-name} collects in the open
+* <<cvar.wg_checks>>
