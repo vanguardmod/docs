@@ -18,12 +18,19 @@ the release workflow uses it as the GitHub Release description.
 - Chapter 06 now includes the 13 cvar pages written in PR #5
   (`vanguard_dev`, `vanguard_dmg_*`, `vanguard_hitbox_mode`,
   `vanguard_netcode_profile`), sorted into the `vanguard_*` section.
+- Cvar page for `g_debugHitboxes` (inherited ETLegacy cheat cvar that outlines
+  engine bounding boxes), in a new "Debugging" group of chapter 06.
 
 ### Changed
 
 - Chapter 08: ban tiers now follow the canonical five-tier model
   (observed, flagged, kick, temp ban, global ban) shared with the mod and
   the website; the old three-tier table and the tier-model TODO are gone.
+
+### Removed
+
+- Chapter 06: the TODO for `vanguard_falldamage_profile`. That cvar was never
+  built; fall damage is tuned with the `vg_fun_falldmg_*` cvars instead.
 
 ## [0.1.0] — 2026-12-04
 

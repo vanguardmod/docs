@@ -104,14 +104,6 @@ include::../cvar/vg_fun_falldmg_kb_50.adoc[]
 
 include::../cvar/vg_fun_fastreload_multiplier.adoc[]
 
-[NOTE]
-====
-**TODO** — still to document:
-
-* `vanguard_falldamage_profile` (Phase 7.3)
-* `g_debugHitboxes` (renderer AABB visualisation)
-====
-
 [[cvars-inherited]]
 == Inherited from ET / ETLegacy
 
@@ -217,6 +209,13 @@ include::../cvar/nextmap.adoc[]
 include::../cvar/g_log.adoc[]
 
 include::../cvar/g_logSync.adoc[]
+
+=== Debugging
+
+// g_debugHitboxes is an upstream ETLegacy cheat cvar. It lives here, not in
+// the vanguard_* section, because the mod does not change it; it is listed
+// because admins confuse it with vanguard_hitbox_debug (see that page).
+include::../cvar/g_debugHitboxes.adoc[]
 
 [NOTE]
 ====
