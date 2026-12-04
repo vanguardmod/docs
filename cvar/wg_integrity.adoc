@@ -1,0 +1,47 @@
+[[cvar.wg_integrity]]
+=== wg_integrity
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | set by the mod (`ok` or `weak:<list>`)
+| Type          | string, read-only
+| Flags         | `CVAR_SERVERINFO` `CVAR_ROM`
+| Origin        | {vg-name} ({wg-name} host side)
+| Since         | v0.8.0
+| Scope         | server (visible to clients)
+|===
+
+A read-only status that the server publishes in its serverinfo: whether
+four basic security settings are in place. Admins cannot set it; the mod
+computes it one second after the start of every map and again every five
+seconds:
+
+[cols="1,1,3",options="header",frame=all]
+|===
+| Cvar             | Required | Why
+
+| `sv_pure`        | `1` | Clients must use the server's set of pk3 files.
+| `sv_cheats`      | `0` | No cheat cvars (noclip, timescale, ...).
+| `g_antiwarp`     | `1` | Mitigates lag switches and warping.
+| `sv_wh_active`   | `1` | The engine's anti-wallhack: players hidden behind walls are not sent to clients.
+|===
+
+The value is `ok` when all four hold, otherwise `weak:` followed by the
+names of the settings that do not, separated by commas, for example
+`weak:sv_cheats,sv_wh_active`. The log gets one line per game start (map
+load, `map_restart`, restart after warmup) and one per change, never one
+per check (see <<wolfguard-integrity>>), and <<cmd.wg_status>> lists each setting with
+its current and required value.
+
+[NOTE]
+====
+`wg_integrity` is a **self-report** by the server. A modified build can
+make it say anything. It is information for players, server trackers and
+the website -- it is *not* a "{wg-name} protected" claim. That status
+comes only from the {wg-name} backend.
+====
+
+==== See also
+
+* <<wolfguard-integrity>>
+* <<cvar.sv_pure>>

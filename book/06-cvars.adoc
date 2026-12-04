@@ -3,7 +3,7 @@
 
 This chapter is the alphabetical, comprehensive reference for every cvar
 relevant to a {vg-name} server administrator. {vg-name}'s own cvars
-(`vg_*` and `vanguard_*`) are documented in full. The {etl-name}-inherited
+(`vg_*`, `vanguard_*` and `wg_*`) are documented in full. The {etl-name}-inherited
 cvars that a {vg-name} admin must understand on day one are also
 documented here, in <<cvars-inherited>>, with their {etl-name} defaults
 and any {vg-name}-specific cup-mode behaviour called out.
@@ -23,7 +23,7 @@ comes from:
   `vote_allow_*`.
 * **Game ({etl-name}, overridden by {vg-name})** — game cvars whose
   default the {vg-name} mod changes from upstream.
-* **{vg-name}** — added by {vg-name}: `vg_*`, `vanguard_*`.
+* **{vg-name}** — added by {vg-name}: `vg_*`, `vanguard_*`, `wg_*`.
 ====
 
 // Client-side cvars of the cgame module. They sit in their own group because
@@ -120,6 +120,18 @@ include::../cvar/vg_fun_falldmg_kb_25.adoc[]
 include::../cvar/vg_fun_falldmg_kb_50.adoc[]
 
 include::../cvar/vg_fun_fastreload_multiplier.adoc[]
+
+== W (wg_*)
+
+// The wg_* cvars belong to WolfGuard's open, host-side collectors (mod
+// v0.8.0). They run in every build; the closed provider has no cvars here.
+include::../cvar/wg_checks.adoc[]
+
+include::../cvar/wg_integrity.adoc[]
+
+include::../cvar/wg_telemetry.adoc[]
+
+include::../cvar/wg_telemetry_salt.adoc[]
 
 [[cvars-inherited]]
 == Inherited from ET / ETLegacy

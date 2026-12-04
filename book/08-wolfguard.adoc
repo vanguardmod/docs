@@ -1,33 +1,71 @@
 [[wolfguard]]
 = WolfGuard
 
-{wg-name} is the integrated server-side anti-cheat shipped with the protected
-build of {vg-name}. It is active on both Cup Mode and Fun Mode servers, and
-its bans are propagated to a centralised global ban database modelled
-similarly to Steam VAC.
+{wg-name} is the server-side anti-cheat of {vg-name}. It is active on both
+Cup Mode and Fun Mode servers, and its bans are propagated to a
+centralised global ban database modelled similarly to Steam VAC.
 
 [CAUTION]
 ====
 This chapter documents only the **public-facing** behaviour of {wg-name} —
-how to register a server, how the ban tier system works, what a banned user
-sees. The detection stack is **closed-source by design** and is never
+how {wg-name} is put together, how to register a server, how the ban tier
+system works, what a banned user sees, and what the mod collects in the
+open. The detection logic is **closed-source by design** and is never
 documented in detail; doing so would weaken the protection it provides.
 ====
 
-== Editions
+// Owner decision D1 (2026-12-04, mod v0.8.0): there is no "protected
+// build" any more. Everything linked into the GPL mod is open; judging
+// lives in a separate closed agent process and the backend. Older text
+// that talks about community/protected builds describes v0.7.x and earlier.
+[[wolfguard-parts]]
+== How {wg-name} is put together
 
-[cols="1,3",options="header",frame=all]
+Since v0.8.0 there is **one {vg-name} build**, fully open source, for
+every server. {wg-name} is split along a clear line: the mod *collects
+signals and carries out verdicts*; *judging* happens outside the mod.
+
+[cols="2,1,3",options="header",frame=all]
 |===
-| Build         | {wg-name} active?
+| Part | Open? | Status
 
-| Community
-| No. The community build ships a null AC provider stub. This build is free to
-  redistribute but is **not eligible** for cup or league play.
+| Signal collectors in the mod (<<wolfguard-collectors>>)
+| yes
+| Shipped in v0.8.0. Run on every server.
 
-| Protected
-| Yes. The protected build is gated by server registration at {vg-website}
-  and is the only build accepted for cup play and the global ban database.
+| Hook interface and the built-in `null` provider
+| yes
+| Shipped. Every build links the `null` provider, which does nothing.
+
+| Bridge provider -- connects the mod to the agent
+| yes
+| Planned. Will replace the `null` provider inside the same open build.
+
+| {wg-name} agent -- a separate program on the server host that judges,
+  caches bans and talks to the backend
+| no
+| Planned.
+
+| Backend at {vg-website}
+| no
+| Ban database, public ban list, appeals (see <<public-ban-list>>).
 |===
+
+Nothing closed is ever linked into the mod itself. The closed part is the
+separate agent process, which the server admin runs next to the game
+server once it is available. Cup and league eligibility and the global
+ban list will depend on a registered server that runs the agent.
+
+[NOTE]
+====
+Versions up to v0.7.4 described two builds, a free *community build* and
+a *protected build* with a closed {wg-name} part linked in. No protected
+build was ever released, and v0.8.0 removed that build option. The boot
+banner still uses the old labels: until the bridge provider and the agent
+exist, every server shows `WolfGuard: [ NOT INCLUDED ]` and
+`Build mode: community` (see <<verifying-the-installation>>). That is
+expected and not an error.
+====
 
 // Server registration as the website actually implements it (staging,
 // checked 2026-12-04 against the website repo: AccountController
@@ -202,14 +240,15 @@ Besides *My Servers*, {vg-website}/server-admin has:
   dates only. The player's statement goes to the {vg-name} team, which
   decides (see <<appeals>>).
 
+[[wolfguard-ban-tiers]]
 == Ban tiers
 
 {wg-name} uses five tiers. The tier sets whether the player notices
 anything, the scope (this server vs every {wg-name}-protected server) and
 how the ban is surfaced in the public ban list (see <<public-ban-list>>). The same
 five tiers, in the same order, are used by the mod (`wg_ban_tier_t` in
-`wolfguard/wolfguard.h`), `docs/WOLFGUARD.md` and the website's ban
-database.
+`src/game/wolfguard/wg_interface.h` since v0.8.0), `docs/WOLFGUARD.md` and
+the website's ban database.
 
 [cols="1,1,1,3",options="header",frame=all]
 |===
@@ -426,6 +465,172 @@ richer message has to come from the provider or a later mod release.
 **TODO** (owner) — the final kick-message text.
 ====
 
+// Everything below up to "Privacy and logging" is the *open* part of
+// WolfGuard: host-side collectors whose source and thresholds are public in
+// the mod repo (docs/WOLFGUARD.md, docs/WG_TELEMETRY.md). Documenting them
+// does not conflict with the CAUTION at the top of this chapter, which is
+// about the closed provider's detection logic.
+[[wolfguard-collectors]]
+== Open signal collection (v0.8.0)
+
+Since v0.8.0 the mod itself contains three small {wg-name} collectors.
+Their source is public, they run on every server -- with or without the
+{wg-name} agent -- and they only collect: none of them kicks, bans or
+changes anything.
+
+[cols="1,1,2",options="header",frame=all]
+|===
+| Collector | Switch (default) | Output
+
+| Telemetry recorder
+| <<cvar.wg_telemetry>> (`0`, off)
+| JSON Lines files under `wolfguard/telemetry/`
+
+| Plausibility checks
+| <<cvar.wg_checks>> (`1`, on)
+| `WolfGuard: check=...` lines in the console and game log
+
+| Config integrity
+| -- (always on)
+| the serverinfo key <<cvar.wg_integrity>> and `WolfGuard: integrity ...` lines
+|===
+
+<<cmd.wg_status>> shows the state of all three below the start-up banner.
+The closed {wg-name} agent is separate from these collectors; what it
+detects stays undocumented, as explained at the top of this chapter.
+
+[[wolfguard-checks]]
+=== Plausibility checks
+
+The checks are on by default (<<cvar.wg_checks>> `1`): every command a
+human player sends -- bots are skipped -- is checked against five limits. A stock {et-name-abbr} client cannot exceed
+them in normal play; a modified client, a speed hack, a fire macro -- or
+sometimes a broken network -- can. A finding writes one line to the
+server console and to the game log (<<cvar.g_log>>):
+
+[source]
+----
+WolfGuard: check=<name> client=<slot> guid_hash=<16 hex|-> value=<v> limit=<l> suppressed=<k>
+----
+
+// Mod v0.8.0 (vanguard#28, owner decision D9): no name field, because
+// games.log is often published or fed into stats sites. The pseudonym is
+// the one telemetry uses (wg_checks.c, wg_ChkReport -> WG_Tel_ClientGuidHash).
+`client` is the slot number and `guid_hash` the same salted GUID
+pseudonym the telemetry files use (see <<cvar.wg_telemetry_salt>>), so a
+finding can be matched with telemetry; `-` means the client has no GUID.
+The line never contains the player name or the raw GUID: game logs are
+often published or fed into statistics sites. To find out who sat in the
+slot at that time, use the rest of the game log (connect and
+`ClientUserinfoChanged` lines). `value` is the measured value and
+`limit` the limit it crossed. To keep the log readable each check logs at
+most once per player per 30 seconds; `suppressed` counts the findings of
+the same kind that were skipped since the previous line.
+
+The checks cost a few dozen integer and floating-point operations per
+command, with no disk or network access. The mod's {wg-name} code is
+close to zero cost only with <<cvar.wg_checks>> `0`, <<cvar.wg_telemetry>>
+`0` and the `null` provider.
+
+[cols="1,3,1",options="header",frame=all]
+|===
+| Check | Fires when | `value` / `limit`
+
+| `clock_ahead`
+| 5 commands in a row are more than 250{nbsp}ms ahead of the server clock.
+  Stock clients run 40–160{nbsp}ms *behind* it.
+| lead in ms / `250`
+
+| `clock_drift`
+| In two 10-second windows in a row, the player's commands cover more
+  than 115{nbsp}% of the real time that passed (a speed hack).
+| per mille / `1150`
+
+| `msec_spikes`
+| 20 or more commands in one 10-second window that each cover more than
+  250{nbsp}ms.
+| count / `20`
+
+| `turn_rate`
+| One command turns the view by 90° or more, at 15° per millisecond or
+  faster.
+| degrees / `90`
+
+| `fire_periodic`
+| 10 attack presses in a row with intervals between 40 and 1000{nbsp}ms
+  that differ by at most 1{nbsp}ms (a fire macro).
+| interval in ms / `1`
+|===
+
+At the end of each map, if anything was found, one summary line follows:
+
+[source]
+----
+WolfGuard: checks summary clock_ahead=<n> clock_drift=<n> msec_spikes=<n> turn_rate=<n> fire_periodic=<n>
+----
+
+[IMPORTANT]
+====
+The limits are first values chosen to produce no false alarms in normal
+play; telemetry from real servers is meant to confirm or adjust them. A
+check line is a reason to watch a player or record a demo, *not* proof of
+cheating and not a reason for a ban on its own. Movement values and view
+pitch are not checked at all, because a stock client can produce every
+value legitimately.
+====
+
+[[wolfguard-integrity]]
+=== Config integrity
+
+// v0.8.0 (vanguard#28): the first evaluation is 1 s into the map, after
+// the engine's settle frames and after SV_Map_f has reset sv_cheats --
+// evaluating earlier logged a false "weak:sv_cheats" on every map load.
+The mod checks four security settings one second after the start of every
+map and every five seconds afterwards: `sv_pure 1`, `sv_cheats 0`, `g_antiwarp 1` and
+`sv_wh_active 1` (details on the <<cvar.wg_integrity>> page). It publishes
+the result in the serverinfo key `wg_integrity` -- `ok`, or `weak:`
+followed by the settings that are off -- so players and server browsers
+can see it. It writes one log line per game start -- map load,
+`map_restart`, restart after warmup -- and one more whenever the result
+changes, never one per five-second check:
+
+[source]
+----
+WolfGuard: integrity ok
+WolfGuard: integrity weak:<list>
+WolfGuard: [warn] integrity weak:<list> - cup/protected servers should run sv_pure 1, sv_cheats 0, g_antiwarp 1, sv_wh_active 1
+----
+
+The `[warn]` form appears when the server runs
+<<cvar.vanguard_netcode_profile,`vanguard_netcode_profile cup`>> or has
+an active {wg-name} provider (once the bridge to the agent exists) --
+servers that claim to be fit for competition. On a public fun server, a missing `sv_wh_active` can be a
+deliberate choice, so it is logged as plain information. A cup server
+that stays "weak" therefore writes one `[warn]` line per game start.
+
+The key is a *self-report* of the server, not a guarantee: a modified
+build can publish anything. The "{wg-name} protected" badge in the server
+list on {vg-website} is meant to come only from the {wg-name} backend,
+never from this key (the badge is not shown for any server yet).
+
+=== Provider actions in the log
+
+When the {wg-name} provider passes on a verdict for a player -- in future
+the bridge provider, relaying a decision of the agent -- the mod logs it:
+
+[source]
+----
+WolfGuard: act client=<slot> tier=<TIER> ban=<ban-id or -> reason="<public reason>"
+----
+
+`TIER` is one of `OBSERVED`, `FLAGGED`, `KICK`, `TEMP_BAN` and
+`GLOBAL_BAN` (see <<wolfguard-ban-tiers>>). In v0.8.0 the mod does not carry out
+any action yet: for `KICK` and higher the line ends with
+`(refused: enforcement not implemented yet)` and the player stays on the
+server. The `null` provider that every v0.8.0 server runs never produces
+this line.
+
+[[wolfguard-privacy]]
 == Privacy and logging
 
 {wg-name} is a server-side anti-cheat. The {vg-name} mod uses standard
@@ -453,6 +658,19 @@ visible to the operator and to the player.
 | In-game name
 | Logged with every gameplay event. Forwarded to {wg-name} only when
   attached to a ban event.
+
+| Telemetry files (v0.8.0)
+| Only when the admin enables <<cvar.wg_telemetry>>. Written to the
+  server's own disk. They contain gameplay records keyed by slot number
+  and a per-server GUID pseudonym (see <<cvar.wg_telemetry_salt>>), but no
+  IP addresses, no player names and no raw GUIDs. They are not sent
+  anywhere by the mod; the admin decides how long to keep them.
+
+| Plausibility-check lines (v0.8.0)
+| Slot number, the per-server GUID pseudonym (`guid_hash`, the same one
+  as in the telemetry files) and the measured value, in the server
+  console and the game log. No player name, no raw GUID. Not sent
+  anywhere by the mod.
 
 | Ban events
 | Tier, ban-id, GUID, IP at time of ban, server-id, timestamp, and the
@@ -489,6 +707,6 @@ detection logic, heuristics, signatures, or fingerprinting strategy.
 Documenting those details would weaken the protection {wg-name} provides
 without giving honest server admins or players any actionable
 information. Server admins should treat {wg-name} as a black box: keep
-the protected build up to date and the registration current; everything
-else is the {wg-name} team's job.
+the mod and, once available, the {wg-name} agent up to date and the
+registration current; everything else is the {wg-name} team's job.
 ====

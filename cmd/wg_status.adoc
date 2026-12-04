@@ -18,7 +18,8 @@ The command takes no arguments and changes nothing.
 
 ==== Output
 
-On a community build (no {wg-name} provider linked):
+On every current server (the built-in `null` provider is linked; see
+<<wolfguard-parts>>):
 
 [source]
 ----
@@ -33,7 +34,8 @@ On a community build (no {wg-name} provider linked):
 ========================================================
 ----
 
-On a protected build the middle block reads:
+A second form, reserved for a future active {wg-name} provider (the
+planned bridge to the {wg-name} agent), reads in the middle block:
 
 [source]
 ----
@@ -43,6 +45,41 @@ On a protected build the middle block reads:
   Mode:         cup-orthodox
   Build mode:   protected
 ----
+
+From v0.8.0, `wg_status` prints four more blocks below the banner, one
+per {wg-name} component (example: telemetry on, one setting missing):
+
+[source]
+----
+  Provider:     null (running)
+  Telemetry:    level 1, 5230 lines, 0 dropped
+  File:         vanguard/wolfguard/telemetry/20261204-201500_goldrush.jsonl
+  GUID hashing: HMAC-SHA1, salt set
+  Checks:       on (log only) clock_ahead=0 clock_drift=0 msec_spikes=1 turn_rate=0 fire_periodic=0
+  Integrity:    weak:sv_wh_active
+    sv_pure       1 ok
+    sv_cheats     0 ok
+    g_antiwarp    1 ok
+    sv_wh_active  0 (want 1)
+----
+
+* `Provider:` -- the name of the linked {wg-name} provider and whether it
+  is running. Since v0.8.0 every server runs the built-in `null`
+  provider, which runs but does nothing. A provider that was rejected or failed to
+  start shows `not running`.
+* `Telemetry:`, `File:` and `GUID hashing:` -- the <<cvar.wg_telemetry>>
+  level, the lines written to the current file, records dropped because
+  the buffer was full, the file being written, and whether the
+  <<cvar.wg_telemetry_salt>> used for the GUID pseudonyms is `set` or
+  `missing`. With `wg_telemetry 0` the block is a
+  single line, `Telemetry: off (wg_telemetry 0)`.
+* `Checks:` -- whether <<cvar.wg_checks>> is on and how often each check
+  has fired on this map.
+* `Integrity:` -- the current <<cvar.wg_integrity>> value, then one line
+  per required setting with its current value and `ok` or `(want <n>)`.
+
+The numbers and the file name above are made up; the provider name and
+the file path depend on the build and the server's directories.
 
 `Mode:` reads `cup-orthodox` while <<cvar.vg_fun>> is `0` and
 `fun-public` while it is `1`. The version after `VANGUARDMOD` is the
@@ -62,5 +99,7 @@ handshake with the {wg-name} backend (see <<verifying-the-installation>>).
 ==== See also
 
 * <<cmd.vg_status>> — Cup/Fun mode state and the `vg_fun_*` registry.
-* <<wolfguard>> — community vs protected builds.
+* <<wolfguard-parts>> — how {wg-name} is split between the open mod and
+  the closed agent.
+* <<wolfguard-collectors>> — telemetry, checks and integrity (v0.8.0).
 * <<verifying-the-installation>> — the banner as a boot smoke test.

@@ -15,6 +15,21 @@ the release workflow uses it as the GitHub Release description.
 
 ### Added
 
+- WolfGuard phase 1 (mod v0.8.0): cvar pages for `wg_telemetry`, `wg_checks`
+  and `wg_integrity` in a new `wg_*` section of chapter 06; chapter 08 gets
+  "Open signal collection" (telemetry, the five plausibility checks with
+  their limits and log line, config integrity, the `WolfGuard: act` line)
+  and two privacy rows; chapter 02 shows the integrity line at boot and the
+  `[ALERT]` lines for a rejected provider; `wg_status` documents its new
+  Provider/Telemetry/Checks/Integrity blocks. Telemetry is described as
+  pseudonymous (no names, no raw GUIDs, no IPs), with a page for the new
+  secret `wg_telemetry_salt` that keys the GUID hashes. Matches vanguard#28:
+  check lines identify players by slot and `guid_hash` (no name), the
+  `level` telemetry record on a 1↔2 switch, the salt in
+  `etconfig_server.cfg` and the fixed-salt advice for containers and
+  panels, the per-command cost of the default-on checks, and the first
+  integrity evaluation one second into the map (one line per game start
+  plus one per change).
 - Appendix B, *Generated reference*: every cvar (name, default, flags,
   module) and console command VanguardMod registers, read from the source
   of the latest mod release by `tools/gen_reference.py` (`make reference`),
@@ -62,6 +77,14 @@ the release workflow uses it as the GitHub Release description.
   connect link (chapter 01).
 
 ### Changed
+
+- WolfGuard build model (owner decision D1, mod v0.8.0): chapters 02 and 08
+  and `wg_status` no longer describe a "community" and a "protected" build.
+  There is one open mod build for every server; judging moves to a separate,
+  closed WolfGuard agent (planned). New section "How WolfGuard is put
+  together"; server registration is described as the agent's planned flow;
+  the boot-banner smoke test explains why every server shows
+  `[ NOT INCLUDED ]` for now.
 
 - README: brought up to date with the repository (chapter and `cmd/` layout,
   independent manual versioning, draft releases from tags, CHANGELOG rule);

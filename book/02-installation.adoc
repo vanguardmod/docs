@@ -33,8 +33,9 @@ no special compiler or runtime needed at the server host.
 
 | Network
 | Standard {et-name} server ports (UDP). No additional inbound ports are
-  required. Outbound HTTPS to {vg-website} is required for the protected
-  build (stats, anti-cheat handshake, ban-list sync) — see <<wolfguard>>.
+  required. Once the {wg-name} agent is available, a server that runs it
+  needs outbound HTTPS to {vg-website} (anti-cheat handshake, ban-list
+  sync) — see <<wolfguard>>.
 |===
 
 {vg-name} is built against the {etl-name} `2.83.x` source line and tested
@@ -267,7 +268,7 @@ strict by default.
 // Audience:  ESL / league cup matches, paired teams
 // Mode:      Cup Mode (vg_fun 0) — sub-cvars locked to cup-defaults
 // Stats:     cup-leaderboard
-// Assumes:   running under fs_game vanguard, protected build with WolfGuard
+// Assumes:   running under fs_game vanguard; WolfGuard agent once available
 // =============================================================
 
 // --- SERVER IDENTITY ---------------------------------------------
@@ -445,8 +446,8 @@ Five smoke tests, in order. If all five pass, you have a working
 {vg-name} server.
 
 . **Boot banner.** Watch the server console at startup. The game module
-  prints a framed banner once per map load, from `G_InitGame`. On a
-  **community build** it reads:
+  prints a framed banner once per map load, from `G_InitGame`. On every
+  current server it reads:
 +
 [source]
 ----
@@ -461,7 +462,9 @@ Five smoke tests, in order. If all five pass, you have a working
 ========================================================
 ----
 +
-On a **protected build** the middle block reads instead:
+The banner has a second form, shown only when an active {wg-name}
+provider is linked. No released build has one (see <<wolfguard-parts>>);
+it is reserved for the planned bridge to the {wg-name} agent:
 +
 [source]
 ----
@@ -488,6 +491,20 @@ VG_Hitbox: initialized (mode=1, strict=1)
 VG_Netcode: profile=public
 VG_Fun: mode=cup (vg_fun=0, cup-orthodox — sub-cvars locked to cup-defaults)
 ----
++
+// v0.8.0 (vanguard#28): evaluated 1 s into the map, not in the first
+// frame (the engine resets sv_cheats only after its settle frames).
+From v0.8.0, one second after every map start the server adds the
+{wg-name} config-integrity line (see <<wolfguard-integrity>>):
++
+[source]
+----
+WolfGuard: integrity ok
+----
++
+If it reads `integrity weak:<list>` instead, one of `sv_pure 1`,
+`sv_cheats 0`, `g_antiwarp 1` or `sv_wh_active 1` is not set; a cup
+server should fix that before the first match.
 
 . **`serverinfo` reports the right `gamename`.** From a connected
   client:
@@ -529,21 +546,34 @@ for the format). The `VG_DIAG` lines are console output, not
 `etconsole.log` when the engine cvar `logfile` is set. Switch the cvar
 back to `0` after the test — the per-hit stream is verbose.
 
-. **{wg-name} is active (protected build only).** On a protected
-  build, the boot banner shows `WolfGuard:    [ ACTIVE ]` followed by
-  the provider version, and `Build mode:   protected`. On a community
-  build the same line reads `WolfGuard:    [ NOT INCLUDED ]`; such a
-  server is **not** cup-eligible.
+. **{wg-name} state.** Run <<cmd.wg_status>>. On every current server the
+  banner shows `WolfGuard:    [ NOT INCLUDED ]` and `Build mode:   community`
+  -- that is expected: since v0.8.0 every server runs the same open build
+  with the built-in `null` provider, and the closed {wg-name} agent is
+  not available yet (see <<wolfguard-parts>>). From v0.8.0, check the
+  lines below the banner instead: `Provider: null (running)`, the
+  `Checks:` line, and `Integrity: ok`.
 +
 [NOTE]
 ====
-The banner only shows which build is running: `[ ACTIVE ]` means a
-{wg-name} provider was linked into the game module. It does not report
-whether the registration handshake with {vg-website} succeeded. The
-handshake is handled by the closed {wg-name} provider, and the public
-{vg-name} source prints no handshake line.
+The banner does not report a registration handshake with {vg-website};
+that will be the {wg-name} agent's job, and the mod prints no handshake
+line.
 
-**TODO** (owner) — quote the log line(s) the protected provider prints
+From v0.8.0 the mod itself logs one case: if the linked provider is
+incompatible or fails to start, the game log shows
+
+[source]
+----
+WolfGuard: [ALERT] provider rejected (<reason>) - running without WolfGuard on this map
+WolfGuard: [ALERT] provider "<name>" failed to start - running without WolfGuard on this map
+----
+
+and the server keeps running for that map without the provider; the
+open collectors (<<wolfguard-collectors>>) keep working. <<cmd.wg_status>>
+then shows the provider as `not running`.
+
+**TODO** (owner) — quote the log line(s) the {wg-name} agent prints
 on handshake success and failure, and state what the server does when
 the handshake fails (keep running unregistered, refuse connects, or
 something else).
@@ -650,14 +680,12 @@ at any number of third-party endpoints.
 
 == WolfGuard server registration
 
-{vg-name} ships in two builds (see <<wolfguard,WolfGuard chapter>>):
+Since v0.8.0 there is a single, open {vg-name} build for every server;
+nothing has to be registered to run it. {wg-name} enforcement will come
+from a separate {wg-name} agent that runs next to the game server and
+needs a one-time server registration at {vg-website}. The agent is not
+available yet.
 
-* The **community build** does not include {wg-name} and requires no
-  registration, but is **not eligible** for cup play.
-* The **protected build** includes {wg-name} and **requires** a
-  one-time server registration at {vg-website}. The registration flow
-  issues a server key that the mod presents on boot.
-
-The full registration walkthrough — key issuance, key rotation, what is
-sent and received — lives in the <<wolfguard>> chapter. Cup organisers
-should default to the protected build.
+Registering a server on the website, its API keys and the heartbeat are
+described in <<wolfguard-registration>>; which {wg-name} parts exist today
+is listed in <<wolfguard-parts>>.

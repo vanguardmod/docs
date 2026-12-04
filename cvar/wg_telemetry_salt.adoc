@@ -1,0 +1,79 @@
+[[cvar.wg_telemetry_salt]]
+=== wg_telemetry_salt
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | empty (the server generates a value)
+| Type          | string (secret)
+| Flags         | `CVAR_ARCHIVE`
+| Origin        | {vg-name} ({wg-name} host side)
+| Since         | v0.8.0
+| Scope         | server
+|===
+
+The secret key the server uses to turn player GUIDs into pseudonyms in
+the telemetry files (<<cvar.wg_telemetry>>). Telemetry never contains a
+raw GUID; each player is identified by a `guid_hash` instead:
+
+[source]
+----
+guid_hash = first 16 lowercase hex characters of HMAC-SHA1(key = wg_telemetry_salt, message = cl_guid)
+----
+
+What this means in practice:
+
+* On one server, the same player always gets the same hash as long as the
+  salt stays the same, so a player can be followed across maps and
+  sessions without storing who they are.
+* Different servers have different salts, so their telemetry files cannot
+  be joined on the hash.
+* Changing or deleting the salt starts a new set of pseudonyms: old and
+  new hashes no longer match.
+* Players without a GUID (bots) get an empty `guid_hash`.
+* The same pseudonym appears in the `WolfGuard: check=...` lines of the
+  game log (<<wolfguard-checks>>), where a missing GUID is written as `-`.
+  Findings can therefore be matched with telemetry.
+
+You normally leave this cvar alone. If it is empty at map start, the
+server creates a random 32-character hex value, saves it (the cvar is
+archived; a dedicated server writes it to `etconfig_server.cfg` in
+`<fs_homepath>/<fs_game>/`) and prints only
+
+[source]
+----
+WolfGuard: generated a new telemetry salt (wg_telemetry_salt, archived)
+----
+
+// vanguard#28 / docs/WG_TELEMETRY.md: hosts without a persistent
+// fs_homepath lose the archived salt on every restart.
+[IMPORTANT]
+====
+*Containers, game-server panels and any other setup where `fs_homepath`
+does not survive a restart* lose the archived value: on every restart the
+server generates a new salt and all pseudonyms change, so players can no
+longer be followed across restarts. On such hosts set a fixed value in
+`server.cfg` instead:
+
+[source,console]
+----
+$ openssl rand -hex 16
+----
+
+[source]
+----
+set wg_telemetry_salt "<the 32 hex characters from above>"
+----
+====
+
+The value itself is never printed, never written to telemetry and never
+published in the serverinfo. Treat it like a password: an admin who sets
+an own value in `server.cfg` should keep that file private, because
+anyone who knows the salt can test whether a known GUID matches a hash.
+
+<<cmd.wg_status>> shows `GUID hashing: HMAC-SHA1, salt set` (or
+`salt missing`) while telemetry is on.
+
+==== See also
+
+* <<cvar.wg_telemetry>>
+* <<wolfguard-privacy>>
