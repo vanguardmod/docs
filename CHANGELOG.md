@@ -69,6 +69,15 @@ the release workflow uses it as the GitHub Release description.
   banner examples (chapter 02, `wg_status`) show v0.7.4.
 - Double-jump (chapter 05 and `vg_fun_doublejump`): notes that it only
   works mid-air, with client prediction, from v0.7.4 on.
+- Appendix A follows config-builder v0.4.0: errors vs warnings (exit code
+  `0` with warnings only, `generate` writes the file unless there is an
+  error), `--warnings-as-errors`, the new text and JSON output, and which
+  release files to expect (all nine platforms from server-tools#14, all
+  attached to v0.4.0 as the first such release: Linux
+  x64/ARM64/x86/ARMv7, Windows x64/x86/ARM64, macOS ARM64/x64; only Linux
+  x64 and Windows x64 guaranteed, the others when their build succeeds;
+  glibc floors; macOS quarantine; Windows GUI-subsystem output; run from
+  source with Python 3.10+ everywhere else).
 
 ### Fixed
 

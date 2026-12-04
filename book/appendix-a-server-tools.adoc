@@ -48,22 +48,57 @@ the GitHub Releases page of the server-tools repository:
 
 Pick the newest release whose tag starts with `config-builder-` (the
 repository holds more than one tool, so each tool's tags carry its name;
-the current version is `config-builder-v0.3.0`). Each release has one
-stand-alone file per platform; no Python installation is needed:
+the current version is `config-builder-v0.4.0`). Each release has one
+stand-alone file per platform, named
+`vanguard-config-builder-<platform>-v<version>` (plus `.exe` on Windows);
+no Python installation is needed.
 
-[cols="1,2",options="header",frame=all]
+// Platform list and the required/optional split come from server-tools
+// origin/main: .github/workflows/config-builder-release.yml (the "plan" job's
+// platform table: only linux-x64 and windows-x64 have "required": true) and
+// config-builder/README.md (Download). server-tools#14 added the other seven;
+// they are attached when their build succeeds and can be backfilled into an
+// existing release. glibc floors: linux-x64/arm64 are built on Ubuntu 22.04
+// (glibc 2.35), linux-x86/armv7 in a Debian 12 container (glibc 2.36). Keep
+// the "Every release?" column so admins do not expect a file that a given
+// release may not have.
+[cols="2,1,3",options="header",frame=all]
 |===
-| Platform     | File
+| Platform | Every release? | Notes
 
-| Linux x64    | `vanguard-config-builder-linux-x64-v<version>`
-| Windows x64  | `vanguard-config-builder-windows-x64-v<version>.exe`
-| macOS (Apple silicon) | `vanguard-config-builder-macos-arm64-v<version>`
+| `linux-x64`     | yes | 64-bit PC/server Linux; glibc 2.35 or newer (Ubuntu 22.04+, Debian 12+)
+| `linux-arm64`   | if its build succeeded | 64-bit ARM Linux, for example a Raspberry Pi 3/4/5 with a 64-bit OS or an ARM server; glibc 2.35 or newer
+| `linux-x86`     | if its build succeeded | 32-bit PC Linux (i386/i686); glibc 2.36 or newer (Debian 12+)
+| `linux-armv7`   | if its build succeeded | 32-bit ARM Linux (armhf), for example a Raspberry Pi with a 32-bit OS; glibc 2.36 or newer
+| `windows-x64`   | yes | 64-bit Windows
+| `windows-x86`   | if its build succeeded | 32-bit Windows 10/11
+| `windows-arm64` | if its build succeeded | Windows 11 on ARM
+| `macos-arm64`   | if its build succeeded | Macs with Apple silicon (M1 and newer)
+| `macos-x64`     | if its build succeeded | Macs with an Intel processor
 |===
 
-On Linux and macOS, make the file executable after downloading
-(`chmod +x vanguard-config-builder-linux-x64-v0.3.0`). Started without
-arguments, the program opens the graphical editor; with a subcommand
-(see <<config-builder-cli>>) it runs on the command line and exits.
+// Checked with `gh release view config-builder-v0.4.0`: all nine assets
+// are attached to the published v0.4.0 release.
+`config-builder-v0.4.0` is the first release with all nine files. In
+general only `linux-x64` and `windows-x64` are guaranteed in every release. The
+other files are built in the same release run and attached when their
+build succeeds; a missing one can be added to an existing release later.
+The release notes list exactly the files a release actually has. For any
+other system -- BSD, Alpine or other musl-based Linux, a Linux with an
+older glibc, other processors -- run the tool from source (see below).
+
+On Linux and macOS, make the file executable after downloading, for
+example `chmod +x vanguard-config-builder-linux-x64-v0.4.0`. The macOS
+builds are not notarized by Apple; remove the download quarantine once
+with `xattr -d com.apple.quarantine <file>` before the first start (or
+allow the file under System Settings -> Privacy & Security).
+
+Started without arguments, the program opens the graphical editor; with a
+subcommand (see <<config-builder-cli>>) it runs on the command line and
+exits. On Windows the `.exe` files are built as graphical programs: the
+subcommands work, but their output does not appear in an interactive
+`cmd` or PowerShell window. Redirecting it works, for example
+`vanguard-config-builder-windows-x64-v0.4.0.exe validate server.cfg > result.txt`.
 
 Administrators who prefer Python can also run it from a checkout of the
 repository (Python 3.10 or newer, with Tkinter for the editor); the
@@ -130,8 +165,9 @@ vanguard-config-builder generate --profile cup -o server.cfg
 the `-o` path, overwriting an existing file. The file starts with a short
 comment header (date, profile, tool version); `--no-header` leaves it out,
 which is useful for files kept in git. Validation is on by default
-(`--strict`): if the profile produces a problem, nothing is written.
-`--no-strict` writes the file anyway.
+(`--strict`): if it finds an *error*, nothing is written; *warnings* are
+printed and the file is still written. `--no-strict` skips validation
+and always writes the file.
 
 .Check an existing configuration
 [source,console]
@@ -139,22 +175,46 @@ which is useful for files kept in git. Validation is on by default
 vanguard-config-builder validate server.cfg
 ----
 
-`validate` reads the file and lists every problem it finds, one per line,
-or prints `OK` with the number of cvars it read. It reports:
+`validate` reads the file and reports every problem with a severity.
+*Errors* mean the configuration is broken: the engine or the mod would
+reject, clamp or misread the value, or gameplay would break. *Warnings*
+mean the configuration works but is probably not what you meant.
 
-* unknown cvars -- usually a typo, or an {etl-name} cvar the database does
-  not list;
-* values of the wrong type, numbers outside the allowed range, and
-  options that do not exist;
-* settings that have no effect because a prerequisite is missing, for
-  example a changed `vg_fun_*` value while <<cvar.vg_fun,`vg_fun`>> is `0`,
-  or `g_warmup` with `g_doWarmup 0`;
-* broken combinations, for example fall-damage thresholds that are not in
-  ascending order (`vg_fun_falldmg_delta_short` < `_10` < `_15` < `_25` <
-  `_50` < `_die`);
-* deprecated cvars that are still set.
+[cols="1,3",options="header",frame=all]
+|===
+| Severity | Reported for
 
-`--format json` prints the same result as JSON for tools such as `jq`.
+| error
+| values of the wrong type or that cannot be read; numbers outside the
+  allowed range; options that do not exist; booleans other than `0`/`1`;
+  fall-damage thresholds that are not in ascending order
+  (`vg_fun_falldmg_delta_short` < `_10` < `_15` < `_25` < `_50` < `_die`),
+  because a band would become unreachable
+
+| warning
+| unknown cvars -- usually a typo, or an {etl-name} cvar the database does
+  not list; settings that have no effect because a prerequisite is
+  missing, for example a changed `vg_fun_*` value while
+  <<cvar.vg_fun,`vg_fun`>> is `0`, or `g_warmup` with `g_doWarmup 0`;
+  deprecated cvars that are still set; questionable combinations such as
+  `sv_fps 40` with `g_antilag 0`
+|===
+
+The text output starts with one summary line -- `OK (<n> cvars)`,
+`OK with warnings (...)` or `FAILED (...)` -- followed by one line per
+problem, errors first:
+
+[source]
+----
+server.cfg: FAILED (1 error, 1 warning):
+  - [error] sv_fps: value 9999 out of range [20..125]
+  - [warning] unknown cvar: my_engine_cvar
+----
+
+`--format json` prints the same result as JSON for tools such as `jq`:
+each issue is an object with `severity` and `message`, plus the counters
+`error_count` and `warning_count`; `valid` is `true` exactly when the
+exit code is `0`.
 
 The other subcommands are `list-profiles` (bundled profiles),
 `list-cvars` (the cvar database, filterable with `--category`) and
@@ -166,24 +226,17 @@ The exit code tells scripts what happened:
 |===
 | Code | Meaning
 
-| `0` | Success; for `validate`, no problems found.
+| `0` | Success. Warnings may have been printed; for `generate`, the file was written.
 | `1` | Wrong command-line usage.
-| `2` | Validation found problems (`validate`, or `generate` with the default `--strict`); `generate` wrote nothing.
+| `2` | Validation found at least one error (`validate`, or `generate` with the default `--strict`); `generate` wrote nothing.
 | `3` | A file or profile was not found, or the output path is not writable.
 |===
 
-[NOTE]
-====
-*Coming in the next config-builder release* (after v0.3.0, not published
-yet): every problem gets a severity. *Errors* (wrong type, out of range,
-unknown option, thresholds out of order) still exit `2` and stop
-`generate`. *Warnings* (unknown cvar, missing prerequisite, deprecated
-cvar, questionable combinations such as `sv_fps 40` with `g_antilag 0`)
-are printed, but the exit code is `0` and `generate` still writes the
-file. The new flag `--warnings-as-errors` restores the v0.3.0 behaviour
-for CI pipelines that want to fail on any problem. This appendix is
-updated when that release is out.
-====
+`--warnings-as-errors` (for both `validate` and `generate`) makes warnings
+count as errors, so they also give exit code `2` and stop `generate`. Use
+it in CI pipelines that should fail on any problem; it is also the
+behaviour of config-builder v0.3.0 and older, where every problem was
+treated as an error.
 
 The complete reference, with Ansible and CI examples, is
 `config-builder/docs/CLI_USAGE.md` in the repository.
