@@ -25,11 +25,25 @@ jobs:
           ruby-version: '3.2'
           bundler-cache: true
 
+      # Generates Appendix B from the latest published mod release and
+      # reports documentation coverage (code cvars/commands without a page
+      # in cvar/ or cmd/, pages without code) as warning annotations. Gaps
+      # never fail CI: the manual may lag behind the mod, visibly.
+      - name: Generate reference + coverage check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: make reference REF_FLAGS=--github-annotations
+
       - name: Build PDF
         run: make pdf
 
       - name: Build HTML
         run: make html
+
+      # Same bundle the release attaches; building it here catches broken
+      # cross-chapter links or script content before a release does.
+      - name: Build web bundle
+        run: make web VERSION=ci
 
       - name: Upload PDF artefact
         uses: actions/upload-artifact@v4
@@ -44,5 +58,13 @@ jobs:
         with:
           name: vanguardmod-manual-html
           path: build/vanguardmod-manual.html
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload web bundle artefact
+        uses: actions/upload-artifact@v4
+        with:
+          name: vanguardmod-manual-web
+          path: build/vanguardmod-manual-ci-web.zip
           if-no-files-found: error
           retention-days: 14

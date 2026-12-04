@@ -57,3 +57,12 @@ include::09-migration.adoc[leveloffset=+1]
 // Appendices come after the last chapter; the [appendix] style is set inside
 // each appendix file, so only the include goes here.
 include::appendix-a-server-tools.adoc[leveloffset=+1]
+
+// Appendix B: the generated reference (cvar/command tables built from the
+// mod source by tools/gen_reference.py). The build passes the generated
+// file with `-a vg-reference=<absolute path>` (Makefile: `make reference`,
+// then `make html`/`pdf`/`site`). Attributes set on the command line win
+// over this entry, so without a generated file the committed placeholder
+// below is used and the book still builds offline and warning-free.
+:vg-reference: appendix-b-generated-reference-stub.adoc
+include::{vg-reference}[leveloffset=+1]

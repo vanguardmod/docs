@@ -15,6 +15,22 @@ the release workflow uses it as the GitHub Release description.
 
 ### Added
 
+- Appendix B, *Generated reference*: every cvar (name, default, flags,
+  module) and console command VanguardMod registers, read from the source
+  of the latest mod release by `tools/gen_reference.py` (`make reference`),
+  with the developer comments from the code as collapsible source notes.
+  Builds without network fall back to a placeholder appendix.
+- Coverage check: CI, the release and the web-bundle workflow report cvars
+  and commands without a page in `cvar/` / `cmd/` (and pages without code)
+  as warning annotations; they never fail a build.
+- Website bundle `vanguardmod-manual-vX.Y.Z-web.zip` (`make web`,
+  `tools/web_bundle.rb`): per-chapter HTML fragments, `manifest.json`,
+  `search-index.json`, `reference.json`, attached to every release for
+  vanguardmod.com's `/docs` pages.
+- `web-bundle.yml`: daily (and manual) check of the latest mod release;
+  when it changed, the latest published docs release gets a rebuilt
+  bundle, PDF and HTML so Appendix B matches the mod.
+
 - Links to the website's public pages: downloads (chapter 02, chapter 01,
   appendix A), server list and player profiles (chapter 01), and the cup and
   fun leaderboards (chapters 01 and 05). Chapter 05 now says how each board

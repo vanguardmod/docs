@@ -15,6 +15,12 @@ on:
 permissions:
   contents: write   # needed to create the release
 
+# Shares the group with web-bundle.yml so the daily refresh never uploads
+# to a release while this workflow is creating it.
+concurrency:
+  group: docs-release-assets
+  cancel-in-progress: false
+
 jobs:
   release:
     name: Build & publish manual release
@@ -42,17 +48,32 @@ jobs:
           echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
           echo "Resolved manual version: ${VERSION}"
 
+      # Appendix B: cvar/command tables generated from the latest published
+      # mod release (see tools/gen_reference.py). Must run before the PDF,
+      # HTML and web targets, which pick the generated file up when present.
+      - name: Generate reference from the latest mod release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: make reference REF_FLAGS=--github-annotations
+
       - name: Build PDF
         run: make pdf VERSION=${{ steps.ver.outputs.version }}
 
       - name: Build HTML
         run: make html VERSION=${{ steps.ver.outputs.version }}
 
+      # Website bundle for vanguardmod.com (`docs:sync` downloads it from
+      # the published release). Named with the v-prefixed version like the
+      # other assets.
+      - name: Build web bundle
+        run: make web VERSION=v${{ steps.ver.outputs.version }}
+
       - name: Stage release assets
         run: |
           mkdir -p dist
           cp build/vanguardmod-manual.pdf  dist/vanguardmod-manual-v${{ steps.ver.outputs.version }}.pdf
           cp build/vanguardmod-manual.html dist/vanguardmod-manual-v${{ steps.ver.outputs.version }}.html
+          cp build/vanguardmod-manual-v${{ steps.ver.outputs.version }}-web.zip dist/
           ls -la dist/
 
       - name: Extract release notes from CHANGELOG.md
@@ -83,3 +104,4 @@ jobs:
           files: |
             dist/vanguardmod-manual-v${{ steps.ver.outputs.version }}.pdf
             dist/vanguardmod-manual-v${{ steps.ver.outputs.version }}.html
+            dist/vanguardmod-manual-v${{ steps.ver.outputs.version }}-web.zip
