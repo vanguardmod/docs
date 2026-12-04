@@ -55,11 +55,14 @@ dropped (never reordered) and the count is reported.
 
 [IMPORTANT]
 ====
-Telemetry files contain player *names and GUIDs*. They do not contain IP
-addresses: the recorder strips the IP from the userinfo before writing.
-The files are personal data of your players; keep them private, delete
-them when you no longer need them, and tell your players that you record
-(see <<wolfguard-privacy>>).
+Telemetry files contain *no IP addresses, no player names and no raw
+GUIDs*. A player appears only as a slot number and, when entering the
+game, as a `guid_hash`: a pseudonym computed from the GUID with the
+server's secret <<cvar.wg_telemetry_salt>>. The same player keeps the
+same hash on your server, but the files of different servers cannot be
+matched. The files are still pseudonymous data about your players; keep
+them private, delete them when you no longer need them, and tell your
+players that you record (see <<wolfguard-privacy>>).
 ====
 
 The cvar is deliberately not archived: recording should be a visible
@@ -67,7 +70,8 @@ decision in `server.cfg`, not a value that silently survives in
 `etconfig_server.cfg`.
 
 <<cmd.wg_status>> shows the current level, the number of lines written,
-the number of dropped records and the file being written.
+the number of dropped records, the file being written and whether the
+GUID salt is set.
 
 .Record one session in full detail
 [source,console]
@@ -80,4 +84,5 @@ rcon wg_telemetry 0
 ==== See also
 
 * <<wolfguard-collectors>> -- what {wg-name} collects in the open
+* <<cvar.wg_telemetry_salt>>
 * <<cvar.wg_checks>>

@@ -1,40 +1,79 @@
 [[wolfguard]]
 = WolfGuard
 
-{wg-name} is the integrated server-side anti-cheat shipped with the protected
-build of {vg-name}. It is active on both Cup Mode and Fun Mode servers, and
-its bans are propagated to a centralised global ban database modelled
-similarly to Steam VAC.
+{wg-name} is the server-side anti-cheat of {vg-name}. It is active on both
+Cup Mode and Fun Mode servers, and its bans are propagated to a
+centralised global ban database modelled similarly to Steam VAC.
 
 [CAUTION]
 ====
 This chapter documents only the **public-facing** behaviour of {wg-name} —
-how to register a server, how the ban tier system works, what a banned user
-sees. The detection stack is **closed-source by design** and is never
+how {wg-name} is put together, how to register a server, how the ban tier
+system works, what a banned user sees, and what the mod collects in the
+open. The detection logic is **closed-source by design** and is never
 documented in detail; doing so would weaken the protection it provides.
 ====
 
-== Editions
+// Owner decision D1 (2026-12-04, mod v0.8.0): there is no "protected
+// build" any more. Everything linked into the GPL mod is open; judging
+// lives in a separate closed agent process and the backend. Older text
+// that talks about community/protected builds describes v0.7.x and earlier.
+[[wolfguard-parts]]
+== How {wg-name} is put together
 
-[cols="1,3",options="header",frame=all]
+Since v0.8.0 there is **one {vg-name} build**, fully open source, for
+every server. {wg-name} is split along a clear line: the mod *collects
+signals and carries out verdicts*; *judging* happens outside the mod.
+
+[cols="2,1,3",options="header",frame=all]
 |===
-| Build         | {wg-name} active?
+| Part | Open? | Status
 
-| Community
-| No. The community build ships a null AC provider stub. This build is free to
-  redistribute but is **not eligible** for cup or league play.
+| Signal collectors in the mod (<<wolfguard-collectors>>)
+| yes
+| Shipped in v0.8.0. Run on every server.
 
-| Protected
-| Yes. The protected build is gated by server registration at {vg-website}
-  and is the only build accepted for cup play and the global ban database.
+| Hook interface and the built-in `null` provider
+| yes
+| Shipped. Every build links the `null` provider, which does nothing.
+
+| Bridge provider -- connects the mod to the agent
+| yes
+| Planned. Will replace the `null` provider inside the same open build.
+
+| {wg-name} agent -- a separate program on the server host that judges,
+  caches bans and talks to the backend
+| no
+| Planned.
+
+| Backend at {vg-website}
+| no
+| Ban database, public ban list, appeals (see <<public-ban-list>>).
 |===
+
+Nothing closed is ever linked into the mod itself. The closed part is the
+separate agent process, which the server admin runs next to the game
+server once it is available. Cup and league eligibility and the global
+ban list will depend on a registered server that runs the agent.
+
+[NOTE]
+====
+Versions up to v0.7.4 described two builds, a free *community build* and
+a *protected build* with a closed {wg-name} part linked in. No protected
+build was ever released, and v0.8.0 removed that build option. The boot
+banner still uses the old labels: until the bridge provider and the agent
+exist, every server shows `WolfGuard: [ NOT INCLUDED ]` and
+`Build mode: community` (see <<verifying-the-installation>>). That is
+expected and not an error.
+====
 
 == Server registration
 
-The protected build of {vg-name} requires a one-time server registration
-at {vg-website} before its first boot. Registration ties a server to an
-operator account and produces the credential the mod presents to the
-{wg-name} backend on every connect.
+To take part in {wg-name} enforcement, a server will need a one-time
+registration at {vg-website}. Registration ties a server to an operator
+account and produces the credential the {wg-name} agent presents to the
+backend. The steps below describe the planned flow; they apply once the
+agent is available.
 
 The registration flow at a high level:
 
@@ -44,8 +83,8 @@ The registration flow at a high level:
 . Confirm the registration. The site issues a server-key file.
 . Drop the server-key file into the location documented at the time of
   issuance.
-. Boot the server. The mod reads the key on startup and registers with
-  the {wg-name} backend; a successful handshake is logged once and the
+. Start the agent and the server. The agent reads the key and registers
+  with the {wg-name} backend; a successful handshake is logged once and the
   server appears as **active** on your operator dashboard.
 
 [IMPORTANT]
@@ -59,14 +98,13 @@ invalidated on the next handshake.
 
 [NOTE]
 ====
-The public {vg-name} source does not read any key file or key cvar:
-the server key is handled entirely inside the closed {wg-name}
-provider. The file name and location can therefore only come from the
-{wg-name} team.
+The {vg-name} mod does not read any key file or key cvar: the server key
+belongs to the closed {wg-name} agent. The file name and location can
+therefore only come from the {wg-name} team.
 
-**TODO** (owner) — the file name and path of the server key (relative to
-`fs_homepath`/`fs_game`, or a cvar that points to it), its file format,
-and what the console shows when the key is missing or invalid.
+**TODO** (owner) — how the agent is installed and started, the file name
+and path of the server key, its file format, and what the agent logs when
+the key is missing or invalid.
 ====
 
 A server may be unregistered at any time from the operator dashboard.
@@ -307,9 +345,9 @@ richer message has to come from the provider or a later mod release.
 == Open signal collection (v0.8.0)
 
 Since v0.8.0 the mod itself contains three small {wg-name} collectors.
-Their source is public, they run in *every* build -- community and
-protected, with or without a {wg-name} provider -- and they only collect:
-none of them kicks, bans or changes anything.
+Their source is public, they run on every server -- with or without the
+{wg-name} agent -- and they only collect: none of them kicks, bans or
+changes anything.
 
 [cols="1,1,2",options="header",frame=all]
 |===
@@ -329,9 +367,8 @@ none of them kicks, bans or changes anything.
 |===
 
 <<cmd.wg_status>> shows the state of all three below the start-up banner.
-The closed {wg-name} provider of the protected build is separate from
-these collectors; what it detects stays undocumented, as explained at the
-top of this chapter.
+The closed {wg-name} agent is separate from these collectors; what it
+detects stays undocumented, as explained at the top of this chapter.
 
 [[wolfguard-checks]]
 === Plausibility checks
@@ -419,8 +456,8 @@ WolfGuard: [warn] integrity weak:<list> - cup/protected servers should run sv_pu
 
 The `[warn]` form appears when the server runs
 <<cvar.vanguard_netcode_profile,`vanguard_netcode_profile cup`>> or has
-an active {wg-name} provider -- servers that claim to be fit for
-competition. On a public fun server, a missing `sv_wh_active` can be a
+an active {wg-name} provider (once the bridge to the agent exists) --
+servers that claim to be fit for competition. On a public fun server, a missing `sv_wh_active` can be a
 deliberate choice, so it is logged once as plain information.
 
 The key is a *self-report* of the server, not a guarantee: a modified
@@ -430,8 +467,8 @@ never from this key (the badge is not shown for any server yet).
 
 === Provider actions in the log
 
-When the {wg-name} provider of a protected build decides on a tier for a
-player, the mod logs it:
+When the {wg-name} provider passes on a verdict for a player -- in future
+the bridge provider, relaying a decision of the agent -- the mod logs it:
 
 [source]
 ----
@@ -442,7 +479,8 @@ WolfGuard: act client=<slot> tier=<TIER> ban=<ban-id or -> reason="<public reaso
 `GLOBAL_BAN` (see <<wolfguard-ban-tiers>>). In v0.8.0 the mod does not carry out
 any action yet: for `KICK` and higher the line ends with
 `(refused: enforcement not implemented yet)` and the player stays on the
-server. The community build's null provider never produces this line.
+server. The `null` provider that every v0.8.0 server runs never produces
+this line.
 
 [[wolfguard-privacy]]
 == Privacy and logging
@@ -475,9 +513,10 @@ visible to the operator and to the player.
 
 | Telemetry files (v0.8.0)
 | Only when the admin enables <<cvar.wg_telemetry>>. Written to the
-  server's own disk; they contain player names, GUIDs and gameplay
-  records, but no IP addresses. They are not sent anywhere by the mod;
-  the admin decides how long to keep them.
+  server's own disk. They contain gameplay records keyed by slot number
+  and a per-server GUID pseudonym (see <<cvar.wg_telemetry_salt>>), but no
+  IP addresses, no player names and no raw GUIDs. They are not sent
+  anywhere by the mod; the admin decides how long to keep them.
 
 | Plausibility-check lines (v0.8.0)
 | Slot number, player name and the measured value, in the server console
@@ -507,6 +546,6 @@ detection logic, heuristics, signatures, or fingerprinting strategy.
 Documenting those details would weaken the protection {wg-name} provides
 without giving honest server admins or players any actionable
 information. Server admins should treat {wg-name} as a black box: keep
-the protected build up to date and the registration current; everything
-else is the {wg-name} team's job.
+the mod and, once available, the {wg-name} agent up to date and the
+registration current; everything else is the {wg-name} team's job.
 ====

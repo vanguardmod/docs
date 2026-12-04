@@ -131,6 +131,8 @@ include::../cvar/wg_integrity.adoc[]
 
 include::../cvar/wg_telemetry.adoc[]
 
+include::../cvar/wg_telemetry_salt.adoc[]
+
 [[cvars-inherited]]
 == Inherited from ET / ETLegacy
 
