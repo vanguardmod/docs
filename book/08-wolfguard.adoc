@@ -140,9 +140,9 @@ The website publishes the bans that currently keep a player out:
 * {vg-website}/en/bans (English)
 * {vg-website}/de/bans (German)
 
-These are the only two languages. Each entry opens a detail page at
-`{vg-website}/<locale>/bans/<number>`, for example
-`{vg-website}/en/bans/42`.
+These are the only two languages. Each entry opens a detail page under the same path plus
+the entry's number, `/<locale>/bans/<number>`; for example
+{vg-website}/en/bans/42.
 
 What the list shows, and what it never shows:
 
