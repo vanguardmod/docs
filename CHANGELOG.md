@@ -13,6 +13,12 @@ the release workflow uses it as the GitHub Release description.
 
 ## [Unreleased]
 
+### Changed
+
+- README: brought up to date with the repository (chapter and `cmd/` layout,
+  independent manual versioning, draft releases from tags, CHANGELOG rule);
+  dropped the wrong claim that the mod release zips bundle the manual.
+
 ## [0.2.0] — 2026-12-04
 
 ### Added
