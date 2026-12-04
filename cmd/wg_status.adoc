@@ -1,0 +1,66 @@
+[[cmd.wg_status]]
+=== wg_status
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Privilege     | rcon password or server console
+| Source        | server console, `/rcon`
+| Since         | v0.6.0
+| Scope         | server
+|===
+
+Prints the {vg-name} start-up banner again: mod version, {wg-name}
+status, build mode, and the current Cup/Fun mode. The banner is the
+same one the game module prints once per map load; `wg_status` is
+meant for admins who join a long-running server and missed it.
+
+The command takes no arguments and changes nothing.
+
+==== Output
+
+On a community build (no {wg-name} provider linked):
+
+[source]
+----
+========================================================
+  VANGUARDMOD v0.7.2.3
+--------------------------------------------------------
+  WolfGuard:    [ NOT INCLUDED ]
+  Protection:   disabled
+  Info:         https://vanguardmod.com
+  Mode:         cup-orthodox
+  Build mode:   community
+========================================================
+----
+
+On a protected build the middle block reads:
+
+[source]
+----
+  WolfGuard:    [ ACTIVE ]  v<provider-version>
+  Protection:   enabled
+  Backend:      api.vanguardmod.com
+  Mode:         cup-orthodox
+  Build mode:   protected
+----
+
+`Mode:` reads `cup-orthodox` while <<cvar.vg_fun>> is `0` and
+`fun-public` while it is `1`. The version after `VANGUARDMOD` is the
+build version of the running game module. The banner reflects which
+build is running; it does not report the state of the registration
+handshake with the {wg-name} backend (see <<verifying-the-installation>>).
+
+==== Examples
+
+.From a connected client
+[source,console]
+----
+] /rconPassword YOUR-RCON-PASSWORD
+] /rcon wg_status
+----
+
+==== See also
+
+* <<cmd.vg_status>> — Cup/Fun mode state and the `vg_fun_*` registry.
+* <<wolfguard>> — community vs protected builds.
+* <<verifying-the-installation>> — the banner as a boot smoke test.

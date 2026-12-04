@@ -11,7 +11,7 @@ VERSION ?= $(if $(filter v%,$(RAW_VERSION)),$(RAW_VERSION),v$(RAW_VERSION))
 
 OUT      := build
 MASTER   := book/master.adoc
-SOURCES  := $(shell find book cvar -name '*.adoc')
+SOURCES  := $(shell find book cvar cmd -name '*.adoc')
 THEME    := theme/vanguardmod-theme.yml
 
 ASCIIDOCTOR     ?= bundle exec asciidoctor

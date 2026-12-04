@@ -1,0 +1,56 @@
+[[cvar.vanguard_netcode_profile]]
+=== vanguard_netcode_profile
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `public`
+| Type          | string (`public`, `cup`, `custom`)
+| Flags         | `CVAR_LATCH`, `CVAR_ARCHIVE`, `CVAR_SERVERINFO`
+| Since         | v0.5.0
+| Scope         | server
+|===
+
+Selects the netcode preset that {vg-name} applies at every map start.
+The cvar is latched: a change takes effect on the next map load.
+
+`public` *(default)*::
+  {vg-name} changes nothing; engine defaults apply (`sv_fps 20`).
+
+`cup`::
+  Sets <<cvar.sv_fps>> to `40` and re-asserts `g_antilag 1` and
+  `g_antiwarp 1`, then reads each value back. A value the host refused
+  to change is reported with a `VG_Netcode: WARNING` line. At `sv_fps 40`
+  the lag-compensation history is 1 s instead of 2 s (see
+  <<multiregion-hitbox>>).
+
+`custom`::
+  {vg-name} does not touch `sv_fps`, `g_antilag` or `g_antiwarp`; the
+  values from `server.cfg` apply. Use this on hosts that lock `sv_fps`,
+  or for cup rulesets that require `sv_fps 20`.
+
+Any other value behaves like `public`.
+
+At map start the console prints `VG_Netcode: profile=<value>`, followed
+for `cup` by one `VG_Netcode: applied <cvar>=<value>` line per cvar.
+
+==== Examples
+
+.Cup server, in `server.cfg`
+[source,console]
+----
+set vanguard_netcode_profile "cup"
+----
+
+.Host that locks `sv_fps`
+[source,console]
+----
+set sv_fps 40
+set g_antilag 1
+set g_antiwarp 1
+set vanguard_netcode_profile "custom"
+----
+
+==== See also
+
+* <<cvar.sv_fps>>
+* <<multiregion-hitbox>> — lag compensation and the netcode profiles.

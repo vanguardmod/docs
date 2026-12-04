@@ -16,8 +16,9 @@ prefixed with `VG_DIAG_DUMP:`.
 
 `vanguard_diag_dump 1`::
   Arms a one-shot dump. After the next eligible shot fires the dump, the
-  cvar auto-resets to `0`. The cvar is also auto-armed once whenever
-  <<cvar.vanguard_hitbox_debug>> transitions from `0` to `1`.
+  cvar auto-resets to `0`. Independently of this cvar, the same dump also
+  fires once after <<cvar.vanguard_hitbox_debug>> changes from `0` to `1`.
+  The output format is shown in <<multiregion-diagnostics>>.
 
 ==== See also
 

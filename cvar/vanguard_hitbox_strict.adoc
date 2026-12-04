@@ -16,13 +16,14 @@ axis-aligned bounding box (AABB).
 
 `vanguard_hitbox_strict 1` *(default, cup-orthodox)*::
   A bullet that misses every capsule deals **no damage**. There is no AABB
-  fallback. This is the only correct setting for competitive cup play, and is
-  enforced by the cup-mode lockset when <<cvar.vg_fun>> is `0`.
+  fallback. This is the only correct setting for competitive cup play. It
+  is **not** locked by <<cvar.vg_fun>>: the admin has to keep it at `1`.
 
 `vanguard_hitbox_strict 0`::
-  A bullet that misses every capsule falls back to the legacy 36×72-unit
-  AABB. The reported impactpoint in this case is `0` (`IMPACTPOINT_UNUSED`),
-  i.e. no specific region was hit. This setting is provided for legacy-
+  A bullet that hits the player's bounding box but misses every capsule
+  still deals damage, scaled by `vanguard_dmg_default`. The reported
+  impactpoint in this case is `0` (`IMPACTPOINT_UNUSED`), i.e. no
+  specific region was hit. This setting is provided for legacy-
   compatibility testing only.
 
 [WARNING]

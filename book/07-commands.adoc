@@ -1,59 +1,142 @@
 [[commands]]
 = Command Reference
 
-This chapter is the alphabetical, comprehensive reference for every admin
-`!command` exposed by {vg-name}. The full per-command pages (synopsis,
-privilege, arguments, behaviour, examples) live under a `cmd/` directory in
-the docs repository, mirroring the layout of `cvar/`, and are included from
-this chapter alphabetically.
+This chapter lists the commands an admin can run on a {vg-name} server.
+
+{vg-name} has **no** `!`-prefixed chat-command system of its own (see
+<<server-admin>>). Admin work is done with **server console commands**:
+typed at the dedicated server console, or sent from a client through
+rcon after setting the rcon password:
+
+[source,console]
+----
+] /rconPassword YOUR-RCON-PASSWORD
+] /rcon COMMAND ARG…
+----
+
+Anyone who knows <<cvar.rconPassword>> can run every command in this
+chapter; there are no finer-grained privilege levels.
+
+Client commands (`/ready`, `/callvote`, `/ref`, `/team`, …) and engine
+commands (`map`, `map_restart`, `status`, `serverinfo`, …) are
+inherited unchanged from {etl-name} and are documented by the
+{etl-name} project ({etl-website}).
+
+== {vg-name} commands
+
+These commands are added by {vg-name}. Each page follows the same
+layout as the cvar pages in <<cvars>>.
+
+include::../cmd/vg_status.adoc[]
+
+include::../cmd/wg_status.adoc[]
+
+== Inherited server console commands
+
+The {vg-name} game module keeps the server console commands of
+{etl-name}. They are listed here so an admin can see the complete set
+the game module answers to; their behaviour is unchanged from
+{etl-name}. Where a command takes a player, it accepts a slot number
+or a (partial) player name.
+
+[cols="2,4",options="header",frame=all]
+|===
+| Command | Purpose
+
+| `addip IP-MASK`
+| Add an IP mask to the ban filter.
+
+| `removeip IP-MASK`
+| Remove an IP mask from the ban filter.
+
+| `listip`
+| List the IP ban filter.
+
+| `listmaxlivesip`
+| Write the max-lives GUID filter list to the game log.
+
+| `ban PLAYER`
+| Add the player's current IP to the ban filter (bots cannot be banned).
+
+| `kick PLAYER [TIMEOUT]`, `clientkick`
+| Kick a player; `clientkick` is an alias kept for compatibility.
+
+| `mute PLAYER`, `unmute PLAYER`
+| Mute or unmute a player's chat. Referees cannot be muted.
+
+| `makeReferee PLAYER`, `removeReferee PLAYER`
+| Grant or revoke referee status.
+
+| `makeShoutcaster PLAYER`, `removeShoutcaster PLAYER`
+| Grant or revoke shoutcaster status (only if shoutcasters are enabled on
+  the server).
+
+| `ref ARG…`
+| Run a referee command from the console.
+
+| `forceteam PLAYER TEAM`
+| Move a player to a team.
+
+| `start_match`
+| Mark every player ready and start the match.
+
+| `reset_match`
+| Reset match state and restart the map.
+
+| `swap_teams`
+| Swap the two teams (restarts the map when a match is running).
+
+| `shuffle_teams`, `shuffle_teams_norestart`
+| Shuffle players across the teams by XP, with or without a map restart.
+
+| `campaign NAME`
+| Start the named campaign.
+
+| `listcampaigns`
+| List the available campaigns.
+
+| `passvote`, `cancelvote`
+| Pass or cancel the running vote.
+
+| `say TEXT`, `chat TEXT`, `qsay TEXT`, `cp TEXT`
+| Send a message to all players (`cp` prints it centre-screen).
+
+| `revive PLAYER`
+| Revive a player.
+
+| `gib [PLAYER]`, `die [PLAYER]`, `freeze [PLAYER]`, `unfreeze [PLAYER]`,
+  `burn [PLAYER]`, `pip [PLAYER]`
+| Fun and punishment commands. Without an argument they apply to every
+  player. Not allowed during intermission (except `unfreeze`).
+
+| `throw PLAYER`
+| Fling a player.
+
+| `playsound [PLAYER] SOUND`, `playsound_env [PLAYER] SOUND`
+| Play a sound to everyone or to one player.
+
+| `reloadConfig`
+| Re-apply the config named by `g_customConfig`.
+
+| `loadConfig NAME`
+| Load and apply the named config.
+
+| `sv_cvar CVAR MODE VALUE1 [VALUE2]`, `sv_cvarempty`
+| Force a client cvar into a range or value; `sv_cvarempty` clears all
+  such restrictions.
+
+| `entitylist`, `csinfo`, `game_memory`
+| Diagnostics: entity list, configstring usage, game memory pool.
+
+| `bot ARG…`
+| Omni-Bot control (release builds include Omni-Bot support).
+|===
 
 [NOTE]
 ====
-**TODO** — populate the per-command pages. Each command should follow the
-same template shape as the cvar pages under `cvar/`: anchor, level-3
-heading, attribute table (Privilege / Source / Since / Scope), prose
-description per argument, examples, and a See-also section.
-
-The table below is a stop-gap index that lists the commands referenced
-elsewhere in this manual; replace each row with a real `<<…>>` link as
-its page lands.
-====
-
-== Index
-
-The commands below are referenced from other chapters of this manual and
-are the priority targets for the per-command page rollout.
-
-[cols="2,1,4",options="header",frame=all]
-|===
-| Command          | Privilege   | Synopsis
-
-| `!admintest`     | `C/admintest`     | Report the issuing user's level, used to verify the admin system is alive.
-| `!banuser`       | `C/banuser`       | Ban a user by slot or GUID for a given duration with a reason string.
-| `!unban`         | `C/unban`         | Lift an existing ban by ban-id.
-| `!banlist`       | `C/banlist`       | List active bans on this server.
-| `!baninfo`       | `C/baninfo`       | Show full detail for one ban-id.
-| `!help`          | `C/help`          | List commands the issuing user is allowed to run, or print usage for one command.
-| `!hide`          | `C/hide`          | Hide the issuing admin from `!status` and similar listings.
-| `!kick`          | `C/kick`          | Remove a user from the server for the rest of the session.
-| `!levadd`        | `C/levadd`        | Create a new admin level with a numeric id and a display name.
-| `!levdel`        | `C/levdel`        | Delete an existing admin level.
-| `!leveldit`      | `C/leveldit`      | Edit an existing admin level (display name, ACL).
-| `!levedit`       | `C/levedit`       | Edit an existing admin level — see <<server-admin>>.
-| `!levlist`       | `C/levlist`       | List configured admin levels.
-| `!levinfo`       | `C/levinfo`       | Show full detail for one admin level.
-| `!mute`          | `C/mute`          | Suppress chat from a target user.
-| `!readconfig`    | `C/readconfig`    | Re-read the admin configuration file in-place.
-| `!setlevel`      | `C/setlevel`      | Assign a level to a user by slot or GUID.
-| `!status`        | `C/status`        | List connected slots, levels, and (optionally) IPs.
-| `!useredit`      | `C/useredit`      | Edit a single user's record (alias, GUID, ACL).
-| `!userinfo`      | `C/userinfo`      | Show full detail for one user record.
-| `!userlist`      | `C/userlist`      | List configured user records.
-|===
-
-[NOTE]
-====
-The `Privilege` column above shows the canonical `C/<command>` grant name
-(see <<privileges>>). The exact spelling of each grant in the running mod
-should be verified with `!help` against your installed version.
+Some {etl-name} commands exist only in builds with optional features
+enabled. {vg-name} release builds are configured without Lua and
+without the skill-rating system, so `lua_status`, `lua_restart`,
+`lua_shutdown`, `lua_init`, `lua_api`, `gLoadLua`, `shuffle_teams_sr`
+and `shuffle_teams_sr_norestart` are not available on them.
 ====

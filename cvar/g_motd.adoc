@@ -24,7 +24,7 @@ colour codes are accepted.
 .Set in `server.cfg`
 [source]
 ----
-set g_motd "Welcome — type !help in chat for commands"
+set g_motd "Welcome to our server"
 ----
 
 ==== See also

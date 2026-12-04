@@ -1,0 +1,25 @@
+[[cvar.vanguard_dmg_default]]
+=== vanguard_dmg_default
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `1.0`
+| Type          | float (multiplier)
+| Flags         | `CVAR_ARCHIVE`
+| Since         | v0.3.3
+| Scope         | server
+|===
+
+Damage multiplier for hits on a player that match no capsule
+(impactpoint `0`). It usually applies to splash damage (grenades,
+Panzerfaust, mortar, …), whose impact point is the explosion origin
+rather than a point on the body, and, while
+<<cvar.vanguard_hitbox_strict>> is `0`, to bullets that hit the bounding
+box but miss every capsule. Not latched.
+
+Only used while `vanguard_hitbox_mode` is `1`.
+
+==== See also
+
+* <<cvar.vanguard_hitbox_strict>>
+* <<multiregion-hitbox>>
