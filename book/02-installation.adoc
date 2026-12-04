@@ -686,6 +686,6 @@ from a separate {wg-name} agent that runs next to the game server and
 needs a one-time server registration at {vg-website}. The agent is not
 available yet.
 
-The planned registration flow -- key issuance, key rotation, what is sent
-and received -- and the current state are described in <<wolfguard-parts>>
-and the following sections of the <<wolfguard>> chapter.
+Registering a server on the website, its API keys and the heartbeat are
+described in <<wolfguard-registration>>; which {wg-name} parts exist today
+is listed in <<wolfguard-parts>>.
