@@ -1,0 +1,27 @@
+[[cvar.vg_fun_throwknives]]
+=== vg_fun_throwknives
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `0`
+| Type          | int (0/1)
+| Flags         | `CVAR_ARCHIVE`
+| Origin        | {vg-name}
+| In cup mode   | ignored; throwing knives are always off while <<cvar.vg_fun>> is `0`
+| Range         | `0` – `1`
+| Since         | unreleased
+| Scope         | server
+|===
+
+Turns throwing knives on. Players then throw the held knife with `weapalt` (MOUSE2 by default) or a bind to the client command `vg_throwknife`. The knife flies on a gravity arc, deals <<cvar.vg_fun_throwknives_damage>>, counts as a knife kill and then lies on the ground; walking over it gives one knife back. Bots do not throw.
+
+.Example
+[source,console]
+----
+set vg_fun 1
+set vg_fun_throwknives 1
+----
+
+==== See also
+
+* <<cvar.vg_fun>>

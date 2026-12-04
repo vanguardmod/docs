@@ -1,0 +1,27 @@
+[[cvar.vg_fun_throwknives_classes]]
+=== vg_fun_throwknives_classes
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `0`
+| Type          | int (bitmask)
+| Flags         | `CVAR_ARCHIVE`
+| Origin        | {vg-name}
+| In cup mode   | ignored; the feature is off while <<cvar.vg_fun>> is `0`
+| Range         | `0` – `31`
+| Since         | unreleased
+| Scope         | server
+|===
+
+Which classes may throw knives. `0` means all classes; otherwise add up the bits: `1` soldier, `2` medic, `4` engineer, `8` field ops, `16` covert ops.
+
+.Example
+[source,console]
+----
+set vg_fun_throwknives_classes 16   // covert ops only
+----
+
+==== See also
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_throwknives>>

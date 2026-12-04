@@ -123,6 +123,18 @@ include::../cvar/vg_fun_falldmg_kb_50.adoc[]
 
 include::../cvar/vg_fun_fastreload_multiplier.adoc[]
 
+include::../cvar/vg_fun_throwknives.adoc[]
+
+include::../cvar/vg_fun_throwknives_count.adoc[]
+
+include::../cvar/vg_fun_throwknives_damage.adoc[]
+
+include::../cvar/vg_fun_throwknives_speed.adoc[]
+
+include::../cvar/vg_fun_throwknives_classes.adoc[]
+
+include::../cvar/vg_fun_throwknives_lifetime.adoc[]
+
 == W (wg_*)
 
 // The wg_* cvars belong to WolfGuard's open, host-side collectors (mod

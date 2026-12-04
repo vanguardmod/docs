@@ -1,0 +1,27 @@
+[[cvar.vg_fun_throwknives_count]]
+=== vg_fun_throwknives_count
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `3`
+| Type          | int
+| Flags         | `CVAR_ARCHIVE`
+| Origin        | {vg-name}
+| In cup mode   | ignored; the feature is off while <<cvar.vg_fun>> is `0`
+| Range         | `0` – `20` (clamped)
+| Since         | unreleased
+| Scope         | server
+|===
+
+Knives per life. The counter refills on every spawn and revive; picking up a lying knife gives one back.
+
+.Example
+[source,console]
+----
+set vg_fun_throwknives_count 5
+----
+
+==== See also
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_throwknives>>

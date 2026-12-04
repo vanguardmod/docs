@@ -1,0 +1,27 @@
+[[cvar.vg_fun_throwknives_speed]]
+=== vg_fun_throwknives_speed
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `1500`
+| Type          | int
+| Flags         | `CVAR_ARCHIVE`
+| Origin        | {vg-name}
+| In cup mode   | ignored; the feature is off while <<cvar.vg_fun>> is `0`
+| Range         | `300` – `3000` (clamped)
+| Since         | unreleased
+| Scope         | server
+|===
+
+Launch speed in units per second. The knife also falls with gravity, like a grenade, so slower knives drop more over distance.
+
+.Example
+[source,console]
+----
+set vg_fun_throwknives_speed 1200
+----
+
+==== See also
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_throwknives>>

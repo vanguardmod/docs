@@ -13,6 +13,12 @@ the release workflow uses it as the GitHub Release description.
 
 ## [Unreleased]
 
+### Added
+
+- Throwing knives (fun mode, next mod release): cvar pages for
+  `vg_fun_throwknives`, `_count`, `_damage`, `_speed`, `_classes` and
+  `_lifetime` in chapter 06.
+
 ### Changed
 
 - Appendix A: config builder v0.5.0 (WolfGuard tab, `vanguard_cup_cvarrules`,
