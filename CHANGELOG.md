@@ -24,6 +24,21 @@ the release workflow uses it as the GitHub Release description.
   Provider/Telemetry/Checks/Integrity blocks. Telemetry is described as
   pseudonymous (no names, no raw GUIDs, no IPs), with a page for the new
   secret `wg_telemetry_salt` that keys the GUID hashes.
+- Appendix B, *Generated reference*: every cvar (name, default, flags,
+  module) and console command VanguardMod registers, read from the source
+  of the latest mod release by `tools/gen_reference.py` (`make reference`),
+  with the developer comments from the code as collapsible source notes.
+  Builds without network fall back to a placeholder appendix.
+- Coverage check: CI, the release and the web-bundle workflow report cvars
+  and commands without a page in `cvar/` / `cmd/` (and pages without code)
+  as warning annotations; they never fail a build.
+- Website bundle `vanguardmod-manual-vX.Y.Z-web.zip` (`make web`,
+  `tools/web_bundle.rb`): per-chapter HTML fragments, `manifest.json`,
+  `search-index.json`, `reference.json`, attached to every release for
+  vanguardmod.com's `/docs` pages.
+- `web-bundle.yml`: daily (and manual) check of the latest mod release;
+  when it changed, the latest published docs release gets a rebuilt
+  bundle, PDF and HTML so Appendix B matches the mod.
 - Links to the website's news page ({vg-website}/en/news) in chapter 01 and in
   the upgrade section of chapter 02, including the `?source=mod` filter for
   mod release notes.
@@ -71,6 +86,12 @@ the release workflow uses it as the GitHub Release description.
   banner examples (chapter 02, `wg_status`) show v0.7.4.
 - Double-jump (chapter 05 and `vg_fun_doublejump`): notes that it only
   works mid-air, with client prediction, from v0.7.4 on.
+
+### Fixed
+
+- The web bundle and the daily refresh printed the manual version as
+  "vv0.2.0" in the preface; they now pass the bare number like the release
+  build.
 
 ## [0.2.0] — 2026-12-04
 

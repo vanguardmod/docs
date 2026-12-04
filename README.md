@@ -37,8 +37,16 @@ Requirements: Ruby >= 3.0 and Bundler (CI uses Ruby 3.2).
     make pdf      # -> build/vanguardmod-manual.pdf
     make html     # -> build/vanguardmod-manual.html
     make          # both
+    make reference  # Appendix B from the latest mod release (needs network;
+                    # MOD_TAG=v0.7.4 for a given tag)
+    make web      # -> build/vanguardmod-manual-<version>-web.zip
     make watch    # rebuild the PDF on every change (needs entr)
     make clean
+
+Without `make reference` the book contains a short placeholder for
+Appendix B, so offline builds still work. Run `make reference` before
+`make pdf`/`html`/`web` to get the real tables; the targets pick the
+generated file up automatically.
 
 The version printed in the manual comes from `git describe --tags`;
 override it with `make pdf VERSION=0.3.0`.
@@ -54,13 +62,88 @@ override it with `make pdf VERSION=0.3.0`.
                                  commands, WolfGuard, migration
       appendix-a-server-tools.adoc
                                  appendix A: the config builder (server-tools repo)
+      appendix-b-generated-reference-stub.adoc
+                                 offline placeholder for appendix B (generated)
     cvar/        one page per cvar, included from book/06-cvars.adoc
     cmd/         one page per console command, included from book/07-commands.adoc
     images/      figures (book sets :imagesdir: to this folder)
     theme/       asciidoctor-pdf theme (VanguardMod branding)
     bin/setup    one-time Bundler setup
+    tools/gen_reference.py
+                 generates Appendix B + coverage report from the mod source
+    tools/web_bundle.rb
+                 builds the website bundle (chapter fragments, manifest, search index)
     CHANGELOG.md manual changelog (Keep a Changelog), also the release text
     ROADMAP.md   roadmap across all vanguardmod repositories
+
+## Generated reference (Appendix B)
+
+`tools/gen_reference.py` (Python, stdlib only) downloads the source of the
+latest **published** mod release (`gh api repos/vanguardmod/vanguard/releases/latest`;
+drafts are ignored) as a tarball and extracts every VanguardMod cvar and
+console command:
+
+- `trap_Cvar_Register(...)`, `vg_Fun_RegisterCvar(...)` and the cvar tables
+  in `g_cvars.c` / `cg_cvars.c` / `ui_cvars.c`;
+- command tables (`g_svcmds.c`, `g_cmds.c`, `cg_consolecmds.c`) and
+  `trap_AddCommand(...)`;
+- only names that are VanguardMod's by convention (`vanguard_*`, `vg_*`,
+  `wg_*`, `*vanguard*`), not the inherited ETLegacy ones;
+- the comment above each registration (or above the command handler).
+
+It writes `build/generated/reference.adoc` (the appendix) and
+`reference.json`, and prints a **coverage report**: code cvars/commands
+without a page in `cvar/` / `cmd/`, pages without code, pages that no
+chapter includes. CI, the release and the web-bundle workflow show these as
+warning annotations; they never fail a build. Run it against a local mod
+checkout with `tools/gen_reference.py --src ../vanguard`.
+
+## Website bundle (vanguardmod.com/docs)
+
+The manual is shown on the website under `/{locale}/docs`. The website does
+not run Asciidoctor; it downloads a bundle from the latest published docs
+release (artisan `docs:sync`, hourly) and renders it in its own layout.
+
+`make web` (`tools/web_bundle.rb`, Asciidoctor API) builds
+`build/vanguardmod-manual-<version>-web.zip`:
+
+| File | Content |
+|------|---------|
+| `manifest.json` | `schema`, `version`, `mod` (tag/commit of the generated reference), `pdf` (release asset URL), ordered `chapters` (slug, title, label, prev/next, level-2/3 anchors) and an `anchors` map anchor -> chapter |
+| `chapters/<slug>.html` | body-only HTML of one chapter (no `<html>`/`<head>`, no scripts); links into other chapters are rewritten to `<slug>#<anchor>` |
+| `search-index.json` | one entry per section: chapter, anchor, title, plain text |
+| `reference.json` | the generated cvar/command data |
+| `images/` | only the figures the chapters reference |
+
+Chapter slugs are the chapter ids (`installation`, `cvars`, ...) and anchors
+are the AsciiDoc ids (`cvar.vg_fun`), so URLs stay stable as long as the
+ids do.
+
+**When it is rebuilt**
+
+- On a docs release tag: `release.yml` attaches the bundle next to the PDF
+  and HTML.
+- When the mod releases: `web-bundle.yml` runs daily (04:23 UTC) and on
+  demand (*Actions -> Web bundle -> Run workflow*, optional `docs_tag`,
+  `force`). It compares the latest mod release with the mod tag in the
+  bundle attached to the latest published docs release and, if they differ,
+  rebuilds bundle, PDF and HTML of that release with the current tooling and
+  replaces the three assets (`gh release upload --clobber`). The release
+  text and tag stay as they are. So the published manual's Appendix B always
+  matches the latest mod release within a day.
+- Instant instead of daily (owner decision, needs a secret): create a
+  fine-grained token with *Contents: read and write* on `vanguardmod/docs`,
+  store it as `DOCS_DISPATCH_TOKEN` in `vanguardmod/vanguard`, and add this
+  step at the end of the mod's release workflow:
+
+      - name: Tell the docs to rebuild
+        env:
+          GH_TOKEN: ${{ secrets.DOCS_DISPATCH_TOKEN }}
+        run: gh api repos/vanguardmod/docs/dispatches -f event_type=mod-release
+
+  `web-bundle.yml` already listens for `repository_dispatch` type
+  `mod-release`. Note that a draft mod release is not "latest" yet; the
+  dispatch should run after the release is published.
 
 ## Releases
 
@@ -72,14 +155,19 @@ changelog entry names the mod version it describes where that matters).
 2. To release: rename `[Unreleased]` to `[X.Y.Z] — YYYY-MM-DD`, add a new
    empty `[Unreleased]`, update the compare links at the bottom, merge,
    then push the tag `vX.Y.Z`.
-3. The tag runs [`release.yml`](.github/workflows/release.yml): it builds
-   PDF + HTML, attaches them as `vanguardmod-manual-vX.Y.Z.{pdf,html}`
+3. The tag runs [`release.yml`](.github/workflows/release.yml): it generates
+   Appendix B from the latest mod release, builds PDF + HTML + web bundle,
+   attaches them as `vanguardmod-manual-vX.Y.Z.{pdf,html}` and
+   `vanguardmod-manual-vX.Y.Z-web.zip`
    and uses the matching CHANGELOG section as the release text. It
    **fails** if that section is missing. The release is created as a
    **draft**; publish it on GitHub after checking it.
 
-[`ci.yml`](.github/workflows/ci.yml) builds PDF and HTML on every pull
-request and every push to `main` and keeps the PDF as a 14-day artifact.
+[`ci.yml`](.github/workflows/ci.yml) generates the reference (coverage
+warnings), builds PDF, HTML and the web bundle on every pull request and
+every push to `main` and keeps them as 14-day artifacts. The website only
+picks up **published** releases: the draft from step 3 becomes visible on
+vanguardmod.com/docs within an hour of publishing it.
 
 ## Contributing
 
