@@ -84,7 +84,9 @@ legacy/           # the ETLegacy mod folder
 ----
 
 . **Drop the {vg-name} PK3 into a new `vanguard/` folder** next to
-  `etmain/`:
+  `etmain/`. The PK3 is on the website's download page,
+  {vg-website}/en/downloads#mod, and attached to every GitHub release at
+  {vg-repo}/releases:
 +
 [source,console]
 ----
@@ -97,7 +99,9 @@ The PK3 itself is the entire mod; nothing else needs to be unpacked.
 . **Create your `server.cfg`.** This is the single most important file
   you will write. Pick one of the three annotated templates in
   <<config-walkthrough>>, copy it, change the hostname and the two
-  passwords, and save it as `~/etlserver/vanguard/server.cfg`.
+  passwords, and save it as `~/etlserver/vanguard/server.cfg`. The
+  config builder (<<config-builder>>) can generate the same starting
+  point for you.
 
 . **Start the server.** Point the dedicated-server binary at your new
   config:

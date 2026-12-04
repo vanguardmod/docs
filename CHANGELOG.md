@@ -13,6 +13,14 @@ the release workflow uses it as the GitHub Release description.
 
 ## [Unreleased]
 
+### Added
+
+- Links to the website's public pages: downloads (chapter 02, chapter 01,
+  appendix A), server list and player profiles (chapter 01), and the cup and
+  fun leaderboards (chapters 01 and 05). Chapter 05 now says how each board
+  ranks: cup by a single ELO rating from rated cup matches, fun by total
+  score.
+
 ## [0.2.0] — 2026-12-04
 
 ### Added
