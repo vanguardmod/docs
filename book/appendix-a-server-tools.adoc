@@ -77,7 +77,10 @@ no Python installation is needed.
 | `macos-x64`     | if its build succeeded | Macs with an Intel processor
 |===
 
-Only `linux-x64` and `windows-x64` are guaranteed in every release. The
+// Checked with `gh release view config-builder-v0.4.0`: all nine assets
+// are attached to the published v0.4.0 release.
+`config-builder-v0.4.0` is the first release with all nine files. In
+general only `linux-x64` and `windows-x64` are guaranteed in every release. The
 other files are built in the same release run and attached when their
 build succeeds; a missing one can be added to an existing release later.
 The release notes list exactly the files a release actually has. For any
