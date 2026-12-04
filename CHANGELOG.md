@@ -22,6 +22,10 @@ the release workflow uses it as the GitHub Release description.
   and two privacy rows; chapter 02 shows the integrity line at boot and the
   `[ALERT]` lines for a rejected provider; `wg_status` documents its new
   Provider/Telemetry/Checks/Integrity blocks.
+- Links to the website's news page ({vg-website}/en/news) in chapter 01 and in
+  the upgrade section of chapter 02, including the `?source=mod` filter for
+  mod release notes.
+
 - Cvar pages for the six cvars in the v0.7.4 code that had none (found by
   the reference generator's coverage check): the client overlay filters
   `cg_vanguardDevAlpha`, `cg_vanguardDevHitboxes`, `cg_vanguardDevMultibox`

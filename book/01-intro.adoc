@@ -21,6 +21,8 @@ mod takes inspiration from the ecosystem of community classics
   English (`/en/...`) and German (`/de/...`):
 ** downloads of the mod, this manual and the config builder:
    {vg-website}/en/downloads
+** news and release notes of the mod, the manual and the config builder:
+   {vg-website}/en/news
 ** the server list: {vg-website}/en/servers. Verified, listed servers show
    their game address (`ip:port`) with a copy button and a *Connect* link
    (`et://ip:port`) that starts the {et-name-abbr} client and joins directly.
