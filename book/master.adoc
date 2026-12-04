@@ -53,3 +53,7 @@ include::06-cvars.adoc[leveloffset=+1]
 include::07-commands.adoc[leveloffset=+1]
 include::08-wolfguard.adoc[leveloffset=+1]
 include::09-migration.adoc[leveloffset=+1]
+
+// Appendices come after the last chapter; the [appendix] style is set inside
+// each appendix file, so only the include goes here.
+include::appendix-a-server-tools.adoc[leveloffset=+1]

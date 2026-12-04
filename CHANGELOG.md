@@ -20,6 +20,10 @@ the release workflow uses it as the GitHub Release description.
   `vanguard_netcode_profile`), sorted into the `vanguard_*` section.
 - Cvar page for `g_debugHitboxes` (inherited ETLegacy cheat cvar that outlines
   engine bounding boxes), in a new "Debugging" group of chapter 06.
+- Appendix A "Server Tools": the config builder from the server-tools
+  repository (download from GitHub Releases, the `cup`/`public`/`scrim`
+  profiles, `generate`/`validate` on the command line and their exit codes),
+  with a note on the error/warning split coming after config-builder v0.3.0.
 
 ### Changed
 
