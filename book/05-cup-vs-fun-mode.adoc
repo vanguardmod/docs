@@ -27,11 +27,12 @@ See <<cvar.vg_fun>> for the full reference. In short:
 | `vg_fun 0` (cup)
 | All `vg_fun_*` cvars are locked to cup-default and ignored if set.
   Stats are tagged `mode=cup` and feed the **cup leaderboard** at
-  {vg-website}.
+  {vg-website}/en/leaderboard.
 
 | `vg_fun 1` (fun)
 | All `vg_fun_*` cvars become tunable. Stats are tagged `mode=fun` and feed
-  the **fun leaderboard**, which is rendered separately on player profiles.
+  the **fun leaderboard** at {vg-website}/en/leaderboard?mode=fun, which is
+  also shown separately on player profiles.
 |===
 
 The mode is set server-side via <<cvar.vg_fun>> and cannot be changed
@@ -59,6 +60,17 @@ Cup integrity is protected by the leaderboard separation: a player's cup
 stats are never polluted by a frag-fest on a `vg_fun 1` server. Combined
 profile pages on {vg-website} render both leaderboards side-by-side, but the
 cup ranking is never mixed with fun-mode kills.
+
+The two boards also rank differently:
+
+* The **cup leaderboard** ({vg-website}/en/leaderboard, the default view)
+  ranks players by a single ELO rating. Only rated cup matches change it.
+* The **fun leaderboard** ({vg-website}/en/leaderboard?mode=fun) ranks by
+  total score. There is no rating in Fun Mode, so a long evening on a fun
+  server moves a player up this board but never touches the cup rating.
+
+Player profile pages live at `/<locale>/players/<number>`, where the number
+is the website's own player id, not the {et-name-abbr} GUID.
 
 == Locked sub-cvars
 

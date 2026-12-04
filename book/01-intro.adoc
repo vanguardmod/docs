@@ -17,7 +17,14 @@ mod takes inspiration from the ecosystem of community classics
 * An integrated, server-side anti-cheat — {wg-name} — with a centralised global
   ban database (see <<wolfguard>>).
 * A first-party companion website at {vg-website} for live server stats,
-  player profiles, rankings, and a public ban list.
+  player profiles, rankings, and a public ban list. Every page exists in
+  English (`/en/...`) and German (`/de/...`):
+** downloads of the mod, this manual and the config builder:
+   {vg-website}/en/downloads
+** the server list: {vg-website}/en/servers
+** the leaderboards: {vg-website}/en/leaderboard (see <<cup-vs-fun-mode>>)
+** player profiles at `/<locale>/players/<number>`
+** the public ban list: {vg-website}/en/bans (see <<public-ban-list>>)
 
 == About this manual
 
