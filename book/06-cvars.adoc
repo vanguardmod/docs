@@ -28,11 +28,37 @@ comes from:
 
 == I-V (vanguard_*)
 
+include::../cvar/vanguard_dev.adoc[]
+
 include::../cvar/vanguard_diag_dump.adoc[]
+
+include::../cvar/vanguard_dmg_chest.adoc[]
+
+include::../cvar/vanguard_dmg_default.adoc[]
+
+include::../cvar/vanguard_dmg_groin.adoc[]
+
+include::../cvar/vanguard_dmg_gut.adoc[]
+
+include::../cvar/vanguard_dmg_head.adoc[]
+
+include::../cvar/vanguard_dmg_knee_l.adoc[]
+
+include::../cvar/vanguard_dmg_knee_r.adoc[]
+
+include::../cvar/vanguard_dmg_legs.adoc[]
+
+include::../cvar/vanguard_dmg_shoulder_l.adoc[]
+
+include::../cvar/vanguard_dmg_shoulder_r.adoc[]
 
 include::../cvar/vanguard_hitbox_debug.adoc[]
 
+include::../cvar/vanguard_hitbox_mode.adoc[]
+
 include::../cvar/vanguard_hitbox_strict.adoc[]
+
+include::../cvar/vanguard_netcode_profile.adoc[]
 
 == V (vg_*)
 
