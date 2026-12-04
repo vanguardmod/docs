@@ -1,0 +1,28 @@
+[[cvar.vanguard_diag_branding]]
+=== vanguard_diag_branding
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `0`
+| Type          | bool (`0` or `1`)
+| Flags         | `CVAR_TEMP` (not saved)
+| Origin        | {vg-name} (user-interface module)
+| Since         | v0.7.0.1
+| Scope         | client
+|===
+
+Diagnostic switch for the mod list in the game's main menu. {vg-name}
+shows known mods with a coloured display name from a built-in table,
+falls back to the mod's `description.txt`, and finally to the folder
+name. With `1`, the client console prints which of the three sources was
+used for each entry:
+
+[source]
+----
+VG_Brand: <folder>     -> <display name> (table)
+VG_Brand: <folder>     -> <display name> (description.txt)
+VG_Brand: <folder>     -> (no table, no description; raw dir name)
+----
+
+Only useful when a mod is shown with the wrong name. Not saved to the
+config, so it is `0` again after a restart.

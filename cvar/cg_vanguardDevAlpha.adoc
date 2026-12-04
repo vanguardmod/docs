@@ -1,0 +1,22 @@
+[[cvar.cg_vanguardDevAlpha]]
+=== cg_vanguardDevAlpha
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `0.4`
+| Type          | float, `0.0` – `1.0`
+| Flags         | `CVAR_ARCHIVE`
+| Origin        | {vg-name} (client game module)
+| Since         | v0.4.3
+| Scope         | client
+|===
+
+Opacity of the developer hitbox overlay drawn under
+<<cvar.vanguard_dev>>: `0.0` is invisible, `1.0` fully opaque. Values
+outside the range are clamped. Lower values keep the player models
+visible behind the wire frames.
+
+==== See also
+
+* <<cvar.cg_vanguardDevHitboxes>>
+* <<cvar.cg_vanguardDevMultibox>>
