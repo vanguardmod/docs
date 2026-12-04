@@ -21,7 +21,9 @@ mod takes inspiration from the ecosystem of community classics
   English (`/en/...`) and German (`/de/...`):
 ** downloads of the mod, this manual and the config builder:
    {vg-website}/en/downloads
-** the server list: {vg-website}/en/servers
+** the server list: {vg-website}/en/servers. Verified, listed servers show
+   their game address (`ip:port`) with a copy button and a *Connect* link
+   (`et://ip:port`) that starts the {et-name-abbr} client and joins directly.
 ** the leaderboards: {vg-website}/en/leaderboard (see <<cup-vs-fun-mode>>)
 ** player profiles at `/<locale>/players/<number>`
 ** the public ban list: {vg-website}/en/bans (see <<public-ban-list>>)
