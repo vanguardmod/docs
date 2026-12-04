@@ -77,7 +77,7 @@ non-cup-eligible until a new registration is completed.
 
 {wg-name} uses five tiers. The tier sets whether the player notices
 anything, the scope (this server vs every {wg-name}-protected server) and
-how the ban is surfaced in the public ban list at {vg-website}. The same
+how the ban is surfaced in the public ban list (see <<public-ban-list>>). The same
 five tiers, in the same order, are used by the mod (`wg_ban_tier_t` in
 `wolfguard/wolfguard.h`), `docs/WOLFGUARD.md` and the website's ban
 database.
@@ -104,12 +104,12 @@ database.
 | Temp ban
 | Cannot join for a limited time
 | Local -- this server only
-| Listed for the duration of the ban
+| Listed while it runs
 
 | Global ban
 | Cannot join any protected server
 | Every {wg-name}-protected server
-| Always listed
+| Listed while in force (not revoked, not expired)
 |===
 
 *Observed* and *flagged* never affect the player: observed is a plain
@@ -125,29 +125,65 @@ now.
 
 [NOTE]
 ====
-**TODO** (owner) -- default durations of temp bans, which tiers may be
-issued automatically and which only after human review, and the rules
-for the public ban list.
+**TODO** (owner) -- default durations of temp bans, and which tiers may be
+issued automatically and which only after human review.
 ====
+
+// The ban list lives on the website, not in the mod. The URLs are written as
+// {vg-website} + path so the same source builds against the staging host
+// (override the attribute with -a vg-website=...) and production.
+[[public-ban-list]]
+=== Public ban list
+
+The website publishes the bans that currently keep a player out:
+
+* {vg-website}/en/bans (English)
+* {vg-website}/de/bans (German)
+
+These are the only two languages. Each entry opens a detail page under the same path plus
+the entry's number, `/<locale>/bans/<number>`; for example
+{vg-website}/en/bans/42.
+
+What the list shows, and what it never shows:
+
+* **Listed:** every temp ban that is still running, and every global
+  ban that has been neither revoked nor reached its expiry date. A global
+  ban whose expiry lies in the past drops off the list.
+* **Never listed:** observed, flagged and kick events. They are internal
+  steps of the review process, not sanctions.
+* **Never shown:** IP addresses, hardware ids, GUIDs and any data about
+  the admin who issued the ban. The public ban API returns exactly the
+  same subset as the web page, no more.
+
+Every temp ban created from now on must have an end date; the admin form
+and the website's data model both refuse a temp ban without one. Older
+temp bans that were migrated from the former "soft ban" tier may still
+have no end date. They stay listed and show *No end date* until an admin
+lifts them or gives them one.
 
 === Appeals
 
-Every enforcing action -- kick, temp ban or global ban -- carries a unique ban-id (see
-<<banned-user-view>>) that the affected player can use to file an appeal
-at {vg-website}. The appeal flow is:
+Every enforcing action -- kick, temp ban or global ban -- carries a unique
+ban-id (see <<banned-user-view>>) that the affected player quotes when
+appealing.
 
-. Visit {vg-website} and open the appeal form.
-. Submit the ban-id, your contact address, and a written statement.
-. The {wg-name} review team responds via the contact address. Reviews
-  for global bans are handled by humans; kick and temp-ban tiers may be
-  delegated to the issuing server's admin team.
+Today the website has no appeal form yet. The detail page of a ban on the
+public ban list (<<public-ban-list>>) sends the player to the {vg-name}
+Discord and asks them to quote the ban number shown there (`#42`). The
+{wg-name} review team answers there. Reviews for global bans are handled by
+humans; kick and temp-ban cases may be handed to the issuing server's
+admin team.
 
 [NOTE]
 ====
+An appeal form on the website is decided but not live yet: a signed-in
+player submits the ban-id and a written statement, and each ban can have
+only one open appeal at a time. This section will point to it once it is
+published.
+
 **TODO** (owner) — the guaranteed first-response time for appeals, per
-tier, and the URL of the appeal form. Neither is defined in the mod
-source or the published operator documents yet; nothing in this
-section promises a response time until it is.
+tier. Nothing in this section promises a response time until it is
+defined.
 ====
 
 [[banned-user-view]]
@@ -157,21 +193,25 @@ A {wg-name} ban is delivered as a server-side kick with a structured
 message. The player is shown the tier, the ban-id, and the URL of the
 appeal form. A representative kick message:
 
-[source,console]
+// subs="attributes+" lets {vg-website} expand inside the listing, so the
+// URL follows the build's website attribute instead of a hard-coded host.
+[source,console,subs="attributes+"]
 ----
 You have been removed from this server by WolfGuard.
 
   Tier:   global
-  Ban-ID: WG-XXXXXXXX-YYYYY
+  Ban-ID: WG-7K3D-QX9M
   Reason: <short, public reason string>
 
-To appeal this decision, visit https://vanguardmod.com/appeal
+To appeal this decision, visit {vg-website}/en/appeal
 and quote your Ban-ID.
 ----
 
-The ban-id has a fixed shape — a `WG-` prefix, an opaque server-issued
-segment, and a short check segment — so it can be quoted unambiguously
-in support tickets and on the public ban list.
+The public ban-id has the fixed shape `WG-XXXX-XXXX`: the prefix `WG-`
+and eight characters of Crockford base32 in two groups of four. Crockford
+base32 uses the digits `0`–`9` and the letters `A`–`Z` without `I`, `L`,
+`O` and `U`, so the id survives being read aloud or typed from a
+screenshot. The example above is made up.
 
 [NOTE]
 ====
@@ -187,9 +227,11 @@ WolfGuard: connection rejected
 Tier, ban-id, reason and appeal URL are not part of that text yet; any
 richer message has to come from the provider or a later mod release.
 
-**TODO** (owner) — the final kick-message text, and the ban-id format:
-prefix, alphabet, segment lengths, and whether the check segment can be
-verified without the backend.
+The `WG-` id is not displayed on the website yet: the public ban list
+currently identifies an entry by its number (`#42`, the last part of the
+detail-page URL).
+
+**TODO** (owner) — the final kick-message text.
 ====
 
 == Privacy and logging
@@ -224,7 +266,8 @@ visible to the operator and to the player.
 | Tier, ban-id, GUID, IP at time of ban, server-id, timestamp, and the
   short public reason string. Retained by the {wg-name} backend for as
   long as the ban is in force; observed, flagged and kick events are summarised after a
-  short window.
+  short window. The public ban list shows none of the GUID, IP or
+  admin data (<<public-ban-list>>).
 |===
 
 [NOTE]
