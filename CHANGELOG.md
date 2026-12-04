@@ -15,6 +15,12 @@ the release workflow uses it as the GitHub Release description.
 
 ### Added
 
+- Cvar pages for the six cvars in the v0.7.4 code that had none (found by
+  the reference generator's coverage check): the client overlay filters
+  `cg_vanguardDevAlpha`, `cg_vanguardDevHitboxes`, `cg_vanguardDevMultibox`
+  (new client group in chapter 06) and the diagnostics `vanguard_diag_branding`,
+  `vanguard_diag_movement`, `vanguard_perf_stats`.
+
 - Links to the website's public pages: downloads (chapter 02, chapter 01,
   appendix A), server list and player profiles (chapter 01), and the cup and
   fun leaderboards (chapters 01 and 05). Chapter 05 now says how each board
