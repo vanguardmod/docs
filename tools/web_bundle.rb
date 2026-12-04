@@ -81,8 +81,11 @@ if opts[:reference_json] && File.file?(opts[:reference_json])
 end
 
 attributes = {
-  'vg-version' => version,
-  'revnumber' => version,
+  # The book writes "v{vg-version}", so the attribute carries the bare
+  # number (release.yml passes "0.3.0" the same way); the manifest and the
+  # file names keep the "v" prefix of the tag.
+  'vg-version' => version.delete_prefix('v'),
+  'revnumber' => version.delete_prefix('v'),
   # Figures are copied to images/ in the bundle.
   'imagesdir' => 'images',
   # No icon font on the website: admonitions render their text label
