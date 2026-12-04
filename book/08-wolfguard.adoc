@@ -61,6 +61,9 @@ ban list will depend on a registered server that runs the agent.
 Versions up to v0.7.4 described two builds, a free *community build* and
 a *protected build* with a closed {wg-name} part linked in. No protected
 build was ever released, and v0.8.0 removed that build option. The boot
+// TODO(banner): v0.8.0 text quoted below; the next mod release prints
+// "WolfGuard:    phase 1 (log-only signal collection)" instead -- see the
+// TODO(banner) note in 02-installation.adoc.
 banner still uses the old labels: until the bridge provider and the agent
 exist, every server shows `WolfGuard: [ NOT INCLUDED ]` and
 `Build mode: community` (see <<verifying-the-installation>>). That is

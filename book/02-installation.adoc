@@ -7,9 +7,18 @@ running {vg-name} server. Players require **no client-side install** — see
 
 == Server requirements
 
-{vg-name} is distributed as a pure QVM mod and runs on top of an existing
-{etl-name} dedicated server. There is no custom engine, no patched binary, and
-no special compiler or runtime needed at the server host.
+// v0.8.0 layout (vanguard docs/INSTALL_SERVER.md, docs/BUILDING.md
+// "Platform matrix"): the mod ships native game modules, not QVMs. The
+// server loads loose qagame/tvgame files from vanguard/; clients get
+// cgame/ui out of the pk3, because the engine extracts modules from a pk3
+// only for cgame and ui (sv_game.c passes extract=qfalse). Older text here
+// called it a "pure QVM mod" with a single pk3 -- that was never accurate
+// for the server and is wrong for every release since v0.8.0.
+{vg-name} runs on top of an existing {etl-name} dedicated server. There is
+no custom engine and no patched binary. The mod itself consists of native
+game modules: the server modules (`qagame`, `tvgame`) ship as loose files
+in the `vanguard/` folder, the client modules (`cgame`, `ui`) inside the
+mod PK3 that clients download on connect.
 
 [cols="1h,4",frame=all,grid=rows]
 |===
@@ -18,8 +27,9 @@ no special compiler or runtime needed at the server host.
   SDK and is **not** compatible with vanilla {et-name} 2.60b.
 
 | Operating system
-| Linux (x86_64) or Windows (x86_64). 32-bit hosts are not a tested target,
-  but the bundled Omnibot ships both 32- and 64-bit variants.
+| Every platform {etl-name} ships a server for, plus 32-bit ARM Linux. One
+  server archive contains the modules for all of them; the engine loads
+  the one that matches the host. See <<platform-matrix>>.
 
 | Server type
 | Dedicated server is the only supported deployment for cup play. A listen
@@ -27,9 +37,10 @@ no special compiler or runtime needed at the server host.
   development and LAN testing but is not recommended for public hosting.
 
 | Disk footprint
-| The `vanguard/` mod folder is small (single PK3 plus a handful of config
-  files). Exact size varies with bundled assets per release — see the asset
-  list on the corresponding GitHub release at {vg-repo}/releases.
+| The `vanguard/` mod folder holds the PK3, the server modules for seven
+  platforms and the Omni-bot runtime. Exact size varies per release -- see
+  the asset list on the corresponding GitHub release at {vg-repo}/releases.
+  You may delete the modules of platforms you do not run.
 
 | Network
 | Standard {et-name} server ports (UDP). No additional inbound ports are
@@ -43,20 +54,92 @@ against the corresponding stable releases. Any newer {etl-name} stable
 release should also work; older lines are not supported. Get a fresh
 {etl-name} server from {etl-website}.
 
+[[platform-matrix]]
+=== Supported platforms
+
+// Source: vanguard origin/main docs/BUILDING.md "Platform matrix" and
+// docs/INSTALL_SERVER.md (v0.8.0). File names follow the engine's
+// Sys_GetDLLName(); the matrix there explains each one. Keep in step when
+// the mod adds or drops a platform.
+Since v0.8.0 every release contains the mod for these platforms:
+
+[cols="2,3,1",options="header",frame=all]
+|===
+| Platform | Server modules in `vanguard/` | Bots (Omni-bot)
+
+| Linux x86_64 (64-bit PC/server)
+| `qagame.mp.x86_64.so`, `tvgame.mp.x86_64.so`
+| yes
+
+| Linux i386 (32-bit PC)
+| `qagame.mp.i386.so`, `tvgame.mp.i386.so`
+| yes
+
+| Linux aarch64 (ARM64, e.g. Raspberry Pi with a 64-bit OS, ARM servers)
+| `qagame.mp.aarch64.so`, `tvgame.mp.aarch64.so`
+| yes
+
+| Linux armv7 (32-bit ARM, armhf)
+| `qagame.mp.arm.so`, `tvgame.mp.arm.so`
+| **no**
+
+| Windows x64
+| `qagame_mp_x64.dll`, `tvgame_mp_x64.dll`
+| yes
+
+| Windows x86 (32-bit)
+| `qagame_mp_x86.dll`, `tvgame_mp_x86.dll`
+| yes
+
+| macOS (one universal module for Intel and Apple Silicon)
+| `qagame_mac`, `tvgame_mac` (no file extension)
+| yes
+|===
+
+* **armv7** is best effort: {etl-name} publishes no armv7 engine, so it
+  only matters for self-compiled engines. No Omni-bot library exists for
+  32-bit ARM, so bots are not available there.
+* **Windows on ARM** has no module of its own: it runs the x64 {etl-name}
+  engine under emulation, and that engine loads the x64 modules.
+* Android and the BSDs are not supported ({etl-name} has no official
+  server builds for them).
+
+// v0.8.0 archive layout (RELEASE_NOTES v0.8.0 "New archive layout").
+The release has two archives:
+
+* `vanguard-vX.Y.Z-server.zip` -- for servers. Unpacks a `vanguard/`
+  folder with the loose `qagame`/`tvgame` modules for all seven
+  platforms, the PK3 `vanguard_vX.Y.Z.pk3`, `description.txt` and the
+  Omni-bot runtime under `omni-bot/`.
+* `vanguard-vX.Y.Z-client.zip` -- only the PK3 and `description.txt`,
+  for players who want the mod before they connect. Players do not need
+  it on a server with auto-download.
+
+The PK3 carries only the client modules (`cgame`, `ui`) for all seven
+platforms plus the mod's assets. Up to v0.7.x it also contained the server
+modules, and the server archive had loose `cgame`/`ui` files; both are
+gone since v0.8.0 (see <<upgrading>>).
+
 [[client-requirements]]
 == Client requirements
 
 **None beyond a working {et-name} install.**
 
-{vg-name} is a pure QVM modification: no custom client binary, no custom
-renderer, no special pak. Any of the following client setups work without
-modification:
+// The client modules (cgame, ui) for all seven platforms are inside the
+// mod PK3; the engine extracts the matching one on connect. "Pure QVM" was
+// the wording of earlier manual versions and was never accurate.
+{vg-name} needs no custom client binary and no custom renderer. Its client
+modules (`cgame`, `ui`) for every supported platform are inside the mod
+PK3, and the client takes the one that matches its system. Any of the
+following client setups work without modification:
 
 * Stock {et-name} 2.60b
 * {etl-name} client (recommended for the best gameplay experience)
 
 Auto-download of the mod's PK3 works through the stock `cl_allowDownload`
-mechanism. The first time a player connects to a {vg-name} server, the client
+mechanism; on a pure server (`sv_pure 1`) it is the only way clients get
+the client modules, because {etl-name} never downloads loose `.so`/`.dll`
+files. The first time a player connects to a {vg-name} server, the client
 downloads the mod PK3 into its own `vanguard/` folder; subsequent connects use
 the cached copy.
 
@@ -84,18 +167,27 @@ etmain/           # stock ET assets (pak0/1/2.pk3)
 legacy/           # the ETLegacy mod folder
 ----
 
-. **Drop the {vg-name} PK3 into a new `vanguard/` folder** next to
-  `etmain/`. The PK3 is on the website's download page,
-  {vg-website}/en/downloads#mod, and attached to every GitHub release at
-  {vg-repo}/releases:
+. **Unpack the {vg-name} server archive** in the server directory, next
+  to `etmain/`. The archive `vanguard-vX.Y.Z-server.zip` is on the
+  website's download page, {vg-website}/en/downloads#mod, and attached to
+  every GitHub release at {vg-repo}/releases:
 +
 [source,console]
 ----
-$ mkdir -p ~/etlserver/vanguard
-$ cp vanguard-vX.Y.Z.pk3 ~/etlserver/vanguard/
+$ cd ~/etlserver
+$ unzip ~/vanguard-vX.Y.Z-server.zip
+$ ls vanguard/
+description.txt  omni-bot/  qagame.mp.x86_64.so  tvgame.mp.x86_64.so
+vanguard_vX.Y.Z.pk3  ...   # plus the modules of the other six platforms
 ----
 +
-The PK3 itself is the entire mod; nothing else needs to be unpacked.
+// Since v0.8.0 the PK3 has only cgame/ui; a server needs the loose
+// qagame/tvgame from the server ZIP, so "copy the PK3" is not enough.
+The PK3 alone is not enough for a server: it carries only the client
+modules. The server loads the loose `qagame`/`tvgame` module for its
+platform (see <<platform-matrix>>). Instead of unpacking by hand you can
+let `vanguard-update` install and later update the mod
+(<<vanguard-update>>).
 
 . **Create your `server.cfg`.** This is the single most important file
   you will write. Pick one of the three annotated templates in
@@ -115,6 +207,10 @@ $ ~/etlserver/etlded \
     +exec server.cfg          # your annotated server.cfg from step 3
     +map oasis                # any stock ET map; oasis ships with the engine
 ----
++
+The binary name depends on the {etl-name} package for your platform
+(for example `etlded.x86_64`, `etlded.aarch64`, or `etlded.exe` on
+Windows); the options are the same everywhere.
 +
 Watch the console for the {vg-name} boot banner: a framed block that
 starts with `VANGUARDMOD` and the version string (the exact text is
@@ -449,10 +545,19 @@ Five smoke tests, in order. If all five pass, you have a working
   prints a framed banner once per map load, from `G_InitGame`. On every
   current server it reads:
 +
+// TODO(banner): v0.8.0 prints the lines quoted here. The first mod release
+// after v0.8.0 changes two banner lines (same text in wg_status):
+//   "WolfGuard:    [ NOT INCLUDED ]" -> "WolfGuard:    phase 1 (log-only signal collection)"
+//   "Protection:   disabled"         -> "Provider:     null (no enforcement)"
+// Info / Mode / "Build mode:   community" stay. Active-provider form becomes
+// "WolfGuard:    phase 1 + active provider" / "Provider:     active v<ver>".
+// When that release is out: update 02-installation.adoc (banner + step 5),
+// 08-wolfguard.adoc (wolfguard-parts note) and cmd/wg_status.adoc, and add
+// "v0.8.0 prints WolfGuard: [ NOT INCLUDED ] -- it means the same thing".
 [source]
 ----
 ========================================================
-  VANGUARDMOD v0.7.4
+  VANGUARDMOD v0.8.0
 --------------------------------------------------------
   WolfGuard:    [ NOT INCLUDED ]
   Protection:   disabled
@@ -476,7 +581,7 @@ it is reserved for the planned bridge to the {wg-name} agent:
 ----
 +
 The version after `VANGUARDMOD` is the build version taken from the git
-tag (`v0.7.4` above is an example). `Mode:` shows `cup-orthodox` when
+tag (`v0.8.0` above is an example). `Mode:` shows `cup-orthodox` when
 <<cvar.vg_fun>> is `0` and `fun-public` when it is `1`. The banner is
 printed with {et-name-abbr} colour codes; a plain-text log shows them as
 raw `^` sequences (for example `^8VANGUARD^7MOD`). The same banner can be printed again at any time with the server
@@ -547,6 +652,7 @@ for the format). The `VG_DIAG` lines are console output, not
 back to `0` after the test — the per-hit stream is verbose.
 
 . **{wg-name} state.** Run <<cmd.wg_status>>. On every current server the
+// TODO(banner): see the TODO at step 1 -- banner text quoted here.
   banner shows `WolfGuard:    [ NOT INCLUDED ]` and `Build mode:   community`
   -- that is expected: since v0.8.0 every server runs the same open build
   with the built-in `null` provider, and the closed {wg-name} agent is
@@ -579,6 +685,7 @@ the handshake fails (keep running unregistered, refuse connects, or
 something else).
 ====
 
+[[upgrading]]
 == Upgrading from a previous version
 
 {vg-name} versions follow `vMAJOR.MINOR.PATCH[.HOTFIX]` semantics
@@ -590,7 +697,7 @@ notes are on each GitHub release at {vg-repo}/releases.
 
 * **Patch and hotfix releases** (`vX.Y.Z` → `vX.Y.Z+1`, or `vX.Y.Z` →
   `vX.Y.Z.HOTFIX`) are drop-in compatible. No `server.cfg` changes are
-  required. Replace the PK3 and restart.
+  required. Replace the mod files and restart.
 
 * **Minor releases** (`vX.Y` → `vX.Y+1`) may add new cvars and commands but
   do not break existing config in the alpha series. Read the release notes
@@ -601,14 +708,45 @@ notes are on each GitHub release at {vg-repo}/releases.
   occasional cvar renames or default changes; the release notes call these
   out per release.
 
-The recommended upgrade procedure:
+The simplest way to upgrade is the updater `vanguard-update`
+(<<vanguard-update>>): stop the server, run `vanguard-update` in the
+server directory, start the server. It downloads and verifies the new
+server archive, backs up every file it replaces, removes the files the new
+release no longer ships, and never touches your `server.cfg`.
+
+The manual procedure:
 
 . Stop the server.
-. Remove the old PK3 from the `vanguard/` folder. The PK3 is versioned in
-  its filename, so leaving the old one in place will let clients keep
-  running on the older code if their `cl_allowDownload` is off.
-. Drop in the new PK3.
-. Restart.
+. Back up your own files in `vanguard/` (`server.cfg`, other `.cfg`
+  files, your own side-PK3s).
+. Remove the old {vg-name} files from `vanguard/`: the old
+  `+vanguard_v*.pk3+` and the old modules (`+qagame*+`, `+tvgame*+`, and from
+  v0.7.x also `+cgame*+` and `+ui*+`). The PK3 is versioned in its filename;
+  an old one left in place is still offered to clients.
+. Unpack the new `vanguard-vX.Y.Z-server.zip` in the server directory
+  (it unpacks into `vanguard/`).
+. Restart. Clients download the new PK3 on their next connect.
+
+// RELEASE_NOTES v0.8.0 "Upgrade notes" and INSTALL_SERVER.md "Upgrading".
+[[upgrading-to-0.8.0]]
+=== Upgrading from v0.7.x to v0.8.0
+
+v0.8.0 changed the archive layout (see <<platform-matrix>>):
+
+* The PK3 carries only the client modules (`cgame`, `ui`) for all seven
+  platforms; it no longer contains `qagame`/`tvgame`, which the engine
+  never loaded from there.
+* The server ZIP has the loose `qagame`/`tvgame` for all seven platforms
+  and no longer ships loose `cgame`/`ui` files.
+
+If you unpack v0.8.0 over a v0.7.x install, delete
+`+vanguard/vanguard_v0.7.*.pk3+` and the loose `+cgame*+` and `+ui*+` files
+that v0.7.x put into `vanguard/`. They are not part of the release any
+more, and the old PK3 would still be offered to clients. `vanguard-update`
+does this for you (it moves them into its backup).
+
+Server configs need no change: the new {wg-name} cvars of v0.8.0
+(<<wolfguard-collectors>>) have safe defaults.
 
 [CAUTION]
 ====

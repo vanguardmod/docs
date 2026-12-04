@@ -21,10 +21,19 @@ The command takes no arguments and changes nothing.
 On every current server (the built-in `null` provider is linked; see
 <<wolfguard-parts>>):
 
+// TODO(banner): v0.8.0 prints the lines quoted here. The first mod release
+// after v0.8.0 changes two banner lines (same text in wg_status):
+//   "WolfGuard:    [ NOT INCLUDED ]" -> "WolfGuard:    phase 1 (log-only signal collection)"
+//   "Protection:   disabled"         -> "Provider:     null (no enforcement)"
+// Info / Mode / "Build mode:   community" stay. Active-provider form becomes
+// "WolfGuard:    phase 1 + active provider" / "Provider:     active v<ver>".
+// When that release is out: update 02-installation.adoc (banner + step 5),
+// 08-wolfguard.adoc (wolfguard-parts note) and cmd/wg_status.adoc, and add
+// "v0.8.0 prints WolfGuard: [ NOT INCLUDED ] -- it means the same thing".
 [source]
 ----
 ========================================================
-  VANGUARDMOD v0.7.4
+  VANGUARDMOD v0.8.0
 --------------------------------------------------------
   WolfGuard:    [ NOT INCLUDED ]
   Protection:   disabled

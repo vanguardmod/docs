@@ -15,6 +15,17 @@ the release workflow uses it as the GitHub Release description.
 
 ### Added
 
+- Appendix A: the updater `vanguard-update` (server-tools): install with
+  pipx or as a single file, the stop / update / start workflow, all options
+  and exit codes, backups and `--rollback`, what it changes and what it never
+  touches (`server.cfg`, logs, telemetry), cron and Windows Task Scheduler
+  examples, the GitHub API limit, and the update status the website's server
+  admin panel shows per server.
+- Chapter 02: supported platforms for mod v0.8.0 (Linux x86_64, i386,
+  aarch64, armv7 without bots; Windows x64 and x86; macOS universal; Windows
+  on ARM uses the x64 modules), the server and client archives, and a section
+  on upgrading from v0.7.x to v0.8.0.
+
 - WolfGuard phase 1 (mod v0.8.0): cvar pages for `wg_telemetry`, `wg_checks`
   and `wg_integrity` in a new `wg_*` section of chapter 06; chapter 08 gets
   "Open signal collection" (telemetry, the five plausibility checks with
@@ -77,6 +88,13 @@ the release workflow uses it as the GitHub Release description.
   connect link (chapter 01).
 
 ### Changed
+
+- Chapter 02 describes the v0.8.0 layout: the server unpacks
+  `vanguard-vX.Y.Z-server.zip` (loose `qagame`/`tvgame` for seven platforms),
+  the PK3 carries only `cgame`/`ui`; the quick install and the upgrade
+  procedure no longer say that the PK3 alone is the whole mod, and the
+  upgrade points to `vanguard-update`. The boot banner examples in chapter 02
+  and `wg_status` show v0.8.0.
 
 - WolfGuard build model (owner decision D1, mod v0.8.0): chapters 02 and 08
   and `wg_status` no longer describe a "community" and a "protected" build.
