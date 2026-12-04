@@ -53,34 +53,48 @@ stand-alone file per platform, named
 `vanguard-config-builder-<platform>-v<version>` (plus `.exe` on Windows);
 no Python installation is needed.
 
-// Only linux-x64 and windows-x64 are guaranteed by the release workflow
-// (server-tools .github/workflows/config-builder-release.yml); the macOS build
-// is attached only when it finishes in time. Keep that distinction here so
-// admins do not expect a file that a given release may not have. More
-// platforms were proposed (server-tools PR #13) but are not part of v0.4.0.
+// Platform list and the required/optional split come from server-tools
+// origin/main: .github/workflows/config-builder-release.yml (the "plan" job's
+// platform table: only linux-x64 and windows-x64 have "required": true) and
+// config-builder/README.md (Download). server-tools#14 added the other seven;
+// they are attached when their build succeeds and can be backfilled into an
+// existing release. glibc floors: linux-x64/arm64 are built on Ubuntu 22.04
+// (glibc 2.35), linux-x86/armv7 in a Debian 12 container (glibc 2.36). Keep
+// the "Every release?" column so admins do not expect a file that a given
+// release may not have.
 [cols="2,1,3",options="header",frame=all]
 |===
 | Platform | Every release? | Notes
 
-| `linux-x64`   | yes | 64-bit PC/server Linux
-| `windows-x64` | yes | 64-bit Windows
-| `macos-arm64` | only if its build finished | Apple silicon Macs
+| `linux-x64`     | yes | 64-bit PC/server Linux; glibc 2.35 or newer (Ubuntu 22.04+, Debian 12+)
+| `linux-arm64`   | if its build succeeded | 64-bit ARM Linux, for example a Raspberry Pi 3/4/5 with a 64-bit OS or an ARM server; glibc 2.35 or newer
+| `linux-x86`     | if its build succeeded | 32-bit PC Linux (i386/i686); glibc 2.36 or newer (Debian 12+)
+| `linux-armv7`   | if its build succeeded | 32-bit ARM Linux (armhf), for example a Raspberry Pi with a 32-bit OS; glibc 2.36 or newer
+| `windows-x64`   | yes | 64-bit Windows
+| `windows-x86`   | if its build succeeded | 32-bit Windows 10/11
+| `windows-arm64` | if its build succeeded | Windows 11 on ARM
+| `macos-arm64`   | if its build succeeded | Macs with Apple silicon (M1 and newer)
+| `macos-x64`     | if its build succeeded | Macs with an Intel processor
 |===
 
+Only `linux-x64` and `windows-x64` are guaranteed in every release. The
+other files are built in the same release run and attached when their
+build succeeds; a missing one can be added to an existing release later.
 The release notes list exactly the files a release actually has. For any
-other system -- 32-bit or ARM Linux (for example a Raspberry Pi), BSD, or
-a Mac with an Intel processor -- run the tool from source (see below).
+other system -- BSD, Alpine or other musl-based Linux, a Linux with an
+older glibc, other processors -- run the tool from source (see below).
 
 On Linux and macOS, make the file executable after downloading, for
 example `chmod +x vanguard-config-builder-linux-x64-v0.4.0`. The macOS
 builds are not notarized by Apple; remove the download quarantine once
-with `xattr -d com.apple.quarantine <file>` before the first start.
+with `xattr -d com.apple.quarantine <file>` before the first start (or
+allow the file under System Settings -> Privacy & Security).
 
 Started without arguments, the program opens the graphical editor; with a
 subcommand (see <<config-builder-cli>>) it runs on the command line and
-exits. On Windows the `.exe` is built as a graphical program, so command
-line output does not appear in an interactive `cmd` window; redirect it to
-a file instead, for example
+exits. On Windows the `.exe` files are built as graphical programs: the
+subcommands work, but their output does not appear in an interactive
+`cmd` or PowerShell window. Redirecting it works, for example
 `vanguard-config-builder-windows-x64-v0.4.0.exe validate server.cfg > result.txt`.
 
 Administrators who prefer Python can also run it from a checkout of the
