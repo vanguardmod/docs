@@ -20,7 +20,8 @@ a public or match server.**
   * Saves the current `sv_cheats` value and sets `sv_cheats 1`, so the
     engine's cheat-protected tools (noclip, third person, …) work.
   * Allows every client to draw the hitbox overlay locally (client cvar
-    `cg_vanguardDevHitboxes`, default `1`). The overlay is drawn by the
+    <<cvar.cg_vanguardDevHitboxes>>, default `1`; see also
+    <<cvar.cg_vanguardDevMultibox>> and <<cvar.cg_vanguardDevAlpha>>). The overlay is drawn by the
     client from normal snapshot data; it adds no network traffic.
   * Prints a red `VanguardMod: DEV MODE ACTIVE — do not run on public servers`
     banner, and repeats it every five minutes while dev mode stays on.

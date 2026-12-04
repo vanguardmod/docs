@@ -1,0 +1,24 @@
+[[cvar.vanguard_diag_movement]]
+=== vanguard_diag_movement
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `0`
+| Type          | bool (`0` or `1`)
+| Flags         | `CVAR_TEMP` (not saved)
+| Origin        | {vg-name}
+| Since         | v0.6.1
+| Scope         | server
+|===
+
+Reserved for movement diagnostics. In v0.7.4 it only confirms that it was
+picked up: when it is `1` at map start, the server prints
+
+[source]
+----
+VG_Diag: movement diagnostics ENABLED (re-arm per session)
+----
+
+No per-frame movement output exists yet; a later release is planned to
+use this switch for it. Being `CVAR_TEMP`, it is not saved and has to be
+set again after a server restart.
