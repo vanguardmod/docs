@@ -6,7 +6,8 @@
 // ("Appendix A") instead of chapter 10.
 //
 // Source of truth: config-builder/README.md and config-builder/docs/*.md in
-// the server-tools repository. When the tool changes, update this appendix
+// the server-tools repository for the config builder, updater/README.md and
+// updater/vanguard_update.py for the updater. When the tool changes, update this appendix
 // from there; do not copy the full CLI reference, link it.
 [appendix]
 [[server-tools]]
@@ -14,9 +15,10 @@
 
 The {vg-name} project ships helper programs for server administrators
 that are not part of the mod itself. They live in their own repository,
-{vg-tools-repo}, and have their own version numbers and releases. A tool
-release never changes the mod, and the mod never needs a tool to run;
-the tools only help you write and check configuration.
+{vg-tools-repo}, and have their own version numbers and releases. The mod
+never needs a tool to run: the config builder helps you write and check
+configuration, and the updater (<<vanguard-update>>) installs and updates
+the mod files.
 
 [[config-builder]]
 == Config builder
@@ -249,3 +251,216 @@ start a server. Always boot a changed configuration once and look at the
 start-up lines described in <<installation>> before you use it for a
 match.
 ====
+
+// Source of truth: updater/README.md and updater/vanguard_update.py in the
+// server-tools repository (added in server-tools#15). Exit codes are a
+// public interface of the tool (EXIT_* constants), so the table below must
+// match them exactly; flags as in its argparse setup. Update from there,
+// do not guess.
+[[vanguard-update]]
+== Updater: vanguard-update
+
+The *updater* (`vanguard-update`) installs and updates the {vg-name} mod
+files of a server. It asks GitHub for the newest mod release, downloads
+the server archive `vanguard-vX.Y.Z-server.zip`, checks its SHA-256
+against the digest GitHub lists for the file, backs up every file it
+replaces and then installs the new version. One command rolls the last
+update back.
+
+It needs Python 3.10 or newer and nothing else (standard library only),
+and runs on Linux and Windows.
+
+=== Install
+
+Either install the command with https://pipx.pypa.io/[pipx]:
+
+[source,console]
+----
+$ pipx install "git+https://github.com/vanguardmod/server-tools#subdirectory=updater"
+$ vanguard-update --version
+----
+
+or download the single file and run it with Python:
+
+[source,console]
+----
+$ curl -LO https://raw.githubusercontent.com/vanguardmod/server-tools/main/updater/vanguard_update.py
+$ python3 vanguard_update.py --version
+----
+
+On Windows run it as `py vanguard_update.py`. Every example below works
+with either form.
+
+=== Updating a server
+
+Run the updater as the operating-system user that owns the server files,
+**not as root**, in the {etl-name} server directory (the one that
+contains `vanguard/` and `etmain/`):
+
+. Stop the server.
+. Run `vanguard-update` in the server directory.
+. Start the server.
+
+[source,console]
+----
+$ cd /path/to/etlegacy-server
+$ vanguard-update --check     # installed vs. latest version
+$ vanguard-update --dry-run   # show what an update would change
+$ vanguard-update             # update (server stopped)
+----
+
+The updater refuses to run while it sees an `etlded` process that uses
+this directory (on Windows and macOS: any `etlded` process). A running
+server keeps the old game code loaded, and on Windows a loaded DLL
+cannot be replaced at all. Instead of `cd` you can pass
+`--etl-dir /path/to/etlegacy-server` or set the environment variable
+`VANGUARD_ETL_DIR`.
+
+The installed version is read from the PK3 name
+(`vanguard/vanguard_vX.Y.Z.pk3`). Release tags with three or four numbers
+(`v0.7.4`, `v0.7.2.3`) are supported.
+
+[cols="1,3",options="header",frame=all]
+|===
+| Option | Meaning
+
+| _(none)_ | Update to the latest stable release.
+| `--check` | Only compare the installed and the latest version (see the exit codes).
+| `--rollback` | Restore the newest backup, that is, undo the last update.
+| `--dry-run` | Download and verify, then list the changes without making them.
+| `--etl-dir DIR` | The {etl-name} server directory (default: `$VANGUARD_ETL_DIR`, then the current directory).
+| `--pre` | Also consider pre-releases (`-rc`, `-beta`, ...). A tag with such a suffix counts as a pre-release even if GitHub does not flag it.
+| `--tag vX.Y.Z` | Use this release instead of the latest: pin, downgrade or reinstall.
+| `--force` | Proceed although a server process seems to be running.
+| `--no-verify` | Install even if the release lists no SHA-256 digest. Not recommended.
+| `--keep-backups N` | Keep the `N` newest backups (default `3`, `0` keeps all).
+| `-q`, `--quiet` | With `--check`: print only when an update exists.
+| `-v`, `--verbose` | List every file of the plan, including the roughly 3,000 Omni-bot files.
+| `--version` | Print the updater's version.
+|===
+
+=== Exit codes
+
+[cols="1,4",options="header",frame=all]
+|===
+| Code | Meaning
+
+| `0`  | Up to date (`--check`), or the update or rollback succeeded or had nothing to do.
+| `10` | `--check` only: an update is available (also when the mod is not installed yet).
+| `1`  | Other error: wrong directory, filesystem error, another run holds the lock.
+| `2`  | Invalid command line.
+| `3`  | GitHub API or download failed: network, rate limit, release not found.
+| `4`  | Verification failed: SHA-256 mismatch, digest missing, unsafe or oversized archive. Nothing was changed.
+| `5`  | A server process seems to be running (`--force` overrides).
+| `6`  | `--rollback`: there is no backup to restore.
+|===
+
+=== What it changes and what it never touches
+
+Inside `vanguard/` the updater manages only the files the mod ships:
+
+* the versioned mod PK3 `vanguard_vX.Y.Z.pk3` (other PK3s, such as your
+  own `vanguard_maps.pk3`, are left alone);
+* the game modules `+qagame*+` and `+tvgame*+` for all platforms, and the
+  loose `+cgame*+`/`+ui*+` modules of releases before v0.8.0;
+* `description.txt`;
+* the Omni-bot files under `omni-bot/` as shipped in the release.
+  `omni-bot/et/user/` and `omni-bot/et/logs/` are only created when they
+  are missing, never overwritten.
+
+Everything else -- `server.cfg`, other `.cfg` files, logs, {wg-name}
+telemetry, your own waypoints -- is never written, moved or deleted, even
+if a release archive contained such a file.
+
+Files the new release no longer ships are removed into the backup: older
+`+vanguard_v*.pk3+` files and stale modules. On the way to v0.8.0 that
+removes the loose `cgame`/`ui` modules (see <<upgrading-to-0.8.0>>). If you
+deleted the modules of platforms you do not run, an update brings them
+back; that is harmless.
+
+How an update runs:
+
+. Ask the GitHub API for the release and its `vanguard-vX.Y.Z-server.zip`.
+. Download it into a temporary folder inside the server directory.
+. Compare its SHA-256 with the digest GitHub lists for the file. No
+  digest: stop (unless `--no-verify`).
+. Check and extract the archive: no absolute paths, no `..`, no symlinks,
+  size and entry limits.
+. Move each file that is replaced or removed into
+  `vanguard-backup-<old version>-<timestamp>/` (next to `vanguard/`), then
+  move the new file into place. If a step fails, the files already
+  swapped are put back automatically.
+. Delete backups beyond `--keep-backups`.
+
+Nothing in `vanguard/` changes before steps 1 to 4 have succeeded.
+
+=== Rollback
+
+`vanguard-update --rollback` restores the newest backup: it deletes the
+files the update added (for example the new PK3), moves the old files
+back and marks the backup as restored. Running it again goes back one
+more update, as long as older backups exist. Restart the server
+afterwards.
+
+Each backup folder contains `backup.json` (versions and file lists) and a
+`files/` folder with the previous files, so you can also restore by hand.
+The full reference is `updater/README.md` in {vg-tools-repo}.
+
+=== Automatic checks
+
+On Linux, a cron job can check every night and update only when needed
+(`stop-server.sh` and `start-server.sh` stand for however you run the
+server -- systemd unit, screen session, ...):
+
+[source]
+----
+# m h dom mon dow  command
+30 5 * * *  cd /srv/etlegacy && vanguard-update --check -q || { [ $? -eq 10 ] && ./stop-server.sh && vanguard-update && ./start-server.sh; }
+----
+
+For a notification only, drop the update part. cron mails the output,
+and `-q` keeps it silent while the server is up to date:
+
+[source]
+----
+0 * * * *  vanguard-update --etl-dir /srv/etlegacy --check -q
+----
+
+On Windows, create a basic task in the Task Scheduler, for example daily,
+that runs `python.exe` with the arguments
+`C:\etl\vanguard_update.py --etl-dir C:\etl --check -q` (or the
+`vanguard-update.exe` pipx put into `%USERPROFILE%\.local\bin`). The task
+history shows the exit code: `0x0` means up to date, `0xA` (= 10) means
+an update is available. Run the actual update while the server is
+stopped.
+
+[NOTE]
+====
+The anonymous GitHub API allows 60 requests per hour per IP address. If
+several servers share one IP, set the environment variable `GITHUB_TOKEN`
+for the updater; a token without any scopes is enough.
+====
+
+// Website side (vanguardmod.com, website repo staging branch:
+// App\Enums\ModVersionState, App\Services\Releases\ModVersionCheck,
+// resources/lang/en/servers.php "mod_status"). The state compares the
+// mod_version of the server's heartbeat with the latest stable mod release.
+// The public server list deliberately never shows "outdated".
+=== Update status on the website
+
+The website also tells you when a registered server is behind. It
+compares the mod version in the server's heartbeat
+(<<wolfguard-heartbeat>>) with the latest stable {vg-name} release. The
+server admin panel, {vg-website}/server-admin (<<wolfguard-operator-panel>>),
+shows for each of your servers one of:
+
+* *up to date*;
+* *update available: vX → vY*, together with the hint to stop the
+  server, run `vanguard-update` and restart it;
+* *unknown* -- no heartbeat yet, no readable version, a development
+  build, or the latest release could not be fetched.
+
+The panel's dashboard has a tile that counts your servers with an update
+available. For the {vg-name} team, the server list in the staff area
+(`/admin`) has a mod-version column and an *outdated* filter. The public
+server list shows only the version, never an update hint.
