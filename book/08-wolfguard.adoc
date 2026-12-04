@@ -67,49 +67,178 @@ exist, every server shows `WolfGuard: [ NOT INCLUDED ]` and
 expected and not an error.
 ====
 
+// Server registration as the website actually implements it (staging,
+// checked 2026-12-04 against the website repo: AccountController
+// becomeServerOperator, Filament ServerAdmin panel -- MyServerResource,
+// ApiKeysRelationManager, LocalBanResource, ServerAppealResource,
+// MyServersOverview -- AuthenticateServerKey and ServerHeartbeatController).
+// URLs are {vg-website} + path so a staging build can override the host.
+// The agent itself is not released: everything about installing it and
+// where its key file lives is marked as planned, not guessed.
+[[wolfguard-registration]]
 == Server registration
 
-To take part in {wg-name} enforcement, a server will need a one-time
-registration at {vg-website}. Registration ties a server to an operator
-account and produces the credential the {wg-name} agent presents to the
-backend. The steps below describe the planned flow; they apply once the
-agent is available.
+Servers are registered by their operators on the website, in the
+*server admin* panel at {vg-website}/server-admin. Registration ties a
+server to your account, puts it on the public server list once the
+{vg-name} team has verified it, and gives you the API keys with which the
+{wg-name} agent of that server will talk to the backend.
 
-The registration flow at a high level:
+[[wolfguard-become-operator]]
+=== Becoming a server operator
 
-. Sign in to your operator account at {vg-website}.
-. Add a new server entry. The form asks for the server's hostname, its
-  IP/port, and a contact address used for security notifications.
-. Confirm the registration. The site issues a server-key file.
-. Drop the server-key file into the location documented at the time of
-  issuance.
-. Start the agent and the server. The agent reads the key and registers
-  with the {wg-name} backend; a successful handshake is logged once and the
-  server appears as **active** on your operator dashboard.
+. Create an account on {vg-website} and verify your e-mail address.
+. Open your account page, {vg-website}/en/account.
+. In the *Server operator* section, choose *Become a server operator*.
+  The button only works with a verified e-mail address.
+
+The site takes you straight to {vg-website}/server-admin. From then on the
+account page shows *Open server admin* instead.
+
+[[wolfguard-register-server]]
+=== Registering a server
+
+In {vg-website}/server-admin, open *My Servers* and choose *Register
+server*. The form asks for:
+
+[cols="1,3",options="header",frame=all]
+|===
+| Field | Meaning
+
+| Hostname
+| The display name shown on the server list. You curate it; the server's
+  own `sv_hostname` is shown separately as *Reported hostname*.
+
+| IP address, Port
+| The game address players connect to. The port defaults to `27960`.
+  Each IP and port combination can be registered only once.
+
+| Region, Country
+| Where the server is, for the filters and flags on the server list.
+
+| Listed publicly
+| On by default. Whether the server may appear on the public list.
+|===
+
+A new server starts as *Pending verification*. The {vg-name} team checks
+it and marks it verified. Only servers that are both *verified* and
+*listed publicly* appear on {vg-website}/en/servers. Changing the IP
+address or port of a verified server resets it to *Pending verification*.
+
+To retire a server, delete it in *My Servers*. It disappears from your
+panel and from the public list, and all its API keys are revoked
+immediately; bans and match history keep their reference to it.
+
+[[wolfguard-server-keys]]
+=== Server API keys
+
+The {wg-name} agent of a server authenticates with an API key of that
+server. Open the server's edit page in *My Servers*; the *API keys*
+section lists its keys. *Create key* asks for:
+
+* a *Label* for your own reference, for example `main box agent`;
+* the *Abilities* the key grants. `wolfguard.heartbeat` and `bans.check`
+  are preselected:
++
+[cols="1,3",options="header",frame=all]
+|===
+| Ability | Allows
+
+| `wolfguard.heartbeat` | sending the server's live status (see <<wolfguard-heartbeat>>)
+| `wolfguard.observe`   | submitting observations and evidence
+| `wolfguard.ban`       | submitting local bans
+| `bans.check`          | looking up the ban list
+|===
+* an optional *Expires on* date; without one the key does not expire.
+
+The new key starts with `vgm_` and is shown *once*, right after it was
+created. The website stores only a hash of it, so it can never be shown
+again: copy it before you close the dialog. A lost key cannot be
+recovered; create a new one and revoke the old one.
 
 [IMPORTANT]
 ====
-The server-key file is a credential. Treat it like an SSH private key:
-do not commit it to a public repository, do not share it with players,
-and rotate it immediately if it is ever exposed. Rotation is a single
-click in the operator dashboard at {vg-website}; the old key is
-invalidated on the next handshake.
+The key is a credential. Store it only in the key file of the {wg-name}
+agent. *Never* put it into a cvar or into `server.cfg`: cvars can be read
+over rcon and end up in config dumps, and anyone with rcon access could
+then copy the key. Do not commit it to a repository and do not share it
+with players.
 ====
+
+*Revoke* stops a key immediately and permanently; there is no way to
+re-enable it. The key list keeps revoked keys, with their prefix, last
+use and status (*Active*, *Revoked*, *Expired*), so you can trace what a
+key did.
 
 [NOTE]
 ====
-The {vg-name} mod does not read any key file or key cvar: the server key
-belongs to the closed {wg-name} agent. The file name and location can
-therefore only come from the {wg-name} team.
-
-**TODO** (owner) — how the agent is installed and started, the file name
-and path of the server key, its file format, and what the agent logs when
-the key is missing or invalid.
+*Planned:* the {wg-name} agent is not released yet. How it is installed,
+the name and location of its key file, and what it logs when the key is
+missing or invalid will be documented here when it is. The {vg-name} mod
+itself never reads a server key.
 ====
 
-A server may be unregistered at any time from the operator dashboard.
-Unregistering revokes the key and demotes the server's stats to
-non-cup-eligible until a new registration is completed.
+[[wolfguard-heartbeat]]
+=== Heartbeat API
+
+The *Live status* of a server -- reported hostname, mod version, player
+count, map, game type, last heartbeat -- comes from heartbeats the server
+sends to the website. The agent will send them; the interface is open
+and documented here:
+
+// subs: listings skip attribute substitution by default; without it the
+// host would print as a literal {vg-website}.
+[source,subs="attributes+"]
+----
+POST {vg-website}/api/v1/wolfguard/heartbeat
+Authorization: Bearer vgm_...
+Content-Type: application/json
+Accept: application/json
+
+{"current_players": 7, "max_players": 12, "hostname_raw": "^8Vanguard^7 Cup #1",
+ "mod_version": "0.8.0", "current_map": "supply", "current_gametype": "6",
+ "wg_integrity": "ok"}
+----
+
+[cols="1,1,3",options="header",frame=all]
+|===
+| Field | Required | Content
+
+| `current_players`  | yes | players on the server, `0`–`64`
+| `max_players`      | yes | player slots, `0`–`64`
+| `hostname_raw`     | no  | `sv_hostname` with colour codes, up to 255 characters
+| `mod_version`      | no  | up to 32 characters
+| `current_map`      | no  | map name, up to 64 characters of `A-Z a-z 0-9 _ . -`
+| `current_gametype` | no  | up to 32 characters
+| `wg_integrity`     | no  | the value of <<cvar.wg_integrity>> (`ok` or `weak:<list>`)
+|===
+
+The key needs the `wolfguard.heartbeat` ability and must belong to a
+server that has not been deleted; the server is always the key's own
+server, never a field of the request. An unknown, revoked or expired key,
+or one without that ability, gets the same `401` answer. Each key may send
+12 requests per minute.
+
+A heartbeat never changes the hostname you set, the address, the
+verification or the listing. A valid `wg_integrity` value appears on
+{vg-website}/en/servers as a neutral chip (`config ok` or `weak: ...`,
+marked as self-reported). It is never turned into the
+"{wg-name} protected" badge; a missing or invalid value removes the chip.
+
+[[wolfguard-operator-panel]]
+=== The server admin panel
+
+Besides *My Servers*, {vg-website}/server-admin has:
+
+* a *dashboard* with your servers online now, servers waiting for
+  verification, active API keys and open appeals on your bans;
+* *Bans on my servers*: kicks, temp bans and global bans issued on your
+  servers -- public ban-id, player name, server, tier, reason and dates.
+  Read only. Observed and flagged events are not shown, and neither are
+  GUIDs, IP addresses or evidence;
+* *Appeals*: appeals against bans on your servers, with their status and
+  dates only. The player's statement goes to the {vg-name} team, which
+  decides (see <<appeals>>).
 
 [[wolfguard-ban-tiers]]
 == Ban tiers
@@ -549,6 +678,17 @@ visible to the operator and to the player.
   long as the ban is in force; observed, flagged and kick events are summarised after a
   short window. The public ban list shows none of the GUID, IP or
   admin data (<<public-ban-list>>).
+
+// Website, not the mod (owner decision 2026-12-04; website
+// config/vgm.php privacy.audit_ip_retention_days = 183, command
+// audit:prune-ip). Kept in this table because it is the book's only
+// privacy section.
+| Website security logs
+| Actions on the website ({vg-website}), for example account, server, API-key and
+  clan changes, are recorded in an audit log with IP address and
+  browser user agent; an account also keeps its last sign-in IP and an
+  API key its last-used IP. After six months the IP addresses and user
+  agents are erased; the log entries themselves stay.
 |===
 
 [NOTE]

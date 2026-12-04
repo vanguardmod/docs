@@ -45,6 +45,17 @@ the release workflow uses it as the GitHub Release description.
 - `web-bundle.yml`: daily (and manual) check of the latest mod release;
   when it changed, the latest published docs release gets a rebuilt
   bundle, PDF and HTML so Appendix B matches the mod.
+- Website pages for operators and players: chapter 08 *Server
+  registration* now follows the server admin panel (becoming an operator,
+  registering and verifying a server, API keys with abilities, shown once,
+  never in a cvar; the heartbeat API; bans/appeals/dashboard in the panel;
+  the agent's key file marked as planned) and closes the server-key TODO;
+  new chapter 10 on the account page (two-factor sign-in, linking a player
+  with `/vg_link`, which needs a future WolfGuard release; account
+  deletion) and clans (`/clans`, founding, `/clan-admin`, invite links);
+  chapter 01 lists the clans, account, online manual, trackers and server
+  admin, and *Where to get help* names the website trackers; a privacy row
+  for the website's security logs (IPs erased after six months).
 - Links to the website's news page ({vg-website}/en/news) in chapter 01 and in
   the upgrade section of chapter 02, including the `?source=mod` filter for
   mod release notes.
@@ -92,6 +103,15 @@ the release workflow uses it as the GitHub Release description.
   banner examples (chapter 02, `wg_status`) show v0.7.4.
 - Double-jump (chapter 05 and `vg_fun_doublejump`): notes that it only
   works mid-air, with client prediction, from v0.7.4 on.
+- Appendix A follows config-builder v0.4.0: errors vs warnings (exit code
+  `0` with warnings only, `generate` writes the file unless there is an
+  error), `--warnings-as-errors`, the new text and JSON output, and which
+  release files to expect (all nine platforms from server-tools#14, all
+  attached to v0.4.0 as the first such release: Linux
+  x64/ARM64/x86/ARMv7, Windows x64/x86/ARM64, macOS ARM64/x64; only Linux
+  x64 and Windows x64 guaranteed, the others when their build succeeds;
+  glibc floors; macOS quarantine; Windows GUI-subsystem output; run from
+  source with Python 3.10+ everywhere else).
 
 ### Fixed
 

@@ -29,6 +29,14 @@ mod takes inspiration from the ecosystem of community classics
 ** the leaderboards: {vg-website}/en/leaderboard (see <<cup-vs-fun-mode>>)
 ** player profiles at `/<locale>/players/<number>`
 ** the public ban list: {vg-website}/en/bans (see <<public-ban-list>>)
+** clans: {vg-website}/en/clans (see <<website-clans>>)
+** your account -- profile, two-factor sign-in, linked player, clan:
+   {vg-website}/en/account (see <<website-account>>)
+** this manual online, one page per chapter: {vg-website}/en/docs
+** the issue trackers of the mod, the manual and the server tools (see
+   <<help>>)
+** for server operators, the server admin panel:
+   {vg-website}/server-admin (see <<wolfguard-registration>>)
 
 == About this manual
 
@@ -48,6 +56,13 @@ Competitive players::
 Migrating admins::
   Chapter 9 maps cvars and commands from {mod-jaymod}, {mod-noquarter},
   {mod-silent}, and {mod-etpub} to their {vg-name} equivalents.
+
+Players and clan leaders::
+  Chapter 10 covers the website account, linking your in-game player and
+  clans.
+
+The manual can also be read online, one page per chapter, at
+{vg-website}/en/docs.
 
 == Conventions
 
@@ -87,9 +102,34 @@ This is a warning. Warnings highlight things that, if ignored, will cause
 incorrect server behaviour or unfair gameplay.
 ====
 
+// One website tracker project per public repo (docs, vanguard,
+// server-tools; routes /<locale>/tracker/<project>). Reading is public;
+// reporting and commenting need a signed-in account with a verified
+// e-mail address (routes/web.php, auth + verified). GitHub stays listed
+// for people who prefer it.
+[[help]]
 == Where to get help
 
-* Issues & bug reports: {vg-repo}/issues
-* Manual issues & PRs:  {vg-docs-repo}/issues
-* Server tools:         {vg-tools-repo}
-* Community:            {vg-website}
+Issues can be reported on the website's issue trackers or on GitHub.
+Anyone can read the trackers; reporting and commenting need an account
+with a verified e-mail address.
+
+[cols="1,2,2",options="header",frame=all]
+|===
+| Topic | Website tracker | GitHub
+
+| The mod
+| {vg-website}/en/tracker/vanguard
+| {vg-repo}/issues
+
+| This manual
+| {vg-website}/en/tracker/docs
+| {vg-docs-repo}/issues
+
+| Server tools (config builder)
+| {vg-website}/en/tracker/server-tools
+| {vg-tools-repo}/issues
+|===
+
+* Manual online: {vg-website}/en/docs
+* Community:     {vg-website}
