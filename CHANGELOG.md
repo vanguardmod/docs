@@ -37,6 +37,10 @@ the release workflow uses it as the GitHub Release description.
   `WG-XXXX-XXXX` id (old numeric URLs are gone), id lookup is tolerant of
   case, dashes and I/L/O. New "Public ban API" section for
   `/api/v1/bans`.
+- Mod v0.7.4 is released: the "upcoming" marks on the Tier-2 fall-damage and
+  fast-reload cvars are gone (chapter 05 and the cvar pages), and their
+  "Since" now says v0.7.4, because v0.7.3 was never released. Chapters 02, 03,
+  04 and 09 name v0.7.4 instead of "the v0.7.4 development line".
 
 ## [0.2.0] — 2026-12-04
 

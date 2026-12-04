@@ -598,7 +598,7 @@ where required.
 
 [IMPORTANT]
 ====
-**Not implemented yet.** As of mod v0.7.4 (current development line) the {vg-name} game module
+**Not implemented yet.** As of mod v0.7.4 the {vg-name} game module
 contains no stats dispatcher: there is no `stats_endpoints.cfg` parser,
 no endpoint cvar and no HTTP client for stats, neither the
 single-endpoint precursor nor the multi-endpoint design. Everything
