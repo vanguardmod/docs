@@ -158,6 +158,15 @@ files. The first time a player connects to a {vg-name} server, the client
 downloads the mod PK3 into its own `vanguard/` folder; subsequent connects use
 the cached copy.
 
+The mod's release notes are built in: *CHANGELOG* in the main menu (and in
+the in-game menu) shows every {vg-name} release, newest first. NEWER and
+OLDER page through them (also with the keys `N` and `O`); the last page is
+the note on the {etl-name} base.
+
+// Screenshot from https://github.com/vanguardmod/media (menus/); see its INDEX.md for how it was taken.
+.The in-game changelog menu
+image::menus-changelog-newest.png[Changelog,pdfwidth=85%]
+
 [TIP]
 ====
 A first-time download is faster from a HTTP redirect (`sv_wwwDownload`,
@@ -588,6 +597,10 @@ Five smoke tests, in order. If all five pass, you have a working
   Build mode:   community
 ========================================================
 ----
++
+// Screenshot from https://github.com/vanguardmod/media (console/); see its INDEX.md for how it was taken.
+.The start-up banner in the server console (v0.9.0, with ET colour codes)
+image::console-server-banner.png[Start-up banner,pdfwidth=85%]
 +
 The `WolfGuard:` line is the same on every v0.9.0 server. The
 `Provider:` line says whether {wg-name} enforces anything: `bridge off

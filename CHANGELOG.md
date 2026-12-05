@@ -15,6 +15,18 @@ the release workflow uses it as the GitHub Release description.
 
 ### Added
 
+- Screenshots from the new media repository (vanguardmod/media, copied
+  into `images/` with their media file names): start-up banner and in-game
+  changelog menu (installation chapter), multi-region hitboxes standing,
+  prone and with bullet traces plus how to show them with `vanguard_dev 1`
+  and `cg_vanguardDevMultibox` (hitbox chapter), throwing knife, double
+  jump, panzer weapon war and `/vg_funinfo` (Fun Mode features),
+  `/wg_status` (WolfGuard chapter) and the config builder (Appendix A; the
+  German edition shows the German UI). In-game and console shots are
+  cropped to the subject in the manual copies to keep the PDF small; the
+  full 1280x720 shots stay in the media repository. Captions in both
+  editions; no new headings.
+
 - Admin system (mod release after v0.9.0; owner decision 2026-12-05: own
   implementation, no Lua suite): chapter 3 *Server Admin* rewritten for
   the real system — identity, synopsis, targeting, durations, operation
