@@ -104,8 +104,8 @@ a public server): every client may then draw them.
 the old {etl-name} boxes, `cg_vanguardDevAlpha` sets the line opacity.
 Colours: head red, neck amber, chest yellow, gut orange, groin pink,
 shoulders and arms blue, knees green, lower legs cyan. Your own regions
-show with `cg_thirdperson` (a cheat cvar); that works from the release after
-v0.9.0, in v0.9.0 the overlay draws other players only.
+show with `cg_thirdperson` (a cheat cvar); that works since
+v0.10.0, in v0.9.0 the overlay draws other players only.
 
 // Screenshot from https://github.com/vanguardmod/media (hitboxes/); see its INDEX.md for how it was taken.
 .Multi-region hitbox, standing, front

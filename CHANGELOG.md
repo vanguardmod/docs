@@ -58,6 +58,14 @@ the release workflow uses it as the GitHub Release description.
   confirmed it; `g_realBody` now appears in the N!tmod table).
 - Chapter 3: "Planned: GUI and phase 2" is now "Planned: phase 3" (same
   id `admin-gui-plan`); the done items moved to their own sections.
+- "The release after v0.9.0" placeholders now say v0.10.0, both editions:
+  the "Since" rows of the cvar and command pages, the prose in chapters
+  2, 3, 4, 5, 7, 8, 9 and 10 and on the `wg_bridge`, `vg_status` and
+  `wg_status` pages, and the source comments. References to the release
+  after v0.10.0 (admin phase 2) are unchanged. Chapter 5's fun-mode cvar
+  table marks the 18 fun-pack rows "since v0.10.0" instead of
+  "unreleased"; the chapter 9 admin row is merged with the phase-2 items
+  (admin chat, reports, menu: release after v0.10.0).
 - Multi-region hitbox diagnostics (EN + DE): the `VG_DIAG: mdx_hit_test`
   line now shows `attacker=`/`target=`, and the new `VG_DIAG: hit` line
   (region, damage, health before the hit, helmet state) is documented

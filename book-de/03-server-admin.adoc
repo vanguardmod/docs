@@ -1,4 +1,4 @@
-// Source: vanguard (release after v0.9.0): src/game/g_vg_admin.c,
+// Source: vanguard v0.10.0: src/game/g_vg_admin.c,
 // g_vg_admin_cmds.c, g_vg_admin_core.{c,h}, docs/ADMIN.md. Phase 2
 // (vanguard PR #54, release after v0.10.0): bg_vg_admin_proto.{c,h},
 // src/cgame/cg_vg_admin.c, src/ui/ui_vg_admin.c, etmain/ui/vg_admin.menu. Owner
@@ -18,8 +18,8 @@ Rechte-Buchstaben wieder; Dateien, Buchstaben und Details sind aber
 
 [NOTE]
 ====
-Das Admin-System kommt mit dem Release nach v0.9.0 (beim Schreiben noch
-unveröffentlicht). Entschieden am 2026-12-05: {vg-name} bekommt eine
+Das Admin-System ist Teil von v0.10.0. Entschieden am 2026-12-05:
+{vg-name} bekommt eine
 eigene Implementierung statt einer Lua-Suite -- Release-Builds werden ohne
 Lua gebaut (`FEATURE_LUA=OFF`), und ein Admin-System ist zu zentral, um
 von einer optionalen Skriptschicht abzuhängen. Unter v0.9.0 und älter gibt

@@ -642,7 +642,7 @@ vom Backend verifizierten Provider und die Formulierungen älterer Versionen
 in v0.8.0)
 stehen auf der Seite <<cmd.wg_status>>.
 +
-Ab dem Release nach v0.9.0 endet das Banner mit einer weiteren Zeile,
+Seit v0.10.0 endet das Banner mit einer weiteren Zeile,
 `Ban list:`, zum Beispiel `Ban list:     serial 1042 (311 entries)`: die
 signierte globale {wg-name}-Bannliste, die jeder Server durchsetzt, mit
 oder ohne Agent (<<wolfguard-banlist>>). Beim allerersten Start steht dort

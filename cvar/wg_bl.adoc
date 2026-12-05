@@ -1,4 +1,4 @@
-// Source: vanguard (release after v0.9.0), src/game/wolfguard/
+// Source: vanguard v0.10.0, src/game/wolfguard/
 // wg_banlist_game.c (wg_BlgPublish; registered CVAR_SERVERINFO |
 // CVAR_ROM). Documented like wg_agent: a read-only serverinfo key that
 // happens to be a cvar.
@@ -11,7 +11,7 @@
 | Type          | string, read-only
 | Flags         | `CVAR_SERVERINFO` `CVAR_ROM`
 | Origin        | {vg-name} ({wg-name} global ban list)
-| Since         | the release after v0.9.0 (unreleased)
+| Since         | v0.10.0
 | Scope         | server (visible to clients)
 |===
 

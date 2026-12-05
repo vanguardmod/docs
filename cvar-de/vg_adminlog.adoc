@@ -1,4 +1,4 @@
-// Source: vanguard (release after v0.9.0): src/game/g_cvars.c (gameCvarTable,
+// Source: vanguard v0.10.0: src/game/g_cvars.c (gameCvarTable,
 // CVAR_ARCHIVE) and src/game/g_vg_admin.c; design in docs/ADMIN.md.
 [[cvar.vg_adminlog]]
 === vg_adminlog
@@ -10,7 +10,7 @@
 | Flags         | `CVAR_ARCHIVE`
 | Herkunft      | {vg-name} (Admin-System)
 | Im Cup-Mode   | funktioniert im Cup- und im Fun-Mode gleich
-| Seit          | dem Release nach v0.9.0 (unveröffentlicht)
+| Seit          | v0.10.0
 | Bereich       | Server
 |===
 

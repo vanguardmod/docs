@@ -1,4 +1,4 @@
-// Source: vanguard (release after v0.9.0), src/game/wolfguard/
+// Source: vanguard v0.10.0, src/game/wolfguard/
 // wg_banlist_game.c (wg_BlgRefresh; also reached through the cvar value
 // "refresh") and src/game/g_svcmds.c.
 [[cmd.wg_banlist_refresh]]
@@ -8,7 +8,7 @@
 |===
 | Berechtigung  | rcon-Passwort oder Serverkonsole
 | Aufruf        | Serverkonsole, `/rcon`
-| Seit          | dem Release nach v0.9.0 (unveröffentlicht)
+| Seit          | v0.10.0
 | Bereich       | Server
 |===
 

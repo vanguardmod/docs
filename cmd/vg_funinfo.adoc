@@ -1,4 +1,4 @@
-// Source: vanguard fun-mode feature pack (unreleased, after v0.9.0):
+// Source: vanguard fun-mode feature pack (v0.10.0):
 // src/game/g_vg_funmods.c (vg_FunInfo_Cmd, vg_FunMods_ClientBegin,
 // vg_FM_BuildActiveList) and src/game/g_cmds_ext.c (command table row,
 // usable at any time, no flood protection needed: it only prints).
@@ -9,7 +9,7 @@
 |===
 | Privilege     | every player
 | Source        | client console (sent to the server)
-| Since         | the release after v0.9.0 (unreleased)
+| Since         | v0.10.0
 | Scope         | client to server
 |===
 
