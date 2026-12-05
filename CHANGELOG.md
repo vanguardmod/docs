@@ -13,6 +13,13 @@ the release workflow uses it as the GitHub Release description.
 
 ## [Unreleased]
 
+### Changed
+
+- Appendix A, both editions: `vg_admin_historyexpire`, `vg_fun_mapsettings`,
+  `vg_fun_gravity` and `vg_fun_weaponwar off`/`none` are named as new in
+  mod v0.11.0 (was "new after v0.10.0"); config builder v0.8.1 shows
+  "since v0.11.0" for them.
+
 ## [0.7.0] — 2026-12-05
 
 Describes mod v0.11.0 (admin menu, name history, client language,

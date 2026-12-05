@@ -163,7 +163,7 @@ Since `config-builder-v0.8.0` the tab also has the map settings switch
 and the free player gravity <<cvar.vg_fun_gravity,`vg_fun_gravity`>> (`0` = off, otherwise
 100–1600; validation reports values in between, because the server
 would silently change them). `vg_fun_weaponwar` also accepts `off` and
-`none`. Both cvars are new after {vg-name} v0.10.0; see
+`none`. Both cvars and the two spellings are new in {vg-name} v0.11.0; see
 <<etl-server-cvars-fun>>.
 ====
 
@@ -179,7 +179,8 @@ v0.10.0) holds the cvars of the admin system described in
 <<server-admin>>: <<cvar.vg_admin>>, <<cvar.vg_adminlevels>>,
 <<cvar.vg_admindb>>, <<cvar.vg_adminlog>>, <<cvar.vg_admin_warnexpire>>
 and <<cvar.vg_admin_warnlimit>>, and since `config-builder-v0.8.0` the
-name history retention <<cvar.vg_admin_historyexpire>> (admin phase 2).
+name history retention <<cvar.vg_admin_historyexpire>> (admin phase 2,
+{vg-name} v0.11.0).
 Validation reports a warning expiry
 without a unit (`7` instead of `7d`), a history retention that is
 neither a duration nor `perm` or `off`, and file names the server would
