@@ -354,6 +354,25 @@ was effectively unreachable, so use v0.7.4 or later for double-jump too.
 
 |===
 
+// Animation from https://github.com/vanguardmod/media (gifs/fun-modes-fall-damage.gif); how it was
+// recorded is in gifs/INDEX.md (mod v0.11.1 release, oasis, Omni-bots).
+// Only the still is embedded; the GIF (~1.3 MB) is linked to keep the
+// embedded GIF weight per edition small.
+.Fall damage: the same drop with `vg_fun_falldmg_dmg_50` `50` (stock) and `10` https://github.com/vanguardmod/media/blob/main/gifs/fun-modes-fall-damage.gif[Animation]
+image::fun-modes-fall-damage-still.png[Fall damage,pdfwidth=100%]
+
+// Animation from https://github.com/vanguardmod/media (gifs/fun-modes-fast-reload.gif); how it was
+// recorded is in gifs/INDEX.md (mod v0.11.1 release, oasis, Omni-bots).
+// The PDF cannot animate, so it shows the still frame (fun-modes-fast-reload-still.png).
+ifdef::backend-pdf[]
+.Fast reload: with `vg_fun_fastreload_multiplier 0.3` the Thompson fires again much sooner Animation in the HTML/online version.
+image::fun-modes-fast-reload-still.png[Fast reload,pdfwidth=100%]
+endif::[]
+ifndef::backend-pdf[]
+.Fast reload: with `vg_fun_fastreload_multiplier 0.3` the Thompson fires again much sooner
+image::fun-modes-fast-reload.gif[Fast reload]
+endif::[]
+
 New rows go in alphabetical order on the cvar name. The `public` profile
 of the {vg-name} config-builder ({vg-tools-repo}) applies the public
 fall-damage suggestions above.
@@ -485,6 +504,13 @@ dynamite stop hurting players in this mode. <<cvar.vg_fun_instagib>>:
 any hit that damages an enemy kills him. Together, body shots do
 nothing and every headshot kills.
 
+// Animation from https://github.com/vanguardmod/media (gifs/fun-modes-headshot-instagib.gif); how it was
+// recorded is in gifs/INDEX.md (mod v0.11.1 release, oasis, Omni-bots).
+// Only the still is embedded; the GIF (~1.3 MB) is linked to keep the
+// embedded GIF weight per edition small.
+.Headshot-only and instagib: two body hits do nothing, the headshot kills https://github.com/vanguardmod/media/blob/main/gifs/fun-modes-headshot-instagib.gif[Animation]
+image::fun-modes-headshot-instagib-still.png[Headshot-only,pdfwidth=100%]
+
 [[fun-mode-pack-movement]]
 === Infinite sprint and gravity
 
@@ -500,6 +526,18 @@ moon map (<<fun-mode-map-settings>>). If both are set,
 `vg_fun_gravity` is the base and `vg_fun_lowgrav` scales it:
 `vg_fun_gravity 400` with `vg_fun_lowgrav 0.5` gives 200.
 
+// Animation from https://github.com/vanguardmod/media (gifs/fun-modes-infinite-sprint.gif); how it was
+// recorded is in gifs/INDEX.md (mod v0.11.1 release, oasis, Omni-bots).
+// The PDF cannot animate, so it shows the still frame (fun-modes-infinite-sprint-still.png).
+ifdef::backend-pdf[]
+.Infinite sprint off and on: the stamina bar (top left) drains or stays full Animation in the HTML/online version.
+image::fun-modes-infinite-sprint-still.png[Infinite sprint,pdfwidth=100%]
+endif::[]
+ifndef::backend-pdf[]
+.Infinite sprint off and on: the stamina bar (top left) drains or stays full
+image::fun-modes-infinite-sprint.gif[Infinite sprint]
+endif::[]
+
 // Still frame of https://github.com/vanguardmod/media (gifs/fun-modes-low-gravity.gif); the GIF
 // itself is only linked to keep the embedded GIF weight per edition small.
 .Low gravity (`vg_fun_lowgrav 0.3`): slow, floating jumps. https://github.com/vanguardmod/media/blob/main/gifs/fun-modes-low-gravity.gif[Animation]
@@ -513,11 +551,30 @@ image::fun-modes-low-gravity-still.png[Low gravity,pdfwidth=100%]
 <<cvar.vg_fun_regen_ammo>> hands out one clip for every firearm every
 few seconds (not grenades).
 
+// Animation from https://github.com/vanguardmod/media (gifs/fun-modes-regeneration.gif); how it was
+// recorded is in gifs/INDEX.md (mod v0.11.1 release, oasis, Omni-bots).
+// Only the still is embedded; the GIF (~1.3 MB) is linked to keep the
+// embedded GIF weight per edition small.
+.Regeneration: HP climb back after the fall, a clip is added every few seconds https://github.com/vanguardmod/media/blob/main/gifs/fun-modes-regeneration.gif[Animation]
+image::fun-modes-regeneration-still.png[Regeneration,pdfwidth=100%]
+
 [[fun-mode-pack-knockback]]
 === Knockback
 
 <<cvar.vg_fun_knockback>> multiplies the push players get from hits and
 explosions: `0` switches it off, `3` sends players flying.
+
+// Animation from https://github.com/vanguardmod/media (gifs/fun-modes-knockback.gif); how it was
+// recorded is in gifs/INDEX.md (mod v0.11.1 release, oasis, Omni-bots).
+// The PDF cannot animate, so it shows the still frame (fun-modes-knockback-still.png).
+ifdef::backend-pdf[]
+.Knockback: the same rifle hit with `vg_fun_knockback 1` and `8` Animation in the HTML/online version.
+image::fun-modes-knockback-still.png[Knockback,pdfwidth=100%]
+endif::[]
+ifndef::backend-pdf[]
+.Knockback: the same rifle hit with `vg_fun_knockback 1` and `8`
+image::fun-modes-knockback.gif[Knockback]
+endif::[]
 
 [[fun-mode-pack-dragging]]
 === Dragging wounded teammates
@@ -1109,6 +1166,22 @@ Refused keys get their own line, for example
   <<cmd.vg_funinfo,`/vg_funinfo`>> adds `Set by this map (oasis): ...`
   and <<cmd.vg_status>> shows a `Map settings:` line.
 * *Client prediction* works as with values the operator sets.
+
+// Screenshot from https://github.com/vanguardmod/media (console/console-fun-join-map-gravity.png); see its INDEX.md.
+.The join line names the value the map set
+image::console-fun-join-map-gravity.png[Join line with map settings,pdfwidth=85%]
+
+// Animation from https://github.com/vanguardmod/media (gifs/fun-modes-map-gravity.gif); how it was
+// recorded is in gifs/INDEX.md (mod v0.11.1 release, oasis, Omni-bots).
+// The PDF cannot animate, so it shows the still frame (fun-modes-map-gravity-still.png).
+ifdef::backend-pdf[]
+.Map settings: a sidecar with `vg_fun_gravity 150` against stock gravity Animation in the HTML/online version.
+image::fun-modes-map-gravity-still.png[Map gravity,pdfwidth=100%]
+endif::[]
+ifndef::backend-pdf[]
+.Map settings: a sidecar with `vg_fun_gravity 150` against stock gravity
+image::fun-modes-map-gravity.gif[Map gravity]
+endif::[]
 
 [[fun-mode-map-settings-no-script]]
 ==== Why there is no mapscript command
