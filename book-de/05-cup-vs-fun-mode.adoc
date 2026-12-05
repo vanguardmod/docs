@@ -1,4 +1,516 @@
-// Not translated yet: falls back to the English chapter so the German
-// book is complete and has the same ids. Replace this file with the
-// German translation (keep every id from book/05-cup-vs-fun-mode.adoc).
-include::../book/05-cup-vs-fun-mode.adoc[]
+[[cup-vs-fun-mode]]
+= Cup-Mode vs. Fun-Mode
+
+{vg-name} bringt zwei getrennte Spielprofile mit, die über eine einzige
+Haupt-Cvar geschaltet werden:
+
+* `vg_fun 0` *(Standard, **Cup-Mode**)* — streng, ESL-konform.
+  Unter-Cvars sind auf Cup-Standardwerte festgelegt. Keine Bewegungs-Gimmicks,
+  keine Klassenbeschränkungen über das hinaus, was im kompetitiven Spiel
+  üblich ist, keine Spaß-Spielereien, die die Map beeinflussen.
+* `vg_fun 1` *(**Fun-Mode**)* — der Funktionsumfang für Public-Server ist
+  freigeschaltet. Alle `vg_fun_*`-Spielereien lassen sich einstellen.
+
+[IMPORTANT]
+====
+{wg-name} (der Anti-Cheat) ist **in beiden Modi aktiv**. Der Fun-Mode
+schaltet die Cheat-Erkennung nicht ab.
+====
+
+[[_the_master_switch]]
+== Der Hauptschalter
+
+Die vollständige Referenz findest du unter <<cvar.vg_fun>>. Kurz gesagt:
+
+[cols="1,3",options="header",frame=all]
+|===
+| Modus            | Was er ändert
+
+| `vg_fun 0` (Cup)
+| Alle `vg_fun_*`-Cvars sind auf den Cup-Standardwert festgelegt und werden
+  ignoriert, falls gesetzt. Stats werden mit `mode=cup` markiert und fließen
+  in das **Cup-Leaderboard** unter {vg-website}/de/leaderboard ein.
+
+| `vg_fun 1` (Fun)
+| Alle `vg_fun_*`-Cvars lassen sich einstellen. Stats werden mit `mode=fun`
+  markiert und fließen in das **Fun-Leaderboard** unter
+  {vg-website}/de/leaderboard?mode=fun ein, das auch auf den Spielerprofilen
+  getrennt angezeigt wird.
+|===
+
+Der Modus wird serverseitig über <<cvar.vg_fun>> gesetzt und kann von
+Clients nicht geändert werden. `vg_fun` ist latched: Ein Wechsel wird erst
+beim nächsten `map_restart` wirksam, daher kann ein Match nie mittendrin
+den Modus wechseln.
+
+[[_how_players_see_the_mode]]
+=== Wie Spieler den Modus erkennen
+
+* `vg_fun` ist eine Serverinfo-Cvar, daher ist der Modus im Serverbrowser
+  und über `serverstatus` schon *vor* dem Verbinden sichtbar.
+* Das Banner der Serverkonsole zeigt beim Start `Mode: cup-orthodox` oder
+  `Mode: fun-public`, und jeder Map-Start schreibt
+  `VG_Fun: mode=cup|fun (...)` ins Log.
+* Admins können auf der Serverkonsole `vg_status` ausführen, um den Modus
+  und die vollständige Liste der Unter-Cvars mit ihren Cup-Standardwerten zu
+  sehen.
+
+[NOTE]
+====
+Eine Ankündigung im Chat oder per Centerprint beim Verbinden gibt es noch
+nicht.
+====
+
+// Player-facing summary of the v0.8.1 cup client cvar rules. Deliberately
+// short and phrased for players; the admin view with every rule and its
+// reason is <<cup-cvar-rules>> at the end of this chapter. The list
+// follows vanguard docs/RELEASE_NOTES.md v0.8.1 ("Noticeable for players").
+[[cup-cvar-rules-players]]
+=== Einstellungen, die ein Cup-Server erzwingt
+
+Ab v0.8.1 setzt ein Cup-Server (einer mit
+<<cvar.vanguard_netcode_profile,`vanguard_netcode_profile cup`>>) einige
+deiner Client-Einstellungen für dich, solange du verbunden bist. Liegt dein
+Wert außerhalb des erlaubten Bereichs, setzt dein Spiel ihn stillschweigend
+zurück -- du wirst nicht gekickt. (Seit v0.9.0 vermerkt der Server in seinem
+Log, wenn dein `rate` oder `snaps` außerhalb der Regeln bleibt; siehe
+<<cup-cvar-rules-violations>>.) Diese hier bemerkst du womöglich:
+
+[cols="2,3",options="header",frame=all]
+|===
+| Einstellung | Auf einem Cup-Server erlaubt
+
+| `cg_fov`
+| `75` bis `130`
+
+| `cl_timenudge`
+| `0`
+
+| `com_maxfps`
+| `40` bis `250` (`0`, unbegrenzt, wird zu `40`)
+
+| `snaps`
+| `40`
+
+| `rate`
+| `25000` bis `45000`
+
+| `cl_maxpackets`
+| `100` bis `125`
+
+| `cg_autoAction`
+| Bit 1 (von jedem Match eine Demo aufnehmen) ist immer an; die anderen Bits bleiben deine Wahl
+
+| `m_pitch`
+| mindestens `0.015` in beide Richtungen (invertierte Maus mit negativem Wert ist erlaubt)
+
+| `m_yaw`
+| zwischen `-0.022` und `0.022`
+
+| `cl_yawspeed`, `cl_pitchspeed`, `cl_freelook`
+| `0`, `0` und `1`: kein Drehen mit der Tastatur
+
+| `cg_shadows`, `r_mapOverBrightBits`
+| höchstens `1` bzw. höchstens `2`
+|===
+
+Wenn du die Verbindung trennst, kommen deine eigenen Werte zurück (die
+Konsole zeigt `Restoring CVARS forced by server`). `r_mapOverBrightBits`
+ändert sich erst nach deinem nächsten `vid_restart`. Die vollständige Liste
+und die Gründe findest du in <<cup-cvar-rules>>.
+
+[[_stats_integrity]]
+== Integrität der Stats
+
+Die Integrität des Cups wird durch die Trennung der Leaderboards geschützt:
+Die Cup-Stats eines Spielers werden nie durch ein Frag-Fest auf einem
+`vg_fun 1`-Server verfälscht. Kombinierte Profilseiten auf {vg-website}
+zeigen beide Leaderboards nebeneinander, aber das Cup-Ranking wird nie mit
+Kills aus dem Fun-Mode vermischt.
+
+Die beiden Boards ranken außerdem unterschiedlich:
+
+* Das **Cup-Leaderboard** ({vg-website}/de/leaderboard, die Standardansicht)
+  rankt Spieler nach einem einzigen ELO-Rating. Nur gewertete Cup-Matches
+  verändern es.
+* Das **Fun-Leaderboard** ({vg-website}/de/leaderboard?mode=fun) rankt nach
+  Gesamtpunktzahl. Im Fun-Mode gibt es kein Rating, daher bringt ein langer
+  Abend auf einem Fun-Server einen Spieler auf diesem Board nach oben, berührt
+  aber nie das Cup-Rating.
+
+Die Spielerprofilseiten liegen unter `/<locale>/players/<number>`, wobei die
+Nummer die eigene Spieler-ID der Website ist, nicht die {et-name-abbr}-GUID.
+
+Ein Spieler mit einem Bann, der auf der öffentlichen Bannliste steht (ein
+laufender Temp-Bann oder ein globaler Bann, der weder aufgehoben noch
+abgelaufen ist; siehe <<public-ban-list>>), wird aus *beiden* Leaderboards
+ausgeblendet, solange der Bann gelistet ist. Seine Profilseite bleibt
+erreichbar und zeigt einen *Banned*-Hinweis, der auf den Eintrag des Banns
+verlinkt.
+
+[[_locked_sub_cvars]]
+== Gesperrte Unter-Cvars
+
+Wenn `vg_fun 0` aktiv ist, wird jede Cvar der `vg_fun_*`-Familie
+ignoriert: Das Spiel verwendet den Cup-Standardwert (den Wert der Engine),
+egal was eine Config-Datei oder `rcon` setzt. Die Cvar selbst behält den
+Wert, den du geschrieben hast, sodass Admins Fun-Mode-Anpassungen im Voraus
+vorbereiten können; sie werden wirksam, sobald `vg_fun 1` nach einem
+`map_restart` aktiv ist.
+
+Die Tabelle unten ist verbindlich: Jede Zeile enthält eine gesperrte Cvar,
+ihren Cup-Standardwert und was sie bewirkt, wenn `vg_fun 1` sie freischaltet.
+Die Version in Klammern ist das erste Release der Mod, das die Cvar enthält.
+Die Fallschaden-Cvars der Stufe 2 (`vg_fun_falldmg_delta_*`,
+`vg_fun_falldmg_kb_*`) wurden als v0.7.3 entwickelt, aber v0.7.3 wurde nie
+veröffentlicht, daher erscheinen sie erst mit v0.7.4 (veröffentlicht am
+2026-12-04). Dasselbe Release lässt den Doppelsprung außerdem mitten in der
+Luft mit Client-Prediction funktionieren: In v0.7.2 bis v0.7.2.3 war der
+zweite Sprung praktisch nicht erreichbar, nutze also auch für den
+Doppelsprung v0.7.4 oder neuer.
+
+[cols="2,1,3",options="header",frame=all]
+|===
+| Cvar               | Cup-Standard | Fun-Mode
+
+| <<cvar.vg_fun_doublejump,`vg_fun_doublejump`>> | `0` | `1` erlaubt einen zusätzlichen Sprung in der Luft (v0.7.2; zuverlässig ab v0.7.4)
+
+| <<cvar.vg_fun_doublejump_classes,`vg_fun_doublejump_classes`>> | `0` | `0` alle Klassen, sonst Bitmaske: 1 Soldier, 2 Medic, 4 Engineer, 8 Field Ops, 16 Covert Ops
+
+| <<cvar.vg_fun_doublejump_height,`vg_fun_doublejump_height`>> | `270` | vertikale Geschwindigkeit des zweiten Sprungs
+
+| <<cvar.vg_fun_doublejump_stamina,`vg_fun_doublejump_stamina`>> | `0` | Kosten auf der Sprintleiste pro zweitem Sprung (Einheiten von 100)
+
+| <<cvar.vg_fun_falldmg_delta_10,`vg_fun_falldmg_delta_10`>> | `38.75` | Landeschwelle für die Stufe DMG_10 (v0.7.4)
+
+| <<cvar.vg_fun_falldmg_delta_15,`vg_fun_falldmg_delta_15`>> | `48` | Landeschwelle für die Stufe DMG_15 (v0.7.4)
+
+| <<cvar.vg_fun_falldmg_delta_25,`vg_fun_falldmg_delta_25`>> | `58` | Landeschwelle für die Stufe DMG_25 (v0.7.4)
+
+| <<cvar.vg_fun_falldmg_delta_50,`vg_fun_falldmg_delta_50`>> | `67` | Landeschwelle für die Stufe DMG_50 (v0.7.4)
+
+| <<cvar.vg_fun_falldmg_delta_die,`vg_fun_falldmg_delta_die`>> | `77` | Landeschwelle für einen tödlichen Sturz (v0.7.4)
+
+| <<cvar.vg_fun_falldmg_delta_short,`vg_fun_falldmg_delta_short`>> | `7` | Schwelle für das Landegeräusch (v0.7.4)
+
+| <<cvar.vg_fun_falldmg_dmg_10,`vg_fun_falldmg_dmg_10`>> | `10` | Schaden, mittlerer Sturz (v0.7.1); Vorschlag für Public `8`
+
+| <<cvar.vg_fun_falldmg_dmg_15,`vg_fun_falldmg_dmg_15`>> | `15` | Schaden, hoher Sturz; Vorschlag für Public `12`
+
+| <<cvar.vg_fun_falldmg_dmg_25,`vg_fun_falldmg_dmg_25`>> | `25` | Schaden, schwerer Sturz; Vorschlag für Public `20`
+
+| <<cvar.vg_fun_falldmg_dmg_50,`vg_fun_falldmg_dmg_50`>> | `50` | Schaden, fast tödlicher Sturz; Vorschlag für Public `40`
+
+| <<cvar.vg_fun_falldmg_gib_health,`vg_fun_falldmg_gib_health`>> | `-175` | Gib-Schwelle bei einem tödlichen Sturz; `-300` = kein Gib
+
+| <<cvar.vg_fun_falldmg_kb_10,`vg_fun_falldmg_kb_10`>> | `1000` | Betäubung in ms, Stufe DMG_10 (v0.7.4)
+
+| <<cvar.vg_fun_falldmg_kb_15,`vg_fun_falldmg_kb_15`>> | `1000` | Betäubung in ms, Stufe DMG_15 (v0.7.4)
+
+| <<cvar.vg_fun_falldmg_kb_25,`vg_fun_falldmg_kb_25`>> | `250` | Betäubung in ms, Stufe DMG_25 (v0.7.4)
+
+| <<cvar.vg_fun_falldmg_kb_50,`vg_fun_falldmg_kb_50`>> | `1000` | Betäubung in ms, Stufe DMG_50 (v0.7.4)
+
+| <<cvar.vg_fun_fastreload_multiplier,`vg_fun_fastreload_multiplier`>> | `1.0` | Faktor für die Nachladezeit, `0.1`–`1.0` (v0.7.4)
+|===
+
+Neue Zeilen werden alphabetisch nach dem Cvar-Namen einsortiert. Das Profil
+`public` des {vg-name}-Config-Builders ({vg-tools-repo}) wendet die oben
+genannten Public-Vorschläge für den Fallschaden an.
+
+// Source of truth: vanguard docs/CVAR_RULES.md (v0.9.0) and the rule file
+// etmain/configs/vanguard_cvarrules_cup.cfg. The rule tables below follow
+// CVAR_RULES.md in substance; when the mod changes a rule, update them
+// from there. Note the default trigger is the *netcode* profile
+// (vanguard_netcode_profile cup), not vg_fun: a Fun Mode server can run
+// the cup netcode profile and then gets the rules too. Since v0.9.0
+// wg_cvarrules can pick a set on any profile (section id kept as
+// "cup-cvar-rules" because ids are public URLs).
+[[cup-cvar-rules]]
+== Client-Cvar-Regeln (Cup-Server)
+
+Ab v0.8.1 wendet ein Server mit <<cvar.vanguard_netcode_profile>> `cup`
+bei jedem Laden einer Map einen geprüften Satz von 30 Einschränkungen für
+Client-Cvars an. Die Regeln stehen in `configs/vanguard_cvarrules_cup.cfg`
+im PK3 der Mod; jede Regel dort hat einen Kommentar mit ihrer Begründung.
+Seit v0.9.0 wählt <<cvar.wg_cvarrules>> den Regelsatz auf jedem Server --
+den mitgelieferten Satz `cup`, deinen eigenen Satz oder keinen.
+
+Der Mechanismus stammt aus {etl-name}: das „modseitige `sv_cvar`“, das
+{vg-name} aus dem Spielcode von {etl-name} erbt. Der Serverbefehl
+`sv_cvar <cvar> <mode> <value1> [<value2>]` fügt eine Regel hinzu,
+`sv_cvarempty` entfernt alle Regeln, der gesamte Satz wird in einem einzigen
+Configstring (`CS_SVCVAR`) an jeden Client übertragen, und der Client prüft
+seine Werte in jedem Frame. {vg-name} steuert den Regelsatz bei, wendet ihn
+auf jeder Map erneut an und überwacht das Byte-Limit des Configstrings. Die
+Modi sind `EQ` (gleich), `GE` / `LE` (mindestens / höchstens), `IN` /
+`OUT` (innerhalb / außerhalb eines Bereichs) und `WB` (Bit ist gesetzt).
+
+[IMPORTANT]
+====
+Die Regeln sind eine **Durchsetzung beim ehrlichen Client**: Das Spiel des
+Spielers kontrolliert sich selbst. Sie stoppen alte Configs, Versehen und
+naive Skripte, aber keinen modifizierten Client. Sie sind keine Erkennung
+durch {wg-name}. Der Server sieht und protokolliert nur Verstöße bei `rate`
+und `snaps` (seit v0.9.0, siehe <<cup-cvar-rules-violations>>).
+====
+
+[[cup-cvar-rules-switch]]
+=== Die Regeln ein- und ausschalten
+
+// Precedence per vanguard v0.9.0 wg_cvarrules.c (wg_CvrDecide). Since
+// v0.9.0 only that module execs a set; the v0.8.1 VG_Netcode console
+// lines no longer exist.
+[cols="2,3",options="header",frame=all]
+|===
+| Einstellung | Wirkung
+
+| <<cvar.wg_cvarrules>> leer (Standard) + `vanguard_netcode_profile cup` + <<cvar.vanguard_cup_cvarrules>> `1` (Standard)
+| Der Satz `cup` bei **jedem** Laden einer Map und bei jedem `map_restart` -- das Verhalten von v0.8.1.
+
+| `wg_cvarrules` leer + `vanguard_cup_cvarrules 0`
+| Cup-Profil ohne die Regeln, ab der nächsten Map.
+
+| `wg_cvarrules` leer + `vanguard_netcode_profile public` oder `custom`
+| Keine Regeln.
+
+| `wg_cvarrules <name>` (v0.9.0)
+| Der Satz `configs/vanguard_cvarrules_<name>.cfg` bei jedem Laden einer Map,
+  auf **jedem** Profil. `cup` ist der mitgelieferte Satz.
+
+| `wg_cvarrules off` (v0.9.0)
+| Kein Satz, auch nicht auf einem Cup-Server.
+
+| `rcon exec configs/vanguard_cvarrules_cup.cfg`
+| Wendet die Regeln von Hand an, auf jedem Profil. Gilt bis zum nächsten Laden
+  einer Map; keine Messung, keine Log-Zeile. Verwende stattdessen `wg_cvarrules cup`.
+
+| `sv_cvar`-Zeilen im `init`-Block einer `.config`-Datei (`g_customConfig`)
+| Werden auf jeder Map angewendet. Sie laufen vor dem Satz, den
+  `wg_cvarrules` wählt, daher kombinieren sich beide; bei derselben Cvar gewinnt der Satz.
+
+| `rcon sv_cvarempty`
+| Entfernt **alle** Regeln, nur für die aktuelle Map (auch die einer `.config`).
+|===
+
+Eine Änderung von `wg_cvarrules` wird bei der nächsten Map oder beim nächsten
+`map_restart` wirksam. Beim Laden der Map zeigt die Konsole, welcher Satz
+angewendet wird und warum, und eine halbe Sekunde später erhält das
+Spiel-Log eine Zeile mit der Größe der gesamten Regelliste:
+
+[source]
+----
+WolfGuard: cvarrules applying configs/vanguard_cvarrules_cup.cfg (auto: cup profile + vanguard_cup_cvarrules 1)
+WolfGuard: cvarrules=cup rules=30 bytes=633
+----
+
+Ohne Satz zeigt die Konsole `WolfGuard: cvarrules none (<reason>)`, zum
+Beispiel `(profile is not cup)` oder `(vanguard_cup_cvarrules 0)`. Bis
+v0.8.1 zeigte die Konsole stattdessen `VG_Netcode: applying cup client cvar
+rules (...)`. <<cmd.wg_status>> zeigt den aktiven Satz in seiner Zeile
+`Cvar rules:`, Spieler sehen ihn mit `/wg_status`.
+
+[WARNING]
+====
+Ein `exec configs/vanguard_cvarrules_cup.cfg` in der `server.cfg` reicht
+**nicht aus**. Die Regeln liegen im Map-bezogenen Zustand des Spielmoduls,
+der bei jedem Laden einer Map gelöscht wird; ein solches `exec` deckt also
+nur die erste Map ab (und schlägt vor der ersten Map fehl, wenn das
+Spielmodul noch nicht geladen ist). Deshalb wendet die Mod den von
+<<cvar.wg_cvarrules>> gewählten Satz auf jeder Map erneut an; verwende diese
+Cvar statt eines `exec`.
+====
+
+Die Regeldatei ruft kein `sv_cvarempty` auf. Regeln aus einer `.config` (zum
+Beispiel die vier Netzwerkregeln aus der Standard-`defaultpublic.config` von
+{etl-name}) bleiben bestehen, und eine Regel für dieselbe Cvar wird durch die
+Cup-Regel ersetzt: Aus `snaps EQ 20` aus der `defaultpublic.config` wird
+`snaps EQ 40`.
+
+[[cup-cvar-rules-violations]]
+=== Was bei einem Verstoß passiert
+
+* Ein Wert außerhalb einer Regel wird in jedem Frame **stillschweigend auf
+  einen regelkonformen Wert zurückgesetzt**. Kein Kick, keine Warnung, keine
+  Nachricht an den Spieler.
+* Bei den meisten Regeln erfährt der Server davon überhaupt nichts. Die
+  Ausnahme seit v0.9.0 sind `rate` und `snaps` (siehe unten).
+* Wenn der Spieler die Verbindung trennt, werden seine eigenen Werte
+  wiederhergestellt (Konsole: `Restoring CVARS forced by server`).
+* Latched-Renderer-Cvars (`r_mapOverBrightBits`, `r_subdivisions`,
+  `r_colorMipLevels`) werden gesetzt, wirken aber erst nach dem nächsten
+  `vid_restart` des Spielers; bis dahin zeigt die Konsole
+  `latched: "<value>"`.
+
+// v0.9.0 server-side rate/snaps check, vanguard wg_cvarrules.c
+// (wg_CvrGraceFrame, the 10 s grace added after rc1) and
+// docs/CVAR_RULES.md "Server-side rate / snaps check".
+**Serverseitige Prüfung von `rate` / `snaps` (v0.9.0).** `rate` und `snaps`
+sind die beiden eingeschränkten Cvars, die der Server selbst sehen kann: Der
+Client schickt sie in seiner Userinfo mit. Der Server vergleicht sie mit den
+aktiven Regeln für `rate` und `snaps` -- aus jeder Quelle, dem benannten Satz
+oder einer `.config` -- nach denselben Regeln wie der Client (einschließlich
+„eine Grenze von `0` bedeutet keine Grenze“). Verletzt der Wert eines
+Spielers eine Regel, schreibt er eine Zeile in die Konsole und ins Spiel-Log:
+
+[source]
+----
+WolfGuard: cvar_violation client=<slot> guid_hash=<16 hex|-> cvar=<rate|snaps> rule=<MODE> value=<v> src=userinfo class=net count=<k>
+----
+
+* Der Spieler wird über den Slot und das gesalzene GUID-Pseudonym der
+  `check=`-Zeilen (<<wolfguard-checks>>) identifiziert, nie über Namen,
+  IP-Adresse oder die rohe GUID. Bots werden übersprungen.
+* **10 Sekunden Schonfrist.** Ein Spieler wird erst 10 Sekunden nach dem
+  Betreten der Map bewertet, auf jeder Map, mit dem Wert zu diesem Zeitpunkt.
+  Beim Verbinden kennt der Server nur die eigenen Standardwerte des Clients
+  (zum Beispiel `snaps 20`), weil der Client die Regeln erst anwendet, sobald
+  sein Spiel läuft. v0.9.0-rc1 bewertete beim Verbinden und protokollierte
+  auf einem Cup-Server fast jeden Spieler; das Release bewertet nach der
+  Schonfrist. Ein Teamwechsel startet sie nicht neu.
+* Nach der Schonfrist wird jede Änderung *hin zu* einem regelwidrigen Wert
+  sofort protokolliert. Erneutes Senden desselben falschen Werts (zum
+  Beispiel bei einer Namensänderung) ist kein neuer Befund.
+* Höchstens eine Zeile pro Spieler und Cvar alle 30 Sekunden; `count` zählt
+  alle Befunde für diesen Spieler und diese Cvar auf dieser Map,
+  einschließlich der nicht geschriebenen.
+* Nur Protokollierung: Niemand wird gekickt. Die Befunde erscheinen auch in
+  der Spalte `cv` von <<cmd.wg_players>>.
+
+Ein ehrlicher Client wird daher nie protokolliert. Ein Befund bedeutet, dass
+der Wert 10 Sekunden nach dem Betreten immer noch falsch war oder später in
+einen falschen geändert wurde (durch einen Bind, ein Skript oder einen Client,
+der die Regeln ignoriert).
+
+Geplant für v0.9.x: Der Client meldet für die übrigen Regeln (zum Beispiel
+die Stolperdrähte unten) seine Regelkonformität selbst.
+
+[[cup-cvar-rules-table]]
+=== Die Regeln
+
+**A. Stolperdrähte.** Ein Standard-Client von {etl-name} kann diese überhaupt
+nicht ändern (sie sind cheat-geschützt, solange `sv_cheats` auf `0` steht),
+daher bemerken ehrliche Spieler sie nie. Sie sind für eine spätere Version
+gedacht, die Clients meldet, bei denen sie trotzdem vom Standardwert
+abweichen -- das schafft nur eine modifizierte Engine oder Memory-Patching.
+
+[cols="2,3",options="header",frame=all]
+|===
+| Regel | Warum
+
+| `r_drawworld EQ 1`, `r_drawentities EQ 1`
+| Welt aus / nur Modelle ist ein Wallhack
+
+| `r_showtris EQ 0`, `r_shownormals EQ 0`
+| Drahtgitter-Overlays zeigen Spieler durch Wände
+
+| `r_lightmap EQ 0`, `r_ambientScale EQ 0.5`
+| Fullbright und Beleuchtungsänderungen entfernen die Schatten, in denen sich Spieler verstecken
+
+| `r_nocull EQ 0`, `r_novis EQ 0`, `r_lockpvs EQ 0`, `r_clear EQ 0`
+| Debug-Schalter für die Sichtbarkeit legen Geometrie hinter Wänden offen
+
+| `r_znear EQ 3`, `r_zfar EQ 0`
+| Missbrauch der Near-Plane erlaubt beim Lehnen den Blick durch Wände ({etl-name} wählte `3` „because of lean/fov cheats“)
+
+| `r_drawfoliage EQ 1`
+| Vegetation aus entfernt Deckung auf Außenmaps
+|===
+
+**B. Visueller Vorteil.** Ein Standard-Client kann diese ändern.
+
+[cols="2,3",options="header",frame=all]
+|===
+| Regel | Warum
+
+| `r_mapOverBrightBits LE 2`
+| `3` hellt jede Lightmap und jede dunkle Ecke auf (latched)
+
+| `r_lodCurveError GE 60`, `r_subdivisions IN 1 20`
+| grobe Kurven öffnen durchsichtige Lücken (Werte aus der `legacy1.config` von {etl-name}; `r_subdivisions` ist latched)
+
+| `r_colorMipLevels EQ 0`
+| Debug-Mip-Einfärbung lässt entfernte Modelle hervorstechen (latched)
+
+| `cg_shadows LE 1`
+| nur aus und Blob-Schatten; `LE`, nicht `IN 0 1` (siehe <<cup-cvar-rules-pitfalls>>)
+
+| `cg_fov IN 75 130`
+| ein sehr weites Sichtfeld ist ein Vorteil beim peripheren Sehen
+
+| `r_picmip LE 2`
+| **nicht aktiv** (in der Datei auskommentiert): Die Engine begrenzt picmip bereits auf 0-3, und Texturen mit niedrigem Detail sind eine langjährige Vorliebe der Spieler
+|===
+
+**C. Netzwerk und Eingabe.**
+
+[cols="2,3",options="header",frame=all]
+|===
+| Regel | Warum
+
+| `snaps EQ 40`
+| passt zum `sv_fps 40` des Cup-Profils
+
+| `rate IN 25000 45000`, `cl_maxpackets IN 100 125`, `com_maxfps IN 40 250`
+| fairer, stabiler Netcode (Werte aus der `legacy1.config`); `com_maxfps 0` (unbegrenzt) wird zu `40`
+
+| `cl_timenudge EQ 0`
+| ein negativer Nudge extrapoliert andere Spieler
+
+| `cl_freelook EQ 1`, `cl_yawspeed EQ 0`, `cl_pitchspeed EQ 0`
+| blockiert Skripte zum Drehen per Tastatur (sofortige 180°-Drehungen)
+
+| `m_pitch OUT -0.015 0.015`
+| eine winzige vertikale Empfindlichkeit dämpft den Rückstoß; invertierte Mäuse (negative Werte) bleiben erlaubt, ein Wert innerhalb des Bands wird zu etwa `0.0151`
+
+| `m_yaw IN -0.022 0.022`
+| unterbindet Empfindlichkeiten für Dreh-Makros
+
+| `cg_autoAction WB 1`
+| jeder Client nimmt von jedem Match eine Demo auf (Beweis bei Streitfällen); die anderen `cg_autoAction`-Bits bleiben die Wahl des Spielers
+|===
+
+Der gesamte Satz belegt 633 der 1024 Bytes, die der Configstring erlaubt.
+
+[[cup-cvar-rules-custom]]
+=== Eigene Regeln
+
+Bearbeite die Datei im PK3 **nicht**: Das ändert die Prüfsumme des PK3, die
+bei jedem Client übereinstimmen muss. Kopiere sie seit v0.9.0 nach
+`<homepath>/vanguard/configs/vanguard_cvarrules_<yourname>.cfg`, bearbeite
+sie und setze <<cvar.wg_cvarrules>> auf `<yourname>`. Satznamen dürfen
+Buchstaben, Ziffern, `_` und `-` enthalten, höchstens 32 Zeichen.
+Alternativ schreibst du eigene `sv_cvar`-Zeilen in den `init`-Block einer
+`.config`-Datei und setzt `wg_cvarrules off`.
+
+[[cup-cvar-rules-pitfalls]]
+=== Fallstricke beim Schreiben von Regeln
+
+* **`0` bedeutet bei `IN` und `OUT` „keine Grenze“.** `IN 0 1` hält `-1`
+  nicht auf. Wann immer eine Grenze `0` wäre, verwende stattdessen `GE` oder
+  `LE` (so wie die Regel für `cg_shadows`).
+* **Byte-Limit.** Der gesamte Regelsatz ist ein einziger String von höchstens
+  1024 Bytes (`CS_SVCVAR`). Ab v0.8.1 warnt der Server einmalig, wenn der
+  Satz über 960 Bytes wächst, und **verwirft** eine Regel, die nicht mehr
+  passt, unter Nennung der Cvar, statt stillschweigend den ganzen Satz
+  kaputtzumachen:
++
+[source]
+----
+sv_cvar: WARNING client cvar rules use <n> of 1024 bytes (CS_SVCVAR) - nearly full, further rules may be dropped.
+sv_cvar: WARNING rule for <cvar> dropped - CS_SVCVAR would exceed 1024 bytes. Remove rules or use a smaller set.
+----
++
+Das gilt für jede Verwendung von `sv_cvar`. Die Cup-Datei zusammen mit einer
+vollständigen Competition-`.config` von {etl-name} (30-38 eigene Regeln) kann
+das Limit erreichen. Ein von <<cvar.wg_cvarrules>> gewählter Satz, der die
+gesamte Liste über 960 Bytes bringen würde, wird **komplett abgelehnt**
+(v0.9.0): Seine Regeln werden zurückgenommen, die vorherigen Regeln bleiben,
+und das Log meldet
+`WolfGuard: [warn] cvarrules=<name> refused: <b> bytes > 960 - previous rules kept (...)`.
+* **`EQ` vergleicht Strings.** Schreib den Wert genau so, wie die Engine
+  ihren Standardwert speichert (`0.5`, nicht `.5`).
+* **Keine Leerzeichen in Werten.**
+* **Nur Cvars, die es in {etl-name} gibt.** Cvars aus der Zeit des
+  Vanilla-{et-name-abbr} (`r_ati_*`, `r_nv_*`, `r_depthbits`, ...) erzeugen
+  bei {etl-name}-Clients falsche Verstöße.

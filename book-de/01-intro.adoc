@@ -1,4 +1,138 @@
-// Not translated yet: falls back to the English chapter so the German
-// book is complete and has the same ids. Replace this file with the
-// German translation (keep every id from book/01-intro.adoc).
-include::../book/01-intro.adoc[]
+[[intro]]
+= Einleitung
+
+[[_about_vanguardmod]]
+== Über {vg-name}
+
+{vg-name} ist eine von Grund auf neu entwickelte Spielmodifikation für
+{et-name}, gebaut als {etl-name}-Mod und **kein** Fork oder Rebrand einer
+bestehenden Mod. Die Mod lässt sich zwar von den Klassikern der Community
+inspirieren ({mod-noquarter}, {mod-jaymod}, {mod-silent}, {mod-etpub},
+{mod-etpro}, {mod-nitmod}), ist aber ein eigenständiges Projekt mit eigenen Zielen:
+
+* Ein präzises, modernes Trefferermittlungsmodell auf Basis von Multi-Region-Kapseln
+  (siehe <<multiregion-hitbox>>) statt der alten achsenparallelen Bounding Box.
+* Eine saubere Trennung zwischen **Cup-Mode** – streng, orthodox, ESL-tauglich – und
+  **Fun-Mode** – dem verspielten Funktionsumfang für Public-Server
+  (siehe <<cup-vs-fun-mode>>).
+* Ein integrierter, serverseitiger Anti-Cheat – {wg-name} – mit einer zentralen,
+  globalen Bann-Datenbank (siehe <<wolfguard>>).
+* Eine eigene Begleit-Website unter {vg-website} mit Live-Server-Stats,
+  Spielerprofilen, Ranglisten und einer öffentlichen Bannliste. Jede Seite gibt
+  es auf Englisch (`/en/...`) und Deutsch (`/de/...`):
+** Downloads der Mod, dieses Handbuchs und des Config-Builders:
+   {vg-website}/de/downloads
+** News und Release Notes der Mod, des Handbuchs und des Config-Builders:
+   {vg-website}/de/news
+** die Serverliste: {vg-website}/de/servers. Verifizierte, gelistete Server zeigen
+   ihre Spieladresse (`ip:port`) mit einem Kopier-Button und einem *Connect*-Link
+   (`et://ip:port`), der den {et-name-abbr}-Client startet und direkt verbindet.
+** die Ranglisten: {vg-website}/de/leaderboard (siehe <<cup-vs-fun-mode>>)
+** Spielerprofile unter `/<locale>/players/<number>`
+** die öffentliche Bannliste: {vg-website}/de/bans (siehe <<public-ban-list>>)
+** Clans: {vg-website}/de/clans (siehe <<website-clans>>)
+** dein Konto -- Profil, Zwei-Faktor-Anmeldung, verknüpfter Spieler, Clan:
+   {vg-website}/de/account (siehe <<website-account>>)
+** dieses Handbuch online, eine Seite pro Kapitel: {vg-website}/de/docs
+** die Issue-Tracker der Mod, des Handbuchs und der Server-Tools (siehe
+   <<help>>)
+** für Serverbetreiber das Admin-Panel für Server:
+   {vg-website}/server-admin (siehe <<wolfguard-registration>>)
+
+[[_about_this_manual]]
+== Über dieses Handbuch
+
+Dieses Handbuch wird aus AsciiDoc-Quellen erzeugt, die unter {vg-docs-repo}
+liegen. Fehlerberichte, Tippfehler-Hinweise und Pull Requests sind willkommen.
+
+Das Handbuch richtet sich vor allem an drei Zielgruppen:
+
+Serveradmins::
+  Die Kapitel 2–3 behandeln Installation und Serveradministration. Die Kapitel 6–7
+  sind die Referenz für den Alltag (Cvars und Befehle der Serverkonsole).
+
+Kompetitive Spieler::
+  Die Kapitel 4–5 erklären das Trefferermittlungsmodell und das orthodoxe
+  Cup-Regelwerk, das bei aktivem `vg_fun 0` durchgesetzt wird.
+
+Umsteigende Admins::
+  Kapitel 9 ordnet Cvars und Befehle aus {mod-jaymod}, {mod-noquarter},
+  {mod-silent} und {mod-etpub} ihren Entsprechungen in {vg-name} zu.
+
+Spieler und Clanleader::
+  Kapitel 10 behandelt das Website-Konto, das Verknüpfen deines Spielers im
+  Spiel und Clans.
+
+Das Handbuch kannst du auch online lesen, eine Seite pro Kapitel, unter
+{vg-website}/de/docs.
+
+[[_conventions]]
+== Konventionen
+
+In diesem Handbuch gilt:
+
+* Konsoleneingaben stehen in einem Listing mit fester Zeichenbreite. Der Prompt
+  zeigt die Quelle: `]` für die Client-Konsole im Spiel, `$` für die Konsole des
+  Dedicated Servers (kein Prompt für rcon, da rcon vom Client aus das Präfix
+  `/rcon` trägt).
+* Cvar-Namen sind bei der ersten Verwendung in jedem Kapitel mit ihrer
+  Referenzseite verlinkt, z.{nbsp}B. <<cvar.vg_fun>>.
+* Befehlsnamen von {vg-name} sind mit ihrer Referenzseite verlinkt, z.{nbsp}B.
+  <<cmd.vg_status>>.
+* Platzhalter in `GROSSBUCHSTABEN` innerhalb von Listings stehen für Werte, die
+  du ersetzen musst (z.{nbsp}B. `SLOT`, `PASSWORD`).
+
+.Beispiel: Befehl in der Client-Konsole
+[source,console]
+----
+] /rcon vg_fun 1
+----
+
+.Beispiel: Befehl in der Serverkonsole
+[source,console]
+----
+$ vg_fun 1
+----
+
+[NOTE]
+====
+Das ist ein Hinweis. Hinweise enthalten nützliche Zusatzinformationen.
+====
+
+[WARNING]
+====
+Das ist eine Warnung. Warnungen heben Dinge hervor, die – wenn du sie
+ignorierst – zu fehlerhaftem Serververhalten oder unfairem Gameplay führen.
+====
+
+// One website tracker project per public repo (docs, vanguard,
+// server-tools; routes /<locale>/tracker/<project>). Reading is public;
+// reporting and commenting need a signed-in account with a verified
+// e-mail address (routes/web.php, auth + verified). GitHub stays listed
+// for people who prefer it.
+[[help]]
+== Wo du Hilfe bekommst
+
+Probleme kannst du in den Issue-Trackern der Website oder auf GitHub melden.
+Lesen kann die Tracker jeder; zum Melden und Kommentieren brauchst du ein Konto
+mit verifizierter E-Mail-Adresse.
+
+[cols="1,2,2",options="header",frame=all]
+|===
+| Thema | Tracker auf der Website | GitHub
+
+| Die Mod
+| {vg-website}/de/tracker/vanguard
+| {vg-repo}/issues
+
+| Dieses Handbuch
+| {vg-website}/de/tracker/docs
+| {vg-docs-repo}/issues
+
+| Server-Tools (Config-Builder)
+| {vg-website}/de/tracker/server-tools
+| {vg-tools-repo}/issues
+|===
+
+* Handbuch online: {vg-website}/de/docs
+* Community:       {vg-website}

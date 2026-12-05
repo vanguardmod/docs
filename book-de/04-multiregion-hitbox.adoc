@@ -1,4 +1,338 @@
-// Not translated yet: falls back to the English chapter so the German
-// book is complete and has the same ids. Replace this file with the
-// German translation (keep every id from book/04-multiregion-hitbox.adoc).
-include::../book/04-multiregion-hitbox.adoc[]
+[[multiregion-hitbox]]
+= Multi-Region-Hitbox
+
+Die Treffererkennung von {vg-name} basiert auf Kapseln pro Trefferzone, die am
+Animationsskelett des Spielers hängen. Sie ersetzen die einzelne achsenparallele
+Bounding Box (AABB) des Standard-{et-name}. Das ist das technische
+Aushängeschild der Mod und die Grundlage jeder Entscheidung zur Waffenbalance.
+
+Der Kapselsatz und die unten dokumentierten Impactpoint-Indizes sind seit
+v0.5.2.3 stabil. Diagramme und Tabellen zur Schadensskalierung pro Trefferzone
+folgen in einer späteren Überarbeitung der Doku.
+
+[[_overview]]
+== Überblick
+
+Standard-ET wertet Treffer gegen eine AABB von 36×72 Einheiten aus, die dem
+Ursprung des Spielers folgt. Die AABB ist günstig zu berechnen, hat aber
+bekannte Probleme: Treffer werden sichtbar neben dem Modell registriert, und
+die Unterscheidung der Trefferzonen (Kopf/Körper/Beine) wird angenähert statt
+gemessen.
+
+{vg-name} ersetzt das durch einen Stapel von Kapseln, die an Knochen verankert
+sind — eine pro Trefferzone —, und füllt sie in jedem Server-Frame aus
+denselben Skelettdaten, mit denen der Renderer den Spieler zeichnet. Ein
+Projektil-Trace wird in Prioritätsreihenfolge gegen jede Kapsel getestet, und
+der erste Schnittpunkt bestimmt sowohl die Schadensskalierung als auch den
+Impactpoint, der an den Client gemeldet wird.
+
+[[_hit_regions]]
+== Trefferzonen
+
+Die Kapseln sind im Quellcode der Mod in `etmain/animations/human_base.hit`
+definiert. Jede Kapsel meldet einen von neun Impactpoints (das Enum
+`animScriptImpactPoint_t`, das mit {etl-name} geteilt wird); der Impactpoint
+wählt den Schadensmultiplikator. Die Werte unten stammen aus dem Quellcode der
+Mod (v0.7.4):
+
+[cols="2,1,4,2",options="header",frame=all]
+|===
+| Impactpoint | Wert | Kapseln in `human_base.hit` | Cvar für den Schadensmultiplikator (Standard)
+
+| `HEAD`           | 1
+| Kugel, Radius `7`, an `Bip01 Head`, Versatz `6.5 0 0` im lokalen
+  Koordinatensystem des Knochens (Richtung Schädeldecke).
+| `vanguard_dmg_head` (`2.0`)
+
+| `CHEST`          | 2
+| Halskugel (Radius `4`, an `Bip01 Neck`) und eine Box von `Bip01 Spine1`
+  bis `Bip01 Neck`.
+| `vanguard_dmg_chest` (`1.3`)
+
+| `GUT`            | 3
+| Box von `Bip01 Pelvis` bis `Bip01 Spine2`.
+| `vanguard_dmg_gut` (`1.1`)
+
+| `GROIN`          | 4
+| Kugel, Radius `7`, an `Bip01 Pelvis`.
+| `vanguard_dmg_groin` (`1.2`)
+
+| `SHOULDER_RIGHT` | 5
+| Rechter Arm: Schlüsselbein bis Oberarm (Radius `5`), Oberarm bis Unterarm
+  und Unterarm bis Hand (Radius `4`).
+| `vanguard_dmg_shoulder_r` (`0.8`)
+
+| `SHOULDER_LEFT`  | 6
+| Linker Arm, dieselben drei Kapseln wie beim rechten Arm.
+| `vanguard_dmg_shoulder_l` (`0.8`)
+
+| `KNEE_RIGHT`     | 7
+| Rechter Oberschenkel bis Wade, Radius `6`.
+| `vanguard_dmg_knee_r` (`0.6`)
+
+| `KNEE_LEFT`      | 8
+| Linker Oberschenkel bis Wade, Radius `6`.
+| `vanguard_dmg_knee_l` (`0.6`)
+
+| `LEGS`           | 9
+| Wade bis Fuß, links und rechts, Radius `6`.
+| `vanguard_dmg_legs` (`0.7`)
+|===
+
+Der Hals hat keinen eigenen Impactpoint: Die Halskugel meldet `CHEST`. Der
+ganze Arm bis hinunter zur Hand meldet den passenden `SHOULDER_*`-Impactpoint.
+
+Impactpoint `0` (`IMPACTPOINT_UNUSED`) bedeutet „keine Kapsel getroffen“. Mit
+<<cvar.vanguard_hitbox_strict>> auf dem Standardwert `1` richtet ein solcher
+Treffer keinen Schaden an. Ist Strict deaktiviert, richtet er Schaden an, der
+mit `vanguard_dmg_default` (`1.0`) skaliert wird. Splash-Schaden (Granaten,
+Panzerfaust, Gewehrgranaten, Dynamit, Satchel, Mörser, Luftschlag, Landminen)
+ist von der Strict-Ablehnung ausgenommen und verwendet immer
+`vanguard_dmg_default`, weil sein Treffpunkt der Ursprung der Explosion ist
+und kein Punkt am Körper.
+
+Ein `HEAD`-Treffer behält die Nebeneffekte aus dem Standard-{et-name-abbr}:
+Der erste Kopftreffer schlägt den Helm vom Kopf und wird auf 80 % reduziert
+(außer mit der K43 und dem Garand mit Zielfernrohr), und er zählt in den Stats
+als Headshot.
+
+Der gesamte Multi-Region-Pfad wird über `vanguard_hitbox_mode` geschaltet
+(Standardwert `1`, latched, also erst nach einem Map-Wechsel wirksam). Bei `0`
+verwendet das Spiel die Treffererkennung des Standard-{etl-name} unverändert.
+
+[[_strict_vs_legacy_mode]]
+== Strict- vs. Legacy-Modus
+
+Die Cvar <<cvar.vanguard_hitbox_strict>> legt fest, ob Treffer, die jede
+Kapsel verfehlen, auf die alte AABB zurückfallen:
+
+* `vanguard_hitbox_strict 1` *(Standard, Cup-konform)* — Kapsel verfehlt =
+  kein Schaden. Es gibt keinen Fallback. Das ist die einzig richtige
+  Einstellung für kompetitives Spielen.
+* `vanguard_hitbox_strict 0` — ein Treffer innerhalb der Bounding Box des
+  Spielers, der jede Kapsel verfehlt, richtet trotzdem Schaden an, skaliert
+  mit `vanguard_dmg_default`. Das ist nur für Tests der Legacy-Kompatibilität
+  gedacht; Cup-Matches **dürfen nicht** mit dieser Einstellung laufen.
+
+[[_lag_compensation_and_multi_region]]
+== Lag-Kompensation und Multi-Region
+
+Lag-Kompensation ist die serverseitige Technik, die die Welt auf den Moment
+zurückspult, in dem der Schütze tatsächlich abgedrückt hat. So trifft ein
+Schuss auf ein Ziel, das der Schütze auf seinem Bildschirm gesehen hat, dieses
+Ziel auch auf dem Server. Im Standard-{et-name} muss das Zurückspulen nur die
+Position der AABB jedes Spielers wiederherstellen — einen einzelnen Ursprung
+und eine Box mit fester Form.
+
+Multi-Region-Kapseln machen ein korrektes Zurückspulen aufwendiger: Eine
+originalgetreue Wiederholung muss nicht nur den Ursprung des Ziels
+wiederherstellen, sondern auch den Animationszustand, der den Knochen jeder
+Kapsel bewegt hat, denn jede Zone bewegt sich unabhängig, wenn das Skelett des
+Spielers animiert wird (Laufen, Liegen, Übergang ins Hocken, Waffenwechsel).
+Ein naives Zurückspulen nur des Ursprungs sagt Rumpftreffer korrekt voraus,
+liegt bei Treffern an Gliedmaßen aber immer dann falsch, wenn sich die
+Gliedmaße während des Lag-Comp-Fensters relativ zum Rumpf bewegt hat.
+
+{vg-name} verwendet die Lag-Kompensation von {etl-name} (`g_antilag`) und
+spult den vollständigen Animationszustand zurück, nicht nur den Ursprung:
+
+* In jedem Server-Frame speichert `G_StoreClientPosition` (`g_antilag.c`) pro
+  Client den Ursprung, die Bounding Box, die Blickwinkel, die Flags, die
+  Augenhöhe und den vollständigen Animationszustand von Rumpf und Beinen
+  (Frame, alter Frame, Frame-Modell, Frame-Zeiten, Gier- und Nickwinkel).
+* Wenn ein Schuss getraced wird, setzt `G_AdjustSingleClientPosition` jedes
+  Ziel auf die Zeit des Schützen zurück: Kontinuierliche Felder werden
+  zwischen den beiden gespeicherten Markern um diese Zeit interpoliert,
+  diskrete Felder werden vom näheren Marker übernommen.
+* Der Multi-Region-Test baut das Skelett dann aus diesem zurückgespulten
+  Zustand auf (zur `timeShiftTime` des Ziels), sodass jede Kapsel genau dort
+  sitzt, wo der Schütze sie gesehen hat.
+
+Die Rückspul-Historie ist ein Ringpuffer mit 40 gespeicherten Positionen pro
+Client (`MAX_CLIENT_MARKERS`). Ihre zeitliche Länge hängt von <<cvar.sv_fps>>
+ab:
+
+[cols="1,1,2",options="header",frame=all]
+|===
+| `sv_fps` | Historie | Typische Verwendung
+
+| `20`     | 2 s     | Standardwert von {etl-name}; `vanguard_netcode_profile public`
+| `40`     | 1 s     | `vanguard_netcode_profile cup`
+|===
+
+Eine Sekunde deckt das Zurückspulen für jeden spielbaren Ping ab
+(zurückgespult werden muss ungefähr die halbe Round-Trip-Zeit, daher reicht
+das 1-s-Fenster erst bei etwa 500 ms Ping nicht mehr aus). Die Doku der Mod
+betrachtet das als akzeptierte Grenze des Cup-Profils.
+
+Das Netcode-Profil wählst du mit der Server-Cvar
+`vanguard_netcode_profile` (latched; wirkt ab dem nächsten Laden einer
+Map):
+
+`public` *(Standard)*::
+  Ändert nichts; es gelten die Standardwerte der Engine (`sv_fps 20`).
+`cup`::
+  Setzt `sv_fps 40` und erzwingt zum Map-Start erneut `g_antilag 1` und
+  `g_antiwarp 1`, dann liest es jeden Wert zurück. Verweigert der Host eine
+  Änderung (manche Managed-Hoster sperren `sv_fps`), zeigt die Konsole eine
+  Warnung wie die unten. Setze die Cvars in diesem Fall in der `server.cfg`
+  und verwende `custom`. Ab v0.8.1 wendet `cup` außerdem die
+  Client-Cvar-Regeln an (<<cup-cvar-rules>>), schaltbar mit
+  <<cvar.vanguard_cup_cvarrules>>.
++
+[source]
+----
+VG_Netcode: WARNING sv_fps set to 40 but engine reports 20 — host may
+lock the cvar. Set in server.cfg and switch profile to "custom" to
+avoid this warning.
+----
++
+(Die Warnung ist auf der Konsole eine einzige Zeile; hier ist sie umbrochen.)
+`custom`::
+  {vg-name} rührt `sv_fps`, `g_antilag` und `g_antiwarp` nicht an; es gelten
+  die Werte aus der `server.cfg`.
+
+Zum Map-Start bestätigt die Konsole das Profil, zum Beispiel:
+
+[source]
+----
+VG_Netcode: profile=cup
+VG_Netcode: applying "cup" preset (sv_fps 40, g_antilag 1, g_antiwarp 1)
+VG_Netcode: applied sv_fps=40
+VG_Netcode: applied g_antilag=1
+VG_Netcode: applied g_antiwarp=1
+WolfGuard: cvarrules applying configs/vanguard_cvarrules_cup.cfg (auto: cup profile + vanguard_cup_cvarrules 1)
+----
+
+// The last line per vanguard v0.9.0 (src/game/wolfguard/wg_cvarrules.c,
+// wg_CvrQueue). v0.8.1 printed "VG_Netcode: applying cup client cvar
+// rules (...)" from g_vanguard.c instead; v0.8.0 and older stop after
+// g_antiwarp.
+Die letzte Zeile ist der Regelsatz für die Client-Cvars (siehe
+<<cup-cvar-rules>>, <<cvar.wg_cvarrules>>). v0.8.1 gab an dieser Stelle
+`VG_Netcode: applying cup client cvar rules (...)` aus; v0.8.0 und älter
+hören nach `g_antiwarp` auf.
+
+[NOTE]
+====
+`sv_fps 40` hat bekannte Nebenwirkungen in der {et-name-abbr}-Engine, die auf
+20 Hz abgestimmt wurde (upstream als {etl-name}-Issue #1637 erfasst): Das
+Uniform-Stehlen der Covert Ops, die Reichweite des Flammenwerfers, einige
+skriptgesteuerte Mover und der Pause-Timer verhalten sich anders.
+Cup-Regelwerke, die `sv_fps 20` verlangen, verwenden das Profil `custom`.
+====
+
+[[multiregion-diagnostics]]
+== Diagnose
+
+Wenn du die Treffererkennung im Live-Betrieb debuggst, gibt die Cvar
+<<cvar.vanguard_hitbox_debug>> für jedes Schadensereignis, das über den
+Multi-Region-Pfad läuft, `VG_DIAG:`-Zeilen aus. Ein separater, einmaliger
+Dump (`VG_DIAG_DUMP:`) liefert die vollständigen Weltpositionen von Knochen und
+Kapseln für einen Treffer.
+
+Beides wird auf der **Serverkonsole** ausgegeben, nicht im Spiel-Log
+(<<cvar.g_log>>). Lies es auf der Standardausgabe des Servers mit oder setze
+die Engine-Cvar `logfile` auf `1` (oder `2`), damit die Engine die Konsole
+zusätzlich in `etconsole.log` schreibt.
+
+[[_vg_diag_lines]]
+=== `VG_DIAG:`-Zeilen
+
+Mit <<cvar.vanguard_hitbox_debug>> auf `1` gibt jeder Projektiltreffer auf
+einen Spieler eine Zeile aus:
+
+[source]
+----
+VG_DIAG: mdx_hit_test -> hit_type=<n> impactpoint=<0-9> fraction=<0.000> mod=<n>
+----
+
+`impactpoint` verwendet die Werte aus <<multiregion-hitbox>> (`0` = keine
+Kapsel getroffen), `fraction` ist die Position des Treffers entlang des
+Traces, und `mod` ist die Means-of-Death-Nummer der Waffe.
+
+Trifft ein Treffer keine Kapsel, erklärt eine zweite Zeile, was passiert ist:
+
+[source]
+----
+VG_DIAG: strict-hitbox reject (AABB hit but no capsule) attacker=<slot> target=<slot> weapon=<n> mod=<n>
+VG_DIAG: strict-hitbox BYPASS (splash/self mod=<n>) attacker=<slot> target=<slot> weapon=<n>
+----
+
+`reject` bedeutet, dass der Treffer vom Strict-Modus verworfen wurde; `BYPASS`
+bedeutet, dass es ein Splash-Schaden-Treffer war, den der Strict-Modus
+durchlässt.
+
+[[_vg_diag_dump_block]]
+=== `VG_DIAG_DUMP:`-Block
+
+Der Dump wird einmalig ausgelöst, und zwar beim nächsten Projektiltreffer auf
+einen Spieler, nachdem entweder
+
+* <<cvar.vanguard_hitbox_debug>> von `0` auf `1` wechselt oder
+* <<cvar.vanguard_diag_dump>> auf `1` gesetzt wird (die Cvar setzt sich selbst
+  auf `0` zurück, setze sie also vor jedem weiteren Dump erneut).
+
+Der Block hat diese Form (Zahlen durch Platzhalter ersetzt):
+
+[source]
+----
+VG_DIAG_DUMP: capsule diagnostic (Phase 7.0.1 recon)
+VG_DIAG_DUMP:   trigger=manual (vanguard_diag_dump 1)
+VG_DIAG_DUMP:   resolve_status head=0 neck=0 spine_mid=0 pelvis=0 clav_l=0 clav_r=0 (0=ok, -1=tag not in model)
+VG_DIAG_DUMP:   attacker=<slot> target=<slot> weapon=<n> mod=<n> level.time=<ms>
+VG_DIAG_DUMP:   targ->r.currentOrigin = (x, y, z)
+VG_DIAG_DUMP:   targ->client->ps.viewangles = (pitch, yaw, roll)
+VG_DIAG_DUMP:   targ->timeShiftTime = <ms> (lagcomp ACTIVE|off)
+VG_DIAG_DUMP:   refent.origin    = (x, y, z)
+VG_DIAG_DUMP:   refent.axis[0] (fwd)  = (x, y, z)
+VG_DIAG_DUMP:   refent.axis[1] (left) = (x, y, z)
+VG_DIAG_DUMP:   refent.axis[2] (up)   = (x, y, z)
+VG_DIAG_DUMP:   head_bone.axis[0] (bone-local +X = up-the-skull) = (x, y, z)
+VG_DIAG_DUMP:   head_bone.axis[1] (bone-local +Y)               = (x, y, z)
+VG_DIAG_DUMP:   head_bone.axis[2] (bone-local +Z)               = (x, y, z)
+VG_DIAG_DUMP:   refent.torsoFrameModel=<n> torsoFrame=<n> torsoOldFrame=<n> torsoBacklerp=<0.000>
+VG_DIAG_DUMP:   refent.frameModel=<n> frame=<n> oldframe=<n> backlerp=<0.000>
+VG_DIAG_DUMP:   _vg_head      (Bip01 Head + 6.5,0,0)        = (x, y, z)
+VG_DIAG_DUMP:   _vg_neck      (Bip01 Neck, no offset)       = (x, y, z)
+VG_DIAG_DUMP:   _vg_spine_mid (Bip01 Spine1, no offset)     = (x, y, z)
+VG_DIAG_DUMP:   _vg_pelvis    (Bip01 Pelvis, no offset)     = (x, y, z)
+VG_DIAG_DUMP:   _vg_clav_l    (Bip01 L Clavicle, no offset) = (x, y, z)
+VG_DIAG_DUMP:   _vg_clav_r    (Bip01 R Clavicle, no offset) = (x, y, z)
+VG_DIAG_DUMP:   delta head-neck = (x, y, z) |delta|=<len>
+VG_DIAG_DUMP:   muzzleTrace = (x, y, z)
+VG_DIAG_DUMP:   trace endpoint (point) = (x, y, z)
+VG_DIAG_DUMP: end of dump (re-arm: vanguard_hitbox_debug 0->1, OR set vanguard_diag_dump 1)
+----
+
+Die Zeile `trigger=` lautet `manual (vanguard_diag_dump 1)` oder
+`auto (vanguard_hitbox_debug 0->1 re-arm)`. Ein `resolve_status` von `-1`
+bedeutet, dass der Knochen-Tag im Spielermodell nicht gefunden wurde.
+
+[NOTE]
+====
+Diese Zeilen sind eine Debugging-Hilfe, kein stabiles maschinenlesbares
+Format. Die Felder können sich zwischen Releases ändern; die Präfixe
+`VG_DIAG:` und `VG_DIAG_DUMP:` bleiben erhalten, damit sich die Zeilen leicht
+mit `grep` finden lassen.
+====
+
+So filterst du nur den Diagnose-Stream aus dem Konsolen-Log:
+
+[source,console]
+----
+$ grep -E 'VG_DIAG(_DUMP)?:' etconsole.log
+----
+
+[CAUTION]
+====
+Die Diagnoseausgabe ist sehr ausführlich und **nicht für dauerhaft laufende
+Produktivserver geeignet** — die Rate pro Schuss steigt mit der Spielerzahl
+und der Feuerrate der Waffen. Schalte sie für die Dauer eines Tests ein und
+danach wieder aus. Der `VG_DIAG_DUMP:`-Ausbruch ist einmalig und schaltet sich
+selbst ab; der `VG_DIAG:`-Stream pro Schuss bleibt aktiv, bis
+<<cvar.vanguard_hitbox_debug>> ausdrücklich wieder auf `0` gesetzt wird.
+====
+
+Siehe auch: <<cvar.vanguard_hitbox_strict>>, <<cvar.vanguard_hitbox_debug>>,
+<<cvar.vanguard_diag_dump>>.

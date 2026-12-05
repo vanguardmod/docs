@@ -1,4 +1,543 @@
-// Not translated yet: falls back to the English chapter so the German
-// book is complete and has the same ids. Replace this file with the
-// German translation (keep every id from book/appendix-a-server-tools.adoc).
-include::../book/appendix-a-server-tools.adoc[]
+// Appendix A — tools that live outside the mod, in {vg-tools-repo}.
+//
+// The [appendix] style must sit directly on the level-0 title in this file:
+// master.adoc includes it with leveloffset=+1, which turns "=" into a
+// chapter-level section, and the style turns that section into an appendix
+// ("Appendix A") instead of chapter 10.
+//
+// Source of truth: config-builder/README.md and config-builder/docs/*.md in
+// the server-tools repository for the config builder, updater/README.md and
+// updater/vanguard_update.py for the updater. When the tool changes, update this appendix
+// from there; do not copy the full CLI reference, link it.
+[appendix]
+[[server-tools]]
+= Server-Tools
+
+Das {vg-name}-Projekt liefert Hilfsprogramme für Serveradmins mit,
+die nicht Teil der Mod selbst sind. Sie liegen in einem eigenen Repository,
+{vg-tools-repo}, und haben eigene Versionsnummern und Releases. Die Mod
+braucht zum Laufen nie ein Tool: Der Config-Builder hilft dir, die
+Konfiguration zu schreiben und zu prüfen, und der Updater (<<vanguard-update>>) installiert und aktualisiert
+die Dateien der Mod.
+
+[[config-builder]]
+== Config-Builder
+
+Der *Config-Builder* (`vanguard-config-builder`) schreibt und prüft
+`server.cfg`-Dateien für {vg-name}. Er kennt jede serverseitige Cvar von
+{etl-name} 2.83.2 und von {vg-name} (siehe <<config-builder-tabs>>), mit
+ihrem Typ, Standardwert, erlaubten Bereich und, bei {vg-name}-Cvars, der Version,
+die sie eingeführt hat. Dieses
+Wissen nutzt er auf zwei Arten:
+
+* **Erzeugen**: eine vollständige `server.cfg` aus einem fertigen Profil, damit ein neuer
+  Server mit einer getesteten Konfiguration startet statt mit einer leeren Datei.
+* **Prüfen**: eine vorhandene `server.cfg` und Werte melden, die die Mod
+  ablehnen oder falsch lesen würde, Cvars, die sie nicht kennt, und Kombinationen, die
+  nicht zusammen funktionieren können.
+
+Er läuft als Desktop-Programm mit grafischem Editor oder auf der Kommandozeile
+für Skripte, Ansible und CI-Pipelines. Beide Modi verwenden dieselbe Cvar-Datenbank
+und dieselben Profile.
+
+// Facts from server-tools CHANGELOG [0.5.0] and PR #12/#16 (2026-12-04).
+Seit `config-builder-v0.5.0` hat der Editor einen Tab *WolfGuard* mit
+<<cvar.wg_telemetry>> und <<cvar.wg_checks>> ({vg-name} v0.8.0), und der
+Netzwerk-Tab enthält <<cvar.vanguard_cup_cvarrules>> ({vg-name} v0.8.1;
+Standardwert `1`, wirkt nur mit `vanguard_netcode_profile cup`). Die Profile
+cup und scrim setzen sie auf `1`, und die Prüfung warnt
+(`cup-without-cvarrules`), wenn das Cup-Netcode-Profil läuft, während sie auf
+`0` steht. Den Wert <<cvar.wg_telemetry_salt>> bietet der Builder absichtlich nicht an:
+Der Server erzeugt dieses Secret selbst, deshalb zeigt die Prüfung einer `server.cfg`,
+die ihn setzt, eine Warnung „unknown cvar“. Diese Warnung ist erwartet
+und kein Fehler. Ab dem Release nach `config-builder-v0.5.0` ist es eine
+genauere Warnung „cannot be set from a cfg“ (siehe
+<<config-builder-tabs>>).
+
+// Facts from server-tools PR #21 (2026-12-05, unreleased; the next
+// config-builder release after v0.5.0): bilingual user interface.
+Die Oberfläche des Builders gibt es auf Englisch und Deutsch. Er startet
+in der Sprache, die das Betriebssystem eingestellt hat; über das Menü
+*Language / Sprache* wechselst du sie im laufenden Betrieb, und die Wahl
+wird in `settings.json` in deinem Benutzer-Konfigurationsordner gespeichert.
+Auf der Kommandozeile wählst du die Sprache der Meldungen mit `--lang en`
+oder `--lang de` (oder mit der Umgebungsvariable `VGM_LANG`). Die erzeugte
+`server.cfg` und die Cvar-Namen bleiben immer englisch, egal in welcher Sprache.
+
+// Facts from server-tools PR #18/#19/#20 (2026-12-05, unreleased; the next
+// config-builder release after v0.5.0). Tab list = categories in
+// config-builder/src/vanguard_config_builder/data/cvars.yaml. Keep it in
+// step with Appendix C, which uses the same groups.
+[[config-builder-tabs]]
+=== Tabs und Felder
+
+Ab dem Release nach `config-builder-v0.5.0` deckt der Editor jede
+serverseitige Cvar von {etl-name} 2.83.2 ab, nicht nur die, die dieses Handbuch
+in <<cvars>> dokumentiert: 307 Cvars in 17 Tabs, als Liste auf der
+linken Seite des Fensters angezeigt; der ausgewählte Tab ist hervorgehoben. Die Tabs heißen _Server Identity_, _Network & Netcode_,
+_Security & Moderation_, _Warmup & Match_, _Gameplay_, _Teams & Limits_,
+_Voting_, _Maps & Campaign_, _XP, Skills & Ratings_, _Logging, Demos &
+IRC_, _Downloads_, _Bots (Omni-bot)_, _Engine, Lua & Debug_, _Hitbox /
+Combat_, _Anti-Cheat & Dev_, _Fun Mode (vg_fun)_ und _WolfGuard_. <<etl-server-cvars>> erklärt jedes Feld von {etl-name} in
+denselben Gruppen.
+
+* Jedes Feld zeigt unter seiner Eingabe eine kurze Erklärung. Wenn du mit der Maus
+  darüberfährst, siehst du den vollständigen Text mit Standardwert und erlaubtem Bereich bzw.
+  den Flags. Das Formular scrollt mit dem Mausrad.
+* Passwortfelder sind leer, wenn kein Passwort gesetzt ist. Bei `g_password`,
+  `refereePassword` und `shoutcastPassword`, deren Standardwert in {etl-name}
+  `none` ist, bedeutet ein leeres Feld dasselbe wie `none` und landet nicht
+  in der Datei.
+* Cvars, die eine Summe von Flags sind (Bitmasken wie `g_misc`,
+  `sv_advert` oder `vg_fun_doublejump_classes`), erscheinen als Reihe von Checkboxen;
+  in die Datei kommt die resultierende Zahl.
+* Die Limits für Klassen und schwere Waffen (`team_maxSoldiers`,
+  `team_maxMortars`, ...) nehmen eine Zahl oder einen Anteil des Teams an, etwa
+  `25%`.
+* Die Vorschau und die gespeicherte Datei enthalten nur die Cvars, deren Wert
+  vom Standardwert abweicht, damit die Datei kurz bleibt und zeigt, was du
+  geändert hast. Setz unter der Vorschau den Haken bei *Write all cvars (incl. defaults)*, um
+  stattdessen jede Cvar zu schreiben.
+* Manche Cvars lassen sich überhaupt nicht aus der `server.cfg` setzen: schreibgeschützte Statuswerte,
+  Cvars nur für die Kommandozeile, cheat-geschützte Debug-Schalter. Der
+  Editor bietet sie nicht an, und die Prüfung einer Datei, die eine davon setzt, ergibt
+  die Warnung „_name_ cannot be set from a cfg“ mit der Begründung. Die Liste
+  steht in <<etl-server-cvars-not-configurable>>.
+* Beim Import einer Datei werden Cvar-Namen ohne Rücksicht auf Groß- und Kleinschreibung abgeglichen
+  (`SV_HOSTNAME` ist `sv_hostname`), so wie es auch der Server tut.
+
+[[_download]]
+=== Download
+
+Die Download-Seite der Website verlinkt die aktuelle Version direkt:
+{vg-website}/de/downloads#config-builder. Alle Versionen werden auf
+der GitHub-Releases-Seite des Server-Tools-Repositorys veröffentlicht:
+
+{vg-tools-repo}/releases
+
+Nimm das neueste Release, dessen Tag mit `config-builder-` beginnt (das
+Repository enthält mehr als ein Tool, deshalb tragen die Tags jedes Tools dessen Namen;
+die aktuelle Version ist `config-builder-v0.5.0`). Jedes Release hat eine
+eigenständige Datei pro Plattform, benannt
+`vanguard-config-builder-<platform>-v<version>` (plus `.exe` unter Windows);
+eine Python-Installation ist nicht nötig.
+
+// Platform list and the required/optional split come from server-tools
+// origin/main: .github/workflows/config-builder-release.yml (the "plan" job's
+// platform table: only linux-x64 and windows-x64 have "required": true) and
+// config-builder/README.md (Download). server-tools#14 added the other seven;
+// they are attached when their build succeeds and can be backfilled into an
+// existing release. glibc floors: linux-x64/arm64 are built on Ubuntu 22.04
+// (glibc 2.35), linux-x86/armv7 in a Debian 12 container (glibc 2.36). Keep
+// the "Every release?" column so admins do not expect a file that a given
+// release may not have.
+[cols="2,1,3",options="header",frame=all]
+|===
+| Plattform | In jedem Release? | Hinweise
+
+| `linux-x64`     | ja | 64-Bit-Linux für PC/Server; glibc 2.35 oder neuer (Ubuntu 22.04+, Debian 12+)
+| `linux-arm64`   | wenn der Build geklappt hat | 64-Bit-ARM-Linux, zum Beispiel ein Raspberry Pi 3/4/5 mit 64-Bit-OS oder ein ARM-Server; glibc 2.35 oder neuer
+| `linux-x86`     | wenn der Build geklappt hat | 32-Bit-PC-Linux (i386/i686); glibc 2.36 oder neuer (Debian 12+)
+| `linux-armv7`   | wenn der Build geklappt hat | 32-Bit-ARM-Linux (armhf), zum Beispiel ein Raspberry Pi mit 32-Bit-OS; glibc 2.36 oder neuer
+| `windows-x64`   | ja | 64-Bit-Windows
+| `windows-x86`   | wenn der Build geklappt hat | 32-Bit-Windows 10/11
+| `windows-arm64` | wenn der Build geklappt hat | Windows 11 on ARM
+| `macos-arm64`   | wenn der Build geklappt hat | Macs mit Apple Silicon (M1 und neuer)
+| `macos-x64`     | wenn der Build geklappt hat | Macs mit Intel-Prozessor
+|===
+
+// Checked with `gh release view config-builder-v0.5.0` (2026-12-04): all
+// nine assets are attached to the published v0.5.0 release.
+`config-builder-v0.4.0` war das erste Release mit allen neun Dateien;
+`config-builder-v0.5.0` hat sie ebenfalls. Grundsätzlich
+sind nur `linux-x64` und `windows-x64` in jedem Release garantiert. Die
+übrigen Dateien werden im selben Release-Lauf gebaut und angehängt, wenn ihr
+Build gelingt; eine fehlende Datei kann später zu einem bestehenden Release hinzugefügt werden.
+Die Release Notes listen genau die Dateien auf, die ein Release tatsächlich hat. Für jedes
+andere System -- BSD, Alpine oder ein anderes musl-basiertes Linux, ein Linux mit
+älterer glibc, andere Prozessoren -- führst du das Tool aus dem Quellcode aus (siehe unten).
+
+Unter Linux und macOS machst du die Datei nach dem Herunterladen ausführbar, zum
+Beispiel `chmod +x vanguard-config-builder-linux-x64-v0.5.0`. Die macOS-Builds
+sind nicht von Apple notarisiert; entferne vor dem ersten Start einmal die Download-Quarantäne
+mit `xattr -d com.apple.quarantine <file>` (oder
+erlaube die Datei unter System Settings -> Privacy & Security).
+
+Ohne Argumente gestartet, öffnet das Programm den grafischen Editor; mit einem
+Unterbefehl (siehe <<config-builder-cli>>) läuft es auf der Kommandozeile und
+beendet sich danach. Unter Windows sind die `.exe`-Dateien als grafische Programme gebaut: Die
+Unterbefehle funktionieren, aber ihre Ausgabe erscheint nicht in einem interaktiven
+`cmd`- oder PowerShell-Fenster. Eine Umleitung funktioniert, zum Beispiel
+`vanguard-config-builder-windows-x64-v0.5.0.exe validate server.cfg > result.txt`.
+
+Wer Python bevorzugt, kann das Tool auch aus einem Checkout des
+Repositorys ausführen (Python 3.10 oder neuer, mit Tkinter für den Editor); die
+Datei `config-builder/README.md` im Repository beschreibt diesen Weg.
+
+[[_profiles]]
+=== Profile
+
+Ein Profil ist ein benannter Satz von Cvar-Werten. Drei Profile sind mitgeliefert; alle
+drei bauen auf einer gemeinsamen Basis auf (`g_antilag 1`, `g_antiwarp 1`,
+<<cvar.vanguard_hitbox_strict,`vanguard_hitbox_strict 1`>>, Standard-Geschwindigkeit
+und -Schwerkraft) und ändern nur, was abweicht:
+
+[cols="1,3",options="header",frame=all]
+|===
+| Profil   | Was du bekommst
+
+| `cup`
+| Cup-/Turnierserver, der Standard-Spielstil von {vg-name}: `sv_fps 40`,
+  12 Slots (6 vs. 6), Friendly Fire an, 60 Sekunden Warmup, Klassenlimits pro Team
+  (1 Soldier, 2 Medics, 2 Engineers, 1 Field Ops, 1 Covert Ops),
+  <<cvar.vanguard_netcode_profile,`vanguard_netcode_profile cup`>> und
+  <<cvar.vg_fun,`vg_fun 0`>> (Cup-Mode, siehe <<cup-vs-fun-mode>>).
+
+| `public`
+| Public-Server: `sv_fps 20`, 32 Slots, Friendly Fire aus, kein Warmup, keine
+  Klassenlimits, `vanguard_netcode_profile public`. Schaltet den Fun-Mode ein
+  (`vg_fun 1`) mit den Fallschaden-Vorschlägen für Public-Server aus
+  <<cup-vs-fun-mode>>: 20{nbsp}% weniger Fallschaden und kein Gibben durch
+  Stürze (`vg_fun_falldmg_gib_health -300`).
+
+| `scrim`
+| Training und Scrims: `sv_fps 40`, 16 Slots, Friendly Fire an, kein
+  Warmup (schnelle Restarts), keine Klassenlimits, `vanguard_netcode_profile cup`,
+  und Diagnose an: <<cvar.vanguard_hitbox_debug,`vanguard_hitbox_debug 1`>>
+  und <<cvar.vanguard_dev,`vanguard_dev 1`>>, damit Spieler im Training die
+  `VG_DIAG`-Ausgabe aufzeichnen können. Nicht für Matches gedacht, die zählen.
+|===
+
+Die Profile sind YAML-Dateien, und du kannst eigene hinzufügen, zum Beispiel ein
+Profil `league`, das von `cup` ausgeht und zwei Werte ändert. Das
+Format, einschließlich Vererbung mit `extends:`, ist in
+`config-builder/docs/PROFILE_FORMAT.md` im Repository beschrieben.
+
+Eine erzeugte Datei enthält nur die Cvars, die das Profil setzt. Ab dem
+Release nach `config-builder-v0.5.0` setzen alle drei Profile den
+Platzhalter `sv_hostname "VanguardMod Server"`; ersetze ihn durch den Namen
+deines Servers. Secrets -- <<cvar.rconPassword,`rconPassword`>>,
+Passwörter -- und die Map-Rotation musst du weiterhin selbst eintragen,
+im Editor oder danach in der Datei. Vergleiche das Ergebnis mit den kommentierten Vorlagen in
+<<config-walkthrough>>.
+
+[[config-builder-cli]]
+=== Kommandozeile: erzeugen und prüfen
+
+Die Kommandozeile hat fünf Unterbefehle; die zwei wichtigsten sind
+`generate` und `validate`. Jeder Unterbefehl akzeptiert `--help`.
+
+.Eine Cup-Konfiguration schreiben
+[source,console]
+----
+vanguard-config-builder generate --profile cup -o server.cfg
+----
+
+`generate` löst das Profil auf, prüft das Ergebnis und schreibt es in
+den Pfad hinter `-o`, wobei eine vorhandene Datei überschrieben wird. Die Datei beginnt mit einem kurzen
+Kommentar-Header (Datum, Profil, Tool-Version); `--no-header` lässt ihn weg,
+was für Dateien in Git nützlich ist. Die Prüfung ist standardmäßig aktiv
+(`--strict`): Findet sie einen *Fehler*, wird nichts geschrieben; *Warnungen* werden
+ausgegeben, und die Datei wird trotzdem geschrieben. `--no-strict` überspringt die Prüfung
+und schreibt die Datei immer.
+
+.Eine vorhandene Konfiguration prüfen
+[source,console]
+----
+vanguard-config-builder validate server.cfg
+----
+
+`validate` liest die Datei und meldet jedes Problem mit einem Schweregrad.
+*Fehler* bedeuten, dass die Konfiguration kaputt ist: Die Engine oder die Mod würde
+den Wert ablehnen, begrenzen oder falsch lesen, oder das Gameplay würde nicht mehr funktionieren. *Warnungen*
+bedeuten, dass die Konfiguration funktioniert, aber wahrscheinlich nicht das ist, was du gemeint hast.
+
+[cols="1,3",options="header",frame=all]
+|===
+| Schweregrad | Gemeldet bei
+
+| error
+| Werten des falschen Typs oder solchen, die sich nicht lesen lassen; Zahlen außerhalb des
+  erlaubten Bereichs; Optionen, die es nicht gibt; Booleans außer `0`/`1`;
+  Fallschaden-Schwellen, die nicht aufsteigend sortiert sind
+  (`vg_fun_falldmg_delta_short` < `_10` < `_15` < `_25` < `_50` < `_die`),
+  weil ein Bereich sonst unerreichbar würde
+
+| warning
+| unbekannten Cvars -- meist ein Tippfehler oder eine Cvar von {etl-name}, die die Datenbank nicht
+  kennt; Einstellungen ohne Wirkung, weil eine Voraussetzung
+  fehlt, zum Beispiel ein geänderter `vg_fun_*`-Wert, während
+  <<cvar.vg_fun,`vg_fun`>> auf `0` steht, oder `g_warmup` mit `g_doWarmup 0`;
+  veralteten Cvars, die noch gesetzt sind; fragwürdigen Kombinationen wie
+  `sv_fps 40` mit `g_antilag 0`
+|===
+
+Die Textausgabe beginnt mit einer Zusammenfassungszeile -- `OK (<n> cvars)`,
+`OK with warnings (...)` oder `FAILED (...)` --, gefolgt von einer Zeile pro
+Problem, Fehler zuerst:
+
+[source]
+----
+server.cfg: FAILED (1 error, 1 warning):
+  - [error] sv_fps: value 9999 out of range [20..125]
+  - [warning] unknown cvar: my_engine_cvar
+----
+
+`--format json` gibt dasselbe Ergebnis als JSON aus, für Tools wie `jq`:
+Jedes Problem ist ein Objekt mit `severity` und `message`, dazu kommen die Zähler
+`error_count` und `warning_count`; `valid` ist genau dann `true`, wenn der
+Exit-Code `0` ist.
+
+Die anderen Unterbefehle sind `list-profiles` (mitgelieferte Profile),
+`list-cvars` (die Cvar-Datenbank, filterbar mit `--category`) und
+`diff A B` (vergleicht zwei Configs Cvar für Cvar).
+
+Der Exit-Code teilt Skripten mit, was passiert ist:
+
+[cols="1,4",options="header",frame=all]
+|===
+| Code | Bedeutung
+
+| `0` | Erfolg. Eventuell wurden Warnungen ausgegeben; bei `generate` wurde die Datei geschrieben.
+| `1` | Falsche Verwendung der Kommandozeile.
+| `2` | Die Prüfung hat mindestens einen Fehler gefunden (`validate` oder `generate` mit dem standardmäßigen `--strict`); `generate` hat nichts geschrieben.
+| `3` | Eine Datei oder ein Profil wurde nicht gefunden, oder der Ausgabepfad ist nicht beschreibbar.
+|===
+
+`--warnings-as-errors` (für `validate` und `generate`) lässt Warnungen
+als Fehler zählen, sodass auch sie Exit-Code `2` ergeben und `generate` stoppen. Nutze
+das in CI-Pipelines, die bei jedem Problem fehlschlagen sollen; es entspricht auch dem
+Verhalten von config-builder v0.3.0 und älter, wo jedes Problem
+als Fehler behandelt wurde.
+
+Die vollständige Referenz mit Beispielen für Ansible und CI steht in
+`config-builder/docs/CLI_USAGE.md` im Repository.
+
+[NOTE]
+====
+Der Config-Builder prüft eine Datei gegen seine eigene Cvar-Datenbank. Ein sauberes
+`validate` bedeutet, dass die Werte wohlgeformt und widerspruchsfrei sind; es
+startet keinen Server. Starte eine geänderte Konfiguration immer einmal und sieh dir die
+Startzeilen an, die in <<installation>> beschrieben sind, bevor du sie für ein
+Match verwendest.
+====
+
+// Source of truth: updater/README.md and updater/vanguard_update.py in the
+// server-tools repository (added in server-tools#15). Exit codes are a
+// public interface of the tool (EXIT_* constants), so the table below must
+// match them exactly; flags as in its argparse setup. Update from there,
+// do not guess.
+[[vanguard-update]]
+== Updater: vanguard-update
+
+Der *Updater* (`vanguard-update`) installiert und aktualisiert die {vg-name}-Dateien
+eines Servers. Er fragt bei GitHub das neueste Release der Mod ab, lädt
+das Serverarchiv `vanguard-vX.Y.Z-server.zip` herunter, prüft dessen SHA-256
+gegen den Digest, den GitHub für die Datei angibt, sichert jede Datei, die er
+ersetzt, und installiert dann die neue Version. Ein einziger Befehl macht das letzte
+Update rückgängig.
+
+Er braucht Python 3.10 oder neuer und sonst nichts (nur die Standardbibliothek)
+und läuft unter Linux und Windows.
+
+[[_install]]
+=== Installation
+
+Entweder installierst du den Befehl mit https://pipx.pypa.io/[pipx]:
+
+[source,console]
+----
+$ pipx install "git+https://github.com/vanguardmod/server-tools#subdirectory=updater"
+$ vanguard-update --version
+----
+
+oder du lädst die einzelne Datei herunter und führst sie mit Python aus:
+
+[source,console]
+----
+$ curl -LO https://raw.githubusercontent.com/vanguardmod/server-tools/main/updater/vanguard_update.py
+$ python3 vanguard_update.py --version
+----
+
+Unter Windows startest du es als `py vanguard_update.py`. Jedes Beispiel unten funktioniert
+mit beiden Formen.
+
+[[_updating_a_server]]
+=== Einen Server aktualisieren
+
+Führe den Updater als der Betriebssystem-Benutzer aus, dem die Serverdateien gehören,
+**nicht als root**, im Serververzeichnis von {etl-name} (dem Verzeichnis, das
+`vanguard/` und `etmain/` enthält):
+
+. Stoppe den Server.
+. Führe `vanguard-update` im Serververzeichnis aus.
+. Starte den Server.
+
+[source,console]
+----
+$ cd /path/to/etlegacy-server
+$ vanguard-update --check     # installed vs. latest version
+$ vanguard-update --dry-run   # show what an update would change
+$ vanguard-update             # update (server stopped)
+----
+
+Der Updater verweigert die Arbeit, solange er einen `etlded`-Prozess sieht, der
+dieses Verzeichnis nutzt (unter Windows und macOS: jeden `etlded`-Prozess). Ein laufender
+Server behält den alten Spielcode geladen, und unter Windows lässt sich eine geladene DLL
+überhaupt nicht ersetzen. Statt `cd` kannst du
+`--etl-dir /path/to/etlegacy-server` angeben oder die Umgebungsvariable
+`VANGUARD_ETL_DIR` setzen.
+
+Die installierte Version wird aus dem PK3-Namen gelesen
+(`vanguard/vanguard_vX.Y.Z.pk3`). Release-Tags mit drei oder vier Zahlen
+(`v0.7.4`, `v0.7.2.3`) werden unterstützt.
+
+[cols="1,3",options="header",frame=all]
+|===
+| Option | Bedeutung
+
+| _(keine)_ | Auf das neueste stabile Release aktualisieren.
+| `--check` | Nur installierte und neueste Version vergleichen (siehe die Exit-Codes).
+| `--rollback` | Das neueste Backup wiederherstellen, also das letzte Update rückgängig machen.
+| `--dry-run` | Herunterladen und prüfen, dann die Änderungen auflisten, ohne sie vorzunehmen.
+| `--etl-dir DIR` | Das Serververzeichnis von {etl-name} (Standard: `$VANGUARD_ETL_DIR`, sonst das aktuelle Verzeichnis).
+| `--pre` | Auch Pre-Releases berücksichtigen (`-rc`, `-beta`, ...). Ein Tag mit einem solchen Suffix zählt als Pre-Release, auch wenn GitHub es nicht so markiert.
+| `--tag vX.Y.Z` | Dieses Release statt des neuesten verwenden: festpinnen, downgraden oder neu installieren.
+| `--force` | Fortfahren, obwohl scheinbar ein Serverprozess läuft.
+| `--no-verify` | Auch installieren, wenn das Release keinen SHA-256-Digest angibt. Nicht empfohlen.
+| `--keep-backups N` | Die `N` neuesten Backups behalten (Standard `3`, `0` behält alle).
+| `-q`, `--quiet` | Mit `--check`: nur etwas ausgeben, wenn es ein Update gibt.
+| `-v`, `--verbose` | Jede Datei des Plans auflisten, einschließlich der rund 3.000 Omni-bot-Dateien.
+| `--version` | Die Version des Updaters ausgeben.
+|===
+
+[[_exit_codes]]
+=== Exit-Codes
+
+[cols="1,4",options="header",frame=all]
+|===
+| Code | Bedeutung
+
+| `0`  | Aktuell (`--check`), oder das Update bzw. der Rollback war erfolgreich oder hatte nichts zu tun.
+| `10` | Nur `--check`: Ein Update ist verfügbar (auch wenn die Mod noch nicht installiert ist).
+| `1`  | Anderer Fehler: falsches Verzeichnis, Dateisystemfehler, ein anderer Lauf hält die Sperre.
+| `2`  | Ungültige Kommandozeile.
+| `3`  | GitHub-API oder Download fehlgeschlagen: Netzwerk, Rate-Limit, Release nicht gefunden.
+| `4`  | Prüfung fehlgeschlagen: SHA-256 stimmt nicht, Digest fehlt, unsicheres oder zu großes Archiv. Es wurde nichts geändert.
+| `5`  | Scheinbar läuft ein Serverprozess (`--force` setzt sich darüber hinweg).
+| `6`  | `--rollback`: Es gibt kein Backup zum Wiederherstellen.
+|===
+
+[[_what_it_changes_and_what_it_never_touches]]
+=== Was er ändert und was er nie anfasst
+
+Innerhalb von `vanguard/` verwaltet der Updater nur die Dateien, die die Mod mitliefert:
+
+* die versionierte Mod-PK3 `vanguard_vX.Y.Z.pk3` (andere PK3s, etwa deine
+  eigene `vanguard_maps.pk3`, bleiben unberührt);
+* die Spielmodule `+qagame*+` und `+tvgame*+` für alle Plattformen sowie die
+  losen Module `+cgame*+`/`+ui*+` von Releases vor v0.8.0;
+* `description.txt`;
+* die Omni-bot-Dateien unter `omni-bot/`, wie sie im Release enthalten sind.
+  `omni-bot/et/user/` und `omni-bot/et/logs/` werden nur angelegt, wenn sie
+  fehlen, und nie überschrieben.
+
+Alles andere -- `server.cfg`, andere `.cfg`-Dateien, Logs, {wg-name}-Telemetrie,
+deine eigenen Waypoints -- wird nie geschrieben, verschoben oder gelöscht, selbst
+wenn ein Release-Archiv eine solche Datei enthielte.
+
+Dateien, die das neue Release nicht mehr mitliefert, werden ins Backup verschoben: ältere
+`+vanguard_v*.pk3+`-Dateien und veraltete Module. Auf dem Weg zu v0.8.0
+entfernt das die losen Module `cgame`/`ui` (siehe <<upgrading-to-0.8.0>>). Wenn du
+die Module von Plattformen gelöscht hast, die du nicht nutzt, bringt ein Update sie
+zurück; das ist harmlos.
+
+So läuft ein Update ab:
+
+. Die GitHub-API nach dem Release und seiner `vanguard-vX.Y.Z-server.zip` fragen.
+. Sie in einen temporären Ordner innerhalb des Serververzeichnisses herunterladen.
+. Ihren SHA-256 mit dem Digest vergleichen, den GitHub für die Datei angibt. Kein
+  Digest: Abbruch (außer mit `--no-verify`).
+. Das Archiv prüfen und entpacken: keine absoluten Pfade, kein `..`, keine Symlinks,
+  Grenzen für Größe und Anzahl der Einträge.
+. Jede Datei, die ersetzt oder entfernt wird, nach
+  `vanguard-backup-<old version>-<timestamp>/` (neben `vanguard/`) verschieben, dann
+  die neue Datei an ihren Platz verschieben. Schlägt ein Schritt fehl, werden die bereits
+  getauschten Dateien automatisch zurückgelegt.
+. Backups über `--keep-backups` hinaus löschen.
+
+In `vanguard/` ändert sich nichts, bevor die Schritte 1 bis 4 erfolgreich waren.
+
+[[_rollback]]
+=== Rollback
+
+`vanguard-update --rollback` stellt das neueste Backup wieder her: Es löscht die
+Dateien, die das Update hinzugefügt hat (zum Beispiel die neue PK3), verschiebt die alten Dateien
+zurück und markiert das Backup als wiederhergestellt. Ein erneuter Aufruf geht ein
+weiteres Update zurück, solange ältere Backups existieren. Starte den Server
+danach neu.
+
+Jeder Backup-Ordner enthält `backup.json` (Versionen und Dateilisten) und einen
+Ordner `files/` mit den vorherigen Dateien, sodass du auch von Hand wiederherstellen kannst.
+Die vollständige Referenz ist `updater/README.md` in {vg-tools-repo}.
+
+[[_automatic_checks]]
+=== Automatische Prüfungen
+
+Unter Linux kann ein Cronjob jede Nacht prüfen und nur bei Bedarf aktualisieren
+(`stop-server.sh` und `start-server.sh` stehen für die Art, wie du den
+Server betreibst -- systemd-Unit, screen-Session, ...):
+
+[source]
+----
+# m h dom mon dow  command
+30 5 * * *  cd /srv/etlegacy && vanguard-update --check -q || { [ $? -eq 10 ] && ./stop-server.sh && vanguard-update && ./start-server.sh; }
+----
+
+Für eine reine Benachrichtigung lässt du den Update-Teil weg. cron verschickt die Ausgabe per Mail,
+und `-q` hält sie still, solange der Server aktuell ist:
+
+[source]
+----
+0 * * * *  vanguard-update --etl-dir /srv/etlegacy --check -q
+----
+
+Unter Windows legst du in der Aufgabenplanung eine einfache Aufgabe an, zum Beispiel täglich,
+die `python.exe` mit den Argumenten
+`C:\etl\vanguard_update.py --etl-dir C:\etl --check -q` startet (oder die
+`vanguard-update.exe`, die pipx in `%USERPROFILE%\.local\bin` abgelegt hat). Der
+Aufgabenverlauf zeigt den Exit-Code: `0x0` bedeutet aktuell, `0xA` (= 10) bedeutet,
+dass ein Update verfügbar ist. Das eigentliche Update führst du aus, während der Server
+gestoppt ist.
+
+[NOTE]
+====
+Die anonyme GitHub-API erlaubt 60 Anfragen pro Stunde und IP-Adresse. Wenn sich
+mehrere Server eine IP teilen, setz für den Updater die Umgebungsvariable `GITHUB_TOKEN`;
+ein Token ganz ohne Scopes reicht aus.
+====
+
+// Website side (vanguardmod.com, website repo staging branch:
+// App\Enums\ModVersionState, App\Services\Releases\ModVersionCheck,
+// resources/lang/en/servers.php "mod_status"). The state compares the
+// mod_version of the server's heartbeat with the latest stable mod release.
+// The public server list deliberately never shows "outdated".
+[[_update_status_on_the_website]]
+=== Update-Status auf der Website
+
+Die Website sagt dir außerdem, wenn ein registrierter Server nicht auf dem neuesten Stand ist. Sie
+vergleicht die Mod-Version im Heartbeat des Servers
+(<<wolfguard-heartbeat>>) mit dem neuesten stabilen Release von {vg-name}. Das
+Admin-Panel für Server, {vg-website}/server-admin (<<wolfguard-operator-panel>>),
+zeigt für jeden deiner Server einen dieser Zustände:
+
+* *up to date* (aktuell);
+* *update available: vX → vY* (Update verfügbar), zusammen mit dem Hinweis, den
+  Server zu stoppen, `vanguard-update` auszuführen und ihn neu zu starten;
+* *unknown* (unbekannt) -- noch kein Heartbeat, keine lesbare Version, ein Entwicklungs-Build,
+  oder das neueste Release konnte nicht abgerufen werden.
+
+Das Dashboard des Panels hat eine Kachel, die deine Server mit verfügbarem Update
+zählt. Für das {vg-name}-Team hat die Serverliste im Staff-Bereich
+(`/admin`) eine Spalte für die Mod-Version und einen Filter *outdated*. Die öffentliche
+Serverliste zeigt nur die Version, nie einen Update-Hinweis.

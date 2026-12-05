@@ -1,4 +1,166 @@
-// Not translated yet: falls back to the English chapter so the German
-// book is complete and has the same ids. Replace this file with the
-// German translation (keep every id from book/10-website.adoc).
-include::../book/10-website.adoc[]
+// Player-facing parts of the website: the account page and clans. Written
+// against the website repo (origin/staging, 2026-12-04: AccountController,
+// PlayerLinking, AccountDeletion, ClanController, ClanService and the
+// ClanAdmin Filament panel) and smoke-checked with curl on the staging host.
+// URLs are {vg-website} + path so a staging build can override the host.
+// Server operators are covered in the WolfGuard chapter
+// (<<wolfguard-registration>>), because their keys belong to the agent.
+[[website]]
+= Die Website: Konto und Clans
+
+Alles auf {vg-website} kannst du ohne Konto lesen: die Serverliste, die
+Bestenlisten, Spielerprofile, die Bannliste, Clans und dieses Handbuch.
+Ein Konto brauchst du, um deinen Spieler aus dem Spiel zu verknüpfen,
+einen Clan zu gründen oder einem beizutreten, Einspruch gegen einen Bann
+einzulegen, Probleme im Tracker zu melden und Server zu registrieren
+(siehe <<wolfguard-registration>>). Jede Seite gibt es auf
+Englisch (`/en/...`) und Deutsch (`/de/...`).
+
+[[website-account]]
+== Dein Konto
+
+Registrieren kannst du dich unter {vg-website}/register. Nach dem Anmelden
+findest du deine Kontoseite unter {vg-website}/de/account. Sie hat diese Abschnitte:
+
+Profile (Profil)::
+  Dein Anzeigename und deine E-Mail-Adresse. Eine neue E-Mail-Adresse muss
+  erst bestätigt werden; die meisten Aktionen unten brauchen eine bestätigte Adresse.
+
+Password (Passwort)::
+  Passwort ändern (das aktuelle ist erforderlich).
+
+Two-factor authentication (Zwei-Faktor-Authentifizierung)::
+  Schaltet Einmalcodes aus einer Authenticator-App ein. Scanne den QR-Code (oder
+  tippe den Setup-Schlüssel ein) und bestätige dann mit einem Code aus der App. Die Website
+  zeigt dir danach einmalig Wiederherstellungscodes; bewahre sie sicher auf -- jeder davon meldet dich
+  einmal an, falls du das Gerät verlierst. Zwei-Faktor gilt für jede Anmeldung,
+  auch für das Server- und das Clan-Admin-Panel.
+
+Linked player (verknüpfter Spieler)::
+  Verbindet deinen Spieler aus dem Spiel mit dem Konto; siehe <<website-player-link>>.
+
+Clan::
+  Dein Clan oder das Formular, um einen zu gründen; siehe <<website-clans>>.
+
+Ban appeals (Einsprüche gegen Banns)::
+  Der Status deiner eingereichten Einsprüche (siehe <<appeals>>).
+
+Server operator (Serverbetreiber)::
+  Der Weg ins Server-Admin-Panel; siehe <<wolfguard-become-operator>>.
+
+Delete account (Konto löschen)::
+  Siehe <<website-account-delete>>.
+
+// The anchor website-player-link is a public URL; the heading was
+// renamed when the in-game command (vanguard PR #42) landed.
+[[website-player-link]]
+=== Deinen Spieler mit deinem Website-Konto verknüpfen
+
+Deine Stats werden unter einem Spieler im Spiel geführt, den das Spiel
+identifiziert, nicht dein Website-Konto. So verbindest du beides:
+
+. Wähle auf der Kontoseite unter *Linked player* den Punkt *Get a link code*
+  (bestätigte E-Mail-Adresse erforderlich). Der Code ist 30 Minuten gültig und
+  funktioniert einmal.
+. Verbinde dich mit dem Spieler, den du verknüpfen willst, mit einem {vg-name}-Server,
+  den die Website als verifiziert führt, und tippe den Code in die Konsole
+  (Bindestriche und Groß-/Kleinschreibung sind egal):
++
+[source,console]
+----
+] /vg_link ABCD-1234
+----
++
+Der Server antwortet `Link request sent. Reload your account page on
+vanguardmod.com in about a minute.` Du kannst den Server sofort wieder verlassen.
+. Lade die Kontoseite nach etwa einer Minute neu: Sie zeigt den verknüpften
+  Spieler.
+
+So funktioniert es: Der Server kontaktiert die Website nicht. Zwei Minuten
+lang zeigt er eine gehashte Form des Codes und deiner GUID in seinen
+öffentlichen Serverinfos (der Schlüssel <<cvar.vg_link>>), und die Website, die jeden
+verifizierten Server einmal pro Minute abfragt, liest sie aus. Andere Spieler sehen den
+Code nie. Details, Fehlermeldungen und die 10-Sekunden-Sperre zwischen zwei Versuchen
+stehen auf der Befehlsseite <<cmd.vg_link>>.
+
+[NOTE]
+====
+`/vg_link` braucht einen {vg-name}-Server mit dem Release nach v0.9.0, auf dem
+<<cvar.vg_link_enable>> auf `1` belassen ist, und einen Spiel-Client mit gültiger
+`cl_guid` (den {etl-name}-Client).
+====
+
+Die Stats des Spielers bleiben auf dem Spielerprofil öffentlich; wer ihn verknüpft hat,
+sehen andere nicht.
+
+[[website-account-delete]]
+=== Dein Konto löschen
+
+*Delete account* löscht das Konto endgültig, nachdem du mit deinem
+Passwort bestätigt hast. Gelöscht werden: Profil, Anmeldedaten, Einsprüche gegen Banns, Tracker-Stimmen,
+offene Verknüpfungscodes und Clan-Mitgliedschaften. Erhalten bleiben, ohne deinen Namen:
+Probleme und Kommentare, die du im Tracker gepostet hast, und dein Spieler im Spiel
+mit seinen Stats (von dir getrennt).
+
+Das Löschen ist gesperrt, solange
+
+* dir Server gehören, auch gelöschte -- bitte das {vg-name}-Team, sie
+  zu übertragen oder zu entfernen;
+* du Kapitän eines Turnierteams bist -- gib die Kapitänsrolle ab;
+* du einen Clan leitest, der noch andere Mitglieder hat -- gib die Leitung
+  ab oder entferne die Mitglieder.
+
+[[website-clans]]
+== Clans
+
+{vg-website}/de/clans listet jeden Clan mit Tag, Mitgliederzahl und einer
+*Recruiting*-Markierung, dazu eine Suche über Name und Tag. Jeder Clan hat ein
+Profil unter `/<locale>/clans/<slug>` (der Slug wird aus dem Clannamen gebildet)
+mit Beschreibung, Website- und Discord-Links und der Mitgliederliste: Anzeigename,
+Rolle (*Leader*, *Officer*, *Member*) und Beitrittsdatum jedes Mitglieds.
+
+Ein Spieler kann jeweils nur in einem Clan sein.
+
+[[_founding_a_clan]]
+=== Einen Clan gründen
+
+Auf der Kontoseite hat der Abschnitt *Clan* den Punkt *Found a clan* (bestätigte
+E-Mail-Adresse erforderlich):
+
+* *Clan name*: 3–64 Zeichen, eindeutig.
+* *Tag*: 2–12 Zeichen, eindeutig, keine Leerzeichen. Buchstaben, Ziffern und
+  `[ ] ( ) - _ . | = + * ! # ^ :` sind erlaubt, also funktionieren {et-name-abbr}-Farbcodes
+  wie `^1`.
+
+Du wirst Leader des Clans.
+
+[[_managing_a_clan_clan_admin]]
+=== Einen Clan verwalten: /clan-admin
+
+Leader und Officers verwalten ihren Clan unter {vg-website}/clan-admin (die
+Kontoseite verlinkt es als *Open clan admin*):
+
+My clan (Mein Clan)::
+  Name, Tag, Beschreibung, Website und Discord-Einladung (beides müssen
+  `https://`-Links sein) und der *Recruiting*-Schalter.
+
+Members (Mitglieder)::
+  Die Mitgliederliste. Der Leader kann Members zu Officers und Officers zu Members machen,
+  jeden entfernen und mit *Hand over leadership* die Leitung an ein anderes Mitglied übergeben
+  (der bisherige Leader wird Officer). Officers können nur einfache Members entfernen.
+  Den eigenen Eintrag kann hier niemand ändern.
+
+Invite links (Einladungslinks)::
+  *Create invite link* erzeugt einen Link, der einmal und 7 Tage lang funktioniert. Er wird
+  nur beim Erstellen angezeigt -- schick ihn dem Spieler sofort. Die Liste
+  zeigt, ob jeder Link offen, benutzt (und von wem), widerrufen oder
+  abgelaufen ist; offene Links lassen sich widerrufen. Der eingeladene Spieler öffnet den Link
+  angemeldet (mit bestätigter E-Mail-Adresse) und tritt als Member bei.
+
+[[_leaving_a_clan]]
+=== Einen Clan verlassen
+
+Members und Officers verlassen den Clan mit *Leave clan* auf der Kontoseite. Der
+Leader kann nur als letztes Mitglied gehen; der Button heißt dann *Dissolve
+clan* und löscht den Clan samt Mitgliederliste und Einladungslinks. Der Leader
+eines Clans mit weiteren Mitgliedern muss die Leitung vorher abgeben.

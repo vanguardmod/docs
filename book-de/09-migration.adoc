@@ -1,4 +1,260 @@
-// Not translated yet: falls back to the English chapter so the German
-// book is complete and has the same ids. Replace this file with the
-// German translation (keep every id from book/09-migration.adoc).
-include::../book/09-migration.adoc[]
+[[migration]]
+= Migration
+
+Dieses Kapitel richtet sich an Serveradmins, die von einer anderen {et-name-abbr}-Mod kommen. Es
+ordnet die Cvars, Befehle und Konzepte, die du bereits kennst, ihren Entsprechungen
+in {vg-name} zu.
+
+[NOTE]
+====
+Die Zuordnungstabellen unten enthalten bewusst nur eine Handvoll
+repräsentativer Zeilen. Beiträge aus der Community sind willkommen — stell
+einen Pull Request gegen {vg-docs-repo} mit zusätzlichen Zeilen und einer kurzen
+Notiz zu jedem nicht offensichtlichen Verhaltensunterschied.
+====
+
+[[migration-targets]]
+== Was {vg-name} auf der Zielseite bietet
+
+Egal, von welcher Mod du kommst: Ihre Einstellungen lassen sich nur auf das abbilden,
+was {vg-name} tatsächlich hat. Geprüft am Quellcode der Mod (v0.7.4) ist das:
+
+[cols="2,3",options="header",frame=all]
+|===
+| Bereich | Entsprechung in {vg-name}
+
+| Admin-System (shrubbot, Levels, `!`-Befehle)
+| Nicht eingebaut. Nur rcon, Befehle der Serverkonsole und Referees von {etl-name}
+  — siehe <<server-admin>> und <<commands>>.
+
+| Treffererkennung, Anpassungen für Headshots und Körperzonen
+| Multi-Region-Kapseln: `vanguard_hitbox_mode`,
+  <<cvar.vanguard_hitbox_strict>> und die Multiplikatoren `vanguard_dmg_*`
+  pro Trefferzone (siehe <<multiregion-hitbox>>).
+
+| Antilag, Server-Framerate
+| `g_antilag` / `g_antiwarp` von {etl-name} und <<cvar.sv_fps>>, optional
+  gesetzt durch `vanguard_netcode_profile` (siehe <<multiregion-hitbox>>).
+
+| Schalter für Fun und Public-Server
+| Die Familie `vg_fun_*` unter <<cvar.vg_fun>> `1`: Fallschaden,
+  Doppelsprung, schnelles Nachladen. Sonst noch nichts.
+
+| Alles andere
+| Cvars und Befehle von {etl-name}, unverändert.
+|===
+
+Einstellungen einer anderen Mod, die nicht in diese Tabelle fallen, haben keine
+Entsprechung in {vg-name} und sollten aus der portierten Config entfernt werden.
+
+[[migration-jaymod]]
+== Von {mod-jaymod}
+
+Das shrubbot-artige Admin-System von {mod-jaymod} (Levels, Benutzereinträge,
+`!`-Befehle und die ACL-Grammatik mit `+`/`-`/`!`) hat in {vg-name} **kein**
+Gegenstück: Admin-Datei, Levels und ACLs lassen sich nicht portieren, und die Admin-Arbeit
+wandert zu rcon und Referees (siehe <<server-admin>>). Die anderen großen
+Unterschiede sind das Multi-Region-Treffermodell (siehe <<multiregion-hitbox>>)
+und die Trennung in Cup- und Fun-Mode (siehe <<cup-vs-fun-mode>>).
+
+[cols="2,2,3",options="header",frame=all]
+|===
+| Cvar in {mod-jaymod}   | Cvar in {vg-name}       | Hinweise
+
+| _Beispielzeile_        | _Beispielzeile_         | Zuordnungstabelle — Beiträge aus der Community per PR willkommen.
+|===
+
+[cols="2,2,3",options="header",frame=all]
+|===
+| Befehl in {mod-jaymod} | Befehl in {vg-name}     | Hinweise
+
+| _Beispielzeile_        | _Beispielzeile_         | Zuordnungstabelle — Beiträge aus der Community per PR willkommen.
+|===
+
+[NOTE]
+====
+**TODO** — die Tabellen anhand einer geprüften Cvar- und Befehlsliste von {mod-jaymod} füllen.
+Was fehlt, ist die Quellseite: die Cvar- und Befehlsnamen eines
+benannten Releases von {mod-jaymod}, entnommen aus der Dokumentation oder den
+Standard-Configs genau dieses Releases, nicht aus dem Gedächtnis. Jede Zeile sollte auf einen Eintrag in
+<<migration-targets>> verweisen oder „keine Entsprechung“ angeben.
+====
+
+[[migration-noquarter]]
+== Von {mod-noquarter}
+
+{mod-noquarter} hat das Standard-Klassensystem um neue Waffen und
+eigene Fähigkeiten erweitert. Für die meisten Klassenerweiterungen von {mod-noquarter} gibt es
+im Cup-Mode von {vg-name} kein direktes Gegenstück — der cup-konforme Funktionsumfang ist
+bewusst schmaler (siehe <<cup-vs-fun-mode>>). Wenn du eine
+Server-Config von {mod-noquarter} portierst, rechne damit, die Cvars für Klassenerweiterungen
+im Cup-Mode-Profil komplett zu streichen und sie im Fun-Mode-Profil
+neu zu bewerten.
+
+[cols="2,2,3",options="header",frame=all]
+|===
+| Cvar in {mod-noquarter} | Cvar in {vg-name}      | Hinweise
+
+| _Beispielzeile_        | _Beispielzeile_         | Zuordnungstabelle — Beiträge aus der Community per PR willkommen.
+|===
+
+[cols="2,2,3",options="header",frame=all]
+|===
+| Befehl in {mod-noquarter} | Befehl in {vg-name}  | Hinweise
+
+| _Beispielzeile_        | _Beispielzeile_         | Zuordnungstabelle — Beiträge aus der Community per PR willkommen.
+|===
+
+[NOTE]
+====
+**TODO** — die Tabellen anhand einer geprüften Cvar- und Befehlsliste von {mod-noquarter} füllen.
+Was fehlt, ist die Quellseite: die Cvar- und Befehlsnamen eines
+benannten Releases von {mod-noquarter}, entnommen aus der Dokumentation oder den
+Standard-Configs genau dieses Releases, nicht aus dem Gedächtnis. Jede Zeile sollte auf einen Eintrag in
+<<migration-targets>> verweisen oder „keine Entsprechung“ angeben.
+====
+
+[[migration-silent]]
+== Von {mod-silent}
+
+{mod-silent} ist auf Public-Servern weit verbreitet und bringt eigene
+Admin-Erweiterungen auf Basis der shrubbot-Linie mit. Diese lassen sich **nicht** portieren:
+{vg-name} hat kein System für Levels, Benutzereinträge oder ACLs (siehe
+<<server-admin>>). Die Wettkampf-Schalter von {mod-silent}
+(Waffen-Tweaks, Anpassungen der Treffererkennung) gehen im
+Multi-Region-Kapselmodell von {vg-name} und der Trennung in Cup- und Fun-Mode auf — es gibt keinen
+eigenen Schalter pro Funktion für die Treffererkennung, weil jede Zone standardmäßig
+„echt“ ist (siehe <<multiregion-hitbox>>).
+
+[cols="2,2,3",options="header",frame=all]
+|===
+| Cvar in {mod-silent}   | Cvar in {vg-name}       | Hinweise
+
+| _Beispielzeile_        | _Beispielzeile_         | Zuordnungstabelle — Beiträge aus der Community per PR willkommen.
+|===
+
+[cols="2,2,3",options="header",frame=all]
+|===
+| Befehl in {mod-silent} | Befehl in {vg-name}     | Hinweise
+
+| _Beispielzeile_        | _Beispielzeile_         | Zuordnungstabelle — Beiträge aus der Community per PR willkommen.
+|===
+
+[NOTE]
+====
+**TODO** — die Tabellen anhand einer geprüften Cvar- und Befehlsliste von {mod-silent} füllen.
+Was fehlt, ist die Quellseite: die Cvar- und Befehlsnamen eines
+benannten Releases von {mod-silent}, entnommen aus der Dokumentation oder den
+Standard-Configs genau dieses Releases, nicht aus dem Gedächtnis. Jede Zeile sollte auf einen Eintrag in
+<<migration-targets>> verweisen oder „keine Entsprechung“ angeben.
+====
+
+[[migration-etpub]]
+== Von {mod-etpub}
+
+{mod-etpub} deckt für Admins von Public-Servern ein ähnliches Feld ab wie {mod-silent}.
+Sein von shrubbot abgeleitetes Admin-Modell hat in {vg-name} kein Gegenstück
+(siehe <<server-admin>>); seine Gameplay-Cvars musst du gegen die Cup-Standardwerte
+neu bewerten, die <<cvar.vg_fun>> festschreibt.
+
+[cols="2,2,3",options="header",frame=all]
+|===
+| Cvar in {mod-etpub}    | Cvar in {vg-name}       | Hinweise
+
+| _Beispielzeile_        | _Beispielzeile_         | Zuordnungstabelle — Beiträge aus der Community per PR willkommen.
+|===
+
+[cols="2,2,3",options="header",frame=all]
+|===
+| Befehl in {mod-etpub}  | Befehl in {vg-name}     | Hinweise
+
+| _Beispielzeile_        | _Beispielzeile_         | Zuordnungstabelle — Beiträge aus der Community per PR willkommen.
+|===
+
+[NOTE]
+====
+**TODO** — die Tabellen anhand einer geprüften Cvar- und Befehlsliste von {mod-etpub} füllen.
+Was fehlt, ist die Quellseite: die Cvar- und Befehlsnamen eines
+benannten Releases von {mod-etpub}, entnommen aus der Dokumentation oder den
+Standard-Configs genau dieses Releases, nicht aus dem Gedächtnis. Jede Zeile sollte auf einen Eintrag in
+<<migration-targets>> verweisen oder „keine Entsprechung“ angeben.
+====
+
+[[migration-etpro]]
+== Von {mod-etpro}
+
+Das Bitflag `g_realBody` von {mod-etpro} legt fest, welche Körperteile zusätzlich zur alten
+AABB eine realistische Treffererkennung bekommen. Die Multi-Region-Kapseln von {vg-name}
+lösen das ab: Jede Zone ist standardmäßig echt und einzeln
+ansprechbar, und die einzige relevante Stellschraube ist <<cvar.vanguard_hitbox_strict>>
+(standardmäßig strikt, ohne AABB-Fallback im Cup-Spiel). Es gibt keine
+Entsprechung zu `g_realBody` in {vg-name} — die Frage „Welche Teile sind
+echt?“ lautet immer: „alle“.
+
+[NOTE]
+====
+{mod-etpro} ist Closed Source und wird hier nur wegen der Parität der Cvar-**Spezifikation**
+erwähnt (also passende öffentliche Cvar-Namen, wo das Verhalten vergleichbar ist).
+Kein Code von {mod-etpro}, weder dekompiliert noch anderweitig, ist in
+{vg-name} eingeflossen.
+====
+
+[cols="2,2,3",options="header",frame=all]
+|===
+| Cvar in {mod-etpro}    | Cvar in {vg-name}       | Hinweise
+
+| `g_realBody`           | _keine Entsprechung_    | Multi-Region-Kapseln lösen das Bitflag ab — jede Zone ist standardmäßig echt.
+| _Beispielzeile_        | _Beispielzeile_         | Zuordnungstabelle — Beiträge aus der Community per PR willkommen.
+|===
+
+[cols="2,2,3",options="header",frame=all]
+|===
+| Befehl in {mod-etpro}  | Befehl in {vg-name}     | Hinweise
+
+| _Beispielzeile_        | _Beispielzeile_         | Zuordnungstabelle — Beiträge aus der Community per PR willkommen.
+|===
+
+[NOTE]
+====
+**TODO** — die Tabellen anhand einer geprüften Cvar- und Befehlsliste von {mod-etpro} füllen.
+Was fehlt, ist die Quellseite: die Cvar- und Befehlsnamen eines
+benannten Releases von {mod-etpro}, entnommen aus der Dokumentation oder den
+Standard-Configs genau dieses Releases, nicht aus dem Gedächtnis. Jede Zeile sollte auf einen Eintrag in
+<<migration-targets>> verweisen oder „keine Entsprechung“ angeben.
+Prüfe außerdem die Zeile zu `g_realBody` oben: Cvar-Name und Bedeutung
+sind nicht anhand der Dokumentation von {mod-etpro} bestätigt.
+====
+
+[[migration-nitmod]]
+== Von {mod-nitmod}
+
+{mod-nitmod} ist von Haus aus auf Fun-Mode ausgerichtet und hat eine lange Liste von
+Funktionsschaltern, die sich natürlich auf die Familie `vg_fun_*` von {vg-name} abbilden lassen
+(siehe <<cup-vs-fun-mode>>). Wenn du einen Public-Server mit {mod-nitmod} migrierst,
+setz zuerst <<cvar.vg_fun>> auf `1` und portiere die Schalter dann
+einzeln, statt zu versuchen, sie in einem Cup-Mode-Profil aufzuzählen.
+
+[cols="2,2,3",options="header",frame=all]
+|===
+| Cvar in {mod-nitmod}   | Cvar in {vg-name}       | Hinweise
+
+| _Beispielzeile_        | _Beispielzeile_         | Zuordnungstabelle — Beiträge aus der Community per PR willkommen.
+|===
+
+[cols="2,2,3",options="header",frame=all]
+|===
+| Befehl in {mod-nitmod} | Befehl in {vg-name}     | Hinweise
+
+| _Beispielzeile_        | _Beispielzeile_         | Zuordnungstabelle — Beiträge aus der Community per PR willkommen.
+|===
+
+[NOTE]
+====
+**TODO** — die Tabellen anhand einer geprüften Cvar- und Befehlsliste von {mod-nitmod} füllen.
+Was fehlt, ist die Quellseite: die Cvar- und Befehlsnamen eines
+benannten Releases von {mod-nitmod}, entnommen aus der Dokumentation oder den
+Standard-Configs genau dieses Releases, nicht aus dem Gedächtnis. Jede Zeile sollte auf einen Eintrag in
+<<migration-targets>> verweisen oder „keine Entsprechung“ angeben.
+Unter `vg_fun 1` gibt es heute nur Fallschaden, Doppelsprung und schnelles Nachladen;
+jeder andere Schalter von {mod-nitmod} bedeutet „keine Entsprechung“.
+====
