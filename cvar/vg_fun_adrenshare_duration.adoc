@@ -1,0 +1,36 @@
+// Source: vanguard fun group A, items & classes (v0.13.0):
+// src/game/g_vg_fun_a.c (vg_FunA_RegisterCvars registration,
+// vg_FunA_Refresh clamps), src/game/g_vg_fun_adrenshare.c (behaviour) and
+// docs/VG_FUN_MODE.md "Fun mode: items & classes".
+[[cvar.vg_fun_adrenshare_duration]]
+=== vg_fun_adrenshare_duration
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default     | `10000`
+| Type        | int
+| Flags       | `CVAR_ARCHIVE`
+| Origin      | {vg-name}
+| In cup mode | ignored; the feature is off while <<cvar.vg_fun>> is `0`
+| Range       | `1000` – `30000` (clamped)
+| Since       | v0.13.0
+| Scope       | server
+|===
+
+Sharing adrenaline: adrenaline time for the teammate in ms (a running dose is extended, never stacked).
+
+More in <<fun-mode-adrenshare>>.
+
+[[vg_fun_adrenshare_duration-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun_adrenshare_duration 10000
+----
+
+[[vg_fun_adrenshare_duration-see-also]]
+==== See also
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_adrenshare>>

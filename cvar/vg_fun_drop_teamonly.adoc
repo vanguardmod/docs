@@ -1,0 +1,36 @@
+// Source: vanguard fun group A, items & classes (v0.13.0):
+// src/game/g_vg_fun_a.c (vg_FunA_RegisterCvars registration,
+// vg_FunA_Refresh clamps), src/game/g_vg_fun_drop.c (behaviour) and
+// docs/VG_FUN_MODE.md "Fun mode: items & classes".
+[[cvar.vg_fun_drop_teamonly]]
+=== vg_fun_drop_teamonly
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default     | `10`
+| Type        | int
+| Flags       | `CVAR_ARCHIVE`
+| Origin      | {vg-name}
+| In cup mode | ignored; the feature is off while <<cvar.vg_fun>> is `0`
+| Range       | `0` – `60` (clamped)
+| Since       | v0.13.0
+| Scope       | server
+|===
+
+Dropping items: seconds in which only the dropper's team may pick a drop up (`0` = everyone at once).
+
+More in <<fun-mode-drop>>.
+
+[[vg_fun_drop_teamonly-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun_drop_teamonly 5
+----
+
+[[vg_fun_drop_teamonly-see-also]]
+==== See also
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_drop>>

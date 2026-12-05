@@ -1,0 +1,42 @@
+// Source: vanguard fun group A, items & classes (v0.13.0):
+// src/game/g_vg_fun_a.c (vg_FunA_RegisterCvars registration,
+// vg_FunA_Refresh clamps), src/game/g_vg_fun_drop.c (behaviour) and
+// docs/VG_FUN_MODE.md "Fun mode: items & classes".
+[[cvar.vg_fun_drop]]
+=== vg_fun_drop
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default     | `0`
+| Type        | int (bitmask)
+| Flags       | `CVAR_ARCHIVE`
+| Origin      | {vg-name}
+| In cup mode | ignored; the feature is off while <<cvar.vg_fun>> is `0`
+| Range       | `0` – `7` (bitmask)
+| Since       | v0.13.0
+| Scope       | server
+|===
+
+Dropping items: what players may drop with `/vg_drop` (`7` = all).
+
+Add the bits; `0` = off:
+
+* `1` – The weapon in your hands
+* `2` – Grenades
+* `4` – Clips (magazines)
+
+More in <<fun-mode-drop>>.
+
+[[vg_fun_drop-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun_drop 7
+----
+
+[[vg_fun_drop-see-also]]
+==== See also
+
+* <<cvar.vg_fun>>
+* <<cmd.vg_drop>>

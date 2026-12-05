@@ -1,0 +1,37 @@
+// Source: vanguard fun group A, items & classes (v0.13.0):
+// src/game/g_vg_fun_adrenshare.c (vg_FunAdren_Cmd, refusal messages)
+// and src/game/g_cmds_ext.c (command table row).
+// German counterpart of cmd/vg_adrenother.adoc; keep the ids equal.
+[[cmd.vg_adrenother]]
+=== vg_adrenother
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Berechtigung  | jeder Spieler
+| Aufruf        | Client-Konsole (wird an den Server gesendet)
+| Seit          | v0.13.0
+| Bereich       | Client an Server
+|===
+
+Gibt dein Adrenalin dem Teamkameraden, auf den du zielst. Funktioniert
+nur auf einem Fun-Server mit gesetztem Bit `2` von
+<<cvar.vg_fun_adrenshare>>, für einen lebenden Sanitäter mit
+Adrenalin. Der Teamkamerad muss leben und höchstens
+<<cvar.vg_fun_adrenshare_range>> Einheiten entfernt sein. Es kostet so
+viel Ladung wie ein normaler Adrenalinschuss. Der Befehl hat keine
+Argumente; leg ihn auf eine Taste:
+
+[source,console]
+----
+bind h vg_adrenother
+----
+
+Wird es verweigert, bekommst du den Grund, zum Beispiel
+`Ziele auf einen lebenden Mitspieler in deiner Nähe.` oder
+`Noch nicht genug Ladung für Adrenalin.`
+
+[[vg_adrenother-see-also]]
+==== Siehe auch
+
+* <<fun-mode-adrenshare>>
+* <<cvar.vg_fun_adrenshare>>
