@@ -50,6 +50,11 @@ Server operator::
 Delete account::
   See <<website-account-delete>>.
 
+// Screenshot from https://github.com/vanguardmod/media (website/website-account.png); local copy of the
+// site with demo data only, see website/INDEX.md there for how it was taken.
+.The top of the account page (demo account)
+image::website-account.png[Account page,pdfwidth=90%]
+
 // The anchor website-player-link is a public URL; the heading was
 // renamed when the in-game command (vanguard PR #42) landed.
 [[website-player-link]]
@@ -74,6 +79,17 @@ The server answers `Link request sent. Reload your account page on
 vanguardmod.com in about a minute.` You can leave the server right away.
 . After about a minute, reload the account page: it shows the linked
   player.
+
+// Animation from https://github.com/vanguardmod/media (gifs/website-account-link-code.gif, demo data; how it was
+// recorded is in gifs/INDEX.md). The PDF cannot animate, so it shows the still frame.
+ifdef::backend-pdf[]
+.The link code appears on the account page. Animation in the HTML/online version.
+image::website-account-link-code-still.png[Link code,pdfwidth=90%]
+endif::[]
+ifndef::backend-pdf[]
+.The link code appears on the account page
+image::website-account-link-code.gif[Link code]
+endif::[]
 
 How it works: the server does not contact the website. For two minutes
 it shows a hashed form of the code and of your GUID in its public server
@@ -120,6 +136,11 @@ member's display name, role (*Leader*, *Officer*, *Member*) and join date.
 
 A player can be in one clan at a time.
 
+// Screenshot from https://github.com/vanguardmod/media (website/website-clan.png); local copy of the
+// site with demo data only, see website/INDEX.md there for how it was taken.
+.A clan page with its roster (demo clan)
+image::website-clan.png[Clan,pdfwidth=90%]
+
 [[_founding_a_clan]]
 === Founding a clan
 
@@ -155,6 +176,14 @@ Invite links::
   shows whether each link is open, used (and by whom), revoked or
   expired; open links can be revoked. The invited player opens the link
   while signed in (verified e-mail address) and joins as a member.
+
+// Screenshot from https://github.com/vanguardmod/media (website/website-clan-admin-members.png); local copy of the
+// site with demo data only, see website/INDEX.md there for how it was taken.
+.The members page in /clan-admin (the panel is in English only)
+image::website-clan-admin-members.png[Clan admin,pdfwidth=90%]
+
+.A new invite link, shown once
+image::website-clan-admin-invite-modal.png[Invite link,pdfwidth=90%]
 
 [[_leaving_a_clan]]
 === Leaving a clan
