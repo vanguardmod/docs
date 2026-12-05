@@ -482,27 +482,46 @@ meldet; alle anderen bekommen „You have no admin level on this server“.
   gemutet, `W2` zwei Verwarnungen, `B` Bot). Sie wird beim Öffnen, nach
   jeder Aktion und mit REFRESH aktualisiert; die Level-Spalte braucht das
   Recht `listplayers`.
-* **Felder:** Grund (für Kick, Ban, Mute und Warn), Dauer (10 Minuten, 30
-  Minuten, 1 Stunde, 1 Tag, 1 Woche, dauerhaft) und ein neuer Name für
-  RENAME.
+* **Felder:** Eingabeboxen für den Grund (Kick, Ban, Mute, Warn,
+  Meldung) und den neuen Namen fürs Umbenennen; die Dauer (10 Minuten,
+  30 Minuten, 1 Stunde, 1 Tag, 1 Woche, dauerhaft) ist eine Auswahl:
+  Klick für den nächsten Wert, Rechtsklick für den vorherigen.
 * **Spieler-Knöpfe** (mit `cl_lang de` deutsch beschriftet, englischer
-  Name in Klammern): FINGER, KICK, VERBANNEN (BAN), STUMM (MUTE), STUMM
-  AUFHEBEN (UNMUTE), WARNEN (WARN), ZU AXIS (PUT AXIS), ZU ALLIES (PUT
-  ALLIES), ZU ZUSCHAUERN (PUT SPEC), UMBENENNEN (RENAME), AKTUALISIEREN
-  (REFRESH), SPIELERLISTE (LIST PLAYERS), BANNS ZEIGEN (SHOW BANS).
-* **Spiel-Knöpfe:** KARTEN NEUSTART (RESTART MAP), NÄCHSTE KARTE (NEXT
-  MAP), SPERRE TEAMS (LOCK TEAMS), ENTSPERRE TEAMS (UNLOCK TEAMS), TEAMS
-  MISCHEN (SHUFFLE TEAMS), TAUSCHE TEAMS (SWAP TEAMS), ABSTIMMUNG
-  ABBRECHEN (CANCEL VOTE), ABSTIMMUNG ANNEHMEN (PASS VOTE), SPEC 999 und
-  eine Liste der installierten Maps mit MAP WECHSELN (CHANGE MAP).
+  Name in Klammern): FINGER, KICK, VERBANNEN (BAN), STUMMSCHALTEN (MUTE
+  CHAT), STUMM AUFHEBEN (UNMUTE CHAT), WARNEN (WARN), ZU AXIS (PUT
+  AXIS), ZU ALLIES (PUT ALLIES), ZU ZUSCHAUERN (PUT SPEC), UMBENENNEN
+  (RENAME), MELDEN (REPORT), AKTUALISIEREN (REFRESH), SPIELER AUFLISTEN
+  (LIST PLAYERS), BANNS ZEIGEN (SHOW BANS).
+* **Spiel-Knöpfe:** MAP NEU STARTEN (RESTART THIS MAP), NÄCHSTE MAP
+  (LOAD NEXT MAP), TEAMS SPERREN (LOCK BOTH TEAMS), TEAMS ENTSPERREN
+  (UNLOCK BOTH TEAMS), TEAMS MISCHEN (SHUFFLE TEAMS), TEAMS TAUSCHEN
+  (SWAP SIDES), VOTE ABBRECHEN (CANCEL VOTE), VOTE ANNEHMEN (PASS VOTE),
+  SPEC 999 und die Liste MAPS (MAP LIST) der installierten Maps mit MAP
+  WECHSELN (CHANGE MAP).
+* **Dein Level entscheidet, was aktiv ist** (seit Mod v0.11.1): Knöpfe
+  für Befehle, die dein Level nicht hat, sind ausgegraut; zeigst du auf
+  einen, erscheint „Für dein Admin-Level nicht erlaubt“. Ohne das Recht
+  `map` steht statt der Map-Liste ein kurzer Hinweis. Ein Regular
+  (Level 1) kann MELDEN, AKTUALISIEREN und SPIELER AUFLISTEN.
+
+// Screenshots from https://github.com/vanguardmod/media (menus/); see its INDEX.md for how they were taken.
+.Das Admin-Menü auf Level 5: alle Knöpfe aktiv
+image::menus-admin-de.png[Admin-Menü auf Level 5,pdfwidth=100%]
+
+.Dasselbe Menü auf Level 1: was dem Level fehlt, ist ausgegraut
+image::menus-admin-l1-de.png[Admin-Menü auf Level 1,pdfwidth=100%]
 
 Jeder Knopf sendet denselben Befehl, den du auch tippen könntest, immer
 mit der **Slot-Nummer** des ausgewählten Spielers (`!kick 3 reason`,
 `!ban 3 1d reason`, `!put 3 r`). Der Server prüft also Recht, Schutz und
-Rate-Limit genau wie bei getippten Befehlen und loggt die Aktion; ein
-Knopf für einen Befehl, den dein Level nicht hat, antwortet in der
-Konsole mit „you do not have permission“. Das Menü sendet nie den Namen
-eines Spielers.
+Rate-Limit genau wie bei getippten Befehlen und loggt die Aktion;
+Ergebnisse und Ablehnungen erscheinen in der Konsole und im Chat. Die
+ausgegrauten Knöpfe sind nur eine Hilfe: Der Server prüft jeden Befehl
+noch einmal. Das Menü sendet nie den Namen eines Spielers.
+
+Das Menü bedienst du mit der Maus wie die anderen Menüs im Spiel. (In
+Mod v0.11.0 fehlte der Mauszeiger, wenn das Menü nach einem Quick-Chat-,
+Team- oder Klassenmenü geöffnet wurde; behoben in v0.11.1.)
 
 Die Beschriftungen folgen der Spielsprache (`cl_lang`), wie die übrigen
 {vg-name}-Menüs.

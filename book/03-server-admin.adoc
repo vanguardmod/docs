@@ -471,22 +471,40 @@ everybody else gets "You have no admin level on this server".
   `W2` two warnings, `B` bot). It is refreshed when the menu opens, after
   every action and with REFRESH; the level column needs the
   `listplayers` permission.
-* **Fields:** reason (for kick, ban, mute and warn), duration (10
-  minutes, 30 minutes, 1 hour, 1 day, 1 week, permanent) and a new name
-  for RENAME.
-* **Player buttons:** FINGER, KICK, BAN, MUTE, UNMUTE, WARN, PUT AXIS,
-  PUT ALLIES, PUT SPEC, RENAME, REFRESH, LIST PLAYERS, SHOW BANS.
-* **Match buttons:** RESTART MAP, NEXT MAP, LOCK TEAMS, UNLOCK TEAMS,
-  SHUFFLE TEAMS, SWAP TEAMS, CANCEL VOTE, PASS VOTE, SPEC 999, and a list
-  of the installed maps with CHANGE MAP.
+* **Fields:** framed boxes for the reason (kick, ban, mute, warn,
+  report) and the new name for RENAME; the duration (10 minutes,
+  30 minutes, 1 hour, 1 day, 1 week, permanent) is a selector: click for
+  the next value, right-click for the previous one.
+* **Player buttons:** FINGER, KICK, BAN, MUTE CHAT, UNMUTE CHAT, WARN,
+  PUT AXIS, PUT ALLIES, PUT SPEC, RENAME, REPORT, REFRESH, LIST PLAYERS,
+  SHOW BANS.
+* **Match buttons:** RESTART THIS MAP, LOAD NEXT MAP, LOCK BOTH TEAMS,
+  UNLOCK BOTH TEAMS, SHUFFLE TEAMS, SWAP SIDES, CANCEL VOTE, PASS VOTE,
+  SPEC 999, and the MAP LIST of installed maps with CHANGE MAP.
+* **Your level decides what is active** (since mod v0.11.1): buttons for
+  commands your level does not have are greyed out; pointing at one
+  shows "Not allowed at your admin level". Without the `map` permission
+  the map list is replaced by a short note. A Regular (level 1) can
+  REPORT, REFRESH and LIST PLAYERS.
+
+// Screenshots from https://github.com/vanguardmod/media (menus/); see its INDEX.md for how they were taken.
+.The admin menu at level 5: every button active
+image::menus-admin-en.png[Admin menu at level 5,pdfwidth=100%]
+
+.The same menu at level 1: what the level lacks is greyed out
+image::menus-admin-l1-en.png[Admin menu at level 1,pdfwidth=100%]
 
 Every button sends the same command you could type, always with the
 **slot number** of the selected player (`!kick 3 reason`,
 `!ban 3 1d reason`, `!put 3 r`). The server therefore checks permission,
 protection and rate limit exactly as for typed commands and logs the
-action; a button for a command your level does not have answers "you do
-not have permission" in the console. The menu never sends a player's
-name.
+action; results and refusals appear in the console and the chat. The
+greyed-out buttons are only a convenience: the server checks every
+command again. The menu never sends a player's name.
+
+The menu uses the mouse like the other in-game menus. (In mod v0.11.0
+the cursor was missing when the menu was opened after a quick-chat,
+team or class menu; fixed in v0.11.1.)
 
 The menu labels follow the game language (`cl_lang`), like the rest of
 the {vg-name} menus.

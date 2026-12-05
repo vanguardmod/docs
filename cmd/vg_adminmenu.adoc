@@ -14,9 +14,10 @@
 |===
 
 Opens the in-game admin menu (<<admin-menu>>): player list with level
-and marks, buttons for finger, kick, ban, mute, warn, put and rename,
-and the match controls (restart, next map, change map, lock, shuffle,
-swap, votes). Bind it to a key:
+and marks, buttons for finger, kick, ban, mute, warn, put, rename and
+report, and the match controls (restart, next map, change map, lock,
+shuffle, swap, votes). Since mod v0.11.1 buttons your level does not
+have are greyed out. Bind it to a key:
 
 [source,console]
 ----

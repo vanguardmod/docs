@@ -14,9 +14,11 @@
 |===
 
 Öffnet das Admin-Menü im Spiel (<<admin-menu>>): Spielerliste mit Level
-und Markierungen, Knöpfe für Finger, Kick, Ban, Mute, Warn, Put und
-Rename sowie die Match-Steuerung (Neustart, nächste Map, Mapwechsel,
-Sperren, Mischen, Tauschen, Abstimmungen). Leg es auf eine Taste:
+und Markierungen, Knöpfe für Finger, Kick, Ban, Mute, Warn, Put,
+Umbenennen und Melden sowie die Match-Steuerung (Neustart, nächste Map,
+Mapwechsel, Sperren, Mischen, Tauschen, Abstimmungen). Seit Mod v0.11.1
+sind Knöpfe, die dein Level nicht hat, ausgegraut. Leg es auf eine
+Taste:
 
 [source,console]
 ----
