@@ -31,15 +31,17 @@ The capsules are defined in `etmain/animations/human_base.hit` in the
 mod source. Each capsule reports one of nine impactpoints (the
 `animScriptImpactPoint_t` enum shared with {etl-name}); the impactpoint
 selects the damage multiplier. Values below are taken from the mod
-source (v0.7.4):
+source (v0.12.0):
 
 [cols="2,1,4,2",options="header",frame=all]
 |===
 | Impactpoint | Value | Capsules in `human_base.hit` | Damage multiplier cvar (default)
 
 | `HEAD`           | 1
-| Sphere, radius `7`, on `Bip01 Head`, offset `6.5 0 0` in the bone's
-  local frame (towards the top of the skull).
+| Sphere, radius `7`, on `tag_head`, the tag the visible head hangs on,
+  turned with the head. The centre is `0.5` forward and `6.5` up in the
+  head's frame, the skull centre {etl-name} itself uses. Up to v0.11.x:
+  on the `Bip01 Head` bone, offset `6.5 0 0`, not turned with the head.
 | `vanguard_dmg_head` (`2.0`)
 
 | `CHEST`          | 2
@@ -106,6 +108,14 @@ Colours: head red, neck amber, chest yellow, gut orange, groin pink,
 shoulders and arms blue, knees green, lower legs cyan. Your own regions
 show with `cg_thirdperson` (a cheat cvar); that works since
 v0.10.0, in v0.9.0 the overlay draws other players only.
+
+Up to v0.11.x the overlay ignored the upper-body rotation. When a player
+looked up or down, turned or leaned, the head sphere and torso boxes were
+drawn up to about 13 units away from the model: in front of the face of
+a crouching player, or a head above a player looking down. Only the
+drawing was wrong. The server always placed the capsules correctly. Since
+v0.12.0 the overlay uses the server's formulas and draws the head sphere
+from the rendered head.
 
 // Screenshot from https://github.com/vanguardmod/media (hitboxes/); see its INDEX.md for how it was taken.
 .Multi-region hitbox, standing, front
@@ -194,6 +204,15 @@ rewinds the full animation state, not only the origin:
 * The multi-region test then builds the skeleton from this rewound state
   (at the target's `timeShiftTime`), so every capsule sits where the
   shooter saw it.
+* Since v0.12.0 the skeleton is built with the formulas the renderer uses
+  to draw the player: bone angles are interpolated the short way round,
+  the spine blends the legs and upper-body animations, and bones keep
+  their length between animation frames. Before that, a hit target's
+  pain or death animation could throw the head region up to about 13
+  units off the head for a moment. When legs and upper body played
+  different animations (for example crouch-walking while reloading),
+  chest, arms and head sat 1 to 4 units off. With
+  `vanguard_hitbox_mode 0` the stock calculation is kept.
 
 The rewind history is a ring of 40 stored positions per client
 (`MAX_CLIENT_MARKERS`). Its length in time depends on <<cvar.sv_fps>>:
@@ -346,12 +365,13 @@ VG_DIAG_DUMP:   refent.origin    = (x, y, z)
 VG_DIAG_DUMP:   refent.axis[0] (fwd)  = (x, y, z)
 VG_DIAG_DUMP:   refent.axis[1] (left) = (x, y, z)
 VG_DIAG_DUMP:   refent.axis[2] (up)   = (x, y, z)
-VG_DIAG_DUMP:   head_bone.axis[0] (bone-local +X = up-the-skull) = (x, y, z)
-VG_DIAG_DUMP:   head_bone.axis[1] (bone-local +Y)               = (x, y, z)
-VG_DIAG_DUMP:   head_bone.axis[2] (bone-local +Z)               = (x, y, z)
+VG_DIAG_DUMP:   head.axis[0] (head forward)                  = (x, y, z)
+VG_DIAG_DUMP:   head.axis[1] (head left)                     = (x, y, z)
+VG_DIAG_DUMP:   head.axis[2] (head up)                       = (x, y, z)
 VG_DIAG_DUMP:   refent.torsoFrameModel=<n> torsoFrame=<n> torsoOldFrame=<n> torsoBacklerp=<0.000>
 VG_DIAG_DUMP:   refent.frameModel=<n> frame=<n> oldframe=<n> backlerp=<0.000>
-VG_DIAG_DUMP:   _vg_head      (Bip01 Head + 6.5,0,0)        = (x, y, z)
+VG_DIAG_DUMP:   _vg_head      (tag_head + 0.5,0,6.5 head frame) = (x, y, z)
+VG_DIAG_DUMP:   stock head    (mdx_head_position)      = (x, y, z) gap=<len>
 VG_DIAG_DUMP:   _vg_neck      (Bip01 Neck, no offset)       = (x, y, z)
 VG_DIAG_DUMP:   _vg_spine_mid (Bip01 Spine1, no offset)     = (x, y, z)
 VG_DIAG_DUMP:   _vg_pelvis    (Bip01 Pelvis, no offset)     = (x, y, z)
