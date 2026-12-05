@@ -488,6 +488,10 @@ Seit Mod v0.12.0 hat auch das ESC-Menü unter EXIT einen Eintrag
 **ADMIN** für Spieler mit Admin-Level auf dem Server; er öffnet
 dasselbe Menü.
 
+// Screenshot from https://github.com/vanguardmod/media (menus/menus-esc-main-de.png).
+.Das ESC-Menü eines Admins: ADMIN unter EXIT
+image::menus-esc-admin-de.png[ESC-Menü mit ADMIN,pdfwidth=85%]
+
 Es öffnet sich nur für Spieler, die der Server mit einem Level über 0
 meldet; alle anderen bekommen „You have no admin level on this server“.
 

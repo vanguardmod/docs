@@ -120,6 +120,8 @@ vor dem Gesicht eines geduckten Spielers oder eine Kopfhöhe über einem
 Spieler, der nach unten schaut. Falsch war nur die Zeichnung. Der Server
 hat die Kapseln immer richtig gesetzt. Seit v0.12.0 rechnet die Anzeige
 mit den Formeln des Servers und zeichnet die Kopfkugel am gerenderten Kopf.
+Die Screenshots und die Animation unten zeigen bereits die Anzeige von
+v0.12.0.
 
 // Screenshot from https://github.com/vanguardmod/media (hitboxes/); see its INDEX.md for how it was taken.
 .Multi-Region-Hitbox, stehend von vorn
