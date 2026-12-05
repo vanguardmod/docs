@@ -15,7 +15,7 @@
 |===
 
 Dateiname der Admin-Datenbank: Admins (über `guid_sha256`), lokale Bans,
-Mutes, Verwarnungen und seit dem Release nach v0.10.0 der Namensverlauf
+Mutes, Verwarnungen und seit v0.11.0 der Namensverlauf
 (<<admin-name-history>>, aufbewahrt für <<cvar.vg_admin_historyexpire>>).
 Das Format steht in <<admin-files>>. Relativ zum
 Mod-Ordner im Home-Pfad des Servers. Es gelten dieselben Namensregeln wie

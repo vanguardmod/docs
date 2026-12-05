@@ -207,7 +207,7 @@ was effectively unreachable, so use v0.7.4 or later for double-jump too.
 
 | <<cvar.vg_fun_goomba_damage,`vg_fun_goomba_damage`>> | `1.0` | goomba damage factor, `0.1`–`10` (since v0.10.0)
 
-| <<cvar.vg_fun_gravity,`vg_fun_gravity`>> | `0` | player gravity in units/s², `100`–`1600`, `0` = off (unreleased)
+| <<cvar.vg_fun_gravity,`vg_fun_gravity`>> | `0` | player gravity in units/s², `100`–`1600`, `0` = off (since v0.11.0)
 
 | <<cvar.vg_fun_headshotonly,`vg_fun_headshotonly`>> | `0` | `1` = only headshots hurt players (since v0.10.0)
 
@@ -231,7 +231,7 @@ was effectively unreachable, so use v0.7.4 or later for double-jump too.
 
 | <<cvar.vg_fun_shove_strength,`vg_fun_shove_strength`>> | `300` | shove speed in units/s (since v0.10.0)
 
-| <<cvar.vg_fun_weaponwar,`vg_fun_weaponwar`>> | empty | `panzer`, `sniper`, `rifle` or `knife` = weapon war (since v0.10.0); `off` = none (unreleased)
+| <<cvar.vg_fun_weaponwar,`vg_fun_weaponwar`>> | empty | `panzer`, `sniper`, `rifle` or `knife` = weapon war (since v0.10.0); `off` = none (since v0.11.0)
 
 | <<cvar.vg_fun_weaponwar_ammo_regen,`vg_fun_weaponwar_ammo_regen`>> | `0` | seconds between free war-weapon clips (since v0.10.0)
 
@@ -369,7 +369,7 @@ for example `(map: weapon war sniper; details: /vg_funinfo)`.
 .`/vg_funinfo` on a fun server
 image::fun-modes-vg-funinfo.png[vg_funinfo,pdfwidth=85%]
 
-// Source: vanguard PR #58 (unreleased, after v0.10.0):
+// Source: vanguard PR #58 (released in v0.11.0):
 // src/game/g_vg_funmap.c (game glue: worldspawn, sidecar, overrides, log),
 // src/game/g_vg_funmap_core.c (whitelist, value check, parser) and
 // docs/VG_FUN_MODE.md "For mappers". Checked with tests/funmap/smoke.sh.

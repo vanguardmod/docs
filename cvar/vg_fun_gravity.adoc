@@ -1,4 +1,4 @@
-// Source: vanguard PR #58 (unreleased, after v0.10.0):
+// Source: vanguard PR #58 (released in v0.11.0):
 // src/game/g_vanguard.c (vg_Fun_Init registration, cup default 0),
 // src/game/g_vg_funmods.c (vg_FunMods_Refresh clamp 100..1600,
 // vg_FunGravity_Base) and src/game/g_active.c (ps.gravity = base x lowgrav).
@@ -13,7 +13,7 @@
 | Origin        | {vg-name}
 | In cup mode   | ignored; players use <<etl-cvar.g_gravity>> while <<cvar.vg_fun>> is `0`
 | Range         | `0` = off, otherwise `100` – `1600` units/s² (clamped)
-| Since         | the release after v0.10.0 (unreleased)
+| Since         | v0.11.0
 | Scope         | server; a map can set it (<<fun-mode-map-settings>>)
 |===
 

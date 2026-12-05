@@ -13,6 +13,11 @@ the release workflow uses it as the GitHub Release description.
 
 ## [Unreleased]
 
+## [0.7.0] — 2026-12-05
+
+Describes mod v0.11.0 (admin menu, name history, client language,
+map-defined fun settings). Bundled in the v0.11.0 server download.
+
 ### Added
 
 - Chapter 9, both editions: ETPub → VanguardMod mapping tables in
@@ -76,6 +81,11 @@ the release workflow uses it as the GitHub Release description.
 
 ### Changed
 
+- Both editions: every "release after v0.10.0" / "unreleased"
+  ("Release nach v0.10.0" / "unveröffentlicht") label of the admin
+  phase 2, map settings, `vg_fun_gravity`, `vg_fun_mapsettings` and
+  `vg_fun_weaponwar off` now names v0.11.0 (chapters 3, 5, 9 and the
+  cvar/command pages).
 - Chapter 3, admin menu (EN + DE): the unmute button is labelled UNMUTE
   (was UN-MUTE), REFRESH added to the list; the German edition gives the
   German button labels with the English names in brackets.
@@ -581,7 +591,8 @@ First manual skeleton (released as a draft only).
 - Build: `Makefile` (`make pdf`, `make html`), PDF theme, `bin/setup`,
   CI that builds the PDF on every push, tag-triggered release workflow.
 
-[Unreleased]: https://github.com/vanguardmod/docs/compare/v0.6.1...HEAD
+[Unreleased]: https://github.com/vanguardmod/docs/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/vanguardmod/docs/compare/v0.6.1...v0.7.0
 [0.6.1]: https://github.com/vanguardmod/docs/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/vanguardmod/docs/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/vanguardmod/docs/compare/v0.4.0...v0.5.0

@@ -1,4 +1,4 @@
-// Source: vanguard PR #54 (admin phase 2, release after v0.10.0):
+// Source: vanguard PR #54 (admin phase 2, v0.11.0):
 // src/game/g_cvars.c (gameCvarTable, CVAR_ARCHIVE), src/game/g_vg_admin.c
 // (vg_Admin_HistoryOn, retention in vg_admin_loadAll) and
 // src/game/g_vg_admin_core.c (vg_AdminDB_PruneHistory); design in
@@ -13,7 +13,7 @@
 | Flags         | `CVAR_ARCHIVE`
 | Herkunft      | {vg-name} (Admin-System)
 | Im Cup-Mode   | funktioniert im Cup- und im Fun-Mode gleich
-| Seit          | dem Release nach v0.10.0 (unveröffentlicht)
+| Seit          | v0.11.0
 | Bereich       | Server
 |===
 

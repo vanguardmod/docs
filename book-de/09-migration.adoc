@@ -28,8 +28,8 @@ Korrekturen und weitere Zeilen sind als Pull Request gegen
 == Was {vg-name} auf der Zielseite bietet
 
 Egal, von welcher Mod du kommst: Ihre Einstellungen lassen sich nur auf das abbilden,
-was {vg-name} tatsächlich hat. Geprüft am Quellcode der Mod (v0.10.0 plus Phase 2
-des Admin-Systems aus dem nächsten Release) ist das:
+was {vg-name} tatsächlich hat. Geprüft am Quellcode der Mod (v0.10.0 und
+v0.11.0 mit Phase 2 des Admin-Systems) ist das:
 
 [cols="2,3",options="header",frame=all]
 |===
@@ -38,7 +38,7 @@ des Admin-Systems aus dem nächsten Release) ist das:
 | Admin-System (shrubbot, Levels, `!`-Befehle)
 | Eigenes Admin-System (seit v0.10.0): Levels, Rechte,
   `!`-Befehle und lokale Bans; Admin-Chat, Spielermeldungen und ein
-  Admin-Menü im Spiel seit dem Release nach v0.10.0 — siehe
+  Admin-Menü im Spiel seit v0.11.0 — siehe
   <<server-admin>>. Admin-Dateien
   anderer Mods lassen sich nicht importieren; Levels und Admins legst du neu an.
 

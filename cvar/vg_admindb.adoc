@@ -15,7 +15,7 @@
 |===
 
 File name of the admin database: admins (by `guid_sha256`), local bans,
-mutes, warnings and, since the release after v0.10.0, the name history
+mutes, warnings and, since v0.11.0, the name history
 (<<admin-name-history>>, kept for <<cvar.vg_admin_historyexpire>>).
 The format is in <<admin-files>>. Relative to the mod folder
 in the server's home path. The same name rules as for
