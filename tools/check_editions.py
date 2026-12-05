@@ -19,11 +19,17 @@ for both languages from the same ids. So the editions must:
    URL in German. The English auto ids were frozen as explicit ids when
    the German edition was added, so no URL changed.
 
-include:: lines that point into book/ (the German Appendix C pulls the
-English tables in with tag=tables) are expanded before comparing, with tag
-filtering, so shared content counts for the file that includes it. Pages
-in cvar/ and cmd/ are included unchanged by both editions in phase 1; once
-cvar-de/ or cmd-de/ exist (phase 2) they get the same file and id checks.
+include:: lines that point into book/ from book-de/ are expanded before
+comparing, with tag filtering, so shared content counts for the file that
+includes it (phase 1 pulled the English Appendix C tables in this way).
+The reference pages are paired the same way as the chapters: every
+cvar/X.adoc needs a cvar-de/X.adoc and every cmd/X.adoc a cmd-de/X.adoc
+with the same explicit ids (phase 2).
+
+4. keep the German Appendix C tables (translated in book-de/ since
+   phase 2) in sync with the English ones: every English row (cvar) must
+   exist in German with the same default, and no German row without an
+   English one.
 
 Exit status 0 = in sync, 1 = differences (listed on stderr; with
 --github-annotations also as ::error:: annotations). Stdlib only.
@@ -149,6 +155,49 @@ def headings_without_id(path: Path) -> list[tuple[int, str]]:
     return bad
 
 
+# Appendix C: one table row per line, | [[etl-cvar.NAME]]`NAME` | DEFAULT | ...
+# (same shape as RE_ETL_ROW in tools/gen_reference.py; the "cannot be set"
+# table has no default column, so group 2 is then None). [ \t] instead of
+# \s so a row never continues onto the next line.
+APPENDIX_C = "appendix-c-etl-server-cvars.adoc"
+RE_ETL_ROW = re.compile(
+    r"^\|[ \t]*\[\[etl-cvar\.([^\]]+)\]\]`[^`]*`[ \t]*(?:\|[ \t]*(\S[^\n]*?)[ \t]*\|[ \t]*\S)?",
+    re.M)
+# The only default-column text the German table may word differently.
+DEFAULT_DE = {"_(empty)_": "_(leer)_"}
+
+
+def etl_rows(path: Path, docs: Path) -> list[tuple[str, str | None]]:
+    """(cvar, default cell) of every Appendix C row, in file order.
+    Cross-edition includes are expanded, so a German file that still pulls
+    the English tables in (phase 1) passes trivially."""
+    text = "\n".join(expanded(path, docs))
+    return [(m.group(1), m.group(2)) for m in RE_ETL_ROW.finditer(text)]
+
+
+def check_appendix_c(docs: Path, err) -> None:
+    """The German Appendix C carries its own translated copy of the tables
+    (phase 2). tools/gen_reference.py reads and checks only the English
+    file against the mod source, so the German rows could silently go
+    stale: every English row must exist in German with the same default
+    (and no German row may lack an English one). The anchor ids are also
+    compared by the generic id check; this one names the row and catches
+    a changed default, which the ids cannot."""
+    en, de = docs / "book" / APPENDIX_C, docs / "book-de" / APPENDIX_C
+    if not (en.is_file() and de.is_file()):
+        return
+    en_rows, de_rows = etl_rows(en, docs), dict(etl_rows(de, docs))
+    for name, default in en_rows:
+        if name not in de_rows:
+            err(de, f"Appendix C row for cvar {name} is missing (English row exists)")
+            continue
+        # Identical, or the German wording of the same default.
+        if de_rows[name] not in (default, DEFAULT_DE.get(default, default)):
+            err(de, f"Appendix C default of {name} is {de_rows[name]!r}, English has {default!r}")
+    for name in sorted(set(de_rows) - {n for n, _ in en_rows}):
+        err(de, f"Appendix C row for cvar {name} is not in the English table")
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n", 1)[0])
     ap.add_argument("--docs", type=Path, default=Path(__file__).resolve().parent.parent)
@@ -195,6 +244,8 @@ def main(argv: list[str] | None = None) -> int:
             for no, line in headings_without_id(f):
                 err(f, f"line {no}: heading without explicit id: {line.strip()}")
 
+    check_appendix_c(docs, err)
+
     for file, msg in errors:
         print(f"{file}: {msg}", file=sys.stderr)
         if args.github_annotations:
@@ -202,7 +253,8 @@ def main(argv: list[str] | None = None) -> int:
     if errors:
         print(f"editions out of sync: {len(errors)} problem(s)", file=sys.stderr)
         return 1
-    print("editions in sync: book/ and book-de/ have the same files and ids", file=sys.stderr)
+    print("editions in sync: book/, cvar/, cmd/ and their German counterparts "
+          "have the same files and ids; Appendix C rows match", file=sys.stderr)
     return 0
 
 

@@ -103,9 +103,10 @@ parallel edition. Rules:
   explicit id; the English auto ids (`_about_this_manual`) were frozen as
   explicit ids when the German edition was added, so no URL changed.
 - `tools/check_editions.py` (`make check`, first step of CI and the
-  release) fails when a file exists in only one tree, when the explicit
-  ids of a file pair differ, or when a heading in `book/`, `book-de/`,
-  `cvar/` or `cmd/` has no explicit id.
+  release) fails when a file exists in only one tree (`book`/`book-de`,
+  `cvar`/`cvar-de`, `cmd`/`cmd-de`), when the explicit ids of a file pair
+  differ, when a heading has no explicit id, or when the Appendix C rows
+  of the two editions differ (cvar or default).
 - German style: du-form; cvar/command names, code, console output, file
   names and URLs unchanged; ET terms like Map, Spawn, Warmup, Cup,
   Fun-Mode stay. `.adoc` comments stay English.
@@ -140,8 +141,14 @@ German counterpart with the same ids: **a new or changed page in `cvar/`
 or `cmd/` comes with its `cvar-de/` / `cmd-de/` translation in the same
 pull request.** Header labels in the German pages: Standardwert, Typ,
 Flags, Herkunft, Seit, Im Cup-Mode, Wertebereich, Bereich (commands:
-Berechtigung, Aufruf, Seit, Bereich). Still English: the Appendix C
-tables (included from `book/` until they are translated in `book-de/`).
+Berechtigung, Aufruf, Seit, Bereich).
+
+**Phase 2 (Appendix C done):** `book-de/appendix-c-etl-server-cvars.adoc`
+has its own translated tables. `tools/gen_reference.py` reads and checks
+only the English file against the mod source, so change a row there
+first and mirror it in German: `tools/check_editions.py` fails when an
+English row (cvar) is missing in German, when its default differs (only
+`_(empty)_` may read `_(leer)_`), or when a German row has no English one.
 
 **Ids in new cvar/cmd pages:** every heading needs an explicit id (the
 check fails otherwise). Copying the old auto style would collide, so

@@ -22,6 +22,12 @@ the release workflow uses it as the GitHub Release description.
   German counterpart with the same ids for every English page. The
   web-bundle workflow exports `cvar-de/` and `cmd-de/` when a docs tag
   contains them.
+- German edition, phase 2: the Appendix C tables are translated in
+  `book-de/` (327 rows, same anchors and defaults; group titles,
+  explanations and the "cannot set in server.cfg" reasons in German).
+  `tools/check_editions.py` fails when an English Appendix C row is
+  missing in German, when its default differs, or when a German row has
+  no English one.
 - Appendix A, config builder: the user interface is bilingual
   (English/German; OS locale, menu *Language / Sprache*, `--lang en|de`,
   `VGM_LANG`); generated `server.cfg` and cvar names stay English
