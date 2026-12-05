@@ -76,6 +76,10 @@ the release workflow uses it as the GitHub Release description.
 
 ### Changed
 
+- Chapter 3, admin menu (EN + DE): the unmute button is labelled UNMUTE
+  (was UN-MUTE), REFRESH added to the list; the German edition gives the
+  German button labels with the English names in brackets.
+
 - Chapter 9: the "what VanguardMod offers" table is updated to v0.10.0
   (full `vg_fun_*` list, admin phase 2). The placeholder rows for
   NoQuarter, silEnT, ETPub and ETPro are replaced by short notes, and the
