@@ -1,0 +1,35 @@
+// Source: vanguard fun group D (v0.13.0): src/game/g_vg_fun_d.c
+// (vg_FunD_RegisterCvars defaults, vg_FunD_Refresh clamps) and
+// src/game/g_vg_fun_{playdead,poison,dogtags,hurtspeed}.c (behaviour).
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_dogtags]]
+=== vg_fun_dogtags
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `0`
+| Typ           | int (0/1)
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name}
+| Im Cup-Mode   | ignoriert; die Funktion ist aus, solange <<cvar.vg_fun>> `0` ist
+| Wertebereich  | `0` – `1`
+| Seit          | v0.13.0
+| Bereich       | Server
+|===
+
+Ein von einem Gegner getöteter Spieler verliert eine Hundemarke (die normale Minenmarkierung seines Teams, drehend). Ein Gegner des Opfers, der darüber läuft, sammelt sie ein ("Kill bestätigt"); ein Teamkamerad des Opfers verhindert es. <<cmd.vg_dogtags,`/vg_dogtags`>> zeigt die Zählung pro Spieler; die Intermission zeigt die besten drei. Gezählt wird pro Map.
+
+[[vg_fun_dogtags-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun 1
+set vg_fun_dogtags 1
+----
+
+[[vg_fun_dogtags-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun>>
+* <<fun-mode-pack-dogtags>>

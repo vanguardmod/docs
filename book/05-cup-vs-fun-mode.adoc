@@ -425,6 +425,125 @@ ifndef::backend-pdf[]
 image::fun-modes-drag-bodies.gif[Dragging]
 endif::[]
 
+// Source: vanguard fun group D (v0.13.0): src/game/g_vg_fun_d.c (cvars,
+// clamps), g_vg_fun_playdead.c, g_vg_fun_poison.c, g_vg_fun_dogtags.c,
+// g_vg_fun_hurtspeed.c, rules in g_vg_fun_d_core.c; docs/VG_FUN_MODE.md
+// "Play dead, poison syringes, dog tags, hurt speed". Checked with
+// tests/fun_d/smoke.sh (headless, bots).
+[[fun-mode-pack-playdead]]
+=== Playing dead
+
+With <<cvar.vg_fun_playdead>>, players type <<cmd.vg_playdead,`/vg_playdead`>>
+(best bound to a key) to drop into a stock death animation and lie
+still. The view freezes, the weapon and the crosshair disappear, and the
+body has the size of a corpse. Jump, fire or `/vg_playdead` again stand
+the player up with the stock revive animation. A play-dead player can
+still be shot and killed, and bots walk past him as if he were dead.
+
+It is refused (with the reason) while in the air, prone, mounted, with
+a busy weapon (reloading, scoped, a grenade in hand), during the
+cooldown, or while carrying an objective. The client predicts the pose,
+so lying down and getting up do not jitter.
+
+[cols="3,1,2",options="header"]
+|===
+| Cvar | Default | Range
+| <<cvar.vg_fun_playdead>> | `0` | `0` – `1`
+| <<cvar.vg_fun_playdead_classes>> | `0` | `0` – `31`
+| <<cvar.vg_fun_playdead_mintime>> | `1000` | `0` – `10000`
+| <<cvar.vg_fun_playdead_maxtime>> | `30` | `0` – `300`
+| <<cvar.vg_fun_playdead_cooldown>> | `5` | `0` – `120`
+| <<cvar.vg_fun_playdead_getup>> | `1200` | `0` – `3000`
+| <<cvar.vg_fun_playdead_objective>> | `0` | `0` – `1`
+| <<cvar.vg_fun_playdead_bots>> | `1` | `0` – `1`
+|===
+
+[[fun-mode-pack-poison]]
+=== Poison syringes
+
+With <<cvar.vg_fun_poison>>, a medic who stabs a **living enemy** with
+his syringe poisons him: a few points of damage every second until the
+victim finds a health pack, a health cabinet or adrenaline (see
+<<cvar.vg_fun_poison_cure>>), the poison runs out, or he dies. The
+victim gets a hint who poisoned him. Team mates and bodies get the
+normal syringe (revive). If the poison kills, the medic gets the kill.
+
+[cols="3,1,2",options="header"]
+|===
+| Cvar | Default | Range
+| <<cvar.vg_fun_poison>> | `0` | `0` – `1`
+| <<cvar.vg_fun_poison_damage>> | `5` | `1` – `50`
+| <<cvar.vg_fun_poison_interval>> | `1000` | `250` – `5000`
+| <<cvar.vg_fun_poison_duration>> | `10` | `0` – `120`
+| <<cvar.vg_fun_poison_lethal>> | `1` | `0` – `1`
+| <<cvar.vg_fun_poison_cure>> | `7` | `0` – `7`
+| <<cvar.vg_fun_poison_cooldown>> | `1000` | `250` – `10000`
+| <<cvar.vg_fun_poison_ammo>> | `1` | `0` – `1`
+| <<cvar.vg_fun_poison_range>> | `64` | `32` – `128`
+| <<cvar.vg_fun_poison_effects>> | `3` | `0` – `7`
+| <<cvar.vg_fun_poison_slow>> | `1.0` | `0.3` – `1.0`
+|===
+
+[[fun-mode-pack-dogtags]]
+=== Dog tags
+
+With <<cvar.vg_fun_dogtags>>, a player killed by an enemy drops a dog
+tag where he fell: the stock mine marker of his team, spinning on the
+floor. An enemy who walks over it collects it ("kill confirmed", one
+point on his tally and a little XP); a team mate of the victim can take
+it away first ("denied"). Tags vanish after
+<<cvar.vg_fun_dogtags_lifetime>> seconds and when the player is
+revived. <<cmd.vg_dogtags,`/vg_dogtags`>> shows the tally of the map;
+at the intermission everybody sees the top three.
+
+[cols="3,1,2",options="header"]
+|===
+| Cvar | Default | Range
+| <<cvar.vg_fun_dogtags>> | `0` | `0` – `1`
+| <<cvar.vg_fun_dogtags_lifetime>> | `30` | `5` – `300`
+| <<cvar.vg_fun_dogtags_max>> | `64` | `1` – `128`
+| <<cvar.vg_fun_dogtags_xp>> | `1` | `0` – `20`
+| <<cvar.vg_fun_dogtags_deny>> | `1` | `0` – `1`
+| <<cvar.vg_fun_dogtags_revive>> | `1` | `0` – `1`
+| <<cvar.vg_fun_dogtags_announce>> | `3` | `0` – `7`
+| <<cvar.vg_fun_dogtags_anydeath>> | `0` | `0` – `1`
+|===
+
+[[fun-mode-pack-hurtspeed]]
+=== Wounded players are slower
+
+With <<cvar.vg_fun_hurtspeed>>, players below
+<<cvar.vg_fun_hurtspeed_start>> % health move slower, down to
+<<cvar.vg_fun_hurtspeed_floor>> x their speed at 0 HP. With the defaults
+a soldier runs normally down to 50 HP and at x0.8 with 25 HP. Health
+packs bring the speed back. The client predicts the slower speed
+exactly, so movement stays smooth.
+
+[cols="3,1,2",options="header"]
+|===
+| Cvar | Default | Range
+| <<cvar.vg_fun_hurtspeed>> | `0` | `0` – `1`
+| <<cvar.vg_fun_hurtspeed_start>> | `50` | `1` – `100`
+| <<cvar.vg_fun_hurtspeed_floor>> | `0.6` | `0.1` – `1.0`
+| <<cvar.vg_fun_hurtspeed_classes>> | `0` | `0` – `31`
+|===
+
+[[fun-mode-pack-group-d-example]]
+=== Example: all four together
+
+[source,console]
+----
+set vg_fun 1                    // then map_restart (vg_fun is latched)
+set vg_fun_playdead 1
+set vg_fun_playdead_maxtime 20
+set vg_fun_poison 1
+set vg_fun_poison_damage 4
+set vg_fun_poison_slow 0.8      // poisoned players are a bit slower
+set vg_fun_dogtags 1
+set vg_fun_dogtags_announce 7   // everybody hears about every tag
+set vg_fun_hurtspeed 1
+----
+
 [[fun-mode-pack-info]]
 === Which features are on?
 

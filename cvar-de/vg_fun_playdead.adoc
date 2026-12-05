@@ -1,0 +1,35 @@
+// Source: vanguard fun group D (v0.13.0): src/game/g_vg_fun_d.c
+// (vg_FunD_RegisterCvars defaults, vg_FunD_Refresh clamps) and
+// src/game/g_vg_fun_{playdead,poison,dogtags,hurtspeed}.c (behaviour).
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_playdead]]
+=== vg_fun_playdead
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `0`
+| Typ           | int (0/1)
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name}
+| Im Cup-Mode   | ignoriert; die Funktion ist aus, solange <<cvar.vg_fun>> `0` ist
+| Wertebereich  | `0` – `1`
+| Seit          | v0.13.0
+| Bereich       | Server
+|===
+
+Lässt Spieler sich mit <<cmd.vg_playdead,`/vg_playdead`>> tot stellen: Der Spieler fällt in eine Standard-Todesanimation und bleibt still liegen, mit der Box und Blickhöhe einer Leiche. Springen, Feuern oder erneut `/vg_playdead` lassen ihn aufstehen (nach <<cvar.vg_fun_playdead_mintime>>). Er kann weiterhin getroffen und getötet werden. Schaltest du den Cvar aus, stehen alle sofort auf.
+
+[[vg_fun_playdead-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun 1
+set vg_fun_playdead 1
+----
+
+[[vg_fun_playdead-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun>>
+* <<fun-mode-pack-playdead>>

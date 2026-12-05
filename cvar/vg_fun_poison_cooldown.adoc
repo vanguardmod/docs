@@ -1,0 +1,36 @@
+// Source: vanguard fun group D (v0.13.0): src/game/g_vg_fun_d.c
+// (vg_FunD_RegisterCvars defaults, vg_FunD_Refresh clamps) and
+// src/game/g_vg_fun_{playdead,poison,dogtags,hurtspeed}.c (behaviour).
+[[cvar.vg_fun_poison_cooldown]]
+=== vg_fun_poison_cooldown
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `1000`
+| Type          | int
+| Flags         | `CVAR_ARCHIVE`
+| Origin        | {vg-name}
+| In cup mode   | ignored; only read while <<cvar.vg_fun>> and <<cvar.vg_fun_poison>> are `1`
+| Range         | `250` – `10000`
+| Since         | v0.13.0
+| Scope         | server
+|===
+
+Milliseconds per medic between two injections. A second injection refreshes the timer and takes over the kill credit. A map can set it (<<fun-mode-map-settings>>).
+
+[[vg_fun_poison_cooldown-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun 1
+set vg_fun_poison 1
+set vg_fun_poison_cooldown 3000
+----
+
+[[vg_fun_poison_cooldown-see-also]]
+==== See also
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_poison>>
+* <<fun-mode-pack-poison>>

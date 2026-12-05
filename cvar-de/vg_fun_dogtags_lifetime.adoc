@@ -1,0 +1,37 @@
+// Source: vanguard fun group D (v0.13.0): src/game/g_vg_fun_d.c
+// (vg_FunD_RegisterCvars defaults, vg_FunD_Refresh clamps) and
+// src/game/g_vg_fun_{playdead,poison,dogtags,hurtspeed}.c (behaviour).
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_dogtags_lifetime]]
+=== vg_fun_dogtags_lifetime
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `30`
+| Typ           | int
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name}
+| Im Cup-Mode   | ignoriert; wird nur gelesen, solange <<cvar.vg_fun>> und <<cvar.vg_fun_dogtags>> `1` sind
+| Wertebereich  | `5` – `300`
+| Seit          | v0.13.0
+| Bereich       | Server
+|===
+
+Sekunden, die eine Hundemarke am Boden liegt, bevor sie verschwindet. Von einer Map setzbar (<<fun-mode-map-settings>>).
+
+[[vg_fun_dogtags_lifetime-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun 1
+set vg_fun_dogtags 1
+set vg_fun_dogtags_lifetime 60
+----
+
+[[vg_fun_dogtags_lifetime-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_dogtags>>
+* <<fun-mode-pack-dogtags>>

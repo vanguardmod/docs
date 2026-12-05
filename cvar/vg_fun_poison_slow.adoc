@@ -1,0 +1,36 @@
+// Source: vanguard fun group D (v0.13.0): src/game/g_vg_fun_d.c
+// (vg_FunD_RegisterCvars defaults, vg_FunD_Refresh clamps) and
+// src/game/g_vg_fun_{playdead,poison,dogtags,hurtspeed}.c (behaviour).
+[[cvar.vg_fun_poison_slow]]
+=== vg_fun_poison_slow
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `1.0`
+| Type          | float
+| Flags         | `CVAR_ARCHIVE`
+| Origin        | {vg-name}
+| In cup mode   | ignored; only read while <<cvar.vg_fun>> and <<cvar.vg_fun_poison>> are `1`
+| Range         | `0.3` – `1.0`
+| Since         | v0.13.0
+| Scope         | server
+|===
+
+Speed factor while poisoned. `1.0` = no slowdown. Multiplies with <<cvar.vg_fun_hurtspeed>>. A map can set it (<<fun-mode-map-settings>>).
+
+[[vg_fun_poison_slow-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun 1
+set vg_fun_poison 1
+set vg_fun_poison_slow 0.7
+----
+
+[[vg_fun_poison_slow-see-also]]
+==== See also
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_poison>>
+* <<fun-mode-pack-poison>>
