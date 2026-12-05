@@ -1,0 +1,35 @@
+// Source: vanguard PR #67 (admin panel, v0.12.0):
+// src/ui/ui_vg_admin.c (UI_VgAdmin_OpenPanel_f, registered in ui_atoms.c),
+// etmain/ui/vg_adminpanel.menu; protocol in docs/ADMIN.md "Admin panel".
+[[cmd.vg_adminpanel]]
+=== vg_adminpanel
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Berechtigung  | Spieler mit einem Admin-Level über 0 auf dem Server
+| Aufruf        | Client-Konsole, Tastenbelegung
+| Seit          | v0.12.0
+| Bereich       | Client
+|===
+
+Öffnet das Admin-Panel (<<admin-panel>>): die Antworten auf deine
+Admin-Befehle, die lokalen Banns mit ENTBANNEN und den Admin-Chat,
+dazu eine Spielersuche mit FINGER und GESEHEN. Ohne Argument öffnet es
+den Tab ERGEBNISSE; `bans` oder `chat` öffnen diesen Tab direkt:
+
+[source,console]
+----
+] /bind F10 vg_adminpanel
+] /bind F11 "vg_adminpanel chat"
+----
+
+Wie <<cmd.vg_adminmenu>> prüft es das Level, das der Server beim
+Verbinden gemeldet hat, und jeder Knopf sendet einen normalen
+`!`-Befehl, den der Server noch einmal prüft. Ohne Admin-Level
+antwortet es mit „You have no admin level on this server“.
+
+[[vg_adminpanel-see-also]]
+==== Siehe auch
+
+* <<admin-panel>>
+* <<cmd.vg_adminmenu>>
