@@ -3,43 +3,82 @@
 
 [cols="1h,4",frame=all,grid=rows]
 |===
-| Privilege     | rcon password or server console
-| Source        | server console, `/rcon`
-| Since         | v0.6.0
+| Privilege     | rcon password or server console; `/wg_status` in game: every player
+| Source        | server console, `/rcon`, client console (`/wg_status`, v0.9.0)
+| Since         | v0.6.0 (client command since v0.9.0)
 | Scope         | server
 |===
 
-Prints the {vg-name} start-up banner again: mod version, {wg-name}
-status, build mode, and the current Cup/Fun mode. The banner is the
-same one the game module prints once per map load; `wg_status` is
-meant for admins who join a long-running server and missed it.
+Prints the {vg-name} start-up banner again -- mod version, {wg-name}
+state, Cup/Fun mode and build mode -- followed by the live state of every
+{wg-name} component. The banner is the same one the game module prints
+once per map load; `wg_status` is meant for admins who join a
+long-running server and missed it, and it shows the *current* bridge
+state, which the map-start banner cannot (see below).
 
-The command takes no arguments and changes nothing.
+The command takes no arguments and changes nothing. Since v0.9.0 players
+can also type `/wg_status` in their own console and get a short,
+server-level summary (<<wg-status-client>>).
 
 ==== Output
 
-On every current server (the built-in `null` provider is linked; see
-<<wolfguard-parts>>):
+On a v0.9.0 server with the default configuration (no {wg-name} agent,
+<<cvar.wg_bridge>> empty):
 
-// Banner text as printed by vanguard v0.8.1 (src/game/wolfguard/wg_banner.c,
-// WG_PrintStartupBanner; colour codes removed). v0.8.1 reworded the two
-// WolfGuard lines; the v0.8.0 wording is quoted below the examples so an
-// admin on an older build recognises it.
+// Banner text as printed by vanguard v0.9.0 (src/game/wolfguard/wg_banner.c,
+// WG_PrintStartupBanner; colour codes removed). v0.9.0 final changed the
+// first WolfGuard line from "phase 1 (log-only signal collection)" (still
+// printed by v0.9.0-rc1 and v0.8.x) to "phase 2 bridge (verdicts via
+// agent)", and the Provider line now names the bridge state instead of
+// "null". Older wordings are quoted further down so admins on older
+// builds recognise them.
 [source]
 ----
 ========================================================
-  VANGUARDMOD v0.8.1
+  VANGUARDMOD v0.9.0
 --------------------------------------------------------
-  WolfGuard:    phase 1 (log-only signal collection)
-  Provider:     null (no enforcement)
+  WolfGuard:    phase 2 bridge (verdicts via agent)
+  Provider:     bridge off (no enforcement)
   Info:         https://vanguardmod.com
   Mode:         cup-orthodox
   Build mode:   community
 ========================================================
 ----
 
-A second form, reserved for a future active {wg-name} provider (the
-planned bridge to the {wg-name} agent), reads in the middle block:
+The first {wg-name} line never changes: every build is the open phase 2
+bridge, the phase 1 collectors run underneath and only log, and every
+kick or ban the mod can carry out is a verdict of a {wg-name} agent. The
+mod never decides one itself. Whether anything is enforced *right now*
+is the job of the `Provider` line:
+
+[cols="2,3",options="header",frame=all]
+|===
+| `Provider` line | Meaning
+
+| `bridge off (no enforcement)`
+| <<cvar.wg_bridge>> is empty (the default). Nothing is ever kicked or
+  banned by {wg-name}.
+
+| `agent not connected (deny cache only)`
+| The bridge is configured, but the agent is absent or restarting. Play
+  goes on; bans already in the deny cache are still refused at connect
+  (<<wolfguard-denycache>>).
+
+| `agent handshake (deny cache only)`
+| The agent is connecting and has not finished authentication yet.
+
+| `agent connected (enforcing)`
+| The agent's verdicts -- kick, temporary ban, global ban -- are carried
+  out (<<wolfguard-enforcement>>).
+|===
+
+The banner at map start is printed before the bridge connects, so on a
+server with a configured bridge it always reads `agent not connected
+(deny cache only)`; `wg_status` prints the banner with the live state.
+
+A second banner form is reserved for a backend-verified provider. No
+released build has one -- the bridge does not count as one, because the
+mod cannot verify the agent's link to the backend:
 
 [source]
 ----
@@ -50,19 +89,42 @@ planned bridge to the {wg-name} agent), reads in the middle block:
   Build mode:   protected
 ----
 
-Up to v0.8.0 the two {wg-name} lines of the banner read
-`WolfGuard: [ NOT INCLUDED ]` and `Protection: disabled` (active form:
-`WolfGuard: [ ACTIVE ]`, `Protection: enabled`). v0.8.1 reworded them to
-say what actually runs; the meaning is unchanged.
+Older wordings of the two {wg-name} lines, for admins on older builds:
 
-From v0.8.0, `wg_status` prints four more blocks below the banner, one
-per {wg-name} component (example: telemetry on, one setting missing):
+[cols="1,2",options="header",frame=all]
+|===
+| Version | Lines
 
+| v0.9.0-rc1
+| `WolfGuard: phase 1 (log-only signal collection)` above the new
+  `Provider:` line. It contradicted `agent connected (enforcing)` and was
+  changed for v0.9.0; update scripts that match the old text.
+
+| v0.8.1 to v0.8.x
+| `WolfGuard: phase 1 (log-only signal collection)`,
+  `Provider: null (no enforcement)`
+
+| up to v0.8.0
+| `WolfGuard: [ NOT INCLUDED ]`, `Protection: disabled` (active form:
+  `WolfGuard: [ ACTIVE ]`, `Protection: enabled`)
+|===
+
+Below the banner `wg_status` prints one block per {wg-name} component.
+Example from a server with an agent connected, telemetry on and one
+security setting missing:
+
+// Lines per vanguard v0.9.0: wg_host.c (WG_Host_PrintStatus: Provider,
+// Enforcement, Serverinfo), wg_telemetry.c, wg_checks.c, wg_integrity.c,
+// wg_cvarrules.c (Cvar rules), wg_players.c (Players) and wg_bridge.c
+// (wgb_PrintStatus: Bridge, Agent, Bridge I/O, Deny cache, Drops), in
+// that order. Numbers, paths and the agent name are made up.
 [source]
 ----
-  Provider:     null (running)
+  Provider:     bridge (running)
+  Enforcement:  enforcing; wg_announce 1; appeal https://vanguardmod.com/bans/
+  Serverinfo:   wg_agent=ok wg_proof=-
   Telemetry:    level 1, 5230 lines, 0 dropped
-  File:         vanguard/wolfguard/telemetry/20261204-201500_goldrush.jsonl
+  File:         vanguard/wolfguard/telemetry/20261205-201500_goldrush.jsonl
   GUID hashing: HMAC-SHA1, salt set
   Checks:       on (log only) clock_ahead=0 clock_drift=0 msec_spikes=1 turn_rate=0 fire_periodic=0
   Integrity:    weak:sv_wh_active
@@ -70,45 +132,94 @@ per {wg-name} component (example: telemetry on, one setting missing):
     sv_cheats     0 ok
     g_antiwarp    1 ok
     sv_wh_active  0 (want 1)
+  Cvar rules:   set=cup rules=30 bytes=633/1024 (wg_cvarrules "")
+  Players:      agent=connected judge=- actions this map=0 (wg_players for details)
+  Bridge:       agent connected at /run/wolfguard/wg.sock
+  Agent:        wg-test-agent/1.0, protocol 1, status ok
+  Bridge I/O:   661 frames, 77619 bytes sent, 0 queued, connects=1 auth_failures=0 overflow_closes=0
+  Deny cache:   1 entries, 0 connects refused this map, file ok
+  Drops (hot):  cmd=0 aim=0 fire=0 damage=0
 ----
 
-* `Provider:` -- the name of the linked {wg-name} provider and whether it
-  is running. Since v0.8.0 every server runs the built-in `null`
-  provider, which runs but does nothing. A provider that was rejected or failed to
-  start shows `not running`.
+* `Provider:` -- the linked provider and whether it runs. Since v0.9.0
+  this is always `bridge` (until v0.8.x: the do-nothing `null`
+  provider). A provider that was rejected or failed to start shows `not
+  running`.
+* `Enforcement:` -- `enforcing`, `deny cache only` or `no enforcement`
+  (same meaning as the `Provider` line of the banner), the
+  <<cvar.wg_announce>> mode and the <<cvar.wg_appeal_url>> in use.
+* `Serverinfo:` -- the read-only keys <<cvar.wg_agent>> and
+  <<cvar.wg_proof>> as server browsers see them (`-` = absent).
 * `Telemetry:`, `File:` and `GUID hashing:` -- the <<cvar.wg_telemetry>>
   level, the lines written to the current file, records dropped because
   the buffer was full, the file being written, and whether the
-  <<cvar.wg_telemetry_salt>> used for the GUID pseudonyms is `set` or
-  `missing`. With `wg_telemetry 0` the block is a
-  single line, `Telemetry: off (wg_telemetry 0)`.
+  <<cvar.wg_telemetry_salt>> is `set` or `missing`. With `wg_telemetry 0`
+  the block is a single line, `Telemetry: off (wg_telemetry 0)`.
 * `Checks:` -- whether <<cvar.wg_checks>> is on and how often each check
   has fired on this map.
 * `Integrity:` -- the current <<cvar.wg_integrity>> value, then one line
   per required setting with its current value and `ok` or `(want <n>)`.
+* `Cvar rules:` -- the client cvar rule set applied on this map
+  (<<cvar.wg_cvarrules>>; `set=-` when none), its rules and bytes, and a
+  second line `last set refused: ...` when a set was too large.
+* `Players:` -- agent and judge state and the number of enforced
+  {wg-name} actions on this map; details with <<cmd.wg_players>>.
+* `Bridge:` and the lines after it -- the bridge state and the socket or
+  pipe, the agent's name, protocol and reported status, I/O counters,
+  the deny cache (entries, connects refused on this map, and the file
+  state `ok`, `none yet`, `pending write` or `corrupt (ignored)`), and
+  per-class counters of events dropped because the agent did not read
+  fast enough. While the agent is not connected, `Last problem:` says
+  why (for example `agent not connected (agent not running), retrying
+  with backoff`). With the bridge off the block is the single line
+  `Bridge: off (wg_bridge "") - agent not connected`.
 
-The numbers and the file name above are made up; the provider name and
-the file path depend on the build and the server's directories.
+`Mode:` in the banner reads `cup-orthodox` while <<cvar.vg_fun>> is `0`
+and `fun-public` while it is `1`. The version after `VANGUARDMOD` is the
+build version of the running game module.
 
-`Mode:` reads `cup-orthodox` while <<cvar.vg_fun>> is `0` and
-`fun-public` while it is `1`. The version after `VANGUARDMOD` is the
-build version of the running game module. The banner reflects which
-build is running; it does not report the state of the registration
-handshake with the {wg-name} backend (see <<verifying-the-installation>>).
+[[wg-status-client]]
+==== For players: `/wg_status`
+
+Since v0.9.0 every player can type `/wg_status` in the client console.
+The answer is server-level only and never says anything about a player:
+
+[source]
+----
+WolfGuard status (server)
+  provider:   bridge off (no enforcement)
+  agent:      - (judge: -)
+  integrity:  ok
+  cvar rules: cup (30 rules, 633 bytes)
+  actions this map: 0
+----
+
+`provider` uses the same words as the banner. `actions this map` counts
+the enforced {wg-name} actions of the current map: kicks, bans and
+connects refused by the deny cache. Observed and flagged players are
+not counted, because that would publish unreviewed suspicion.
 
 ==== Examples
 
-.From a connected client
+.From a connected client, as admin
 [source,console]
 ----
 ] /rconPassword YOUR-RCON-PASSWORD
 ] /rcon wg_status
 ----
 
+.As a player
+[source,console]
+----
+] /wg_status
+----
+
 ==== See also
 
-* <<cmd.vg_status>> — Cup/Fun mode state and the `vg_fun_*` registry.
-* <<wolfguard-parts>> — how {wg-name} is split between the open mod and
+* <<cmd.vg_status>> -- Cup/Fun mode state and the `vg_fun_*` registry.
+* <<cmd.wg_players>> -- per-player {wg-name} state (admins, referees).
+* <<wolfguard-parts>> -- how {wg-name} is split between the open mod and
   the closed agent.
-* <<wolfguard-collectors>> — telemetry, checks and integrity (v0.8.0).
-* <<verifying-the-installation>> — the banner as a boot smoke test.
+* <<wolfguard-bridge>> -- the bridge and its log lines.
+* <<wolfguard-collectors>> -- telemetry, checks and integrity.
+* <<verifying-the-installation>> -- the banner as a boot smoke test.

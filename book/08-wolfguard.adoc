@@ -25,6 +25,11 @@ Since v0.8.0 there is **one {vg-name} build**, fully open source, for
 every server. {wg-name} is split along a clear line: the mod *collects
 signals and carries out verdicts*; *judging* happens outside the mod.
 
+// Mod v0.9.0 (vanguard docs/WOLFGUARD.md "Where the parts live"): the
+// bridge provider wg_bridge*.c replaced the null provider wg_stub.c in
+// every build; the test agent tools/wg_test_agent.py is open; the real
+// agent is closed and not released.
+
 [cols="2,1,3",options="header",frame=all]
 |===
 | Part | Open? | Status
@@ -33,18 +38,25 @@ signals and carries out verdicts*; *judging* happens outside the mod.
 | yes
 | Shipped in v0.8.0. Run on every server.
 
-| Hook interface and the built-in `null` provider
+| Hook interface
 | yes
-| Shipped. Every build links the `null` provider, which does nothing.
+| Shipped (v0.6.0, extended in v0.9.0).
 
-| Bridge provider -- connects the mod to the agent
+| Bridge provider -- connects the mod to the agent and carries out its
+  verdicts (<<wolfguard-bridge>>, <<wolfguard-enforcement>>)
 | yes
-| Planned. Will replace the `null` provider inside the same open build.
+| Shipped in v0.9.0, linked into every build. It replaced the do-nothing
+  `null` provider of v0.6.0 to v0.8.x. Off by default (<<cvar.wg_bridge>>).
+
+| Test agent `tools/wg_test_agent.py` in the mod repository
+| yes
+| Shipped in v0.9.0. Speaks the bridge protocol for testing; it is not
+  an anti-cheat.
 
 | {wg-name} agent -- a separate program on the server host that judges,
   caches bans and talks to the backend
 | no
-| Planned.
+| Planned. **Not publicly available yet.**
 
 | Backend at {vg-website}
 | no
@@ -56,20 +68,28 @@ separate agent process, which the server admin runs next to the game
 server once it is available. Cup and league eligibility and the global
 ban list will depend on a registered server that runs the agent.
 
+Without an agent -- every server today, and the default -- nothing is
+kicked or banned by {wg-name}: the open collectors log, and the server
+plays like v0.8.1 plus the new admin tools (<<cmd.wg_players>>,
+<<cmd.wg_status>>) and the server-side `rate`/`snaps` log check
+(<<cup-cvar-rules-violations>>).
+
 [NOTE]
 ====
 Versions up to v0.7.4 described two builds, a free *community build* and
 a *protected build* with a closed {wg-name} part linked in. No protected
 build was ever released, and v0.8.0 removed that build option. The boot
-// Banner wording per vanguard v0.8.1 src/game/wolfguard/wg_banner.c
-// (null-provider branch). v0.8.0 still printed the old labels, hence the
-// explicit "same meaning" sentence for servers that have not upgraded.
-banner says what runs today: until the bridge provider and the agent
-exist, every server shows `WolfGuard: phase 1 (log-only signal
-collection)`, `Provider: null (no enforcement)` and
-`Build mode: community` (see <<verifying-the-installation>>). That is
-expected and not an error. v0.8.0 printed `WolfGuard: [ NOT INCLUDED ]`
-and `Protection: disabled` instead; it means the same thing.
+// Banner wording per vanguard v0.9.0 src/game/wolfguard/wg_banner.c
+// (community branch, fixed after rc1). Older wordings are listed on the
+// wg_status page, so this note only names the current one.
+banner says what runs today: every v0.9.0 server shows
+`WolfGuard: phase 2 bridge (verdicts via agent)` and
+`Build mode: community`, and the `Provider` line says whether anything is
+enforced -- `bridge off (no enforcement)` on every server without an
+agent (see <<verifying-the-installation>>). That is expected and not an
+error. Older versions printed `phase 1 (log-only signal collection)`
+(v0.8.1 to v0.9.0-rc1, with `Provider: null (no enforcement)` in
+v0.8.x) or `WolfGuard: [ NOT INCLUDED ]` (v0.8.0); see <<cmd.wg_status>>.
 ====
 
 // Server registration as the website actually implements it (staging,
@@ -422,53 +442,62 @@ committed to.
 [[banned-user-view]]
 == What a banned user sees
 
-A {wg-name} ban is delivered as a server-side kick with a structured
-message. The player is shown the tier, the ban-id, and the URL of the
-appeal form. A representative kick message:
+// Message texts as of vanguard v0.9.0, src/game/wolfguard/wg_messages.c
+// (WG_TXT_* templates, the only place the wording lives). The owner
+// approved this wording as final on 2026-12-05 (design D21). The pre-v0.9.0 "illustrative" multi-line example
+// was dropped: it never matched any released build.
+Only a server with a connected {wg-name} agent removes players
+(<<wolfguard-enforcement>>). A removed player sees one line, formatted
+by the mod from fixed templates -- the agent only supplies the tier, the
+ban-id, a short public reason and the end time:
 
-// subs="attributes+" lets {vg-website} expand inside the listing, so the
-// URL follows the build's website attribute instead of a hard-coded host.
-[source,console,subs="attributes+"]
+[source]
 ----
-You have been removed from this server by WolfGuard.
-
-  Tier:   global
-  Ban-ID: WG-7K3D-QX9M
-  Reason: <short, public reason string>
-
-To appeal this decision, visit {vg-website}/en/appeal
-and quote your Ban-ID.
+Kicked by WolfGuard: <reason>
+Banned from this server by WolfGuard until <YYYY-MM-DD HH:MM> UTC. Ban ID <WG-XXXX-XXXX>. Appeal: <URL>
+Banned from all VanguardMod servers by WolfGuard. Ban ID <WG-XXXX-XXXX>. Appeal: <URL>
 ----
+
+* The first line is a *kick*: no ban, the player may rejoin at once.
+  Without a reason it reads `Kicked by WolfGuard.`
+* The second line is a *temporary ban* on this server. The end time is
+  in UTC and rounded **up** to the full minute, so a player who waits
+  until the time shown is let in.
+* The third line is a *global ban*.
+* `<URL>` is <<cvar.wg_appeal_url>> followed by the ban-id; by default
+  `https://vanguardmod.com/bans/WG-XXXX-XXXX`. A ban that has no id yet
+  shows `Ban ID pending. See https://vanguardmod.com/bans` instead of the
+  id and the appeal link.
+
+In the game the client shows the line as `Server Disconnected - <text>`;
+the other players see the engine's usual kick line in their console
+and, depending on <<cvar.wg_announce>>, a chat line such as
+`<name> was banned by WolfGuard (WG-XXXX-XXXX).` A banned player who
+tries to rejoin sees the same ban line on the **connect screen**,
+without ever entering the server (<<wolfguard-denycache>>). With the
+ban-id the player finds the ban in the public ban list and can appeal
+(<<appeals>>).
+
+The texts are English only (the server does not know the player's
+language), plain ASCII without colour codes, and short enough for the
+{et-name-abbr} disconnect dialog to show them whole.
+
+The short link `https://vanguardmod.com/bans/WG-XXXX-XXXX` works in
+every language: the website forwards it to the ban's page in the
+visitor's language, or to the ban search if the ban is not public.
 
 The ban-id has the fixed shape `WG-XXXX-XXXX`: the prefix `WG-` and
 eight random characters of Crockford base32 in two groups of four.
 Crockford base32 uses the digits `0`–`9` and the letters `A`–`Z` without
 `I`, `L`, `O` and `U`, so the id survives being read aloud or typed from a
 screenshot. Ids are random, unique, and never change; every ban on the
-website, including the ones from before this format, has one. The example
-above is made up.
+website, including the ones from before this format, has one. The ids in this
+chapter are made up.
 
 The website is forgiving when an id is typed in: upper or lower case,
 with or without the dashes and with or without the `WG` prefix all work,
 and `I` or `L` are read as `1`, `O` as `0`. `wg7k3dqx9m` finds the same
 ban as `WG-7K3D-QX9M`.
-
-[NOTE]
-====
-The kick message above is **illustrative**. The public {vg-name} code
-has a single rejection path today: when the {wg-name} provider rejects a
-connecting client, the engine shows the player the fixed text
-
-[source]
-----
-WolfGuard: connection rejected
-----
-
-Tier, ban-id, reason and appeal URL are not part of that text yet; any
-richer message has to come from the provider or a later mod release.
-
-**TODO** (owner) — the final kick-message text.
-====
 
 // Everything below up to "Privacy and logging" is the *open* part of
 // WolfGuard: host-side collectors whose source and thresholds are public in
@@ -504,17 +533,18 @@ changes anything.
 The closed {wg-name} agent is separate from these collectors; what it
 detects stays undocumented, as explained at the top of this chapter.
 
-// v0.8.1 cup client cvar rules (WolfGuard design MOD-11). Mentioned here
-// because admins look for "anti-cheat" settings in this chapter; they are
-// not a WolfGuard collector and report nothing yet, so the details stay
-// in chapter 05.
-Related, but not part of {wg-name}: from v0.8.1 cup servers restrict
-some client cvars (field of view, network settings, renderer debug
-switches and more; see <<cup-cvar-rules>>). The player's own game
-enforces those rules silently, and the server learns nothing about
-violations yet. A {wg-name} cvar `wg_cvarrules` and a server-side check
-of `rate` and `snaps` are planned for v0.9.0, reporting of violations
-for v0.9.x.
+// Client cvar rules: v0.8.1 (MOD-11) shipped the cup set; v0.9.0 (MOD-12)
+// moved the choice of set into WolfGuard (wg_cvarrules.c) and added the
+// server-side rate/snaps check. The rule table stays in chapter 05; this
+// is only the WolfGuard view (what is logged).
+Since v0.9.0 {wg-name} also owns the *client cvar rules*
+(<<cup-cvar-rules>>): <<cvar.wg_cvarrules>> chooses the rule set on any
+server (empty = the v0.8.1 behaviour, the `cup` set on cup servers). The
+player's own game enforces the rules silently. The server can only see
+`rate` and `snaps` itself, in the userinfo; for those two it writes a
+`WolfGuard: cvar_violation` line when a player breaks the active rules
+(log only, no kick; see <<cup-cvar-rules-violations>>). Reporting of the
+other rules by the client is planned for v0.9.x.
 
 [[wolfguard-checks]]
 === Plausibility checks
@@ -547,7 +577,8 @@ the same kind that were skipped since the previous line.
 The checks cost a few dozen integer and floating-point operations per
 command, with no disk or network access. The mod's {wg-name} code is
 close to zero cost only with <<cvar.wg_checks>> `0`, <<cvar.wg_telemetry>>
-`0` and the `null` provider.
+`0` and the bridge off (<<cvar.wg_bridge>> empty, the default; with an
+agent connected, only the event classes it subscribes to cost anything).
 
 [cols="1,3,1",options="header",frame=all]
 |===
@@ -620,8 +651,10 @@ WolfGuard: [warn] integrity weak:<list> - cup/protected servers should run sv_pu
 
 The `[warn]` form appears when the server runs
 <<cvar.vanguard_netcode_profile,`vanguard_netcode_profile cup`>> or has
-an active {wg-name} provider (once the bridge to the agent exists) --
-servers that claim to be fit for competition. On a public fun server, a missing `sv_wh_active` can be a
+a backend-verified {wg-name} provider -- servers that claim to be fit
+for competition. (No released build has such a provider; the v0.9.0
+bridge does not count as one, so today only the cup profile triggers
+the `[warn]` form.) On a public fun server, a missing `sv_wh_active` can be a
 deliberate choice, so it is logged as plain information. A cup server
 that stays "weak" therefore writes one `[warn]` line per game start.
 
@@ -632,20 +665,274 @@ never from this key (the badge is not shown for any server yet).
 
 === Provider actions in the log
 
-When the {wg-name} provider passes on a verdict for a player -- in future
-the bridge provider, relaying a decision of the agent -- the mod logs it:
+// Heading kept unchanged on purpose: it has no explicit id, so its
+// auto-generated id is what the website links to. Content per vanguard
+// v0.9.0 wg_host.c (enforcement path, one "act" line per request).
+Every verdict the {wg-name} provider passes on -- since v0.9.0 the
+bridge, relaying a decision of the agent -- writes one line to the
+console and the game log, with the outcome at the end:
 
 [source]
 ----
-WolfGuard: act client=<slot> tier=<TIER> ban=<ban-id or -> reason="<public reason>"
+WolfGuard: act client=<slot> tier=<TIER> ban=<ban-id or -> reason="<public reason>" until=<YYYY-MM-DDTHH:MMZ or -> src=<source> result=<outcome>
+----
+
+For example (made-up values):
+
+[source]
+----
+WolfGuard: act client=3 tier=TEMP_BAN ban=WG-7K2M-Q9XE reason="cheat detection" until=2026-12-05T22:31Z src=agent:local result=done
+WolfGuard: act client=0 tier=TEMP_BAN ban=WG-7K2M-Q9XE reason="cheat detection" until=2026-12-05T22:31Z src=denycache result=rejected at connect guid_hash=e64517ce20ff9494
 ----
 
 `TIER` is one of `OBSERVED`, `FLAGGED`, `KICK`, `TEMP_BAN` and
-`GLOBAL_BAN` (see <<wolfguard-ban-tiers>>). In v0.8.0 the mod does not carry out
-any action yet: for `KICK` and higher the line ends with
-`(refused: enforcement not implemented yet)` and the player stays on the
-server. The `null` provider that every v0.8.0 server runs never produces
-this line.
+`GLOBAL_BAN` (see <<wolfguard-ban-tiers>>); `src` says where the verdict
+came from (`agent`, `agent:local`, `agent:backend`, `agent:banlist`,
+`denycache`, ...). The second example is a banned player refused at
+connect by the deny cache. The line never contains the player's name.
+What each tier does is described in <<wolfguard-enforcement>>.
+
+Up to v0.8.x the mod carried out no action: for `KICK` and higher the
+line ended with `(refused: enforcement not implemented yet)`. A server
+without an agent (the default) never writes an `act` line.
+
+// The bridge and the enforcement path are open code (mod v0.9.0,
+// src/game/wolfguard/wg_bridge*.c, wg_host.c, wg_denycache.c,
+// wg_messages.c) with a public protocol (vanguard docs/WG_BRIDGE.md), so
+// documenting them does not conflict with the CAUTION at the top of this
+// chapter. What the agent decides, and why, stays undocumented.
+[[wolfguard-bridge]]
+== The bridge to the agent (v0.9.0)
+
+The *bridge* is the {wg-name} provider in every build since v0.9.0. It
+connects the game server to a separate {wg-name} agent process on the
+same machine -- over a Unix domain socket on Linux and macOS, or a named
+pipe on Windows -- sends it game events, and receives its verdicts. The
+whole protocol is public
+(link:{vg-repo}/blob/v0.9.0/docs/WG_BRIDGE.md[`docs/WG_BRIDGE.md`] in
+the mod repository): any program that implements it can be the agent.
+
+**The {wg-name} agent is not publicly available yet.** Until it is, keep
+the bridge off; that is the default.
+
+[cols="1,1,3",options="header",frame=all]
+|===
+| Cvar | Default | Meaning
+
+| <<cvar.wg_bridge>>
+| empty
+| socket path or pipe name of the agent; empty = bridge off
+
+| <<cvar.wg_bridge_secret>>
+| empty
+| path of the shared secret file; empty = `bridge.secret` next to the
+  socket (Windows: `%ProgramData%\WolfGuard\bridge\bridge.secret`)
+|===
+
+Both are `CVAR_INIT`: they are set on the server's command line and
+cannot be changed over rcon, so nobody with the rcon password can point
+the bridge at a fake agent.
+
+What the bridge guarantees:
+
+* **Inert by default.** With `wg_bridge` empty there is no socket, no
+  log line, no extra work per player command, no deny cache and no
+  serverinfo keys. The server behaves like v0.8.x.
+* **The game never waits.** All I/O is non-blocking and limited per
+  server frame. A missing or lost agent is retried after 1, 2, 4, ... up
+  to 30 seconds. If the agent cannot keep up, the bridge drops the
+  high-volume events first and never the connect/disconnect events or
+  the answers to verdicts; drops are counted in <<cmd.wg_status>>.
+* **Two-sided authentication.** The operating system confirms that the
+  agent runs as the owner of the socket's directory (on Windows: of the
+  secret file's directory), and both sides prove with an HMAC-SHA-256
+  challenge over fresh random values that they know the secret the agent
+  writes at every start. SHA-256 and HMAC are implemented in the mod
+  itself; no new library.
+* **No personal data on the wire.** No player names, no IP addresses,
+  no raw GUIDs: the agent sees slot numbers, a session id per player
+  connection and `guid_sha256`, the SHA-256 hash of the player's
+  `cl_guid` -- the same key the {wg-name} ban list uses.
+* **The mod keeps control.** Every verdict is checked by the bridge and
+  again by the game before anything happens, and the texts a player
+  sees are the mod's own (<<wolfguard-enforcement>>).
+* **One connection per map.** The game module is reloaded on every map
+  change, so the bridge reconnects each map; session ids survive the map
+  change.
+
+Server console and rcon commands that start with `wg_` and are not known
+to the mod are passed to a connected agent, and its answer is printed
+on the console. Without a connected agent the console says
+`WolfGuard: agent not connected - command not forwarded`.
+
+[[wolfguard-bridge-log]]
+=== Bridge log lines
+
+The bridge writes its state changes to the console and the game log,
+each problem once until it changes (and again once at the start of each
+map while it lasts):
+
+// Texts per vanguard v0.9.0 wg_bridge.c (wgb_Log / wgb_Problem /
+// wgb_Disconnect callers); WG_LOG_WARN adds the "[warn] " tag in
+// wg_host.c (wg_HostLog). Agent name and peer uids are examples.
+[source]
+----
+WolfGuard: bridge: agent connected (wg-test-agent/1.0, protocol 1)
+WolfGuard: bridge: agent disconnected
+WolfGuard: bridge: agent not connected (agent not running), retrying with backoff
+WolfGuard: [warn] bridge: refused peer: peer uid 1001 is not the bridge directory owner uid 998
+WolfGuard: [warn] bridge: agent failed authentication (wrong bridge secret?) - connection refused
+WolfGuard: [warn] bridge: agent refused the connection: <reason>
+WolfGuard: [warn] bridge: handshake timed out - peer is not answering like a WolfGuard agent
+WolfGuard: [warn] bridge: agent is not reading (queue full), reconnecting
+WolfGuard: [warn] bridge: the bridge secret file is readable by every local user - restrict it to the agent and the game server accounts
+WolfGuard: bridge: deny cache: <n> active entries loaded
+WolfGuard: [warn] bridge: deny cache <path> ignored: <reason>
+----
+
+An absent agent is normal operation and logged as plain information;
+everything that points to a configuration or security problem carries
+the `[warn]` tag. <<cmd.wg_status>> shows the live state, the last
+problem and the I/O counters.
+
+[[wolfguard-bridge-test]]
+=== Trying it out: the test agent
+
+The mod repository contains an open test agent,
+`tools/wg_test_agent.py` (Python 3, standard library only). It speaks
+the bridge protocol so that admins and developers can watch the bridge
+work and try every verdict on a test server. It is **not an
+anti-cheat**: it decides nothing by itself.
+
+[source,console]
+----
+# terminal 1: the test agent creates the directory and the secret
+tools/wg_test_agent.py --socket /tmp/wg/wg.sock
+
+# terminal 2: a server with the bridge on
+./etlded +set fs_game vanguard +set wg_bridge /tmp/wg/wg.sock +map oasis
+----
+
+Type `help` in the test agent for its commands, for example `players`,
+`act 3 KICK - announce=1 cheat detection` or
+`act 3 TEMP_BAN WG-7K2M-Q9XE until=+2h source=local cheat detection`.
+Do not run it on a public server: whoever types into it kicks and bans
+players.
+
+[[wolfguard-enforcement]]
+== Enforcement (v0.9.0)
+
+With an agent connected (`wg_bridge` set and the agent authenticated),
+the mod carries out the agent's verdicts. The agent only names the tier,
+the ban-id, a short public reason and the end time; the mod formats
+everything the player sees from fixed templates. Bots are never acted
+on. Without an agent nothing below happens, except that bans already in
+the deny cache stay enforced (<<wolfguard-denycache>>).
+
+[cols="1,2,3",options="header",frame=all]
+|===
+| Tier | What the mod does | Player sees
+
+| Observed, Flagged
+| one `WolfGuard: act` line in the game log; the tier shows in
+  <<cmd.wg_players>>
+| nothing
+
+| Kick
+| removes the player; no ban, the player may rejoin at once
+| `Kicked by WolfGuard: <reason>`
+
+| Temp ban
+| removes the player and adds a deny-cache entry until the end time
+| `Banned from this server by WolfGuard until <YYYY-MM-DD HH:MM> UTC. Ban ID <WG-XXXX-XXXX>. Appeal: <URL>`
+
+| Global ban
+| removes the player and adds a deny-cache entry (no end unless the
+  agent gives one)
+| `Banned from all VanguardMod servers by WolfGuard. Ban ID <WG-XXXX-XXXX>. Appeal: <URL>`
+|===
+
+The messages and their variants are described in <<banned-user-view>>.
+For the other players, <<cvar.wg_announce>> decides whether a chat line
+like `<name> was banned by WolfGuard (WG-XXXX-XXXX).` appears (default:
+for bans, not for kicks). The appeal link comes from
+<<cvar.wg_appeal_url>>.
+
+Before anything happens, the bridge and then the game check the verdict:
+the player must still be connected with the same session (a verdict for
+a player who has left is ignored), must not be a bot, the tier must be
+known, the ban-id must have the form `WG-XXXX-XXXX`, a temporary ban
+needs an end time in the future, and the public reason is reduced to at
+most 48 printable ASCII characters without colour codes, quotes,
+backslashes, `%` or `;`. Each verdict writes one `WolfGuard: act` line
+(see "Provider actions in the log" above), never with the player's name.
+
+[[wolfguard-denycache]]
+=== Deny cache: refusing banned players at connect
+
+The *deny cache* is the bridge's list of players who must not join: up
+to 4096 entries, each keyed by **SHA-256(cl_guid)** only -- no IP
+address, no name, no raw GUID -- with the ban-id, tier, end time and
+reason. The agent fills it with its ban list, and every temporary and
+global ban the mod carries out is added to it.
+
+When a player connects, the server checks the cache after its own
+checks (password, IP bans) and before anything visible happens. A banned
+player is refused right there and sees the ban message on the connect
+screen: no "connected" line, no slot, no map load. The refusal writes a
+`WolfGuard: act ... src=denycache result=rejected at connect` line and
+appears in <<cmd.wg_players>>; there is no chat line. Bots are never
+checked.
+
+The cache is saved to
+
+[source]
+----
+<homepath>/vanguard/wolfguard/denycache
+----
+
+(`<homepath>` is the server's `fs_homepath`; the directory is created
+with mode `0750`). It is written at most every two seconds when it has
+changed and at map end, and loaded at every map start; expired entries
+are dropped. So a ban keeps working **while the agent is down** and
+across map changes and server restarts, until it ends. A file that was
+cut short or edited fails its checksum and is ignored as a whole, with
+one warning in the log; the agent's next full sync rebuilds it. If your
+homepath is the install directory, keep `vanguard/wolfguard/` when you
+replace the mod files.
+
+The cache is only used while <<cvar.wg_bridge>> is set. With the bridge
+off it is neither read nor written, and nobody is refused.
+
+Admins list and lift entries with <<cmd.wg_denycache>>. Lifting a ban
+there is local and lasts only until the agent's next full sync brings it
+back; a global ban is lifted on the website. <<cmd.wg_status>> shows a
+`Deny cache:` line with the number of entries, the connects refused on
+this map and the file state.
+
+[[wolfguard-serverinfo]]
+=== Serverinfo keys `wg_agent` and `wg_proof`
+
+With the bridge configured, the server publishes two read-only keys in
+its serverinfo, visible to players, server browsers and the website:
+
+[cols="1,3",options="header",frame=all]
+|===
+| Key | Value
+
+| <<cvar.wg_agent>>
+| `down` while no agent is connected; `up` with a connected agent, or
+  the agent's own status word (for example `ok`)
+
+| <<cvar.wg_proof>>
+| the agent's address-proof token while it is connected, otherwise
+  absent
+|===
+
+Both are absent with <<cvar.wg_bridge>> empty. Nobody can set them from
+the console or over rcon; only the bridge writes them, and only as short
+tokens. Like <<cvar.wg_integrity>>, they are a self-report of the server,
+not a "{wg-name} protected" badge.
 
 [[wolfguard-privacy]]
 == Privacy and logging
@@ -661,20 +948,40 @@ visible to the operator and to the player.
 |===
 | Data                     | Where it flows
 
+// v0.9.0 bridge facts (vanguard docs/WG_BRIDGE.md §6 "Privacy",
+// docs/WOLFGUARD.md "Trust boundary"): no name, no IP, no raw GUID ever
+// leaves the mod over the bridge; the deny cache is keyed by
+// SHA-256(cl_guid) only. The backend sentences are the owner's earlier
+// policy text and are kept, worded so they do not claim the mod supplies
+// data it does not.
 | Player GUID
-| Used by the mod to identify a slot. Forwarded to the {wg-name} backend
-  on a ban event so the global ban list can recognise the player on
-  other protected servers.
+| Used by the mod to identify a slot. The mod never passes the raw GUID
+  on: the bridge gives the {wg-name} agent only `guid_sha256`, the
+  SHA-256 hash of `cl_guid`, which is also the key of the global ban
+  list, so a ban can recognise the player on other protected servers.
 
 | Player IP address
 | Used by the server engine to route packets. Logged by the server
-  itself for the duration of the connection. Forwarded to the {wg-name}
-  backend only as part of a ban event, and only retained as long as the
-  ban is in force.
+  itself for the duration of the connection. The bridge never passes IP
+  addresses to the agent, and the deny cache contains none. On the
+  backend side a ban event may carry the IP at the time of the ban,
+  retained only as long as the ban is in force.
 
 | In-game name
-| Logged with every gameplay event. Forwarded to {wg-name} only when
-  attached to a ban event.
+| Logged with every gameplay event by the game itself. Never part of a
+  {wg-name} log line and never passed to the agent. <<cmd.wg_players>>
+  shows names live on the console only, never in the game log.
+
+| Bridge events (v0.9.0)
+| Only when <<cvar.wg_bridge>> is set: slot numbers, session ids,
+  `guid_sha256`, gameplay events and check findings, sent over a local
+  socket or pipe to the agent on the same machine.
+
+| Deny cache (v0.9.0)
+| Only when <<cvar.wg_bridge>> is set: the file
+  `<homepath>/vanguard/wolfguard/denycache` on the server's own disk,
+  with `guid_sha256`, ban-id, tier, end time and public reason per ban.
+  Entries are dropped when the ban ends.
 
 | Telemetry files (v0.8.0)
 | Only when the admin enables <<cvar.wg_telemetry>>. Written to the

@@ -191,12 +191,16 @@ VG_Netcode: applying "cup" preset (sv_fps 40, g_antilag 1, g_antiwarp 1)
 VG_Netcode: applied sv_fps=40
 VG_Netcode: applied g_antilag=1
 VG_Netcode: applied g_antiwarp=1
-VG_Netcode: applying cup client cvar rules (configs/vanguard_cvarrules_cup.cfg, vanguard_cup_cvarrules 0 to disable)
+WolfGuard: cvarrules applying configs/vanguard_cvarrules_cup.cfg (auto: cup profile + vanguard_cup_cvarrules 1)
 ----
 
-// The last line is new in v0.8.1 (vanguard g_vanguard.c,
-// vg_Netcode_ApplyCupProfile); v0.8.0 and older stop after g_antiwarp.
-The last line appears from v0.8.1 on (see <<cup-cvar-rules>>).
+// The last line per vanguard v0.9.0 (src/game/wolfguard/wg_cvarrules.c,
+// wg_CvrQueue). v0.8.1 printed "VG_Netcode: applying cup client cvar
+// rules (...)" from g_vanguard.c instead; v0.8.0 and older stop after
+// g_antiwarp.
+The last line is the client cvar rule set (see <<cup-cvar-rules>>,
+<<cvar.wg_cvarrules>>). v0.8.1 printed `VG_Netcode: applying cup client
+cvar rules (...)` there; v0.8.0 and older stop after `g_antiwarp`.
 
 [NOTE]
 ====

@@ -14,8 +14,8 @@ asciidoctor-pdf and to a single HTML file with Asciidoctor.
 
 ## Status
 
-- **Latest release: [v0.4.0](https://github.com/vanguardmod/docs/releases/tag/v0.4.0)**
-  (2026-12-04), assets `vanguardmod-manual-v0.4.0.pdf` and `.html`.
+- **Latest release: [v0.5.0](https://github.com/vanguardmod/docs/releases/tag/v0.5.0)**
+  (2026-12-05), assets `vanguardmod-manual-v0.5.0.pdf` and `.html`.
 - Changes since then: see `[Unreleased]` in [`CHANGELOG.md`](CHANGELOG.md).
 - Cross-repo plan and progress: [`ROADMAP.md`](ROADMAP.md).
 
@@ -49,7 +49,7 @@ Appendix B, so offline builds still work. Run `make reference` before
 generated file up automatically.
 
 The version printed in the manual comes from `git describe --tags`;
-override it with `make pdf VERSION=0.4.0`.
+override it with `make pdf VERSION=0.5.0`.
 
 ## Repository layout
 
@@ -84,9 +84,12 @@ drafts are ignored) as a tarball and extracts every VanguardMod cvar and
 console command:
 
 - `trap_Cvar_Register(...)`, `vg_Fun_RegisterCvar(...)` and the cvar tables
-  in `g_cvars.c` / `cg_cvars.c` / `ui_cvars.c`;
+  in `g_cvars.c` / `cg_cvars.c` / `ui_cvars.c`; a default written as a
+  string macro (`#define NAME "..."`, e.g. `wg_appeal_url`) is resolved;
 - command tables (`g_svcmds.c`, `g_cmds.c`, `cg_consolecmds.c`) and
-  `trap_AddCommand(...)`;
+  `trap_AddCommand(...)`, plus the console commands the WolfGuard bridge
+  handles itself in `wg_bridge.c` (e.g. `wg_denycache`, only present
+  while `wg_bridge` is set);
 - only names that are VanguardMod's by convention (`vanguard_*`, `vg_*`,
   `wg_*`, `*vanguard*`), not the inherited ETLegacy ones;
 - the comment above each registration (or above the command handler).

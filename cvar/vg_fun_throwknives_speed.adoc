@@ -9,7 +9,7 @@
 | Origin        | {vg-name}
 | In cup mode   | ignored; the feature is off while <<cvar.vg_fun>> is `0`
 | Range         | `300` – `3000` (clamped)
-| Since         | unreleased
+| Since         | v0.9.0
 | Scope         | server
 |===
 

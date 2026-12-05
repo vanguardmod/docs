@@ -1,0 +1,30 @@
+// Source: vanguard v0.9.0, src/game/wolfguard/wg_cvarrules.c
+// (wg_CvrQueue queues "wg_cvarrules_apply begin <name>", the exec, and
+// "wg_cvarrules_apply end <name>"; WG_Cvr_ApplyCmd ignores every call it
+// did not queue itself). Documented only because it shows up in the
+// server's command list and in Appendix B; admins never need to type it.
+[[cmd.wg_cvarrules_apply]]
+=== wg_cvarrules_apply
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Privilege     | internal (server console)
+| Source        | queued by the game module itself
+| Since         | v0.9.0
+| Scope         | server
+|===
+
+An internal marker command of <<cvar.wg_cvarrules>>. When the server
+applies a client cvar rule set at map load, it queues
+`wg_cvarrules_apply begin <name>`, then the `exec` of the set's file,
+then `wg_cvarrules_apply end <name>`. The two markers let the mod tell
+which rules the set added or changed, so it can measure the set and
+undo it if it is too large.
+
+Typing the command by hand does nothing: every call the mod did not
+queue itself for the current set is ignored (with `developer 1` the
+console shows `wg_cvarrules_apply: internal command, nothing to do`).
+
+==== See also
+
+* <<cvar.wg_cvarrules>>

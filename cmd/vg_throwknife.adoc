@@ -1,0 +1,49 @@
+// Source: vanguard v0.9.0, src/game/g_vg_throwknife.c (vg_ThrowKnife_Cmd,
+// file header "Input -- why a client command and not a button"),
+// src/game/g_cmds_ext.c (command table row) and src/cgame/cg_weapons.c
+// (CG_AltWeapon_f sends the command for weapalt with the knife). The
+// tunables are documented on the vg_fun_throwknives* cvar pages (docs
+// PR #32); this page only covers the command.
+[[cmd.vg_throwknife]]
+=== vg_throwknife
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Privilege     | every player
+| Source        | client console (sent to the server), or a key bind
+| Since         | v0.9.0
+| Scope         | client to server
+|===
+
+Throws the knife the player is holding, on a server that allows
+throwing knives (<<cvar.vg_fun>> `1` and <<cvar.vg_fun_throwknives>>
+`1`). Players rarely type it: with the knife selected, the alt-fire key
+(`weapalt`, MOUSE2 by default) sends the same command. A direct bind
+works too, also with a client that does not run the {vg-name} cgame:
+
+[source,console]
+----
+] /bind f vg_throwknife
+----
+
+What happens:
+
+* **Feature off** (every cup server, and fun servers without
+  `vg_fun_throwknives 1`): the player gets the console line
+  `Throwing knives are disabled on this server (fun mode feature: vg_fun 1 + vg_fun_throwknives 1).`
+  On such a server `weapalt` with the knife does what it did before.
+* **Another weapon selected:** `Select your knife to throw it.`
+* **Spectating, dead, in limbo, during a pause, on a mounted gun:**
+  nothing happens.
+* Otherwise the knife flies on an arc, damages the first player it hits
+  (<<cvar.vg_fun_throwknives_damage>>, hit-region multipliers apply),
+  counts as a knife kill and then lies on the ground; walking over it
+  gives one knife back. Each player has <<cvar.vg_fun_throwknives_count>>
+  knives per life.
+
+Bots never throw: they do not send client commands.
+
+==== See also
+
+* <<cvar.vg_fun_throwknives>> and its sub-cvars -- the tunables.
+* <<cup-vs-fun-mode>>

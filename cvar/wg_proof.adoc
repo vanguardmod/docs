@@ -1,0 +1,37 @@
+// Source: vanguard v0.9.0, src/game/wolfguard/wg_host.c (registration,
+// serverinfo_set) and docs/WOLFGUARD.md "Serverinfo keys". What the
+// backend does with the token belongs to the closed agent/backend; only
+// the public contract (a token compared with a getstatus query) is
+// described here.
+[[cvar.wg_proof]]
+=== wg_proof
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | empty (not in serverinfo); set by the bridge
+| Type          | string, read-only
+| Flags         | `CVAR_SERVERINFO` `CVAR_ROM`
+| Origin        | {vg-name} ({wg-name} bridge)
+| Since         | v0.9.0
+| Scope         | server (visible to clients)
+|===
+
+A read-only serverinfo key with the *address proof* of the server's
+{wg-name} agent. While an agent is connected, the bridge publishes the
+token the agent hands it; the {wg-name} backend can then query the
+registered server address (an ordinary `getstatus` request) and compare
+the token, which shows that the agent really runs next to the game
+server at that address.
+
+The key is absent while no agent is connected and whenever
+<<cvar.wg_bridge>> is empty. It cannot be set from the console or over
+rcon (`wg_proof is read only`); the value is always a short token of
+letters, digits and `. _ : + -`, at most 32 characters.
+
+<<cmd.wg_status>> prints it as `Serverinfo: wg_agent=... wg_proof=...`
+(`-` when absent).
+
+==== See also
+
+* <<cvar.wg_agent>>
+* <<wolfguard-serverinfo>>
