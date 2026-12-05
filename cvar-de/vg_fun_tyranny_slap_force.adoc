@@ -1,0 +1,35 @@
+// Source: vanguard PR #72 (mod v0.13.0, admin fun commands):
+// src/game/g_vg_fun_admin.c (vg_FunAdmin_RegisterCvars, clamps where read).
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_tyranny_slap_force]]
+=== vg_fun_tyranny_slap_force
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `400`
+| Typ           | Ganzzahl
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name}
+| Im Cup-Mode   | ignoriert; solange <<cvar.vg_fun>> `0` ist, sind die Befehle aus
+| Wertebereich  | `0` – `2000` Einheiten/s (begrenzt)
+| Seit          | v0.13.0
+| Bereich       | Server; Maps können ihn nicht setzen
+|===
+
+Stoß von `!slap` in eine zufällige Richtung.
+
+[[vg_fun_tyranny_slap_force-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun 1
+set vg_fun_tyranny 1
+set vg_fun_tyranny_slap_force 800
+----
+
+[[vg_fun_tyranny_slap_force-see-also]]
+==== Siehe auch
+
+* <<fun-mode-admin-commands>>
+* <<cvar.vg_fun_tyranny>>

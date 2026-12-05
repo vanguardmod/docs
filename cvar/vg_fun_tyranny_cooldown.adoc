@@ -1,0 +1,34 @@
+// Source: vanguard PR #72 (mod v0.13.0, admin fun commands):
+// src/game/g_vg_fun_admin.c (vg_FunAdmin_RegisterCvars, clamps where read).
+[[cvar.vg_fun_tyranny_cooldown]]
+=== vg_fun_tyranny_cooldown
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `2000`
+| Type          | integer
+| Flags         | `CVAR_ARCHIVE`
+| Origin        | {vg-name}
+| In cup mode   | ignored; the commands are off while <<cvar.vg_fun>> is `0`
+| Range         | `0` – `60000` ms (clamped)
+| Since         | v0.13.0
+| Scope         | server; maps cannot set it
+|===
+
+Milliseconds an admin has to wait between two fun commands. The server console has no cooldown.
+
+[[vg_fun_tyranny_cooldown-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun 1
+set vg_fun_tyranny 1
+set vg_fun_tyranny_cooldown 5000
+----
+
+[[vg_fun_tyranny_cooldown-see-also]]
+==== See also
+
+* <<fun-mode-admin-commands>>
+* <<cvar.vg_fun_tyranny>>

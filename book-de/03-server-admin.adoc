@@ -331,6 +331,14 @@ Kürzel.
 | `seen` | `E` | `!seen`
 | `adminchat` | `A` | `!ac` und `/ac`; **empfängt** außerdem Admin-Chat und Meldungen von Spielern
 | `report` | `T` | `!report` (für alle gedacht)
+| `slap` | `x` | `!slap` (nur Fun-Mode, <<fun-mode-admin-commands>>)
+| `fling` | `y` | `!fling` (nur Fun-Mode, <<fun-mode-admin-commands>>)
+| `launch` | `L` | `!launch` (nur Fun-Mode, <<fun-mode-admin-commands>>)
+| `throw` | `o` | `!throw` (nur Fun-Mode, <<fun-mode-admin-commands>>)
+| `pip` | `j` | `!pip` (nur Fun-Mode, <<fun-mode-admin-commands>>)
+| `pop` | `O` | `!pop` (nur Fun-Mode, <<fun-mode-admin-commands>>)
+| `burn` | `U` | `!burn` (nur Fun-Mode, <<fun-mode-admin-commands>>)
+| `lol` | `D` | `!lol` (nur Fun-Mode, <<fun-mode-admin-commands>>)
 | `immune` | `!` | kann von niemandem außer der Konsole ausgewählt werden
 |===
 
@@ -449,6 +457,7 @@ Gut zu wissen:
 | `!seen` | `<name\|#id>` | Wann ein Spieler zuletzt da war: durchsucht alle gespeicherten Namen (auch alte), neuester Besuch zuerst, höchstens 5 Treffer.
 | `!ac` | `<message>` | Admin-Chat: geht an jeden Spieler, dessen Level `adminchat` hat, und an die Serverkonsole. Auch als `/ac <message>`.
 | `!report` | `<player> <reason>` | Meldet einen Spieler an die anwesenden Admins (alle mit `adminchat`) und ins Admin-Log. Geht auch gegen Admins; nicht gegen dich selbst; eine Meldung pro 30 Sekunden.
+| `!slap`, `!fling`, `!throw`, `!launch`, `!pip`, `!pop`, `!burn`, `!lol` | `<player\|all>` | Spaßbefehle für den Fun-Mode, nur mit <<cvar.vg_fun_tyranny>> `1`; siehe <<fun-mode-admin-commands>>.
 |===
 
 Hinweise:

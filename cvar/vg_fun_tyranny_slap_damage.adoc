@@ -1,0 +1,34 @@
+// Source: vanguard PR #72 (mod v0.13.0, admin fun commands):
+// src/game/g_vg_fun_admin.c (vg_FunAdmin_RegisterCvars, clamps where read).
+[[cvar.vg_fun_tyranny_slap_damage]]
+=== vg_fun_tyranny_slap_damage
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `10`
+| Type          | integer
+| Flags         | `CVAR_ARCHIVE`
+| Origin        | {vg-name}
+| In cup mode   | ignored; the commands are off while <<cvar.vg_fun>> is `0`
+| Range         | `0` – `100` (clamped)
+| Since         | v0.13.0
+| Scope         | server; maps cannot set it
+|===
+
+Damage of `!slap`. A slap leaves at least 1 HP unless <<cvar.vg_fun_tyranny_slap_kill>> is `1`.
+
+[[vg_fun_tyranny_slap_damage-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun 1
+set vg_fun_tyranny 1
+set vg_fun_tyranny_slap_damage 25
+----
+
+[[vg_fun_tyranny_slap_damage-see-also]]
+==== See also
+
+* <<fun-mode-admin-commands>>
+* <<cvar.vg_fun_tyranny>>
