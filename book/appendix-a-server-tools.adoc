@@ -50,12 +50,12 @@ cup and scrim profiles set it to `1`, and validation warns
 `0`. The builder deliberately does not offer <<cvar.wg_telemetry_salt>>:
 the server generates that secret itself, so validating a `server.cfg`
 that sets it shows an "unknown cvar" warning. That warning is expected,
-not an error. From the release after `config-builder-v0.5.0` it is a
+not an error. Since `config-builder-v0.6.0` it is a
 more specific "cannot be set from a cfg" warning (see
 <<config-builder-tabs>>).
 
-// Facts from server-tools PR #21 (2026-12-05, unreleased; the next
-// config-builder release after v0.5.0): bilingual user interface.
+// Facts from server-tools PR #21 (2026-12-05), released in
+// config-builder-v0.6.0: bilingual user interface.
 The builder's user interface is available in English and German. It
 starts in the language of the operating system's locale; the menu
 *Language / Sprache* switches it at runtime and remembers the choice in
@@ -64,16 +64,16 @@ starts in the language of the operating system's locale; the menu
 selects the language of the messages. The generated `server.cfg` and the
 cvar names always stay English, whatever the language.
 
-// Facts from server-tools PR #18/#19/#20 (2026-12-05, unreleased; the next
-// config-builder release after v0.5.0). Tab list = categories in
+// Facts from server-tools PR #18/#19/#20/#22 (2026-12-05), released in
+// config-builder-v0.6.0. Tab list = categories in
 // config-builder/src/vanguard_config_builder/data/cvars.yaml. Keep it in
 // step with Appendix C, which uses the same groups.
 [[config-builder-tabs]]
 === Tabs and fields
 
-From the release after `config-builder-v0.5.0` the editor covers every
+Since `config-builder-v0.6.0` the editor covers every
 server-side cvar of {etl-name} 2.83.2, not only the ones this manual
-documents in <<cvars>>: 307 cvars in 17 tabs, shown as a list on the
+documents in <<cvars>>: 325 cvars in 17 tabs, shown as a list on the
 left side of the window; the selected tab is highlighted. The tabs are _Server Identity_, _Network & Netcode_,
 _Security & Moderation_, _Warmup & Match_, _Gameplay_, _Teams & Limits_,
 _Voting_, _Maps & Campaign_, _XP, Skills & Ratings_, _Logging, Demos &
@@ -105,6 +105,23 @@ same groups.
   is in <<etl-server-cvars-not-configurable>>.
 * Importing a file matches cvar names without regard to case
   (`SV_HOSTNAME` is `sv_hostname`), as the server does.
+
+// Facts from server-tools PR #22 (2026-12-05, config-builder-v0.6.0):
+// the 18 cvars of the mod's fun-mode feature pack (vanguard#44).
+[NOTE]
+====
+The _Fun Mode (vg_fun)_ tab also has the cvars of the fun-mode feature
+pack that is on the {vg-name} main branch but not yet in a mod release:
+shove, goomba stomp, weapon wars, headshot-only, instagib, infinite
+sprint, low gravity, regeneration, knockback and body dragging (see
+<<etl-server-cvars-fun>> for the list). Like every `vg_fun_*` cvar they
+only work with <<cvar.vg_fun,`vg_fun 1`>>: validation warns when one
+of them is changed while `vg_fun` is `0` (the cup setting), because the
+server would ignore it. A misspelled <<cvar.vg_fun_weaponwar>> mode is
+an error, since the server would silently turn the weapon war off. A
+server that runs a mod release without the pack does not know these
+cvars; leave them at their defaults there.
+====
 
 [[_download]]
 === Download
@@ -213,8 +230,8 @@ The profiles are YAML files and you can add your own, for example a
 format, including inheritance with `extends:`, is described in
 `config-builder/docs/PROFILE_FORMAT.md` in the repository.
 
-A generated file contains only the cvars the profile sets. From the
-release after `config-builder-v0.5.0` all three profiles set the
+A generated file contains only the cvars the profile sets. Since
+`config-builder-v0.6.0` all three profiles set the
 placeholder `sv_hostname "VanguardMod Server"`; replace it with your
 server's name. Secrets -- <<cvar.rconPassword,`rconPassword`>>,
 passwords -- and the map rotation still have to be filled in by you,

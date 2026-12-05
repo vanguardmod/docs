@@ -50,12 +50,12 @@ cup und scrim setzen sie auf `1`, und die Prüfung warnt
 `0` steht. Den Wert <<cvar.wg_telemetry_salt>> bietet der Builder absichtlich nicht an:
 Der Server erzeugt dieses Secret selbst, deshalb zeigt die Prüfung einer `server.cfg`,
 die ihn setzt, eine Warnung „unknown cvar“. Diese Warnung ist erwartet
-und kein Fehler. Ab dem Release nach `config-builder-v0.5.0` ist es eine
+und kein Fehler. Seit `config-builder-v0.6.0` ist es eine
 genauere Warnung „cannot be set from a cfg“ (siehe
 <<config-builder-tabs>>).
 
-// Facts from server-tools PR #21 (2026-12-05, unreleased; the next
-// config-builder release after v0.5.0): bilingual user interface.
+// Facts from server-tools PR #21 (2026-12-05), released in
+// config-builder-v0.6.0: bilingual user interface.
 Die Oberfläche des Builders gibt es auf Englisch und Deutsch. Er startet
 in der Sprache, die das Betriebssystem eingestellt hat; über das Menü
 *Language / Sprache* wechselst du sie im laufenden Betrieb, und die Wahl
@@ -64,16 +64,16 @@ Auf der Kommandozeile wählst du die Sprache der Meldungen mit `--lang en`
 oder `--lang de` (oder mit der Umgebungsvariable `VGM_LANG`). Die erzeugte
 `server.cfg` und die Cvar-Namen bleiben immer englisch, egal in welcher Sprache.
 
-// Facts from server-tools PR #18/#19/#20 (2026-12-05, unreleased; the next
-// config-builder release after v0.5.0). Tab list = categories in
+// Facts from server-tools PR #18/#19/#20/#22 (2026-12-05), released in
+// config-builder-v0.6.0. Tab list = categories in
 // config-builder/src/vanguard_config_builder/data/cvars.yaml. Keep it in
 // step with Appendix C, which uses the same groups.
 [[config-builder-tabs]]
 === Tabs und Felder
 
-Ab dem Release nach `config-builder-v0.5.0` deckt der Editor jede
+Seit `config-builder-v0.6.0` deckt der Editor jede
 serverseitige Cvar von {etl-name} 2.83.2 ab, nicht nur die, die dieses Handbuch
-in <<cvars>> dokumentiert: 307 Cvars in 17 Tabs, als Liste auf der
+in <<cvars>> dokumentiert: 325 Cvars in 17 Tabs, als Liste auf der
 linken Seite des Fensters angezeigt; der ausgewählte Tab ist hervorgehoben. Die Tabs heißen _Server Identity_, _Network & Netcode_,
 _Security & Moderation_, _Warmup & Match_, _Gameplay_, _Teams & Limits_,
 _Voting_, _Maps & Campaign_, _XP, Skills & Ratings_, _Logging, Demos &
@@ -105,6 +105,23 @@ denselben Gruppen.
   steht in <<etl-server-cvars-not-configurable>>.
 * Beim Import einer Datei werden Cvar-Namen ohne Rücksicht auf Groß- und Kleinschreibung abgeglichen
   (`SV_HOSTNAME` ist `sv_hostname`), so wie es auch der Server tut.
+
+// Facts from server-tools PR #22 (2026-12-05, config-builder-v0.6.0):
+// the 18 cvars of the mod's fun-mode feature pack (vanguard#44).
+[NOTE]
+====
+Der Tab _Fun Mode (vg_fun)_ enthält auch die Cvars des Fun-Mode-Feature-Packs,
+das im main-Branch von {vg-name} liegt, aber noch in keinem Mod-Release ist:
+Schubsen, Goomba-Stomp, Waffenkriege, Nur-Kopftreffer, Instagib, unendlicher
+Sprint, niedrige Schwerkraft, Regeneration, Rückstoß und Körper-Ziehen (die
+Liste steht in <<etl-server-cvars-fun>>). Wie jede `vg_fun_*`-Cvar wirken sie
+nur mit <<cvar.vg_fun,`vg_fun 1`>>: Die Prüfung warnt, wenn eine davon geändert
+ist, während `vg_fun` auf `0` steht (die Cup-Einstellung), weil der Server sie
+dann ignoriert. Ein falsch geschriebener Modus in <<cvar.vg_fun_weaponwar>> ist
+ein Fehler, weil der Server den Waffenkrieg sonst stillschweigend abschaltet.
+Ein Server mit einem Mod-Release ohne das Pack kennt diese Cvars nicht; lass sie
+dort auf ihren Standardwerten.
+====
 
 [[_download]]
 === Download
@@ -213,8 +230,8 @@ Profil `league`, das von `cup` ausgeht und zwei Werte ändert. Das
 Format, einschließlich Vererbung mit `extends:`, ist in
 `config-builder/docs/PROFILE_FORMAT.md` im Repository beschrieben.
 
-Eine erzeugte Datei enthält nur die Cvars, die das Profil setzt. Ab dem
-Release nach `config-builder-v0.5.0` setzen alle drei Profile den
+Eine erzeugte Datei enthält nur die Cvars, die das Profil setzt. Seit
+`config-builder-v0.6.0` setzen alle drei Profile den
 Platzhalter `sv_hostname "VanguardMod Server"`; ersetze ihn durch den Namen
 deines Servers. Secrets -- <<cvar.rconPassword,`rconPassword`>>,
 Passwörter -- und die Map-Rotation musst du weiterhin selbst eintragen,

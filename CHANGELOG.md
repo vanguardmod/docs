@@ -42,6 +42,13 @@ the release workflow uses it as the GitHub Release description.
   `tools/check_editions.py` fails when an English Appendix C row is
   missing in German, when its default differs, or when a German row has
   no English one.
+- Appendix A / Appendix C, config builder 0.6.0 (server-tools PR #22):
+  the Fun Mode tab entry in Appendix C links the 18 fun-mode feature-pack
+  cvars the builder now offers (EN and DE); Appendix A gets a note on them
+  (cup lock: warning when changed with `vg_fun 0`; a misspelled
+  `vg_fun_weaponwar` is an error), the cvar count is 325, and the
+  "release after config-builder-v0.5.0" wording now names
+  `config-builder-v0.6.0`.
 - Appendix A, config builder: the user interface is bilingual
   (English/German; OS locale, menu *Language / Sprache*, `--lang en|de`,
   `VGM_LANG`); generated `server.cfg` and cvar names stay English
