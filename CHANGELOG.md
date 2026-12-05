@@ -15,6 +15,15 @@ the release workflow uses it as the GitHub Release description.
 
 ### Changed
 
+- The website (chapter 10, EN + DE): the German edition names every
+  button and section with the German UI text of the site (*Verknüpfungscode
+  anfordern*, *Clan gründen*, *Clan-Admin öffnen*, *Leitung übergeben*,
+  roles *Anführer*/*Offizier*/*Mitglied*, …) instead of the English labels.
+  Both editions note that the sign-in pages and the clan admin panel follow
+  the user's language (EN/DE switch); the German edition shows the German
+  /clan-admin screenshots; the account, clan and clan-admin screenshots in
+  `images/` are refreshed from the media repo (current site UI).
+
 - The website (chapter 10, EN + DE): screenshots of the account page, a
   clan page, the /clan-admin members page and the show-once invite link,
   plus a GIF of the player link code (still frame in the PDF). Taken on a
