@@ -1,4 +1,4 @@
-// Source: vanguard fun-mode feature pack (unreleased, after v0.9.0):
+// Source: vanguard fun-mode feature pack (v0.10.0):
 // src/game/g_vanguard.c (vg_Fun_Init registration, cup default) and
 // src/game/g_vg_funmods.c (vg_FunMods_Refresh clamps, behaviour).
 [[cvar.vg_fun_weaponwar_reload]]
@@ -12,7 +12,7 @@
 | Origin        | {vg-name}
 | In cup mode   | ignored; the feature is off while <<cvar.vg_fun>> is `0`
 | Range         | `0.1` – `3.0` (clamped)
-| Since         | the release after v0.9.0 (unreleased)
+| Since         | v0.10.0
 | Scope         | server
 |===
 

@@ -85,7 +85,7 @@ stehen auf der Befehlsseite <<cmd.vg_link>>.
 
 [NOTE]
 ====
-`/vg_link` braucht einen {vg-name}-Server mit dem Release nach v0.9.0, auf dem
+`/vg_link` braucht einen {vg-name}-Server ab v0.10.0, auf dem
 <<cvar.vg_link_enable>> auf `1` belassen ist, und einen Spiel-Client mit gültiger
 `cl_guid` (den {etl-name}-Client).
 ====

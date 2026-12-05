@@ -36,9 +36,10 @@ des Admin-Systems aus dem nächsten Release) ist das:
 | Bereich | Entsprechung in {vg-name}
 
 | Admin-System (shrubbot, Levels, `!`-Befehle)
-| Eigenes Admin-System (seit dem Release nach v0.9.0): Levels, Rechte,
-  `!`-Befehle, lokale Bans, Admin-Chat, Spielermeldungen und ein
-  Admin-Menü im Spiel — siehe <<server-admin>>. Admin-Dateien
+| Eigenes Admin-System (seit v0.10.0): Levels, Rechte,
+  `!`-Befehle und lokale Bans; Admin-Chat, Spielermeldungen und ein
+  Admin-Menü im Spiel seit dem Release nach v0.10.0 — siehe
+  <<server-admin>>. Admin-Dateien
   anderer Mods lassen sich nicht importieren; Levels und Admins legst du neu an.
 
 | Treffererkennung, Anpassungen für Headshots und Körperzonen

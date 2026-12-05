@@ -1,4 +1,4 @@
-// Source: vanguard PR #42 (unreleased, after v0.9.0):
+// Source: vanguard PR #42 (v0.10.0):
 // src/game/g_vg_link_core.h (the contract, shared with the website's
 // getstatus poller) and src/game/g_vg_link.c (registration as
 // CVAR_SERVERINFO | CVAR_ROM without a vmCvar, life time, space check).
@@ -13,7 +13,7 @@
 | Type          | string, read-only
 | Flags         | `CVAR_SERVERINFO` `CVAR_ROM`
 | Origin        | {vg-name}
-| Since         | the release after v0.9.0 (unreleased)
+| Since         | v0.10.0
 | Scope         | server (visible to clients)
 |===
 

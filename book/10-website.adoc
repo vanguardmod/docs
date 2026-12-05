@@ -84,7 +84,7 @@ are on the command page <<cmd.vg_link>>.
 
 [NOTE]
 ====
-`/vg_link` needs a {vg-name} server with the release after v0.9.0 and
+`/vg_link` needs a {vg-name} server with v0.10.0 or newer and
 <<cvar.vg_link_enable>> left at `1`, and a game client with a valid
 `cl_guid` (the {etl-name} client).
 ====

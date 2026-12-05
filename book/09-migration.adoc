@@ -35,10 +35,11 @@ admin phase 2 of the next release), that is:
 | Area | {vg-name} equivalent
 
 | Admin system (shrubbot, levels, `!` commands)
-| Own admin system (since the release after v0.9.0): levels, permissions,
-  `!` commands, local bans, admin chat, player reports and an in-game
-  admin menu — see <<server-admin>>. Admin files of other mods cannot be
-  imported; levels and admins are set up anew.
+| Own admin system (since v0.10.0): levels, permissions,
+  `!` commands and local bans; admin chat, player reports and an in-game
+  admin menu since the release after v0.10.0 — see <<server-admin>>.
+  Admin files of other mods cannot be imported; levels and admins are
+  set up anew.
 
 | Hit detection, headshot and body-region tweaks
 | Multi-region capsules: <<cvar.vanguard_hitbox_mode>>,
