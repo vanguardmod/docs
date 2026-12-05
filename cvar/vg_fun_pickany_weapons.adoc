@@ -1,0 +1,43 @@
+// Source: vanguard fun group A, items & classes (v0.13.0):
+// src/game/g_vg_fun_a.c (vg_FunA_RegisterCvars registration,
+// vg_FunA_Refresh clamps), src/game/g_vg_fun_pickany.c (behaviour) and
+// docs/VG_FUN_MODE.md "Fun mode: items & classes".
+[[cvar.vg_fun_pickany_weapons]]
+=== vg_fun_pickany_weapons
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default     | `15`
+| Type        | int (bitmask)
+| Flags       | `CVAR_ARCHIVE`
+| Origin      | {vg-name}
+| In cup mode | ignored; the feature is off while <<cvar.vg_fun>> is `0`
+| Range       | `1` – `15` (bitmask)
+| Since       | v0.13.0
+| Scope       | server
+|===
+
+Any weapon for any class: weapon groups that can be picked up.
+
+Add the bits (at least one):
+
+* `1` – SMGs and rifles
+* `2` – Rifles with rifle grenade
+* `4` – Scoped rifles
+* `8` – Heavy weapons (panzer, MG, mortar, flamethrower)
+
+More in <<fun-mode-pickany>>.
+
+[[vg_fun_pickany_weapons-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun_pickany_weapons 8
+----
+
+[[vg_fun_pickany_weapons-see-also]]
+==== See also
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_pickany>>

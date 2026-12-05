@@ -1,0 +1,35 @@
+// Source: vanguard fun group A, items & classes (v0.13.0):
+// src/game/g_vg_fun_a.c (vg_FunA_RegisterCvars registration,
+// vg_FunA_Refresh clamps), src/game/g_vg_fun_classsteal.c (behaviour) and
+// docs/VG_FUN_MODE.md "Fun mode: items & classes".
+[[cvar.vg_fun_classsteal]]
+=== vg_fun_classsteal
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default     | `0`
+| Type        | bool
+| Flags       | `CVAR_ARCHIVE`
+| Origin      | {vg-name}
+| In cup mode | ignored; the feature is off while <<cvar.vg_fun>> is `0`
+| Range       | `0` / `1`
+| Since       | v0.13.0
+| Scope       | server
+|===
+
+Class take-over: hold `+activate` on a dead teammate's body to play his class.
+
+More in <<fun-mode-classsteal>>.
+
+[[vg_fun_classsteal-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun_classsteal 1
+----
+
+[[vg_fun_classsteal-see-also]]
+==== See also
+
+* <<cvar.vg_fun>>

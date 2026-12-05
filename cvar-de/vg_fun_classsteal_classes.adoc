@@ -1,0 +1,45 @@
+// Source: vanguard fun group A, items & classes (v0.13.0):
+// src/game/g_vg_fun_a.c (vg_FunA_RegisterCvars registration,
+// vg_FunA_Refresh clamps), src/game/g_vg_fun_classsteal.c (behaviour) and
+// docs/VG_FUN_MODE.md "Fun mode: items & classes".
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_classsteal_classes]]
+=== vg_fun_classsteal_classes
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert | `0`
+| Typ          | int (bitmask)
+| Flags        | `CVAR_ARCHIVE`
+| Herkunft     | {vg-name}
+| Im Cup-Mode  | ignoriert; die Funktion ist aus, solange <<cvar.vg_fun>> `0` ist
+| Wertebereich | `0` – `31` (Bitmaske)
+| Seit         | v0.13.0
+| Bereich      | Server
+|===
+
+Klasse übernehmen: Klassen, die übernommen werden können (`0` = alle Klassen).
+
+Bits addieren; `0` = alle Klassen:
+
+* `1` – Soldat
+* `2` – Sanitäter
+* `4` – Pionier
+* `8` – Field Ops
+* `16` – Covert Ops
+
+Mehr dazu in <<fun-mode-classsteal>>.
+
+[[vg_fun_classsteal_classes-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun_classsteal_classes 3
+----
+
+[[vg_fun_classsteal_classes-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_classsteal>>

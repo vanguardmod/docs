@@ -217,6 +217,41 @@ Doppelsprung v0.7.4 oder neuer.
 | <<cvar.vg_fun_vulnerable_size,`vg_fun_vulnerable_size`>> | `12` | Abschießbare Projektile: Trefferradius für Kugeln in Einheiten (seit v0.13.0)
 | <<cvar.vg_fun_vulnerable_splash,`vg_fun_vulnerable_splash`>> | `1` | Abschießbare Projektile: Explosionen beschädigen Projektile ebenfalls (seit v0.13.0)
 | <<cvar.vg_fun_vulnerable_team,`vg_fun_vulnerable_team`>> | `0` | Abschießbare Projektile: auch Projektile des eigenen Teams sind treffbar (seit v0.13.0)
+| <<cvar.vg_fun_adrenshare,`vg_fun_adrenshare`>> | `0` | Adrenalin teilen: die Wege, auf denen ein Sanitäter sein Adrenalin dem Teamkameraden geben kann, auf den er zielt (seit v0.13.0)
+| <<cvar.vg_fun_adrenshare_duration,`vg_fun_adrenshare_duration`>> | `10000` | Adrenalin teilen: Adrenalinzeit für den Teamkameraden in ms (eine laufende Dosis wird verlängert, nie gestapelt) (seit v0.13.0)
+| <<cvar.vg_fun_adrenshare_range,`vg_fun_adrenshare_range`>> | `96` | Adrenalin teilen: Reichweite in Einheiten (seit v0.13.0)
+| <<cvar.vg_fun_adrenshare_self,`vg_fun_adrenshare_self`>> | `0` | Adrenalin teilen: der Sanitäter bekommt ebenfalls eine Dosis (seit v0.13.0)
+| <<cvar.vg_fun_adrenshare_xp,`vg_fun_adrenshare_xp`>> | `1` | Adrenalin teilen: Erste-Hilfe-XP pro Weitergabe (seit v0.13.0)
+| <<cvar.vg_fun_classsteal,`vg_fun_classsteal`>> | `0` | Klasse übernehmen: `+activate` auf der Leiche eines toten Teamkameraden halten, um seine Klasse zu spielen (seit v0.13.0)
+| <<cvar.vg_fun_classsteal_ammo,`vg_fun_classsteal_ammo`>> | `0` | Klasse übernehmen: die Ausrüstung nach der Übernahme (seit v0.13.0)
+| <<cvar.vg_fun_classsteal_charge,`vg_fun_classsteal_charge`>> | `0` | Klasse übernehmen: `1` behält die Aufladeleiste des Spielers; bei `0` beginnt die Leiste der neuen Klasse leer, eine Übernahme überspringt also nie eine Ladezeit (seit v0.13.0)
+| <<cvar.vg_fun_classsteal_classes,`vg_fun_classsteal_classes`>> | `0` | Klasse übernehmen: Klassen, die übernommen werden können (`0` = alle Klassen) (seit v0.13.0)
+| <<cvar.vg_fun_classsteal_keep,`vg_fun_classsteal_keep`>> | `1` | Klasse übernehmen: `1` der Spieler spawnt als neue Klasse, `0` er spawnt wieder mit seiner eigenen Klasse (seit v0.13.0)
+| <<cvar.vg_fun_classsteal_limits,`vg_fun_classsteal_limits`>> | `1` | Klasse übernehmen: die Klassenlimits beachten (`team_maxMedics` und Co.) (seit v0.13.0)
+| <<cvar.vg_fun_classsteal_ms,`vg_fun_classsteal_ms`>> | `2500` | Klasse übernehmen: Haltezeit in ms (seit v0.13.0)
+| <<cvar.vg_fun_drop,`vg_fun_drop`>> | `0` | Gegenstände abwerfen: was Spieler mit `/vg_drop` abwerfen dürfen (`7` = alles) (seit v0.13.0)
+| <<cvar.vg_fun_drop_clips,`vg_fun_drop_clips`>> | `1` | Gegenstände abwerfen: Magazine pro `/vg_drop clip`, aus der Reserve des Werfers (seit v0.13.0)
+| <<cvar.vg_fun_drop_cooldown,`vg_fun_drop_cooldown`>> | `1500` | Gegenstände abwerfen: ms zwischen zwei Abwürfen eines Spielers (seit v0.13.0)
+| <<cvar.vg_fun_drop_lifetime,`vg_fun_drop_lifetime`>> | `30` | Gegenstände abwerfen: Sekunden, die eine abgeworfene Granate oder ein Magazin am Boden liegen bleibt (seit v0.13.0)
+| <<cvar.vg_fun_drop_max,`vg_fun_drop_max`>> | `32` | Gegenstände abwerfen: abgeworfene Granaten und Magazine auf der ganzen Map gleichzeitig (seit v0.13.0)
+| <<cvar.vg_fun_drop_nades,`vg_fun_drop_nades`>> | `1` | Gegenstände abwerfen: Granaten pro `/vg_drop nade` (seit v0.13.0)
+| <<cvar.vg_fun_drop_perplayer,`vg_fun_drop_perplayer`>> | `4` | Gegenstände abwerfen: abgeworfene Granaten und Magazine eines Spielers gleichzeitig (seit v0.13.0)
+| <<cvar.vg_fun_drop_teamonly,`vg_fun_drop_teamonly`>> | `10` | Gegenstände abwerfen: Sekunden, in denen nur das Team des Werfers einen Abwurf aufheben darf (`0` = sofort alle) (seit v0.13.0)
+| <<cvar.vg_fun_drop_weapons,`vg_fun_drop_weapons`>> | `1` | Gegenstände abwerfen: welche Waffen `/vg_drop weapon` abwerfen darf (seit v0.13.0)
+| <<cvar.vg_fun_livesteal,`vg_fun_livesteal`>> | `0` | Uniform von hinten stehlen: ein Covert Op stiehlt einem lebenden Gegner von hinten die Uniform; das Opfer bleibt am Leben (seit v0.13.0)
+| <<cvar.vg_fun_livesteal_cone,`vg_fun_livesteal_cone`>> | `90` | Uniform von hinten stehlen: Breite des "Hinten"-Kegels in Grad, um die Richtung gerade aus dem Rücken des Opfers (seit v0.13.0)
+| <<cvar.vg_fun_livesteal_cooldown,`vg_fun_livesteal_cooldown`>> | `10000` | Uniform von hinten stehlen: ms, bis derselbe Covert Op wieder stehlen kann (seit v0.13.0)
+| <<cvar.vg_fun_livesteal_ms,`vg_fun_livesteal_ms`>> | `3000` | Uniform von hinten stehlen: Haltezeit in ms (seit v0.13.0)
+| <<cvar.vg_fun_livesteal_notify,`vg_fun_livesteal_notify`>> | `1` | Uniform von hinten stehlen: das Opfer benachrichtigen ("Jemand hat deine Uniform gestohlen!", ohne Namen des Diebs) (seit v0.13.0)
+| <<cvar.vg_fun_livesteal_range,`vg_fun_livesteal_range`>> | `64` | Uniform von hinten stehlen: Reichweite in Einheiten (seit v0.13.0)
+| <<cvar.vg_fun_livesteal_xp,`vg_fun_livesteal_xp`>> | `5` | Uniform von hinten stehlen: Covert-Ops-XP pro Diebstahl (seit v0.13.0)
+| <<cvar.vg_fun_packthrow,`vg_fun_packthrow`>> | `1.0` | Pakete werfen: Faktor für die Wurfgeschwindigkeit in Blickrichtung (`1.0` = Standard) (seit v0.13.0)
+| <<cvar.vg_fun_packthrow_packs,`vg_fun_packthrow_packs`>> | `3` | Pakete werfen: welche Pakete weiter fliegen (seit v0.13.0)
+| <<cvar.vg_fun_packthrow_pitch,`vg_fun_packthrow_pitch`>> | `30` | Pakete werfen: steilster Wurfwinkel in Grad (`30` = Standard; höhere Werte erlauben Bogenwürfe) (seit v0.13.0)
+| <<cvar.vg_fun_packthrow_up,`vg_fun_packthrow_up`>> | `0` | Pakete werfen: zusätzliche Geschwindigkeit nach oben in Einheiten/s (seit v0.13.0)
+| <<cvar.vg_fun_pickany,`vg_fun_pickany`>> | `0` | Jede Klasse hebt jede Primärwaffe auf (im Rahmen der erlaubten Klassen und Waffengruppen) (seit v0.13.0)
+| <<cvar.vg_fun_pickany_classes,`vg_fun_pickany_classes`>> | `0` | Jede Waffe für jede Klasse: Klassen, die Waffen anderer Klassen aufheben dürfen (`0` = alle Klassen) (seit v0.13.0)
+| <<cvar.vg_fun_pickany_weapons,`vg_fun_pickany_weapons`>> | `15` | Jede Waffe für jede Klasse: Waffengruppen, die aufgehoben werden können (seit v0.13.0)
 
 | <<cvar.vg_fun_crazygravity,`vg_fun_crazygravity`>> | `0` | `1` ändert die Schwerkraft der Spieler in Abständen zufällig (v0.13.0)
 
@@ -1131,6 +1166,243 @@ ifndef::backend-pdf[]
 .Ein Pistolenschuss löst eine Kette aus drei Dynamitstangen aus
 image::fun-modes-dynamite-chain.gif[Dynamit-Kette]
 endif::[]
+
+// Source: vanguard fun group A, items & classes (v0.13.0):
+// src/game/g_vg_fun_a.c (cvars, clamps), g_vg_fun_drop.c,
+// g_vg_fun_pickany.c, g_vg_fun_packthrow.c, g_vg_fun_adrenshare.c,
+// g_vg_fun_classsteal.c, g_vg_fun_livesteal.c, maths in
+// g_vg_fun_a_core.c (unit-tested in tests/fun_a/); docs/VG_FUN_MODE.md
+// "Fun mode: items & classes". The cvar pages carry the exact ranges.
+// Animations follow in a later change (same pattern as the sections
+// above: GIF in HTML, still frame in the PDF).
+[[fun-mode-items-classes]]
+=== Gegenstände und Klassen
+
+Sechs Spielereien rund um Waffen, Pakete und Klassen (seit v0.13.0).
+Wie alles im Fun-Mode sind sie standardmäßig aus, werden ignoriert,
+solange <<cvar.vg_fun>> `0` ist, wirken innerhalb eines Server-Frames
+und können von einer Map gesetzt werden (<<fun-mode-map-settings>>).
+Sie nutzen nur Standard-Modelle; Clients brauchen keinen Download.
+
+[source,console]
+----
+set vg_fun 1                    // dann map_restart (vg_fun ist latched)
+set vg_fun_drop 7
+set vg_fun_pickany 1
+set vg_fun_packthrow 2
+set vg_fun_packthrow_pitch 60
+set vg_fun_adrenshare 7
+set vg_fun_classsteal 1
+set vg_fun_livesteal 1
+----
+
+[[fun-mode-drop]]
+==== Gegenstände abwerfen und weitergeben
+
+Mit <<cvar.vg_fun_drop>> werfen Spieler mit <<cmd.vg_drop,`/vg_drop`>>
+Dinge für ihre Teamkameraden ab. Die Cvar ist eine Bitmaske dessen, was
+abgeworfen werden darf: `1` die Waffe in der Hand, `2` Granaten, `4`
+Magazine (`7` = alles).
+
+* `/vg_drop weapon` wirft die Waffe in deiner Hand samt geladenem
+  Magazin ab, wie beim normalen Abwurf beim Tod; der Empfänger bekommt
+  sie mit dem normalen Aufheben. <<cvar.vg_fun_drop_weapons>> wählt
+  Primärwaffen, Pistolen oder beides.
+* `/vg_drop nade` wirft <<cvar.vg_fun_drop_nades>> Granaten hin,
+  `/vg_drop clip` wirft <<cvar.vg_fun_drop_clips>> Magazine der Waffe
+  in deiner Hand ab (aus deiner Reserve, sichtbar als normales
+  Munitionspaket). Ohne Argument: Granaten, wenn du eine Granate in der
+  Hand hast, sonst die Waffe. Kurzformen: `w`, `n`/`g`, `c`/`ammo`. Leg
+  es auf eine Taste, zum Beispiel `bind g "vg_drop nade"`.
+* *Regeln:* am Leben, in einem Team, Waffe bereit (nicht beim Feuern,
+  Nachladen, Waffenwechsel, an einem MG oder mit einer gezogenen
+  Granate). Messer, Werkzeuge und Klassen-Items bleiben bei dir.
+* *Aufheben:* Eine abgeworfene Granate oder ein Magazin hebt man wie
+  jeden Gegenstand auf (drüberlaufen mit `cg_autoactivate 1`, sonst
+  `+activate`). Ein Magazin passt zur Waffe, aus der es stammt, und zu
+  ihrem Gegenstück im anderen Team (MP40/Thompson usw.).
+* *Grenzen:* <<cvar.vg_fun_drop_teamonly>> Sekunden lang kann nur das
+  Team des Werfers einen Abwurf nehmen; nach
+  <<cvar.vg_fun_drop_lifetime>> Sekunden verschwindet er.
+  <<cvar.vg_fun_drop_cooldown>> zwischen zwei Abwürfen, höchstens
+  <<cvar.vg_fun_drop_perplayer>> Abwürfe pro Spieler und
+  <<cvar.vg_fun_drop_max>> auf der ganzen Map.
+
+[cols="3,1,2",options="header"]
+|===
+| Cvar | Standard | Bereich
+| <<cvar.vg_fun_drop>> | `0` | `0` – `7`
+| <<cvar.vg_fun_drop_weapons>> | `1` | `1` – `3`
+| <<cvar.vg_fun_drop_cooldown>> | `1500` | `250` – `60000`
+| <<cvar.vg_fun_drop_teamonly>> | `10` | `0` – `60`
+| <<cvar.vg_fun_drop_lifetime>> | `30` | `5` – `120`
+| <<cvar.vg_fun_drop_nades>> | `1` | `1` – `5`
+| <<cvar.vg_fun_drop_clips>> | `1` | `1` – `5`
+| <<cvar.vg_fun_drop_max>> | `32` | `1` – `128`
+| <<cvar.vg_fun_drop_perplayer>> | `4` | `1` – `16`
+|===
+
+[[fun-mode-pickany]]
+==== Jede Klasse hebt jede Waffe auf
+
+Mit <<cvar.vg_fun_pickany>> kann ein Sanitäter die Panzerfaust nehmen,
+die ein Soldat fallen gelassen hat, oder jede andere Primärwaffe jeder
+Klasse, solange seine Klasse (<<cvar.vg_fun_pickany_classes>>) und die
+Waffengruppe (<<cvar.vg_fun_pickany_weapons>>: `1` MPs und Gewehre, `2`
+Gewehre mit Gewehrgranate, `4` Gewehre mit Zielfernrohr, `8` schwere
+Waffen) erlaubt sind. Er tauscht sie gegen seine eigene Primärwaffe,
+genau wie im Original.
+
+Die Grenzen für schwere Waffen (`team_maxPanzers` und Co.,
+`g_heavyWeaponRestriction`) gelten weiter. Beim nächsten Spawn bekommt
+der Spieler wieder die Waffe seiner Klasse. Kills geben die XP der
+Waffe: Ein Panzerfaust-Kill eines Sanitäters zählt als
+Schwere-Waffen-XP.
+
+[cols="3,1,2",options="header"]
+|===
+| Cvar | Standard | Bereich
+| <<cvar.vg_fun_pickany>> | `0` | `0` – `1`
+| <<cvar.vg_fun_pickany_classes>> | `0` | `0` – `31`
+| <<cvar.vg_fun_pickany_weapons>> | `15` | `1` – `15`
+|===
+
+[[fun-mode-packthrow]]
+==== Pakete weiter werfen
+
+Medipacks und Munitionspakete fliegen weiter und höher. Der normale
+Wurf hat 75 Einheiten/s in Blickrichtung plus einen Hüpfer von 50, der
+Blickwinkel nach oben ist auf 30 Grad begrenzt.
+<<cvar.vg_fun_packthrow>> vervielfacht die Geschwindigkeit in
+Blickrichtung, <<cvar.vg_fun_packthrow_pitch>> erlaubt steilere Würfe
+(Bogenwürfe), <<cvar.vg_fun_packthrow_up>> gibt zusätzlichen Schwung
+nach oben, und <<cvar.vg_fun_packthrow_packs>> wählt Medipacks,
+Munitionspakete oder beides. Mit den Standardwerten (`1.0` / `30` /
+`0`) bleibt der Wurf völlig unverändert.
+
+[cols="3,1,2",options="header"]
+|===
+| Cvar | Standard | Bereich
+| <<cvar.vg_fun_packthrow>> | `1.0` | `0.5` – `10`
+| <<cvar.vg_fun_packthrow_pitch>> | `30` | `30` – `89`
+| <<cvar.vg_fun_packthrow_up>> | `0` | `0` – `600`
+| <<cvar.vg_fun_packthrow_packs>> | `3` | `1` – `3`
+|===
+
+[[fun-mode-adrenshare]]
+==== Sanitäter teilen Adrenalin
+
+Ein Sanitäter mit Adrenalin kann die Dosis dem Teamkameraden geben, auf
+den er zielt. <<cvar.vg_fun_adrenshare>> ist eine Bitmaske der Wege:
+`1` die Adrenalinspritze auf ihn abfeuern, `2` der Befehl
+<<cmd.vg_adrenother,`/vg_adrenother`>>, `4` `+activate` mit der Spritze
+in der Hand. Jeder Weg kostet so viel Ladung wie ein normaler
+Adrenalinschuss. Der Teamkamerad muss höchstens
+<<cvar.vg_fun_adrenshare_range>> Einheiten entfernt sein und bekommt
+<<cvar.vg_fun_adrenshare_duration>> ms Adrenalin; eine laufende Dosis
+wird verlängert, nie gestapelt. Beide Spieler bekommen eine Meldung.
+<<cvar.vg_fun_adrenshare_self>> gibt auch dem Sanitäter eine Dosis, und
+jede Weitergabe bringt <<cvar.vg_fun_adrenshare_xp>> Erste-Hilfe-XP.
+
+[cols="3,1,2",options="header"]
+|===
+| Cvar | Standard | Bereich
+| <<cvar.vg_fun_adrenshare>> | `0` | `0` – `7`
+| <<cvar.vg_fun_adrenshare_range>> | `96` | `32` – `512`
+| <<cvar.vg_fun_adrenshare_duration>> | `10000` | `1000` – `30000`
+| <<cvar.vg_fun_adrenshare_self>> | `0` | `0` – `1`
+| <<cvar.vg_fun_adrenshare_xp>> | `1` | `0` – `10`
+|===
+
+[[fun-mode-classsteal]]
+==== Die Klasse eines toten Teamkameraden übernehmen
+
+Mit <<cvar.vg_fun_classsteal>> hält ein Spieler `+activate` auf der
+Leiche eines Teamkameraden (der Körper, der liegen bleibt, nachdem er
+ins Limbo gegangen ist; dieselben Leichen, von denen Covert Ops
+Uniformen nehmen) für <<cvar.vg_fun_classsteal_ms>>. Danach spielt er
+diese Klasse: Klassenwerkzeuge, Modell, Fähigkeiten und, wenn die neue
+Klasse sie tragen darf, die Primärwaffe, die der Tote gewählt hatte.
+Eine Fortschrittsanzeige zeigt das Halten. Die Leiche gilt als
+geplündert: keine zweite Übernahme, keine Uniform für einen gegnerischen
+Covert Op. Gegnerische Leichen funktionieren weiter für den normalen
+Uniform-Diebstahl. <<cvar.vg_fun_classsteal_classes>> legt fest, welche
+Klassen übernommen werden können.
+
+*Fairness:* Die Aufladeleiste der neuen Klasse beginnt leer (außer
+<<cvar.vg_fun_classsteal_charge>> ist `1`), eine Übernahme überspringt
+also nie eine Ladezeit. Die Waffen sind standardmäßig leer
+(<<cvar.vg_fun_classsteal_ammo>>: `1` ein Magazin pro Waffe, `2` die
+volle Spawn-Ausrüstung). Die Klassenlimits (`team_maxMedics` und Co.)
+gelten weiter, solange <<cvar.vg_fun_classsteal_limits>> `1` ist.
+<<cvar.vg_fun_classsteal_keep>> entscheidet, ob der Spieler als neue
+Klasse spawnt (`1`) oder wieder mit seiner eigenen (`0`).
+
+[cols="3,1,2",options="header"]
+|===
+| Cvar | Standard | Bereich
+| <<cvar.vg_fun_classsteal>> | `0` | `0` – `1`
+| <<cvar.vg_fun_classsteal_ms>> | `2500` | `250` – `10000`
+| <<cvar.vg_fun_classsteal_classes>> | `0` | `0` – `31`
+| <<cvar.vg_fun_classsteal_ammo>> | `0` | `0` – `2`
+| <<cvar.vg_fun_classsteal_keep>> | `1` | `0` – `1`
+| <<cvar.vg_fun_classsteal_charge>> | `0` | `0` – `1`
+| <<cvar.vg_fun_classsteal_limits>> | `1` | `0` – `1`
+|===
+
+[[fun-mode-livesteal]]
+==== Eine Uniform von hinten stehlen
+
+Mit <<cvar.vg_fun_livesteal>> schleicht sich ein Covert Op von hinten an
+einen *lebenden* Gegner heran (höchstens
+<<cvar.vg_fun_livesteal_range>> Einheiten, innerhalb eines Kegels von
+<<cvar.vg_fun_livesteal_cone>> Grad um die Richtung gerade aus seinem
+Rücken), zielt auf ihn und hält `+activate` für
+<<cvar.vg_fun_livesteal_ms>>. Der Gegner lebt weiter; der Covert Op
+trägt seine Uniform genau wie nach einem normalen Diebstahl von einer
+Leiche.
+
+* Dreht sich das Opfer um, verlässt der Dieb den Kegel oder die
+  Reichweite oder lässt er los, beginnt der Diebstahl von vorn
+  ("Uniform-Diebstahl abgebrochen").
+* Nicht bei Spielern mit Spawn-Schutz, nicht beim Tragen eines
+  Missionsziels. <<cvar.vg_fun_livesteal_cooldown>> vergeht, bis
+  derselbe Covert Op wieder stehlen kann.
+* Das Opfer erfährt es ("Jemand hat deine Uniform gestohlen!") ohne den
+  Namen des Diebs, außer <<cvar.vg_fun_livesteal_notify>> ist `0`.
+  Jeder Diebstahl bringt <<cvar.vg_fun_livesteal_xp>> Covert-Ops-XP.
+
+[cols="3,1,2",options="header"]
+|===
+| Cvar | Standard | Bereich
+| <<cvar.vg_fun_livesteal>> | `0` | `0` – `1`
+| <<cvar.vg_fun_livesteal_ms>> | `3000` | `500` – `15000`
+| <<cvar.vg_fun_livesteal_range>> | `64` | `32` – `128`
+| <<cvar.vg_fun_livesteal_cone>> | `90` | `30` – `180`
+| <<cvar.vg_fun_livesteal_cooldown>> | `10000` | `0` – `120000`
+| <<cvar.vg_fun_livesteal_notify>> | `1` | `0` – `1`
+| <<cvar.vg_fun_livesteal_xp>> | `5` | `0` – `20`
+|===
+
+[[fun-mode-items-classes-log]]
+==== Server-Log
+
+Jeder Abwurf, jede Adrenalin-Weitergabe, jede Klassenübernahme und
+jeder Uniform-Diebstahl von hinten steht im Server-Log (`VG_Drop:`,
+`VG_AdrenShare:`, `VG_ClassSteal:`, `VG_LiveSteal:`). Mit
+`developer 1` kommen `VG_FunA:`-Detailzeilen dazu, zum Beispiel:
+
+[source,console]
+----
+VG_FunA: drop weapon client=0 weapon=5 clip=4
+VG_FunA: drop nade client=0 weapon=4 n=1 left=3
+VG_FunA: drop pickup kind=2 client=0 given=1 left=0
+VG_FunA: packthrow client=5 pack=2 vel=(128 169 100)
+VG_FunA: adrenshare medic=0 target=5 how=activate until=365450
+VG_FunA: classsteal client=0 from=3 class=1->3 weapon=3 ammo=0 keep=1
+VG_FunA: livesteal thief=0 victim=2 class=2
+VG_FunA: pickany spawnfix client=0 weapon=5 -> 3
+----
 
 [[fun-mode-pack-info]]
 === Welche Features sind an?

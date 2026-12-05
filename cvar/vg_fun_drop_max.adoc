@@ -1,0 +1,36 @@
+// Source: vanguard fun group A, items & classes (v0.13.0):
+// src/game/g_vg_fun_a.c (vg_FunA_RegisterCvars registration,
+// vg_FunA_Refresh clamps), src/game/g_vg_fun_drop.c (behaviour) and
+// docs/VG_FUN_MODE.md "Fun mode: items & classes".
+[[cvar.vg_fun_drop_max]]
+=== vg_fun_drop_max
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default     | `32`
+| Type        | int
+| Flags       | `CVAR_ARCHIVE`
+| Origin      | {vg-name}
+| In cup mode | ignored; the feature is off while <<cvar.vg_fun>> is `0`
+| Range       | `1` – `128` (clamped)
+| Since       | v0.13.0
+| Scope       | server
+|===
+
+Dropping items: dropped grenades and clips on the whole map at once.
+
+More in <<fun-mode-drop>>.
+
+[[vg_fun_drop_max-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun_drop_max 32
+----
+
+[[vg_fun_drop_max-see-also]]
+==== See also
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_drop>>

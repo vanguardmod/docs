@@ -1,0 +1,36 @@
+// Source: vanguard fun group A, items & classes (v0.13.0):
+// src/game/g_vg_fun_a.c (vg_FunA_RegisterCvars registration,
+// vg_FunA_Refresh clamps), src/game/g_vg_fun_livesteal.c (behaviour) and
+// docs/VG_FUN_MODE.md "Fun mode: items & classes".
+[[cvar.vg_fun_livesteal_cone]]
+=== vg_fun_livesteal_cone
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default     | `90`
+| Type        | int
+| Flags       | `CVAR_ARCHIVE`
+| Origin      | {vg-name}
+| In cup mode | ignored; the feature is off while <<cvar.vg_fun>> is `0`
+| Range       | `30` – `180` (clamped)
+| Since       | v0.13.0
+| Scope       | server
+|===
+
+Live uniform steal: width in degrees of the "behind" cone around the direction straight out of the victim's back.
+
+More in <<fun-mode-livesteal>>.
+
+[[vg_fun_livesteal_cone-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun_livesteal_cone 120
+----
+
+[[vg_fun_livesteal_cone-see-also]]
+==== See also
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_livesteal>>

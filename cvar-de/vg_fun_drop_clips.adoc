@@ -1,0 +1,37 @@
+// Source: vanguard fun group A, items & classes (v0.13.0):
+// src/game/g_vg_fun_a.c (vg_FunA_RegisterCvars registration,
+// vg_FunA_Refresh clamps), src/game/g_vg_fun_drop.c (behaviour) and
+// docs/VG_FUN_MODE.md "Fun mode: items & classes".
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_drop_clips]]
+=== vg_fun_drop_clips
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert | `1`
+| Typ          | int
+| Flags        | `CVAR_ARCHIVE`
+| Herkunft     | {vg-name}
+| Im Cup-Mode  | ignoriert; die Funktion ist aus, solange <<cvar.vg_fun>> `0` ist
+| Wertebereich | `1` – `5` (begrenzt)
+| Seit         | v0.13.0
+| Bereich      | Server
+|===
+
+Gegenstände abwerfen: Magazine pro `/vg_drop clip`, aus der Reserve des Werfers.
+
+Mehr dazu in <<fun-mode-drop>>.
+
+[[vg_fun_drop_clips-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun_drop_clips 2
+----
+
+[[vg_fun_drop_clips-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_drop>>

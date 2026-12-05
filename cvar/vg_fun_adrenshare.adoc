@@ -1,0 +1,42 @@
+// Source: vanguard fun group A, items & classes (v0.13.0):
+// src/game/g_vg_fun_a.c (vg_FunA_RegisterCvars registration,
+// vg_FunA_Refresh clamps), src/game/g_vg_fun_adrenshare.c (behaviour) and
+// docs/VG_FUN_MODE.md "Fun mode: items & classes".
+[[cvar.vg_fun_adrenshare]]
+=== vg_fun_adrenshare
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default     | `0`
+| Type        | int (bitmask)
+| Flags       | `CVAR_ARCHIVE`
+| Origin      | {vg-name}
+| In cup mode | ignored; the feature is off while <<cvar.vg_fun>> is `0`
+| Range       | `0` – `7` (bitmask)
+| Since       | v0.13.0
+| Scope       | server
+|===
+
+Sharing adrenaline: the ways a medic can give his adrenaline to the teammate he aims at.
+
+Add the bits; `0` = off:
+
+* `1` – Fire the adrenaline syringe at the teammate
+* `2` – The command `/vg_adrenother`
+* `4` – `+activate` with the syringe in hand
+
+More in <<fun-mode-adrenshare>>.
+
+[[vg_fun_adrenshare-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun_adrenshare 7
+----
+
+[[vg_fun_adrenshare-see-also]]
+==== See also
+
+* <<cvar.vg_fun>>
+* <<cmd.vg_adrenother>>
