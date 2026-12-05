@@ -1,0 +1,17 @@
+// German placeholder for Appendix B, used when the build did not generate
+// the real reference (offline/local builds). The real file is written by
+// tools/gen_reference.py --out-de to build/generated/reference-de.adoc.
+// Keep the anchor id identical to book/appendix-b-generated-reference-stub.adoc
+// and the generated file; no [[cvar.*]] anchors here.
+[appendix]
+[[generated-reference]]
+= Generierte Referenz
+
+Dieser Anhang listet jede Cvar und jeden Konsolenbefehl von {vg-name}, so wie
+sie im Quellcode des neuesten Mod-Releases registriert sind. Er wird beim Bauen
+der Dokumentation erzeugt und wurde für dieses Exemplar des Handbuchs nicht
+erzeugt.
+
+Das Online-Handbuch und die Release-Downloads enthalten die generierte Fassung.
+Um sie lokal zu erzeugen, führe `make reference` aus und baue neu (braucht
+Netzzugriff auf GitHub).

@@ -19,6 +19,12 @@ jobs:
         with:
           fetch-depth: 0   # need git history for `git describe` in Makefile
 
+      # English (book/) and German (book-de/) must have the same chapter
+      # files and section ids; a missing translation fails the PR here,
+      # before anything is built. Stdlib Python, no setup needed.
+      - name: Check editions are in sync
+        run: python3 tools/check_editions.py --github-annotations
+
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
         with:
@@ -45,6 +51,17 @@ jobs:
       - name: Build web bundle
         run: make web VERSION=ci
 
+      # German edition: same targets with -de (see Makefile). `make
+      # reference` above already wrote the German Appendix B.
+      - name: Build German PDF
+        run: make pdf-de
+
+      - name: Build German HTML
+        run: make html-de
+
+      - name: Build German web bundle
+        run: make web-de VERSION=ci
+
       - name: Upload PDF artefact
         uses: actions/upload-artifact@v4
         with:
@@ -66,5 +83,16 @@ jobs:
         with:
           name: vanguardmod-manual-web
           path: build/vanguardmod-manual-ci-web.zip
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload German artefacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: vanguardmod-manual-de
+          path: |
+            build/vanguardmod-manual-de.pdf
+            build/vanguardmod-manual-de.html
+            build/vanguardmod-manual-ci-de-web.zip
           if-no-files-found: error
           retention-days: 14

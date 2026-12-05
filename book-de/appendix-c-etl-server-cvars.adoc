@@ -1,0 +1,26 @@
+// German Appendix C. Title and introduction are translated here; the
+// group sections and tables are included from the English file between
+// its tag::tables[] markers (phase 1: not translated yet). The generator
+// (tools/gen_reference.py) reads only the English file, so the rows have
+// one source. Keep the ids identical to book/appendix-c-etl-server-cvars.adoc.
+[appendix]
+[[etl-server-cvars]]
+= ETLegacy-Server-Cvars
+
+{vg-name} läuft auf {etl-name} 2.83.2, und jede serverseitige Cvar der {etl-name}-Engine und des Spielmoduls funktioniert auch auf einem {vg-name}-Server. Dieser Anhang listet sie mit ihren Standardwerten und einer kurzen Erklärung. Er nutzt dieselben Gruppen in derselben Reihenfolge wie die Tabs des <<config-builder>>, sodass du ein Feld aus dem Builder hier nachschlagen kannst.
+
+Standardwerte sind die Werte, die der Server verwendet, wenn deine `server.cfg` die Cvar nicht erwähnt; sie stammen aus dem Quellcode. Registrieren Engine und Spielmodul dieselbe Cvar mit unterschiedlichen Standardwerten, registriert die Engine zuerst und ihr Wert gewinnt (`g_complaintlimit` ist `6`, nicht die `0` aus der Tabelle des Spiels). Reine Client-Cvars (`cg_*`, `ui_*`, `r_*`, `s_*`, `in_*`, `cl_*`) fehlen: Die setzt jeder Spieler in seiner eigenen Config.
+
+Die eigenen Cvars von {vg-name} (`vanguard_*`, `vg_*`, `wg_*`) sind ausführlich in <<cvars>> beschrieben. Die Seiten dort zu den wichtigsten {etl-name}-Cvars (<<cvars-inherited>>) gehen tiefer als die kurzen Einträge hier; die Einträge verlinken dorthin.
+
+[TIP]
+====
+Cvars, deren Erklärung _latched_ sagt, wirken erst beim nächsten Map-Laden. Einige Cvars werden nur beim Start gelesen; setze sie auf der Server-Kommandozeile (`+set name value`) oder in der `server.cfg`, die die Kommandozeile vor der ersten Map ausführt.
+====
+
+[NOTE]
+====
+Die Gruppen und Tabellen unten sind noch englisch; sie werden in einem späteren Schritt übersetzt.
+====
+
+include::../book/appendix-c-etl-server-cvars.adoc[tag=tables]

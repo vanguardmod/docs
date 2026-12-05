@@ -62,6 +62,8 @@ Usage
              --json FILE (machine-readable cvars/commands/coverage, used by
                           tools/web_bundle.rb for the bundle manifest),
              --github-annotations, --repo OWNER/NAME
+             --out-de FILE (also write the appendix for the German
+                          edition, book-de/; same data, German headings)
 """
 
 from __future__ import annotations
@@ -91,6 +93,114 @@ SOURCE_SUFFIXES = (".c", ".h")
 # Upstream ETLegacy's tvgame module is a copy of game; it contains no
 # VanguardMod code and would only produce duplicate rows.
 SKIP_PREFIXES = ("src/tvgame/",)
+
+
+# --------------------------------------------------------------------------
+# Appendix text per edition
+# --------------------------------------------------------------------------
+# The manual has an English (book/) and a German (book-de/) edition. The
+# generated appendix is the same data in both; only the prose around the
+# tables differs. Every human-readable string write_adoc() emits lives in
+# this table so a new edition is one more dict, not a second writer. Ids
+# ([[generated-reference*]]) and xrefs stay identical in all editions: they
+# are public URLs and the books cross-reference them.
+# Keys ending in "_fmt" are str.format templates; {ref}, {n}, {commit} are
+# filled in by write_adoc(). AsciiDoc attribute references such as
+# {{vg-name}} are written with doubled braces so format() leaves them alone.
+TEXT: dict[str, dict[str, str]] = {
+    "en": {
+        "title": "Generated reference",
+        "intro_fmt": ("This appendix is generated automatically from the {{vg-name}} source code "
+                      "at link:{{vg-repo}}/releases/tag/{ref}[mod release `{ref}`]{commit}. "
+                      "It lists every cvar and console command that {{vg-name}} itself adds, with the "
+                      "default value and flags exactly as the code registers them. Cvars and commands "
+                      "inherited unchanged from {{etl-name}} are not listed here."),
+        "commit_fmt": " (commit `{short}`)",
+        "manual_note": ("The detailed, hand-written description of each entry is in <<cvars>> and "
+                        "<<commands>>; the *Manual* column links to it. Entries marked "
+                        "_not documented yet_ exist in the code but have no page in this manual yet."),
+        "cvars": "Cvars",
+        "cvars_count_fmt": "{n} cvars registered by {{vg-name}} at `{ref}`.",
+        "cvars_fun": (" Fun Mode sub-cvars only take effect while <<cvar.vg_fun>> is `1`; "
+                      "in Cup Mode the game uses the cup default instead."),
+        "cvar_head": "| Cvar | Default | Flags | Module | Manual",
+        "fun_sub": "Fun Mode sub-cvar",
+        "none": "none",
+        "undocumented": "_not documented yet_",
+        "commands": "Commands",
+        "cmd_head": "| Command | Typed at | Handler | Manual",
+        "by_name": "(by name)",
+        "no_commands": "{vg-name} adds no console commands at this release.",
+        "etl": "ETLegacy server cvars",
+        "etl_intro_fmt": ("{n} server-side cvars inherited from {{etl-name}}, as registered in the "
+                          "{{vg-name}} source at `{ref}` (game cvar table and the engine's server, IRC and "
+                          "database code). When the engine and the game register the same cvar, the "
+                          "engine's default is shown, because the engine registers first and its default "
+                          "wins. The explanations are in <<etl-server-cvars>>."),
+        "etl_head": "| Cvar | Default | Flags | Registered in | Manual",
+        "expression": "(expression)",
+        "notes": "Source notes",
+        "notes_intro": ("The developer comments next to each registration, as written in the code. "
+                        "They explain _why_ a default or flag was chosen and are quoted verbatim, "
+                        "so they may use internal phase names."),
+        "label_cvar": "cvar",
+        "label_command": "command",
+        "no_comment": "_No comment in the source._",
+    },
+    "de": {
+        "title": "Generierte Referenz",
+        "intro_fmt": ("Dieser Anhang wird automatisch aus dem Quellcode von {{vg-name}} "
+                      "erzeugt, und zwar aus dem link:{{vg-repo}}/releases/tag/{ref}[Mod-Release `{ref}`]{commit}. "
+                      "Er listet jede Cvar und jeden Konsolenbefehl, die {{vg-name}} selbst hinzufügt, "
+                      "mit Standardwert und Flags genau so, wie der Code sie registriert. Cvars und Befehle, "
+                      "die unverändert von {{etl-name}} übernommen sind, stehen hier nicht."),
+        "commit_fmt": " (Commit `{short}`)",
+        "manual_note": ("Die ausführliche, von Hand geschriebene Beschreibung jedes Eintrags steht in "
+                        "<<cvars>> und <<commands>>; die Spalte *Handbuch* verlinkt dorthin. Einträge mit "
+                        "_noch nicht dokumentiert_ gibt es im Code, aber noch ohne eigene Seite in diesem Handbuch."),
+        "cvars": "Cvars",
+        "cvars_count_fmt": "{n} Cvars, die {{vg-name}} in `{ref}` registriert.",
+        "cvars_fun": (" Fun-Mode-Unter-Cvars wirken nur, solange <<cvar.vg_fun>> auf `1` steht; "
+                      "im Cup-Mode nimmt das Spiel stattdessen den Cup-Standardwert."),
+        "cvar_head": "| Cvar | Standard | Flags | Modul | Handbuch",
+        "fun_sub": "Fun-Mode-Unter-Cvar",
+        "none": "keine",
+        "undocumented": "_noch nicht dokumentiert_",
+        "commands": "Befehle",
+        "cmd_head": "| Befehl | Eingabe in | Handler | Handbuch",
+        "by_name": "(per Name)",
+        "no_commands": "{vg-name} fügt in diesem Release keine Konsolenbefehle hinzu.",
+        "etl": "ETLegacy-Server-Cvars",
+        "etl_intro_fmt": ("{n} serverseitige Cvars, die von {{etl-name}} übernommen sind, so wie sie im "
+                          "Quellcode von {{vg-name}} in `{ref}` registriert werden (Cvar-Tabelle des Spiels sowie "
+                          "Server-, IRC- und Datenbank-Code der Engine). Registrieren Engine und Spiel dieselbe "
+                          "Cvar, steht hier der Standardwert der Engine, weil sie zuerst registriert und ihr "
+                          "Wert gewinnt. Die Erklärungen stehen in <<etl-server-cvars>>."),
+        "etl_head": "| Cvar | Standard | Flags | Registriert in | Handbuch",
+        "expression": "(Ausdruck)",
+        "notes": "Anmerkungen im Quellcode",
+        "notes_intro": ("Die Entwicklerkommentare an jeder Registrierung, so wie sie im Code stehen. "
+                        "Sie erklären, _warum_ ein Standardwert oder Flag gewählt wurde, und werden "
+                        "wörtlich (englisch) zitiert; sie können interne Phasennamen enthalten."),
+        "label_cvar": "Cvar",
+        "label_command": "Befehl",
+        "no_comment": "_Kein Kommentar im Quellcode._",
+    },
+}
+
+# Table cell values computed by module_of()/command_kind() are English
+# labels (they are also stored in reference.json, which stays English for
+# tools). The German appendix shows them through this map; unknown values
+# (e.g. a new module folder) fall through unchanged.
+CELL_DE: dict[str, str] = {
+    "cgame (client)": "cgame (Client)",
+    "ui (client menus)": "ui (Client-Menüs)",
+    "qagame (server)": "qagame (Server)",
+    "server console / rcon": "Serverkonsole / rcon",
+    "client console": "Client-Konsole",
+    "client to server": "Client an Server",
+    "other": "sonstige",
+}
 
 
 # --------------------------------------------------------------------------
@@ -792,7 +902,12 @@ def mono(value: str) -> str:
 
 
 def write_adoc(cvars: list[Cvar], cmds: list[Command], cov: dict, repo: str,
-               ref: str, sha: str, etl: dict[str, EtlCvar] | None = None) -> str:
+               ref: str, sha: str, etl: dict[str, EtlCvar] | None = None,
+               lang: str = "en") -> str:
+    """The appendix as AsciiDoc; lang selects the prose (see TEXT)."""
+    t = TEXT[lang]
+    # Translate a computed English cell label for non-English editions.
+    cell = (lambda v: v) if lang == "en" else (lambda v: CELL_DE.get(v, v))
     pages = cov["page_files"]
     blob = f"https://github.com/{repo}/blob/{ref}"
     short = sha[:7] if sha else ""
@@ -806,56 +921,47 @@ def write_adoc(cvars: list[Cvar], cmds: list[Command], cov: dict, repo: str,
     a("// mirrors what the code registers. Regenerate with `make reference`.")
     a("[appendix]")
     a("[[generated-reference]]")
-    a("= Generated reference")
+    a(f"= {t['title']}")
     a("")
     a(f":vg-ref-mod-tag: {ref}")
     a("")
-    commit = f" (commit `{short}`)" if short else ""
-    a(f"This appendix is generated automatically from the {{vg-name}} source code "
-      f"at link:{{vg-repo}}/releases/tag/{ref}[mod release `{ref}`]{commit}. "
-      "It lists every cvar and console command that {vg-name} itself adds, with the "
-      "default value and flags exactly as the code registers them. Cvars and commands "
-      "inherited unchanged from {etl-name} are not listed here.")
+    commit = t["commit_fmt"].format(short=short) if short else ""
+    a(t["intro_fmt"].format(ref=ref, commit=commit))
     a("")
-    a("The detailed, hand-written description of each entry is in <<cvars>> and "
-      "<<commands>>; the *Manual* column links to it. Entries marked "
-      "_not documented yet_ exist in the code but have no page in this manual yet.")
+    a(t["manual_note"])
     a("")
     a("[[generated-reference-cvars]]")
-    a("== Cvars")
+    a(f"== {t['cvars']}")
     a("")
-    a(f"{len(cvars)} cvars registered by {{vg-name}} at `{ref}`. "
-      "Fun Mode sub-cvars only take effect while <<cvar.vg_fun>> is `1`; "
-      "in Cup Mode the game uses the cup default instead."
-      if "vg_fun" in pages["cvar"] else
-      f"{len(cvars)} cvars registered by {{vg-name}} at `{ref}`.")
+    a(t["cvars_count_fmt"].format(n=len(cvars), ref=ref)
+      + (t["cvars_fun"] if "vg_fun" in pages["cvar"] else ""))
     a("")
     a('[cols="5,2,4,3,3",options="header",frame=all,grid=all]')
     a("|===")
-    a("| Cvar | Default | Flags | Module | Manual")
+    a(t["cvar_head"])
     for c in cvars:
-        flags = " ".join(f"`{f}`" for f in c.flags) or "none"
-        mods = ", ".join(sorted({module_of(l.path) for l in c.locations}))
+        flags = " ".join(f"`{f}`" for f in c.flags) or t["none"]
+        mods = ", ".join(sorted({cell(module_of(l.path)) for l in c.locations}))
         if c.kind == "fun":
-            mods += " +\nFun Mode sub-cvar"
-        man = f"<<cvar.{c.name}>>" if c.name in pages["cvar"] else "_not documented yet_"
+            mods += " +\n" + t["fun_sub"]
+        man = f"<<cvar.{c.name}>>" if c.name in pages["cvar"] else t["undocumented"]
         a(f"| `{c.name}` | {mono(c.default)} | {flags} | {mods} | {man}")
     a("|===")
     a("")
     a("[[generated-reference-commands]]")
-    a("== Commands")
+    a(f"== {t['commands']}")
     a("")
     if cmds:
         a('[cols="3,3,4,3",options="header",frame=all,grid=all]')
         a("|===")
-        a("| Command | Typed at | Handler | Manual")
+        a(t["cmd_head"])
         for c in cmds:
-            man = f"<<cmd.{c.name}>>" if c.name in pages["cmd"] else "_not documented yet_"
-            h = f"`{c.handler}`" if c.handler else "(by name)"
-            a(f"| `{c.name}` | {c.kind} | {h} | {man}")
+            man = f"<<cmd.{c.name}>>" if c.name in pages["cmd"] else t["undocumented"]
+            h = f"`{c.handler}`" if c.handler else t["by_name"]
+            a(f"| `{c.name}` | {cell(c.kind)} | {h} | {man}")
         a("|===")
     else:
-        a("{vg-name} adds no console commands at this release.")
+        a(t["no_commands"])
     a("")
     if cov.get("appendix_c") and etl:
         # ETLegacy server cvars, only when the docs tree has Appendix C
@@ -863,37 +969,32 @@ def write_adoc(cvars: list[Cvar], cmds: list[Command], cov: dict, repo: str,
         rows = {n.lower(): n for n in cov["etl_rows"]}
         scope = sorted((c for c in etl.values() if etl_in_scope(c)), key=lambda c: c.name.lower())
         a("[[generated-reference-etl]]")
-        a("== ETLegacy server cvars")
+        a(f"== {t['etl']}")
         a("")
-        a(f"{len(scope)} server-side cvars inherited from {{etl-name}}, as registered in the "
-          f"{{vg-name}} source at `{ref}` (game cvar table and the engine's server, IRC and "
-          "database code). When the engine and the game register the same cvar, the "
-          "engine's default is shown, because the engine registers first and its default "
-          "wins. The explanations are in <<etl-server-cvars>>.")
+        a(t["etl_intro_fmt"].format(n=len(scope), ref=ref))
         a("")
         a('[cols="5,3,4,4,3",options="header",frame=all,grid=all]')
         a("|===")
-        a("| Cvar | Default | Flags | Registered in | Manual")
+        a(t["etl_head"])
         for c in scope:
-            flags = " ".join(f"`{f}`" for f in c.flags) or "none"
+            flags = " ".join(f"`{f}`" for f in c.flags) or t["none"]
             # No backslash inside the f-string expression: that is a syntax
             # error before Python 3.12, and CI may run an older python3.
             raw = c.default.replace("|", "\\|")
-            default = mono(c.default) if c.resolved else f"`{raw}` (expression)"
+            default = mono(c.default) if c.resolved else f"`{raw}` {t['expression']}"
             doc = rows.get(c.name.lower())
-            man = f"<<etl-cvar.{doc}>>" if doc else "_not documented yet_"
+            man = f"<<etl-cvar.{doc}>>" if doc else t["undocumented"]
             a(f"| `{c.name}` | {default} | {flags} | "
               f"link:{blob}/{c.location.path}#L{c.location.line}[`{c.location.path.rsplit('/', 1)[-1]}`] | {man}")
         a("|===")
         a("")
     a("[[generated-reference-source-notes]]")
-    a("== Source notes")
+    a(f"== {t['notes']}")
     a("")
-    a("The developer comments next to each registration, as written in the code. "
-      "They explain _why_ a default or flag was chosen and are quoted verbatim, "
-      "so they may use internal phase names.")
+    a(t["notes_intro"])
     a("")
-    for item, label in [(c, "cvar") for c in cvars] + [(c, "command") for c in cmds]:
+    for item, label in ([(c, t["label_cvar"]) for c in cvars]
+                        + [(c, t["label_command"]) for c in cmds]):
         a(f".`{item.name}` ({label})")
         a("[%collapsible]")
         a("====")
@@ -907,7 +1008,7 @@ def write_adoc(cvars: list[Cvar], cmds: list[Command], cov: dict, repo: str,
                 a(l.comment.replace("\n....\n", "\n. . . .\n"))
                 a("....")
             else:
-                a("_No comment in the source._")
+                a(t["no_comment"])
             a("")
         a("====")
         a("")
@@ -930,6 +1031,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--docs", type=Path, default=here, help="docs repo root")
     ap.add_argument("--out", type=Path, default=here / "build/generated/reference.adoc")
     ap.add_argument("--json", type=Path, help="also write cvars/commands/coverage as JSON")
+    # The German edition (book-de/) includes its own copy of the appendix.
+    # Written from the same extraction in the same run, so both editions
+    # always show the same mod release and no second download is needed.
+    ap.add_argument("--out-de", type=Path, help="also write the appendix with German headings")
     ap.add_argument("--github-annotations", action="store_true")
     args = ap.parse_args(argv)
 
@@ -955,6 +1060,10 @@ def main(argv: list[str] | None = None) -> int:
     cov = coverage(cvars, cmds, args.docs, etl, files)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(write_adoc(cvars, cmds, cov, args.repo, ref, sha, etl), encoding="utf-8")
+    if args.out_de:
+        args.out_de.parent.mkdir(parents=True, exist_ok=True)
+        args.out_de.write_text(write_adoc(cvars, cmds, cov, args.repo, ref, sha, etl, lang="de"),
+                               encoding="utf-8")
     if args.json:
         # Same data as the appendix, for tools (the website bundle ships it
         # as reference.json so the site can use it without parsing HTML).

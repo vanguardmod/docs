@@ -120,6 +120,7 @@ member's display name, role (*Leader*, *Officer*, *Member*) and join date.
 
 A player can be in one clan at a time.
 
+[[_founding_a_clan]]
 === Founding a clan
 
 On the account page, the *Clan* section has *Found a clan* (verified
@@ -132,6 +133,7 @@ e-mail address required):
 
 You become the clan's leader.
 
+[[_managing_a_clan_clan_admin]]
 === Managing a clan: /clan-admin
 
 Leaders and officers manage their clan at {vg-website}/clan-admin (the
@@ -154,6 +156,7 @@ Invite links::
   expired; open links can be revoked. The invited player opens the link
   while signed in (verified e-mail address) and joins as a member.
 
+[[_leaving_a_clan]]
 === Leaving a clan
 
 Members and officers leave with *Leave clan* on the account page. The

@@ -10,6 +10,7 @@ The capsule set and impactpoint indices documented below are stable as of
 v0.5.2.3. Diagrams and per-region damage scaling tables are deferred to a
 later docs revision.
 
+[[_overview]]
 == Overview
 
 Stock ET resolves hits against a 36×72-unit AABB that follows the player
@@ -23,6 +24,7 @@ renderer uses to draw the player. A bullet trace is tested against each
 capsule in priority order, and the first intersection determines both
 the damage scaling and the impactpoint reported to the client.
 
+[[_hit_regions]]
 == Hit regions
 
 The capsules are defined in `etmain/animations/human_base.hit` in the
@@ -96,6 +98,7 @@ The whole multi-region path is switched by `vanguard_hitbox_mode`
 (default `1`, latched). At `0` the game uses the stock {etl-name} hit
 detection unchanged.
 
+[[_strict_vs_legacy_mode]]
 == Strict vs legacy mode
 
 The cvar <<cvar.vanguard_hitbox_strict>> controls whether hits that miss every
@@ -109,6 +112,7 @@ capsule fall back to the legacy AABB:
   `vanguard_dmg_default`. This is provided for legacy-compatibility
   testing only; cup matches **must not** run with this setting.
 
+[[_lag_compensation_and_multi_region]]
 == Lag compensation and multi-region
 
 Lag compensation is the server-side technique that rewinds the world to
@@ -225,6 +229,7 @@ Both are printed to the **server console**, not to the game log
 engine cvar `logfile` to `1` (or `2`) so the engine also writes the
 console to `etconsole.log`.
 
+[[_vg_diag_lines]]
 === `VG_DIAG:` lines
 
 With <<cvar.vanguard_hitbox_debug>> at `1`, every bullet hit on a player
@@ -250,6 +255,7 @@ VG_DIAG: strict-hitbox BYPASS (splash/self mod=<n>) attacker=<slot> target=<slot
 `reject` means the hit was discarded by strict mode; `BYPASS` means it
 was a splash-damage hit that strict mode lets through.
 
+[[_vg_diag_dump_block]]
 === `VG_DIAG_DUMP:` block
 
 The dump fires once, on the next bullet hit on a player after either

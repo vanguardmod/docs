@@ -1,0 +1,4 @@
+// Not translated yet: falls back to the English chapter so the German
+// book is complete and has the same ids. Replace this file with the
+// German translation (keep every id from book/appendix-a-server-tools.adoc).
+include::../book/appendix-a-server-tools.adoc[]

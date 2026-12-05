@@ -24,6 +24,11 @@ Defaults are the values the server uses when your `server.cfg` does not mention 
 Cvars whose explanation says _latched_ take effect at the next map load. A few cvars are only read at startup; put those on the server command line (`+set name value`) or in the `server.cfg` that the command line executes before the first map.
 ====
 
+// The German edition (book-de/appendix-c-etl-server-cvars.adoc) has its
+// own title and introduction and includes everything between the tag
+// markers below unchanged (phase 1: the tables are not translated yet).
+// Keep the markers around all group sections.
+// tag::tables[]
 [[etl-server-cvars-identity]]
 == Server Identity
 
@@ -521,3 +526,4 @@ These cvars exist, but a `set` line in `server.cfg` does nothing. Some are read-
 | [[etl-cvar.g_fastResMsec]]`g_fastResMsec` | registered by the engine but not used by the game
 | [[etl-cvar.sv_keywords]]`sv_keywords` | not used by the server (only kept for GameTracker compatibility)
 |===
+// end::tables[]

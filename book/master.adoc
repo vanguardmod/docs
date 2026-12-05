@@ -24,6 +24,7 @@ wahke <https://wolffiles.eu>
 include::attributes.adoc[]
 
 [preface]
+[[_preface]]
 == Preface
 
 This is the official manual for {vg-name} v{vg-version}.

@@ -1,0 +1,112 @@
+// German edition of the VanguardMod manual.
+//
+// book/ (English) is the source of truth; this tree mirrors it file for
+// file with the same names and the same section ids (ids are public URLs
+// on vanguardmod.com and xref targets; tools/check_editions.py enforces
+// both). Every change to book/ must update the matching file here in the
+// same pull request (docs/CLAUDE.md). Comments stay English: they are for
+// maintainers, not readers.
+//
+// Phase 1: the cvar/ and cmd/ reference pages and the Appendix C tables
+// are included in English; phase 2 adds cvar-de/ and cmd-de/ (see
+// README.md, "Editions").
+= VanguardMod Handbuch
+wahke <https://wolffiles.eu>
+{vg-version}, {docdate}
+:title-logo-image: image:logo.png[pdfwidth=4in,align=center]
+:doctype:           book
+:lang:              de
+:toc:               left
+:toclevels:         3
+:sectnums:
+:sectnumlevels:     3
+:icons:             font
+:source-highlighter: rouge
+:rouge-style:       monokai
+:experimental:
+:imagesdir:         ../images
+:xrefstyle:         short
+// German captions and labels. The values are Asciidoctor's own German
+// locale (data/locale/attributes-de.adoc in the asciidoctor gem), copied
+// here rather than included because the gem's path differs per install.
+// Two deliberate changes: NOTE is "Hinweis" (the locale says "Anmerkung")
+// and TIP is "Tipp" (the locale says "Hinweis"), which is how German
+// manuals usually label them and keeps the two distinct.
+:appendix-caption:  Anhang
+:appendix-refsig:   {appendix-caption}
+:caution-caption:   Achtung
+:chapter-signifier: Kapitel
+:chapter-refsig:    {chapter-signifier}
+:example-caption:   Beispiel
+:figure-caption:    Abbildung
+:important-caption: Wichtig
+:last-update-label: Zuletzt aktualisiert
+:listing-caption:   Listing
+:note-caption:      Hinweis
+:part-signifier:    Teil
+:part-refsig:       {part-signifier}
+:preface-title:     Vorwort
+:section-refsig:    Abschnitt
+:table-caption:     Tabelle
+:tip-caption:       Tipp
+:toc-title:         Inhaltsverzeichnis
+:untitled-label:    Ohne Titel
+:version-label:     Version
+:warning-caption:   Warnung
+
+include::attributes.adoc[]
+
+// Same id as the English preface (it was an auto id, frozen as explicit).
+[preface]
+[[_preface]]
+== Vorwort
+
+Dies ist das offizielle Handbuch für {vg-name} v{vg-version}.
+
+{vg-name} ist eine auf Wettkampf ausgerichtete Modifikation für {et-name}
+({et-name-abbr}) auf Basis der {etl-name}-Laufzeit. Sie zielt auf ESL-Cup-Spiele
+und moderne Public-Server und hat eine klare, militärisch geprägte Identität.
+
+Dieses Handbuch ist die maßgebliche Referenz für Serveradmins, Wettkampfspieler
+und Mitwirkende. Es wird mit jedem Mod-Release aktualisiert und erscheint sowohl
+als eigenes GitHub-Release unter {vg-docs-repo} als auch in jedem Server-ZIP von
+{vg-repo}.
+
+[NOTE]
+====
+{vg-name} befindet sich derzeit in der **Alpha** (v0.x.x). Cvars, Befehle und
+Verhalten, die hier beschrieben sind, können sich zwischen Alpha-Releases ändern.
+v1.0.0 markiert den **Beta**-Meilenstein mit einem stabilen Cvar-Vertrag.
+====
+
+[NOTE]
+====
+Dies ist die deutsche Ausgabe. Die englische Ausgabe ist die Originalfassung;
+bei Abweichungen gilt sie. Die Referenzseiten (die einzelnen Cvar- und
+Befehlsseiten in <<cvars>> und <<commands>> sowie die Tabellen in
+<<etl-server-cvars>>) sind noch englisch; sie werden in einem späteren
+Schritt übersetzt.
+====
+
+include::01-intro.adoc[leveloffset=+1]
+include::02-installation.adoc[leveloffset=+1]
+include::03-server-admin.adoc[leveloffset=+1]
+include::04-multiregion-hitbox.adoc[leveloffset=+1]
+include::05-cup-vs-fun-mode.adoc[leveloffset=+1]
+include::06-cvars.adoc[leveloffset=+1]
+include::07-commands.adoc[leveloffset=+1]
+include::08-wolfguard.adoc[leveloffset=+1]
+include::09-migration.adoc[leveloffset=+1]
+// Chapter 10 after Migration, as in the English book (chapter numbers match).
+include::10-website.adoc[leveloffset=+1]
+
+include::appendix-a-server-tools.adoc[leveloffset=+1]
+
+// Appendix B: the generated reference. The build passes the German file
+// (build/generated/reference-de.adoc, written by `make reference` together
+// with the English one) as `-a vg-reference=...`; without it the German
+// placeholder below is used. Same mechanism as book/master.adoc.
+:vg-reference: appendix-b-generated-reference-stub.adoc
+include::{vg-reference}[leveloffset=+1]
+
+include::appendix-c-etl-server-cvars.adoc[leveloffset=+1]

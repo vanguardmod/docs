@@ -1,0 +1,7 @@
+// German edition attributes: the branding constants are shared with the
+// English book (names, URLs, version fallback never differ by language),
+// so this file includes book/attributes.adoc and only overrides values
+// that are prose. Add a shared constant to book/attributes.adoc, not here.
+include::../book/attributes.adoc[]
+
+:wg-tagline:       Der integrierte Anti-Cheat von VanguardMod

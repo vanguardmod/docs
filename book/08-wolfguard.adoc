@@ -663,6 +663,7 @@ build can publish anything. The "{wg-name} protected" badge in the server
 list on {vg-website} is meant to come only from the {wg-name} backend,
 never from this key (the badge is not shown for any server yet).
 
+[[_provider_actions_in_the_log]]
 === Provider actions in the log
 
 // Heading kept unchanged on purpose: it has no explicit id, so its

@@ -15,6 +15,26 @@ the release workflow uses it as the GitHub Release description.
 
 ### Added
 
+- German edition of the manual (`book-de/`, `make pdf-de html-de
+  web-de`; `make all` builds both editions). Same section ids as the
+  English book, German captions (Kapitel, Anhang, Hinweis, ...).
+  Releases attach `vanguardmod-manual-vX.Y.Z-de.pdf`, `-de.html` and
+  `-de-web.zip` next to the unchanged English assets; the web bundle
+  manifest gets a `lang` field. Phase 1: the cvar/command pages and the
+  Appendix C tables are still English; Appendix B gets German headings
+  (`tools/gen_reference.py --out-de`).
+- `tools/check_editions.py` (`make check`, run in CI and before a
+  release): fails when a chapter exists in only one edition, when the
+  explicit ids of an English/German file pair differ, or when a heading
+  has no explicit id.
+
+### Changed
+
+- Every section heading in `book/` now has an explicit id. The ids are
+  the ones Asciidoctor generated before (e.g. `_about_this_manual`), so
+  no URL changed; they are frozen so a translated title cannot change
+  them.
+
 - Appendix A, config builder: explanation under every field, the
   section list, empty password fields for the `none` default, and the
   `VanguardMod Server` placeholder host name in the profiles

@@ -31,6 +31,10 @@ jobs:
         with:
           fetch-depth: 0
 
+      # Never release editions that drifted apart (same check as CI).
+      - name: Check editions are in sync
+        run: python3 tools/check_editions.py --github-annotations
+
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
         with:
@@ -68,12 +72,23 @@ jobs:
       - name: Build web bundle
         run: make web VERSION=v${{ steps.ver.outputs.version }}
 
+      # German edition (book-de/). Asset names add "-de" after the version,
+      # English names stay exactly as before (the website and old links
+      # depend on them).
+      - name: Build German PDF, HTML and web bundle
+        run: |
+          make pdf-de html-de VERSION=${{ steps.ver.outputs.version }}
+          make web-de VERSION=v${{ steps.ver.outputs.version }}
+
       - name: Stage release assets
         run: |
           mkdir -p dist
           cp build/vanguardmod-manual.pdf  dist/vanguardmod-manual-v${{ steps.ver.outputs.version }}.pdf
           cp build/vanguardmod-manual.html dist/vanguardmod-manual-v${{ steps.ver.outputs.version }}.html
           cp build/vanguardmod-manual-v${{ steps.ver.outputs.version }}-web.zip dist/
+          cp build/vanguardmod-manual-de.pdf  dist/vanguardmod-manual-v${{ steps.ver.outputs.version }}-de.pdf
+          cp build/vanguardmod-manual-de.html dist/vanguardmod-manual-v${{ steps.ver.outputs.version }}-de.html
+          cp build/vanguardmod-manual-v${{ steps.ver.outputs.version }}-de-web.zip dist/
           ls -la dist/
 
       - name: Extract release notes from CHANGELOG.md
@@ -105,3 +120,6 @@ jobs:
             dist/vanguardmod-manual-v${{ steps.ver.outputs.version }}.pdf
             dist/vanguardmod-manual-v${{ steps.ver.outputs.version }}.html
             dist/vanguardmod-manual-v${{ steps.ver.outputs.version }}-web.zip
+            dist/vanguardmod-manual-v${{ steps.ver.outputs.version }}-de.pdf
+            dist/vanguardmod-manual-v${{ steps.ver.outputs.version }}-de.html
+            dist/vanguardmod-manual-v${{ steps.ver.outputs.version }}-de-web.zip

@@ -47,6 +47,7 @@ current {vg-name} behaviour.
 none). Rewrite or remove the sections below accordingly.
 ====
 
+[[_synopsis]]
 == Synopsis
 
 Admin commands are short text strings prefixed with `!`, followed by zero or
@@ -80,6 +81,7 @@ specific command.
 ] !help banuser
 ----
 
+[[_operation]]
 == Operation
 
 The admin system reads its configuration from a flat file on the server,
@@ -292,6 +294,7 @@ Two common patterns:
 ] /rcon !useredit GUID -acl +C/banuser
 ----
 
+[[_examples]]
 == Examples
 
 .Donator level with vote immunity only
