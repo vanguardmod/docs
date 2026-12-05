@@ -5,19 +5,30 @@ This chapter is for server admins coming from another {et-name-abbr} mod. It
 maps the cvars, commands, and concepts you already know to their {vg-name}
 equivalents.
 
+// The tables were started on 2026-12-05 from public sources only (official
+// manuals, public source trees of open mods, public documentation sites);
+// each table cites its sources in a comment right above it. Nothing was
+// disassembled or decompiled. Every VanguardMod name in the tables was
+// checked against the vanguard source (origin/main = v0.10.0, plus admin
+// phase 2 from vanguardmod/vanguard#54) and against the cvar/command pages
+// of this manual.
 [NOTE]
 ====
-The mapping tables below are intentionally seeded with a handful of
-representative rows. The tables are open for community contribution — file
-a pull request against {vg-docs-repo} with additional rows and a short
-note on any non-obvious behavioural difference.
+Each table lists only what you have to **change** when you port a
+config: names that differ, settings that behave differently, settings
+that do not exist in {vg-name}, and the {vg-name} replacement. Anything
+not listed works as in {etl-name}. The *Status* column uses five words:
+_same_, _renamed_, _different_, _not available_ and _{vg-name}-only_.
+Corrections and additional rows are welcome as a pull request against
+{vg-docs-repo}.
 ====
 
 [[migration-targets]]
 == What {vg-name} offers on the target side
 
 Whatever mod you come from, its settings can only map onto what
-{vg-name} actually has. Checked against the mod source (v0.7.4), that is:
+{vg-name} actually has. Checked against the mod source (v0.10.0, plus the
+admin phase 2 of the next release), that is:
 
 [cols="2,3",options="header",frame=all]
 |===
@@ -25,21 +36,26 @@ Whatever mod you come from, its settings can only map onto what
 
 | Admin system (shrubbot, levels, `!` commands)
 | Own admin system (since v0.10.0): levels, permissions,
-  `!` commands and local bans — see <<server-admin>>. Admin files of
-  other mods cannot be imported; levels and admins are set up anew.
+  `!` commands and local bans; admin chat, player reports and an in-game
+  admin menu since the release after v0.10.0 — see <<server-admin>>.
+  Admin files of other mods cannot be imported; levels and admins are
+  set up anew.
 
 | Hit detection, headshot and body-region tweaks
-| Multi-region capsules: `vanguard_hitbox_mode`,
+| Multi-region capsules: <<cvar.vanguard_hitbox_mode>>,
   <<cvar.vanguard_hitbox_strict>> and the per-region `vanguard_dmg_*`
   multipliers (see <<multiregion-hitbox>>).
 
 | Antilag, server frame rate
 | {etl-name} `g_antilag` / `g_antiwarp` and <<cvar.sv_fps>>, optionally
-  set by `vanguard_netcode_profile` (see <<multiregion-hitbox>>).
+  set by <<cvar.vanguard_netcode_profile>> (see <<multiregion-hitbox>>).
 
 | Fun and public-server toggles
 | The `vg_fun_*` family under <<cvar.vg_fun>> `1`: fall damage,
-  double-jump, fast reload. Nothing else yet.
+  double-jump, fast reload, infinite sprint, low gravity, knockback,
+  shove, goomba stomp, headshot-only, instagib, regeneration, throwing
+  knives, weapon war and dragging wounded teammates (see
+  <<fun-mode-pack>>).
 
 | Everything else
 | {etl-name} cvars and commands, unchanged.
@@ -47,6 +63,173 @@ Whatever mod you come from, its settings can only map onto what
 
 Settings from another mod that fall outside this table have no
 {vg-name} equivalent and should be dropped from the ported config.
+
+[[migration-legacy]]
+== From the {etl-name} `legacy` mod
+
+{vg-name} is built on the {etl-name} mod, so this is the shortest
+migration. Every game cvar of the {etl-name} `legacy` mod 2.83.2 exists
+in {vg-name} with the **same name, default and flags** — a comparison
+of the two cvar tables in the source finds none removed and none
+changed. Your `server.cfg`, map rotation, vote and match settings
+therefore keep working. What changes:
+
+* Start the server with `+set fs_game vanguard` instead of `legacy`
+  (<<cvar.fs_game>>); files you kept in the `legacy/` folder of the
+  home path (configs, map configs, rotation) move to `vanguard/`.
+* {vg-name} release builds are compiled **without Lua, without the
+  database, skill rating and prestige**, and with the XP saver switched
+  off. Lua scripts — including WolfAdmin, the admin suite {etl-name}
+  can install next to the mod — do not load. Use the built-in admin
+  system instead (<<server-admin>>); the command table below maps
+  WolfAdmin's commands.
+* Referee (`ref`), vote (`callvote`) and rcon commands are the
+  {etl-name} ones, unchanged.
+
+// Sources (cvars): ETLegacy 2.83.2 game cvar table, public GPL source:
+//   https://github.com/etlegacy/etlegacy/blob/v2.83.2/src/game/g_cvars.c
+//   https://etlegacy.readthedocs.io/en/latest/cvars.html
+// VanguardMod side: vanguard src/game/g_cvars.c (diffed against the
+// imported upstream table: 0 removed, 0 defaults/flags changed, only
+// vg_*/vanguard_* added), src/game/g_xp_saver_stub.c (no-op XP saver),
+// .github/workflows/build-all.yml (release flags FEATURE_LUA=OFF,
+// FEATURE_DBMS=OFF, FEATURE_RATING=OFF, FEATURE_PRESTIGE=OFF, the
+// lua_*/g_skillRating/g_prestige cvars are #ifdef'd out),
+// src/game/g_vanguard.c (vanguard_netcode_profile).
+[cols="2,2,1,3",options="header",frame=all]
+|===
+| {etl-name} cvar | {vg-name} cvar | Status | Notes
+
+| all other game cvars (`g_*`, `match_*`, `team_*`, `vote_*`, `skill_*`, ...)
+| same name
+| same
+| Same default and flags as in {etl-name} 2.83.2 (<<etl-server-cvars>>).
+
+| `fs_game legacy`
+| <<cvar.fs_game>> `vanguard`
+| different
+| Must be set on the command line; it selects the {vg-name} game module.
+
+| <<etl-cvar.lua_modules>>, <<etl-cvar.lua_allowedModules>>
+| —
+| not available
+| Release builds have no Lua; the cvars are not registered and no Lua
+  module (WolfAdmin, stats or anti-spam scripts) loads. Admin: <<server-admin>>.
+
+| <<etl-cvar.g_xpSaver>>, <<etl-cvar.g_xpSaverMaxAge>>
+| same name
+| different
+| Accepted but without effect: the XP saver is switched off in
+  {vg-name}, XP is not kept across reconnects.
+
+| <<etl-cvar.g_skillRating>>, <<etl-cvar.g_prestige>>
+| —
+| not available
+| Release builds have no skill rating and no prestige; the cvars are not
+  registered.
+
+| <<etl-cvar.db_mode>>, <<etl-cvar.db_uri>>
+| same name
+| different
+| No {vg-name} game feature uses this database (it only served rating,
+  prestige and XP save). The admin system keeps its own files
+  (<<cvar.vg_admindb>>).
+
+| <<etl-cvar.g_antilag>>, <<etl-cvar.g_antiwarp>>, <<cvar.sv_fps>>
+| same name
+| different
+| With <<cvar.vanguard_netcode_profile>> `cup` the mod sets `sv_fps 40`
+  and `g_antilag 1` / `g_antiwarp 1` at every map start; with `public`
+  (default) your values stay.
+
+| <<etl-cvar.g_realHead>>
+| same name
+| different
+| While <<cvar.vanguard_hitbox_mode>> is `1` (default), bullet hits on
+  players are resolved against the multi-region capsules
+  (<<multiregion-hitbox>>); the stock head box only matters with
+  `vanguard_hitbox_mode 0` or the fallback of
+  <<cvar.vanguard_hitbox_strict>> `0`.
+
+| —
+| <<cvar.vg_admin>>, <<cvar.vg_adminlevels>>, <<cvar.vg_admindb>>, <<cvar.vg_adminlog>>
+| {vg-name}-only
+| Built-in admin system (<<server-admin>>).
+
+| —
+| <<cvar.vg_fun>> and `vg_fun_*`
+| {vg-name}-only
+| Cup/Fun Mode switch and the fun toggles (<<cup-vs-fun-mode>>).
+
+| —
+| <<cvar.vanguard_hitbox_mode>>, <<cvar.vanguard_netcode_profile>>, <<cvar.vanguard_cup_cvarrules>>
+| {vg-name}-only
+| Hit model, netcode preset and the cup client cvar rules (<<cup-cvar-rules>>).
+
+| —
+| `wg_*`
+| {vg-name}-only
+| {wg-name} anti-cheat and ban list (<<wolfguard>>).
+|===
+
+If you restricted client cvars with your own `sv_cvar` lines: with the
+`cup` netcode profile {vg-name} applies its own rule set at every map
+load. Keep your rules as a custom set (<<cup-cvar-rules-custom>>).
+
+// Sources (commands): WolfAdmin 1.x, public GPL-3.0 source and docs:
+//   https://github.com/timosmit/wolfadmin/tree/master/luascripts/wolfadmin/commands
+//   https://dev.timosmit.com/wolfadmin/features.html#commands
+// ETLegacy installs WolfAdmin as an optional extra:
+//   https://github.com/etlegacy/etlegacy/blob/v2.83.2/cmake/ETLInstallWolfAdmin.cmake
+// VanguardMod side: chapter 3 (admin-commands, phase 2 included),
+// vanguard src/game/g_vg_admin_cmds.c, src/game/g_cmds_ext.c and
+// src/game/g_vote.c (follow, pause/unpause, cointoss/matchreset votes).
+[cols="2,2,1,3",options="header",frame=all]
+|===
+| WolfAdmin command | {vg-name} command | Status | Notes
+
+| `!admintest` | `!admintest` | same |
+| `!help` | `!help` | same |
+| `!time` | `!time` | same |
+| `!listplayers` | `!listplayers` | same | Shows short id and marks too (<<admin-commands>>).
+| `!kick` | `!kick` | same | No ban: the player can reconnect at once.
+| `!ban` | `!ban` | different | Duration needs a unit (`30m`, `7d`, `perm`, <<admin-durations>>); without one the ban is permanent and needs `permban`. Bound to the player's `guid_sha256`; with `#id` also offline.
+| `!unban` | `!unban` | same | Takes the ban number from `!showbans`.
+| `!showbans` | `!showbans` | different | 10 per page; no search by banner or reason.
+| `!mute`, `!unmute` | `!mute`, `!unmute` | same | Text and voice chat; the mute survives a reconnect.
+| `!vmute`, `!vunmute` | — | not available | `!mute` always mutes both.
+| `!warn` | `!warn` | different | Counts warnings; kicks at <<cvar.vg_admin_warnlimit>>.
+| `!put` | `!put` | same | `r`, `b` or `s`.
+| `!putbots`, `!needbots`, `!kickbots` | — | not available |
+| `!spec999` | `!spec999` | same |
+| `!setlevel` | `!setlevel` | same | Connected players only; levels are defined in <<cvar.vg_adminlevels>>.
+| `!readconfig` | `!readconfig` | same | Reloads the levels file and the admin database.
+| `!finger` | `!finger` | same | With name history, warnings, mute and ban; also offline with `#id`.
+| `!listaliases`, `!showhistory` | `!finger` | different | `!finger` shows up to 6 stored names and the active warnings (<<admin-name-history>>).
+| `!lock`, `!unlock` | `!lock`, `!unlock` | different | Always both teams; no `r`/`b`/`s`/`all` argument.
+| `!plock`, `!punlock` | — | not available |
+| `!shuffle` | `!shuffle` | different | Always by XP, restarts the map.
+| `!balance` | — | not available | Use `!shuffle` or <<etl-cvar.g_teamForceBalance>>.
+| `!swap` | `!swap` | same |
+| `!restart` | `!restart` | same |
+| `!reset` | — | not available | {etl-name} vote `matchreset` (<<etl-cvar.vote_allow_matchreset>>).
+| `!nextmap` | `!nextmap` | same |
+| `!listmaps` | — | not available | The admin menu lists the installed maps (<<admin-menu>>).
+| `!pause`, `!unpause` | — | not available | {etl-name} referee commands `ref pause` / `ref unpause`.
+| `!cointoss` | — | not available | {etl-name} vote `cointoss` (<<etl-cvar.vote_allow_cointoss>>).
+| `!enablevote` | — | not available |
+| `!rename` | `!rename` | same |
+| `!ac`, `/ac`, `!adminchat` | `!ac`, `/ac` | same | Goes to every level with `adminchat` and to the console.
+| `!greeting` | — | not available | Greetings are set per level in the levels file.
+| `!incognito` | — | not available |
+| `!gib`, `!slap` | — | not available | No joke commands on purpose.
+| `!news`, `!rules`, `!sprees`, `!resetsprees`, `!stats` | — | not available |
+| — | `!passvote`, `!cancelvote` | {vg-name}-only |
+| — | `!map` | {vg-name}-only |
+| — | `!levlist`, `!levinfo` | {vg-name}-only |
+| — | `!seen` | {vg-name}-only | Last visit by name or `#id`.
+| — | `!report` | {vg-name}-only | Players call the online admins.
+|===
 
 [[migration-jaymod]]
 == From {mod-jaymod}
@@ -60,28 +243,110 @@ levels up again in `vg_adminlevels.cfg` and promote your admins with
 differences are the multi-region hit model (see <<multiregion-hitbox>>)
 and the cup/fun mode split (see <<cup-vs-fun-mode>>).
 
-[cols="2,2,3",options="header",frame=all]
-|===
-| {mod-jaymod} cvar      | {vg-name} cvar          | Notes
+Cvar names are not case-sensitive, so {mod-jaymod} spellings such as
+`g_fixedPhysics` or `team_maxCovertOps` are the same cvar in {vg-name}
+and are not listed. Any {mod-jaymod} cvar that is neither in the table
+nor in <<etl-server-cvars>> does not exist in {vg-name}.
 
-| _example row_          | _example row_           | Mapping table — community contributions welcome via PR.
+// Sources: Jaymod 2.2.x documentation in the public source tree
+// (Apache-2.0), one file per cvar:
+//   https://github.com/budjb/jaymod/tree/master/doc/cvar
+//   https://github.com/budjb/jaymod/blob/master/doc/book/hitmode.xml
+//   https://github.com/budjb/jaymod/blob/master/doc/book/xpsave.xml
+// VanguardMod side: vanguard src/game/g_cvars.c, src/game/g_vanguard.c,
+// the cvar pages of chapter 6 and Appendix C.
+[cols="2,2,1,3",options="header",frame=all]
+|===
+| {mod-jaymod} cvar | {vg-name} cvar | Status | Notes
+
+| `g_admin` | <<cvar.vg_admin>> | renamed | Master switch of the admin system.
+| `g_adminLog` | <<cvar.vg_adminlog>> | renamed | Own line format (<<admin-logging>>).
+| `g_hitmode` and `g_hitmode*` | <<cvar.vanguard_hitbox_mode>> | different | No selectable box models: multi-region capsules on or off, plus <<cvar.vanguard_hitbox_strict>> and the `vanguard_dmg_*` multipliers (<<multiregion-hitbox>>).
+| `g_bulletmode*` | — | not available |
+| `g_xpSave`, `g_xpSaveTimeout` | — | not available | {etl-name}'s <<etl-cvar.g_xpSaver>> exists but has no effect in {vg-name}.
+| `g_levels_battlesense`, `g_levels_covertops`, `g_levels_engineer`, `g_levels_fieldops`, `g_levels_lightweapons`, `g_levels_medic`, `g_levels_soldier` | `skill_battlesense`, `skill_covertops`, `skill_engineer`, `skill_fieldops`, `skill_lightweapons`, `skill_medic`, <<etl-cvar.skill_soldier>> | renamed | XP thresholds for skill levels 1–4.
+| `g_sk5_*` | — | not available | No fifth skill level.
+| `g_LTChargeTime` | <<etl-cvar.g_fieldopsChargeTime>> | renamed |
+| `g_shoutcastpassword` | <<etl-cvar.shoutcastPassword>> | renamed |
+| `team_maxPanzers` | <<etl-cvar.team_maxRockets>> | renamed |
+| `team_maxMG42s` | <<etl-cvar.team_maxMachineguns>> | renamed |
+| `team_maxGrenLaunchers` | <<etl-cvar.team_maxRiflegrenades>> | renamed |
+| `team_maxM97s` | — | not available | There is no M97.
+| `team_maxArtillery` | <<etl-cvar.team_maxArtillery>>, <<etl-cvar.team_maxAirstrikes>> | different | {etl-name} limits artillery and airstrikes separately.
+| `vote_allow_shuffleteamsxp` | <<etl-cvar.vote_allow_shuffleteams>> | renamed |
+| `vote_allow_comp`, `vote_allow_pub`, `vote_allow_generic`, `vote_allow_matchrestart` | — | not available | {etl-name} votes: <<etl-server-cvars-voting>>.
+| `g_misc` | <<etl-cvar.g_misc>>, <<cvar.vg_fun_doublejump>> | different | Same name, other flag bits: in {etl-name} flag `1` is the shove boost. {mod-jaymod}'s flag `1` (double-jump) is <<cvar.vg_fun_doublejump>> in Fun Mode; its other flags have no equivalent.
+| `g_goomba` | <<cvar.vg_fun_goomba>> | different | Fun Mode only (<<cvar.vg_fun>> `1`); damage scale in <<cvar.vg_fun_goomba_damage>>.
+| `g_dragCorpse` | <<cvar.vg_fun_dragbodies>> | different | Fun Mode only; medics drag wounded teammates.
+| `g_headshot` | <<cvar.vg_fun_headshotonly>>, <<cvar.vg_fun_instagib>> | different | Fun Mode only. Flag `1` = `vg_fun_headshotonly 1`; flags `3` = both cvars `1`. Flag `2` alone (headshots kill, body shots normal) has no equivalent.
+| `g_panzerWar` | <<cvar.vg_fun_weaponwar>> `panzer` | different | Fun Mode only.
+| `g_sniperWar` | <<cvar.vg_fun_weaponwar>> `sniper` | different | Fun Mode only.
+| `g_knifeonly` | <<cvar.vg_fun_weaponwar>> `knife` | different | Fun Mode only.
+| `g_muteTime` | — | not available | The duration is an argument of `!mute`.
+| `g_kickTime` | — | not available | `!kick` never bans; use `!ban` with a duration.
+| `g_censor`, `g_censorPenalty` | — | not available |
+| `g_banners`, `g_bannerTime`, `g_bannerLocation` | — | not available |
+| `g_killingSpree`, `g_killSpreeLevels`, `g_loseSpreeLevels` | — | not available |
+| `g_playDead`, `g_poisonSyringes`, `g_fear`, `g_glow`, `g_wolfrof` | — | not available |
+| `g_reflectFriendlyFire`, `g_teamDamageRestriction`, `g_teamDamageMinHits` | — | not available |
+| `g_watermark`, `g_watermarkFadeAfter`, `g_watermarkFadeTime` | — | not available |
+| `g_medics`, `g_engineers`, `g_soldiers`, `g_covertops`, `g_weapons`, `g_skills` | — | not available | {mod-jaymod}'s class and weapon bit flags have no counterpart.
 |===
 
-[cols="2,2,3",options="header",frame=all]
+// Sources: Jaymod public source (Apache-2.0); the command name, usage
+// and description of each built-in come from its source file:
+//   https://github.com/budjb/jaymod/tree/master/src/game/cmd
+//   https://github.com/budjb/jaymod/blob/master/doc/book/admin.xml
+// VanguardMod side: chapter 3 (admin-commands, phase 2 included),
+// vanguard src/game/g_vg_admin_cmds.c, src/game/g_cmds_ext.c (follow,
+// pause/unpause).
+[cols="2,2,1,3",options="header",frame=all]
 |===
-| {mod-jaymod} command   | {vg-name} command       | Notes
+| {mod-jaymod} command | {vg-name} command | Status | Notes
 
-| _example row_          | _example row_           | Mapping table — community contributions welcome via PR.
+| `!admintest` | `!admintest` | same |
+| `!help` | `!help` | same |
+| `!time` | `!time` | same |
+| `!listplayers`, `!lsplayers` | `!listplayers` | same |
+| `!kick` | `!kick` | different | No temporary ban after the kick (there is no `g_kickTime`).
+| `!ban` | `!ban` | different | Duration with a unit (`2h`, `7d`, `perm`), not seconds (<<admin-durations>>).
+| `!banuser` | `!ban #id` | different | Offline ban by short id (<<admin-targeting>>).
+| `!banlist` | `!showbans` | renamed |
+| `!baninfo` | `!showbans` | different | The list already shows who, when and why.
+| `!unban` | `!unban` | different | Takes the ban number from `!showbans`, not a user id.
+| `!mute`, `!unmute` | `!mute`, `!unmute` | different | `!mute` takes an optional duration.
+| `!putteam` | `!put` | renamed | `r`, `b` or `s`.
+| `!spec999` | `!spec999` | same |
+| `!spec` | — | not available | {etl-name} client command `/follow`.
+| `!setlevel` | `!setlevel` | same | Connected players only; levels are defined in <<cvar.vg_adminlevels>>.
+| `!levadd`, `!levedit`, `!levdelete` | — | not available | Edit <<cvar.vg_adminlevels>> and run `!readconfig` (<<managing-acls>>).
+| `!levinfo`, `!levlist` | `!levinfo`, `!levlist` | same |
+| `!useredit`, `!userdelete` | — | not available | No per-user ACLs; `!setlevel <player> 0` removes an admin.
+| `!userinfo` | `!finger` | different | Also offline with `#id`.
+| `!userlist` | `!seen` | different | Search by name or `#id`, at most 5 results.
+| `!finger` | `!finger` | same |
+| `!seen` | `!seen` | different | Searches every stored player, not only admins.
+| `!dbload` | `!readconfig` | renamed | Reloads the levels file and the admin database.
+| `!dbsave` | — | not available | The database is written automatically.
+| `!lock`, `!unlock` | `!lock`, `!unlock` | different | Always both teams; no team argument.
+| `!shuffle` | `!shuffle` | different | Shuffles by XP (not by XP rate) and restarts the map.
+| `!swap` | `!swap` | same |
+| `!restart` | `!restart` | same |
+| `!reset` | — | not available |
+| `!nextmap` | `!nextmap` | same |
+| `!cancelvote` | `!cancelvote` | same |
+| `!pause`, `!unpause` | — | not available | {etl-name} referee commands `ref pause` / `ref unpause`.
+| `!rename` | `!rename` | same |
+| `!resetxp`, `!resetmyxp` | — | not available |
+| `!panzerwar`, `!sniperwar` | — | not available | Set <<cvar.vg_fun_weaponwar>> instead.
+| `!about`, `!status`, `!uptime`, `!news`, `!page`, `!revive` | — | not available |
+| `!slap`, `!smite`, `!fling`, `!launch`, `!throw`, `!splat` and the other fun commands (`!chicken`, `!crybaby`, `!pants`, `!pip`, `!pop`, `!lol`, `!glow`, `!shake`, `!orient`, `!disorient`, `!crazygravity`, `!ftime`, `!flinga`, `!launcha`, `!throwa`, `!splata`) | — | not available | No joke commands on purpose.
+| — | `!warn` | {vg-name}-only | Counts warnings; kick at <<cvar.vg_admin_warnlimit>>.
+| — | `!passvote` | {vg-name}-only |
+| — | `!map` | {vg-name}-only |
+| — | `!ac`, `/ac` | {vg-name}-only | Admin chat.
+| — | `!report` | {vg-name}-only | Players call the online admins.
 |===
-
-[NOTE]
-====
-**TODO** — fill the tables from a verified {mod-jaymod} cvar and command list.
-What is missing is the source side: the cvar and command names of a
-named {mod-jaymod} release, taken from that release's own documentation or
-default configs, not from memory. Each row should map onto an entry of
-<<migration-targets>> or say "no equivalent".
-====
 
 [[migration-noquarter]]
 == From {mod-noquarter}
@@ -94,27 +359,18 @@ narrower by design (see <<cup-vs-fun-mode>>). When porting a
 entirely on the cup-mode profile and to re-evaluate them on the fun-mode
 profile.
 
-[cols="2,2,3",options="header",frame=all]
-|===
-| {mod-noquarter} cvar   | {vg-name} cvar          | Notes
-
-| _example row_          | _example row_           | Mapping table — community contributions welcome via PR.
-|===
-
-[cols="2,2,3",options="header",frame=all]
-|===
-| {mod-noquarter} command| {vg-name} command       | Notes
-
-| _example row_          | _example row_           | Mapping table — community contributions welcome via PR.
-|===
-
+// No table yet: no complete, citable NoQuarter cvar/command list of a
+// named release was found in public documentation during the 2026-12-05
+// pass. Fill it from such a source (release docs or default configs).
 [NOTE]
 ====
-**TODO** — fill the tables from a verified {mod-noquarter} cvar and command list.
-What is missing is the source side: the cvar and command names of a
-named {mod-noquarter} release, taken from that release's own documentation or
-default configs, not from memory. Each row should map onto an entry of
-<<migration-targets>> or say "no equivalent".
+There is no mapping table for {mod-noquarter} yet: we did not find a
+complete public cvar and command list of a named {mod-noquarter}
+release to check rows against. Its admin commands come from the same
+shrubbot family as {mod-jaymod}'s, so the {mod-jaymod} command table
+(<<migration-jaymod>>) is a useful starting point — verify each command
+with `!help` on {vg-name}. Contributions from a documented
+{mod-noquarter} release are welcome.
 ====
 
 [[migration-silent]]
@@ -129,27 +385,14 @@ multi-region capsule model and the cup/fun split — there is no
 per-feature toggle for hit detection, because every region is "real" by
 default (see <<multiregion-hitbox>>).
 
-[cols="2,2,3",options="header",frame=all]
-|===
-| {mod-silent} cvar      | {vg-name} cvar          | Notes
-
-| _example row_          | _example row_           | Mapping table — community contributions welcome via PR.
-|===
-
-[cols="2,2,3",options="header",frame=all]
-|===
-| {mod-silent} command   | {vg-name} command       | Notes
-
-| _example row_          | _example row_           | Mapping table — community contributions welcome via PR.
-|===
-
+// No table yet: no complete, citable silEnT cvar/command list of a named
+// release was checked during the 2026-12-05 pass.
 [NOTE]
 ====
-**TODO** — fill the tables from a verified {mod-silent} cvar and command list.
-What is missing is the source side: the cvar and command names of a
-named {mod-silent} release, taken from that release's own documentation or
-default configs, not from memory. Each row should map onto an entry of
-<<migration-targets>> or say "no equivalent".
+There is no mapping table for {mod-silent} yet. For admin commands,
+start from the {mod-jaymod} command table (<<migration-jaymod>>), which
+shares most shrubbot names, and verify each one with `!help` on
+{vg-name}. Rows from a documented {mod-silent} release are welcome.
 ====
 
 [[migration-etpub]]
@@ -160,39 +403,26 @@ admins. Its shrubbot-derived admin model maps onto {vg-name}'s own admin
 system only by hand (see <<server-admin>>); its gameplay tuning cvars need to be re-evaluated against the cup-defaults
 locked by <<cvar.vg_fun>>.
 
-[cols="2,2,3",options="header",frame=all]
-|===
-| {mod-etpub} cvar       | {vg-name} cvar          | Notes
-
-| _example row_          | _example row_           | Mapping table — community contributions welcome via PR.
-|===
-
-[cols="2,2,3",options="header",frame=all]
-|===
-| {mod-etpub} command    | {vg-name} command       | Notes
-
-| _example row_          | _example row_           | Mapping table — community contributions welcome via PR.
-|===
-
+// No table yet: the ETPub source is public (GPL), but its cvar and
+// command lists were not checked row by row during the 2026-12-05 pass.
 [NOTE]
 ====
-**TODO** — fill the tables from a verified {mod-etpub} cvar and command list.
-What is missing is the source side: the cvar and command names of a
-named {mod-etpub} release, taken from that release's own documentation or
-default configs, not from memory. Each row should map onto an entry of
-<<migration-targets>> or say "no equivalent".
+There is no mapping table for {mod-etpub} yet. For admin commands, start
+from the {mod-jaymod} command table (<<migration-jaymod>>) and verify
+each one with `!help` on {vg-name}. Rows checked against a named
+{mod-etpub} release are welcome.
 ====
 
 [[migration-etpro]]
 == From {mod-etpro}
 
-{mod-etpro}'s `g_realBody` bitflag selects which body parts get realistic
-hit detection in addition to the legacy AABB. {vg-name}'s multi-region
-capsules supersede this: every region is real by default and individually
-addressable, and the only relevant tunable is <<cvar.vanguard_hitbox_strict>>
+{mod-etpro} pioneered animation-linked ("realistic") hit boxes for the
+head and body. {vg-name}'s multi-region capsules supersede such options:
+every region is real by default and individually addressable, and the
+only relevant tunable is <<cvar.vanguard_hitbox_strict>>
 (strict-by-default, with no AABB fallback in cup play). There is no
-{vg-name} equivalent to `g_realBody` — the question "which parts are
-real?" is answered by "all of them", always.
+{vg-name} switch that selects which body parts are realistic — the
+question "which parts are real?" is answered by "all of them", always.
 
 [NOTE]
 ====
@@ -202,30 +432,18 @@ No {mod-etpro} code, decompiled or otherwise, is incorporated into
 {vg-name}.
 ====
 
-[cols="2,2,3",options="header",frame=all]
-|===
-| {mod-etpro} cvar       | {vg-name} cvar          | Notes
-
-| `g_realBody`           | _no equivalent_         | Multi-region capsules supersede the bitflag — every region is real by default.
-| _example row_          | _example row_           | Mapping table — community contributions welcome via PR.
-|===
-
-[cols="2,2,3",options="header",frame=all]
-|===
-| {mod-etpro} command    | {vg-name} command       | Notes
-
-| _example row_          | _example row_           | Mapping table — community contributions welcome via PR.
-|===
-
+// No table yet: the only public ETPro cvar mapping found (ET-Legacy-
+// Competitive FAQ) covers client cvars only (b_* -> cg_*), not server
+// settings. The former g_realBody row was removed because no public ETPro
+// documentation confirming it was found; g_realBody is documented for
+// N!tmod (see that section). Source checked:
+//   https://github.com/ET-Legacy-Competitive/faq/wiki/What-are-the-CVAR-differences-between-ETPro-and-Legacy-mod%3F-Can-I-use-my-ETPro-config-on-Legacy-mod%3F
 [NOTE]
 ====
-**TODO** — fill the tables from a verified {mod-etpro} cvar and command list.
-What is missing is the source side: the cvar and command names of a
-named {mod-etpro} release, taken from that release's own documentation or
-default configs, not from memory. Each row should map onto an entry of
-<<migration-targets>> or say "no equivalent".
-Also verify the `g_realBody` row above: the cvar name and its meaning
-are not confirmed against {mod-etpro} documentation.
+There is no mapping table for {mod-etpro} server settings yet: the
+public documentation we found only covers client cvars. Competitive
+configs usually came to {etl-name} long ago; if you port one, compare it
+with <<etl-server-cvars>> and the cup cvar rules (<<cup-cvar-rules>>).
 ====
 
 [[migration-nitmod]]
@@ -237,27 +455,33 @@ feature toggles that map naturally to the {vg-name} `vg_fun_*` family
 should first set <<cvar.vg_fun>> to `1` and then port toggles
 individually rather than trying to enumerate them on a Cup Mode profile.
 
-[cols="2,2,3",options="header",frame=all]
+// Sources: public N!tmod documentation site (cvar reference, 2.2.x/2.3.x
+// era):
+//   https://sebdanielsson.github.io/nitmod/docs/cvar-reference
+// VanguardMod side: vanguard src/game/g_vanguard.c, g_vg_funmods.c and the
+// vg_fun_* / vg_admin* cvar pages of chapter 6.
+[cols="2,2,1,3",options="header",frame=all]
 |===
-| {mod-nitmod} cvar      | {vg-name} cvar          | Notes
+| {mod-nitmod} cvar | {vg-name} cvar | Status | Notes
 
-| _example row_          | _example row_           | Mapping table — community contributions welcome via PR.
-|===
-
-[cols="2,2,3",options="header",frame=all]
-|===
-| {mod-nitmod} command   | {vg-name} command       | Notes
-
-| _example row_          | _example row_           | Mapping table — community contributions welcome via PR.
+| `g_goomba` | <<cvar.vg_fun_goomba>> | different | {mod-nitmod}: damage value; {vg-name}: on/off, damage scale in <<cvar.vg_fun_goomba_damage>>. Fun Mode only.
+| `g_goombaFlags` | — | not available |
+| `g_doubleJump` | <<cvar.vg_fun_doublejump>> | different | One behaviour, no style modes. Fun Mode only.
+| `g_DJHeight` | <<cvar.vg_fun_doublejump_height>> | different | {mod-nitmod}: multiplier; {vg-name}: jump velocity (`270` = normal jump).
+| `g_war` | <<cvar.vg_fun_weaponwar>> | different | `1` → `panzer`, `2` → `sniper`, `4` → `knife`. Fun Mode only.
+| `g_headshot` | <<cvar.vg_fun_headshotonly>>, <<cvar.vg_fun_instagib>> | different | `1` = `vg_fun_headshotonly 1`; `3` = both `1`. Fun Mode only.
+| `g_dragCorpse` | <<cvar.vg_fun_dragbodies>> | different | Fun Mode only; medics drag wounded teammates.
+| `g_logAdmin` | <<cvar.vg_adminlog>> | renamed |
+| `n_SQLiteDBPath` | <<cvar.vg_admindb>> | different | The admin data is a plain text file, not SQLite.
+| `g_secureShrubPassword` | — | not available |
+| `g_XPSave`, `g_XPSaveMaxAge` | — | not available | {etl-name}'s <<etl-cvar.g_xpSaver>> exists but has no effect in {vg-name}.
+| `g_realHead` | <<etl-cvar.g_realHead>> | same | Bullet hits use the multi-region capsules while <<cvar.vanguard_hitbox_mode>> is `1`.
+| `g_realBody`, `g_hitboxes` | — | not available | Superseded by the multi-region capsules (<<multiregion-hitbox>>).
 |===
 
 [NOTE]
 ====
-**TODO** — fill the tables from a verified {mod-nitmod} cvar and command list.
-What is missing is the source side: the cvar and command names of a
-named {mod-nitmod} release, taken from that release's own documentation or
-default configs, not from memory. Each row should map onto an entry of
-<<migration-targets>> or say "no equivalent".
-Only fall damage, double-jump and fast reload exist under `vg_fun 1`
-today; every other {mod-nitmod} toggle maps to "no equivalent".
+There is no {mod-nitmod} command table yet. For admin commands, start
+from the {mod-jaymod} command table (<<migration-jaymod>>) and verify
+each one with `!help` on {vg-name}.
 ====

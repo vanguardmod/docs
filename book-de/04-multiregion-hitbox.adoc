@@ -264,12 +264,29 @@ einen Spieler eine Zeile aus:
 
 [source]
 ----
-VG_DIAG: mdx_hit_test -> hit_type=<n> impactpoint=<0-9> fraction=<0.000> mod=<n>
+VG_DIAG: mdx_hit_test -> hit_type=<n> impactpoint=<0-9> fraction=<0.000> mod=<n> attacker=<slot> target=<slot>
 ----
 
 `impactpoint` verwendet die Werte aus <<multiregion-hitbox>> (`0` = keine
 Kapsel getroffen), `fraction` ist die Position des Treffers entlang des
-Traces, und `mod` ist die Means-of-Death-Nummer der Waffe.
+Traces, `mod` ist die Means-of-Death-Nummer der Waffe, und
+`attacker`/`target` sind die Client-Slots von Schütze und Opfer (seit
+Mod v0.10.0).
+
+Ein Treffer, der eine Kapsel getroffen hat, schreibt zusätzlich eine
+Zeile mit dem Ergebnis (seit Mod v0.10.0):
+
+[source]
+----
+VG_DIAG: hit attacker=<slot> target=<slot> region=<name> mult=<x.xx> take=<n> hp_before=<n> helmet=<state> mod=<n>
+----
+
+`take` ist der Schaden nach dem Regions-Multiplikator (und bei einem
+Kopftreffer nach der Helm-Reduktion), `hp_before` die Gesundheit des
+Opfers vor dem Treffer. `helmet` ist `popped(first head hit)` beim ersten
+Kopftreffer eines Lebens (80 % Schaden, außer K43/Garand mit Zielfernrohr),
+`already-off` bei weiteren Kopftreffern (voller Schaden) und `n/a` bei
+anderen Regionen.
 
 Trifft ein Treffer keine Kapsel, erklärt eine zweite Zeile, was passiert ist:
 

@@ -11,3 +11,9 @@
 # The manual copies keep the media file names; in-game and console shots may be
 # cropped to the subject here (the full shots and how they were taken are in
 # the media repository's INDEX.md files).
+#
+# Animated GIFs (*.gif) come from the media repository's gifs/ folder (how
+# each was recorded: gifs/INDEX.md). The PDF cannot animate, so each GIF has
+# a *-still.png next to it: one frame of the GIF, used only by the PDF
+# (ifdef::backend-pdf[] in the chapter). Keep GIFs small: the single-file
+# HTML embeds every image (-a data-uri).

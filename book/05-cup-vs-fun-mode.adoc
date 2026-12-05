@@ -169,7 +169,7 @@ was effectively unreachable, so use v0.7.4 or later for double-jump too.
 
 | <<cvar.vg_fun_doublejump_stamina,`vg_fun_doublejump_stamina`>> | `0` | sprint-bar cost per second jump (units of 100)
 
-| <<cvar.vg_fun_dragbodies,`vg_fun_dragbodies`>> | `0` | `1` lets medics drag wounded teammates with `+activate` (unreleased)
+| <<cvar.vg_fun_dragbodies,`vg_fun_dragbodies`>> | `0` | `1` lets medics drag wounded teammates with `+activate` (since v0.10.0)
 
 | <<cvar.vg_fun_falldmg_delta_10,`vg_fun_falldmg_delta_10`>> | `38.75` | landing threshold for the DMG_10 band (v0.7.4)
 
@@ -203,39 +203,39 @@ was effectively unreachable, so use v0.7.4 or later for double-jump too.
 
 | <<cvar.vg_fun_fastreload_multiplier,`vg_fun_fastreload_multiplier`>> | `1.0` | reload time factor, `0.1`–`1.0` (v0.7.4)
 
-| <<cvar.vg_fun_goomba,`vg_fun_goomba`>> | `0` | `1` makes landing on an enemy's head hurt him (unreleased)
+| <<cvar.vg_fun_goomba,`vg_fun_goomba`>> | `0` | `1` makes landing on an enemy's head hurt him (since v0.10.0)
 
-| <<cvar.vg_fun_goomba_damage,`vg_fun_goomba_damage`>> | `1.0` | goomba damage factor, `0.1`–`10` (unreleased)
+| <<cvar.vg_fun_goomba_damage,`vg_fun_goomba_damage`>> | `1.0` | goomba damage factor, `0.1`–`10` (since v0.10.0)
 
-| <<cvar.vg_fun_headshotonly,`vg_fun_headshotonly`>> | `0` | `1` = only headshots hurt players (unreleased)
+| <<cvar.vg_fun_headshotonly,`vg_fun_headshotonly`>> | `0` | `1` = only headshots hurt players (since v0.10.0)
 
-| <<cvar.vg_fun_infinitesprint,`vg_fun_infinitesprint`>> | `0` | `1` = sprint never drains stamina (unreleased)
+| <<cvar.vg_fun_infinitesprint,`vg_fun_infinitesprint`>> | `0` | `1` = sprint never drains stamina (since v0.10.0)
 
-| <<cvar.vg_fun_instagib,`vg_fun_instagib`>> | `0` | `1` = every damaging hit on an enemy kills (unreleased)
+| <<cvar.vg_fun_instagib,`vg_fun_instagib`>> | `0` | `1` = every damaging hit on an enemy kills (since v0.10.0)
 
-| <<cvar.vg_fun_knockback,`vg_fun_knockback`>> | `1.0` | knockback factor, `0`–`10` (unreleased)
+| <<cvar.vg_fun_knockback,`vg_fun_knockback`>> | `1.0` | knockback factor, `0`–`10` (since v0.10.0)
 
-| <<cvar.vg_fun_lowgrav,`vg_fun_lowgrav`>> | `1.0` | player gravity factor, `0.1`–`1.0` (unreleased)
+| <<cvar.vg_fun_lowgrav,`vg_fun_lowgrav`>> | `1.0` | player gravity factor, `0.1`–`1.0` (since v0.10.0)
 
-| <<cvar.vg_fun_regen_ammo,`vg_fun_regen_ammo`>> | `0` | seconds between free clips, `0` = off (unreleased)
+| <<cvar.vg_fun_regen_ammo,`vg_fun_regen_ammo`>> | `0` | seconds between free clips, `0` = off (since v0.10.0)
 
-| <<cvar.vg_fun_regen_health,`vg_fun_regen_health`>> | `0` | HP regenerated per second, `0` = off (unreleased)
+| <<cvar.vg_fun_regen_health,`vg_fun_regen_health`>> | `0` | HP regenerated per second, `0` = off (since v0.10.0)
 
-| <<cvar.vg_fun_regen_health_delay,`vg_fun_regen_health_delay`>> | `5` | seconds after damage before health regeneration (unreleased)
+| <<cvar.vg_fun_regen_health_delay,`vg_fun_regen_health_delay`>> | `5` | seconds after damage before health regeneration (since v0.10.0)
 
-| <<cvar.vg_fun_shove,`vg_fun_shove`>> | `0` | `1` = shove with `+activate`, also with `g_shove 0` (unreleased)
+| <<cvar.vg_fun_shove,`vg_fun_shove`>> | `0` | `1` = shove with `+activate`, also with `g_shove 0` (since v0.10.0)
 
-| <<cvar.vg_fun_shove_cooldown,`vg_fun_shove_cooldown`>> | `500` | ms between two shoves (unreleased)
+| <<cvar.vg_fun_shove_cooldown,`vg_fun_shove_cooldown`>> | `500` | ms between two shoves (since v0.10.0)
 
-| <<cvar.vg_fun_shove_strength,`vg_fun_shove_strength`>> | `300` | shove speed in units/s (unreleased)
+| <<cvar.vg_fun_shove_strength,`vg_fun_shove_strength`>> | `300` | shove speed in units/s (since v0.10.0)
 
-| <<cvar.vg_fun_weaponwar,`vg_fun_weaponwar`>> | empty | `panzer`, `sniper`, `rifle` or `knife` = weapon war (unreleased)
+| <<cvar.vg_fun_weaponwar,`vg_fun_weaponwar`>> | empty | `panzer`, `sniper`, `rifle` or `knife` = weapon war (since v0.10.0)
 
-| <<cvar.vg_fun_weaponwar_ammo_regen,`vg_fun_weaponwar_ammo_regen`>> | `0` | seconds between free war-weapon clips (unreleased)
+| <<cvar.vg_fun_weaponwar_ammo_regen,`vg_fun_weaponwar_ammo_regen`>> | `0` | seconds between free war-weapon clips (since v0.10.0)
 
-| <<cvar.vg_fun_weaponwar_damage,`vg_fun_weaponwar_damage`>> | `1.0` | war-weapon damage factor (unreleased)
+| <<cvar.vg_fun_weaponwar_damage,`vg_fun_weaponwar_damage`>> | `1.0` | war-weapon damage factor (since v0.10.0)
 
-| <<cvar.vg_fun_weaponwar_reload,`vg_fun_weaponwar_reload`>> | `1.0` | war-weapon reload time factor, `0.1`–`3.0` (unreleased)
+| <<cvar.vg_fun_weaponwar_reload,`vg_fun_weaponwar_reload`>> | `1.0` | war-weapon reload time factor, `0.1`–`3.0` (since v0.10.0)
 |===
 
 New rows go in alphabetical order on the cvar name. The `public` profile
