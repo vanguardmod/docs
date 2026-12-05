@@ -99,6 +99,19 @@ IRC_, _Downloads_, _Bots (Omni-bot)_, _Engine, Lua & Debug_, _Hitbox /
 Combat_, _Anti-Cheat & Dev_, _Fun Mode (vg_fun)_ and _WolfGuard_. <<etl-server-cvars>> explains every {etl-name} field, in the
 same groups.
 
+// The config builder (config-builder-v0.7.0) still offers these fields
+// without a hint; reported to the server-tools side. Appendix C marks
+// them, checked by tools/gen_reference.py against the mod's build flags.
+[NOTE]
+====
+The builder also offers fields that do nothing on a {vg-name} release
+build: `lua_modules` and `lua_allowedModules` (_Engine, Lua & Debug_),
+`g_skillRating`, `g_prestige`, `g_xpSaver`, `g_xpSaverMaxAge`, `db_mode`
+and `db_uri` (_XP, Skills & Ratings_) and `g_allowBotSwap` (_Bots (Omni-bot)_);
+the Omni-bot fields do nothing on linux-armv7. Leave them at their
+defaults. <<etl-server-cvars-release-builds>> explains why.
+====
+
 * Every field shows a short explanation under its input. Hovering over
   it shows the full text with the default and the allowed range or
   flags. The form scrolls with the mouse wheel.

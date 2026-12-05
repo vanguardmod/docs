@@ -15,6 +15,15 @@ the release workflow uses it as the GitHub Release description.
 
 ### Added
 
+- `tools/gen_reference.py` derives which ETLegacy cvars VanguardMod
+  release builds lack or ignore, from the `#ifdef`s of the mod's
+  `g_cvars.c` and the CMake flags of its release workflows (no hand list
+  of names; two commented "no effect" rules for the XP saver stub and the
+  `db_*` cvars). `make reference` warns when an Appendix C row of such a
+  cvar lacks the release-build note (or carries a stale one), in both
+  editions, and Appendix B marks them in its ETLegacy table. Unit tests
+  in `tools/test_gen_reference.py`, run by `make check` and CI.
+
 - Animated GIFs of the config builder v0.7.0 in Appendix A, both
   editions (from the media repository's `gifs/`; the German edition
   shows the German UI): switching the language, choosing a profile with
@@ -54,6 +63,19 @@ the release workflow uses it as the GitHub Release description.
   confirmed it; `g_realBody` now appears in the N!tmod table).
 - Chapter 3: "Planned: GUI and phase 2" is now "Planned: phase 3" (same
   id `admin-gui-plan`); the done items moved to their own sections.
+
+### Fixed
+
+- Appendix C (both editions) no longer says every ETLegacy cvar works on
+  VanguardMod: a new note (`[[etl-server-cvars-release-builds]]`) and
+  the rows themselves mark `lua_modules`, `lua_allowedModules`,
+  `g_luaModuleList`, `g_skillRating`, `g_prestige`, `g_allowBotSwap`
+  (debug builds only) and `g_synchronousClients` as not available in
+  release builds, `g_xpSaver`, `g_xpSaverMaxAge`, `db_mode` and `db_uri`
+  as without effect, and `omnibot_path`, `omnibot_flags` and
+  `omnibot_playing` as not available on linux-armv7. Appendix A notes
+  the config builder fields concerned, chapter 7's `bot` row mentions
+  linux-armv7 and chapter 9 links the note.
 
 ## [0.6.1] — 2026-12-05
 

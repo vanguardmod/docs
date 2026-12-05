@@ -78,8 +78,9 @@ Match-Einstellungen funktionieren also weiter. Was sich ändert:
   (<<cvar.fs_game>>); Dateien, die du im Ordner `legacy/` des Home-Pfads
   hattest (Configs, Map-Configs, Rotation), ziehen nach `vanguard/` um.
 * Release-Builds von {vg-name} sind **ohne Lua, ohne Datenbank,
-  Skill-Rating und Prestige** gebaut, und der XP-Saver ist abgeschaltet.
-  Lua-Skripte — auch WolfAdmin, die Admin-Suite, die {etl-name} neben der
+  Skill-Rating und Prestige** gebaut, und der XP-Saver ist abgeschaltet;
+  die betroffenen Cvars sind in <<etl-server-cvars>> markiert (siehe
+  <<etl-server-cvars-release-builds>>). Lua-Skripte — auch WolfAdmin, die Admin-Suite, die {etl-name} neben der
   Mod installieren kann — laden nicht. Nimm stattdessen das eingebaute
   Admin-System (<<server-admin>>); die Befehlstabelle unten ordnet die
   Befehle von WolfAdmin zu.

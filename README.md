@@ -87,6 +87,8 @@ override it with `make pdf VERSION=0.5.0`.
     tools/web_bundle.rb
                  builds the website bundle (chapter fragments, manifest, search index;
                  --lang de for the German edition)
+    tools/test_gen_reference.py
+                 unit tests of the generator's release-build check (`make check`)
     tools/check_editions.py
                  fails when book/ and book-de/ differ in files or section ids
     CHANGELOG.md manual changelog (Keep a Changelog), also the release text
@@ -183,6 +185,25 @@ without a page in `cvar/` / `cmd/`, pages without code, pages that no
 chapter includes. CI, the release and the web-bundle workflow show these as
 warning annotations; they never fail a build. Run it against a local mod
 checkout with `tools/gen_reference.py --src ../vanguard`.
+
+**Release-build check.** VanguardMod release builds switch some optional
+ETLegacy game features off (`FEATURE_LUA`, `FEATURE_DBMS`,
+`FEATURE_RATING`, `FEATURE_PRESTIGE`; no Omni-bot on linux-armv7), so
+some ETLegacy cvars do not exist on a VanguardMod server or do nothing.
+The generator derives this, without a hand list of cvar names, from the
+`#ifdef` nesting in `src/game/g_cvars.c` and the `-D` flags of every
+`cmake -B` call in the release workflows (`build-all.yml` including its
+matrix, `build-macos.yml`) plus the CMake option defaults. Two "no
+effect" rules are written down in the code with their reason: the XP
+saver stub (`g_xp_saver_stub.c`) and the engine database cvars (`db_*`)
+while `FEATURE_DBMS` is off. Appendix C rows of such cvars must start
+with the phrase from `RELEASE_MARK` in both editions
+(`Not available in {vg-name} release builds` /
+`In {vg-name}-Release-Builds nicht verfügbar`, `No effect …` /
+`… ohne Wirkung`, or the linux-armv7 variant); a missing or stale phrase is a coverage warning. Appendix B
+marks the same cvars in its ETLegacy table. Tests:
+`python3 -m unittest discover -s tools -p 'test_*.py'` (part of
+`make check`).
 
 ## Website bundle (vanguardmod.com/docs)
 

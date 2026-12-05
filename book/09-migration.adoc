@@ -78,7 +78,8 @@ therefore keep working. What changes:
   home path (configs, map configs, rotation) move to `vanguard/`.
 * {vg-name} release builds are compiled **without Lua, without the
   database, skill rating and prestige**, and with the XP saver switched
-  off. Lua scripts — including WolfAdmin, the admin suite {etl-name}
+  off; the affected cvars are marked in <<etl-server-cvars>> (see
+  <<etl-server-cvars-release-builds>>). Lua scripts — including WolfAdmin, the admin suite {etl-name}
   can install next to the mod — do not load. Use the built-in admin
   system instead (<<server-admin>>); the command table below maps
   WolfAdmin's commands.

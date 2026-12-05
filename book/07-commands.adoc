@@ -165,7 +165,8 @@ or a (partial) player name.
 | Diagnostics: entity list, configstring usage, game memory pool.
 
 | `bot ARG…`
-| Omni-Bot control (release builds include Omni-Bot support).
+| Omni-Bot control (release builds include Omni-Bot support, except the
+  linux-armv7 build, see <<etl-server-cvars-release-builds>>).
 |===
 
 [NOTE]
