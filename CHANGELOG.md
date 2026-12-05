@@ -13,6 +13,16 @@ the release workflow uses it as the GitHub Release description.
 
 ## [Unreleased]
 
+### Changed
+
+- Multi-region hitbox (chapter 4, EN + DE; describes mod v0.12.0): the
+  HEAD region now sits on `tag_head` and turns with the head. A new
+  bullet under lag compensation covers the renderer-exact skeleton
+  (short-way angle lerp, legs/torso blend). A note explains that the dev
+  overlay up to v0.11.x drew the capsules without the upper-body
+  rotation (draw-only error). The `VG_DIAG_DUMP` sample shows the new
+  head-frame lines and the `stock head ... gap=` line.
+
 ## [0.7.1] — 2026-12-05
 
 Describes mod v0.11.1 (admin menu fixes). Bundled in the v0.11.1 server

@@ -33,15 +33,18 @@ Die Kapseln sind im Quellcode der Mod in `etmain/animations/human_base.hit`
 definiert. Jede Kapsel meldet einen von neun Impactpoints (das Enum
 `animScriptImpactPoint_t`, das mit {etl-name} geteilt wird); der Impactpoint
 wählt den Schadensmultiplikator. Die Werte unten stammen aus dem Quellcode der
-Mod (v0.7.4):
+Mod (v0.12.0):
 
 [cols="2,1,4,2",options="header",frame=all]
 |===
 | Impactpoint | Wert | Kapseln in `human_base.hit` | Cvar für den Schadensmultiplikator (Standard)
 
 | `HEAD`           | 1
-| Kugel, Radius `7`, an `Bip01 Head`, Versatz `6.5 0 0` im lokalen
-  Koordinatensystem des Knochens (Richtung Schädeldecke).
+| Kugel, Radius `7`, an `tag_head`, dem Tag, an dem der sichtbare Kopf
+  hängt, und dreht sich mit dem Kopf. Der Mittelpunkt liegt `0.5` vor
+  und `6.5` über dem Tag im Koordinatensystem des Kopfes, wo auch
+  {etl-name} selbst die Schädelmitte sieht. Bis v0.11.x: am Knochen
+  `Bip01 Head`, Versatz `6.5 0 0`, ohne Kopfdrehung.
 | `vanguard_dmg_head` (`2.0`)
 
 | `CHEST`          | 2
@@ -109,6 +112,14 @@ Brust gelb, Bauch orange, Becken rosa, Schultern und Arme blau, Knie grün,
 Unterschenkel türkis. Deine eigenen Regionen siehst du mit `cg_thirdperson`
 (Cheat-Cvar); das funktioniert seit v0.10.0, in v0.9.0 zeichnet
 die Anzeige nur andere Spieler.
+
+Bis v0.11.x hat die Anzeige die Drehung des Oberkörpers ignoriert. Hat ein
+Spieler nach oben oder unten geschaut, sich gedreht oder gelehnt, lagen
+Kopfkugel und Oberkörper-Boxen bis zu etwa 13 Einheiten neben dem Modell:
+vor dem Gesicht eines geduckten Spielers oder eine Kopfhöhe über einem
+Spieler, der nach unten schaut. Falsch war nur die Zeichnung. Der Server
+hat die Kapseln immer richtig gesetzt. Seit v0.12.0 rechnet die Anzeige
+mit den Formeln des Servers und zeichnet die Kopfkugel am gerenderten Kopf.
 
 // Screenshot from https://github.com/vanguardmod/media (hitboxes/); see its INDEX.md for how it was taken.
 .Multi-Region-Hitbox, stehend von vorn
@@ -199,6 +210,16 @@ spult den vollständigen Animationszustand zurück, nicht nur den Ursprung:
 * Der Multi-Region-Test baut das Skelett dann aus diesem zurückgespulten
   Zustand auf (zur `timeShiftTime` des Ziels), sodass jede Kapsel genau dort
   sitzt, wo der Schütze sie gesehen hat.
+* Seit v0.12.0 wird das Skelett mit denselben Formeln gebaut, mit denen
+  der Renderer den Spieler zeichnet. Knochenwinkel werden auf dem kurzen
+  Weg interpoliert, die Wirbelsäule mischt Bein- und Oberkörper-Animation,
+  und Knochen behalten zwischen zwei Animations-Frames ihre Länge. Vorher
+  konnte die Schmerz- oder Todesanimation eines getroffenen Ziels die
+  Kopfzone für einen Moment bis zu etwa 13 Einheiten neben den Kopf
+  werfen. Spielten Beine und Oberkörper verschiedene Animationen (etwa
+  geduckt gehen und dabei nachladen), lagen Brust, Arme und Kopf 1 bis 4
+  Einheiten daneben. Bei `vanguard_hitbox_mode 0` bleibt die
+  Standard-Berechnung.
 
 Die Rückspul-Historie ist ein Ringpuffer mit 40 gespeicherten Positionen pro
 Client (`MAX_CLIENT_MARKERS`). Ihre zeitliche Länge hängt von <<cvar.sv_fps>>
@@ -357,12 +378,13 @@ VG_DIAG_DUMP:   refent.origin    = (x, y, z)
 VG_DIAG_DUMP:   refent.axis[0] (fwd)  = (x, y, z)
 VG_DIAG_DUMP:   refent.axis[1] (left) = (x, y, z)
 VG_DIAG_DUMP:   refent.axis[2] (up)   = (x, y, z)
-VG_DIAG_DUMP:   head_bone.axis[0] (bone-local +X = up-the-skull) = (x, y, z)
-VG_DIAG_DUMP:   head_bone.axis[1] (bone-local +Y)               = (x, y, z)
-VG_DIAG_DUMP:   head_bone.axis[2] (bone-local +Z)               = (x, y, z)
+VG_DIAG_DUMP:   head.axis[0] (head forward)                  = (x, y, z)
+VG_DIAG_DUMP:   head.axis[1] (head left)                     = (x, y, z)
+VG_DIAG_DUMP:   head.axis[2] (head up)                       = (x, y, z)
 VG_DIAG_DUMP:   refent.torsoFrameModel=<n> torsoFrame=<n> torsoOldFrame=<n> torsoBacklerp=<0.000>
 VG_DIAG_DUMP:   refent.frameModel=<n> frame=<n> oldframe=<n> backlerp=<0.000>
-VG_DIAG_DUMP:   _vg_head      (Bip01 Head + 6.5,0,0)        = (x, y, z)
+VG_DIAG_DUMP:   _vg_head      (tag_head + 0.5,0,6.5 head frame) = (x, y, z)
+VG_DIAG_DUMP:   stock head    (mdx_head_position)      = (x, y, z) gap=<len>
 VG_DIAG_DUMP:   _vg_neck      (Bip01 Neck, no offset)       = (x, y, z)
 VG_DIAG_DUMP:   _vg_spine_mid (Bip01 Spine1, no offset)     = (x, y, z)
 VG_DIAG_DUMP:   _vg_pelvis    (Bip01 Pelvis, no offset)     = (x, y, z)
