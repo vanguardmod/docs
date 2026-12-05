@@ -1,0 +1,37 @@
+// Source: vanguard (release after v0.9.0), src/game/wolfguard/
+// wg_banlist_game.c (wg_BlgRefresh; also reached through the cvar value
+// "refresh") and src/game/g_svcmds.c.
+[[cmd.wg_banlist_refresh]]
+=== wg_banlist_refresh
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Berechtigung  | rcon-Passwort oder Serverkonsole
+| Aufruf        | Serverkonsole, `/rcon`
+| Seit          | dem Release nach v0.9.0 (unveröffentlicht)
+| Bereich       | Server
+|===
+
+Lädt die globale {wg-name}-Bannliste jetzt, statt auf die nächste
+reguläre Prüfung zu warten (<<cvar.wg_banlist_interval>>). Der Download
+läuft im Hintergrund; der Befehl antwortet sofort, und das Ergebnis
+landet im Server-Log:
+
+[source]
+----
+wg_banlist_refresh
+wg_banlist: download started (http://vanguardmod.com/api/v1/wolfguard/banlist); the result is logged
+WolfGuard: global ban list serial 1043 installed (312 entries, key 3f9a0c6d21e8b745, expires 2026-12-12 09:00 UTC)
+----
+
+Hat sich nichts geändert, wird nichts weiter geloggt. Schlägt der
+Download fehl, wird der Grund geloggt, auch wenn er derselbe ist wie beim
+letzten Mal. `wg_banlist refresh` (mit Leerzeichen) macht dasselbe; warum,
+steht bei <<cvar.wg_banlist>>. Solange <<cvar.wg_banlist>> `0` ist, tut der
+Befehl nichts. Die Werte oben sind ausgedacht.
+
+[[wg_banlist_refresh-see-also]]
+==== Siehe auch
+
+* <<cmd.wg_banlist_status>> -- der Zustand der Liste.
+* <<wolfguard-banlist>> -- was der Server prüft, bevor er eine Liste verwendet.

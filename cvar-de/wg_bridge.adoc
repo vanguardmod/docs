@@ -27,8 +27,10 @@ siehe <<wolfguard-bridge>>.
 leer *(Standard)*::
   Die Bridge ist aus und völlig untätig: kein Socket, keine Log-Zeile,
   keine Zusatzarbeit pro Spielerbefehl, kein Deny-Cache, keine
-  Serverinfo-Schlüssel <<cvar.wg_agent>> und <<cvar.wg_proof>>. {wg-name}
-  kickt oder bannt niemals jemanden. Das Startbanner zeigt
+  Serverinfo-Schlüssel <<cvar.wg_agent>> und <<cvar.wg_proof>>. Es werden
+  keine Urteile eines Agents vollstreckt; nur die signierte globale
+  Bannliste (<<wolfguard-banlist>>, ab dem Release nach v0.9.0) wird
+  weiterhin durchgesetzt. Das Startbanner zeigt
   `Provider: bridge off (no enforcement)`. Das ist heute der richtige Wert
   für jeden Server: **Der {wg-name}-Agent ist noch nicht öffentlich
   verfügbar**.

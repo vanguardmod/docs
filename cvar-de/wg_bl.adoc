@@ -1,0 +1,39 @@
+// Source: vanguard (release after v0.9.0), src/game/wolfguard/
+// wg_banlist_game.c (wg_BlgPublish; registered CVAR_SERVERINFO |
+// CVAR_ROM). Documented like wg_agent: a read-only serverinfo key that
+// happens to be a cvar.
+[[cvar.wg_bl]]
+=== wg_bl
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | gesetzt vom Server
+| Typ           | string, schreibgeschützt
+| Flags         | `CVAR_SERVERINFO` `CVAR_ROM`
+| Herkunft      | {vg-name} (globale {wg-name}-Bannliste)
+| Seit          | dem Release nach v0.9.0 (unveröffentlicht)
+| Bereich       | Server (für Clients sichtbar)
+|===
+
+Ein schreibgeschützter Serverinfo-Schlüssel, der zeigt, welche globale
+{wg-name}-Bannliste der Server durchsetzt (<<wolfguard-banlist>>).
+Spieler, Serverbrowser und die Website können ihn lesen; `set wg_bl ...`
+an der Konsole oder über rcon scheitert mit `wg_bl is read only`.
+
+eine Zahl, zum Beispiel `1042`::
+  Die Seriennummer der Liste, die der Server gerade durchsetzt. Die
+  Website erhöht sie mit jeder neu signierten Liste, eine höhere Zahl ist
+  also eine neuere Liste.
+`none`::
+  Die Liste ist eingeschaltet, aber keine gültige Liste wird
+  durchgesetzt: Der Server hat noch keine geladen, oder die letzte ist
+  abgelaufen (eine Liste gilt sieben Tage, die Website erneuert sie
+  täglich).
+`off`::
+  <<cvar.wg_banlist>> ist `0`.
+
+[[wg_bl-see-also]]
+==== Siehe auch
+
+* <<cmd.wg_banlist_status>> -- mehr Details an der Konsole.
+* <<cvar.wg_agent>> -- die anderen {wg-name}-Serverinfo-Schlüssel.

@@ -1,0 +1,59 @@
+// Source: vanguard (release after v0.9.0), src/game/wolfguard/
+// wg_banlist_game.c (registration CVAR_ARCHIVE, checked once a second,
+// "refresh" value caught and restored to 1) and docs/WOLFGUARD.md
+// "Global ban list". The list is enforced by the host in every build,
+// with or without the bridge.
+[[cvar.wg_banlist]]
+=== wg_banlist
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `1`
+| Type          | integer (0 or 1)
+| Flags         | `CVAR_ARCHIVE`
+| Origin        | {vg-name} ({wg-name} global ban list)
+| In cup mode   | works the same in Cup and Fun Mode
+| Since         | the release after v0.9.0 (unreleased)
+| Scope         | server
+|===
+
+Switches the signed *global {wg-name} ban list* on or off. With the
+default, every {vg-name} server downloads the list from
+{vg-website} and refuses the players on it at connect -- no agent, no
+<<cvar.wg_bridge>> and no other setting is needed. How the list works
+is described in <<wolfguard-banlist>>.
+
+`1` *(default)*::
+  Download the list every <<cvar.wg_banlist_interval>> seconds and
+  enforce it. Listed players see the usual {wg-name} ban message on the
+  connect screen; players already on the server are removed when a new
+  list lists them.
+`0`::
+  Neither download nor enforce the list. The serverinfo key
+  <<cvar.wg_bl>> shows `off`. Bans from the agent's deny cache
+  (<<wolfguard-denycache>>) are not affected.
+
+The value takes effect within a second, also over rcon. Switching back
+to `1` removes listed players who joined while the list was off.
+
+`wg_banlist refresh` -- typed like a command -- downloads the list at
+once: the server engine treats it as "set the cvar to `refresh`", and
+the mod recognises that value, sets the cvar back to `1` and starts a
+download. The same is available as <<cmd.wg_banlist_refresh>>.
+
+[[wg_banlist-examples]]
+==== Examples
+
+.Check the global ban list over rcon and download it now
+[source,console]
+----
+/rcon wg_banlist_status
+/rcon wg_banlist refresh
+----
+
+[[wg_banlist-see-also]]
+==== See also
+
+* <<wolfguard-banlist>> -- how the global ban list is checked and enforced.
+* <<cvar.wg_bl>> -- the serial of the enforced list in the serverinfo.
+* <<cmd.wg_banlist_status>> -- the state of the list.

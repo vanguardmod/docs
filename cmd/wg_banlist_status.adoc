@@ -1,0 +1,52 @@
+// Source: vanguard (release after v0.9.0), src/game/wolfguard/
+// wg_banlist_game.c (WG_BlG_PrintStatus) and src/game/g_svcmds.c. A
+// command named wg_banlist cannot exist next to the cvar wg_banlist:
+// the engine resolves cvars before game commands.
+[[cmd.wg_banlist_status]]
+=== wg_banlist_status
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Privilege     | rcon password or server console
+| Source        | server console, `/rcon`
+| Since         | the release after v0.9.0 (unreleased)
+| Scope         | server
+|===
+
+Prints the state of the global {wg-name} ban list
+(<<wolfguard-banlist>>): which list is enforced, how many entries it
+has, when it was last confirmed and when it expires, where it comes
+from, when the next check is due, and the last error, if any.
+
+[source]
+----
+wg_banlist_status
+----
+
+The command is called `wg_banlist_status` and not `wg_banlist`, because
+`wg_banlist` is the name of the on/off cvar <<cvar.wg_banlist>>, and the
+server engine always looks up a cvar first. Typing `wg_banlist` alone
+therefore only shows the cvar's value.
+
+[[wg_banlist_status-output]]
+==== Output
+
+[source]
+----
+  Global ban list: serial 1042, 311 entries, updated 3 min ago (expires 2026-12-12 07:10 UTC)
+  Ban list source: http://vanguardmod.com/api/v1/wolfguard/banlist (every 300 s; next check in 117 s)
+----
+
+The first line is also printed by <<cmd.wg_status>>. Instead of the
+serial it can read `not loaded` (no valid list yet), `expired (serial N)
+- not enforced until a fresh list arrives` or `off (wg_banlist 0)`. A
+third line, `Ban list error:`, shows the last failure -- for example
+`download failed: timeout after 15 s` -- until a download works again.
+The values above are made up.
+
+[[wg_banlist_status-see-also]]
+==== See also
+
+* <<cmd.wg_banlist_refresh>> -- download the list now.
+* <<cvar.wg_banlist>> -- switch the list on or off.
+* <<cvar.wg_bl>> -- the serial in the serverinfo.

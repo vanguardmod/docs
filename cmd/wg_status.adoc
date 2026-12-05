@@ -151,6 +151,11 @@ security setting missing:
   <<cvar.wg_announce>> mode and the <<cvar.wg_appeal_url>> in use.
 * `Serverinfo:` -- the read-only keys <<cvar.wg_agent>> and
   <<cvar.wg_proof>> as server browsers see them (`-` = absent).
+* `Global ban list:` and `Ban list source:` (from the release after
+  v0.9.0, printed right after `Serverinfo:`) -- the state of the signed
+  global ban list, the same lines as <<cmd.wg_banlist_status>>; see
+  <<wolfguard-banlist>>. The banner itself ends with a `Ban list:` line,
+  for example `serial 1042 (311 entries)` or `not loaded`.
 * `Telemetry:`, `File:` and `GUID hashing:` -- the <<cvar.wg_telemetry>>
   level, the lines written to the current file, records dropped because
   the buffer was full, the file being written, and whether the
@@ -195,7 +200,9 @@ WolfGuard status (server)
   actions this map: 0
 ----
 
-`provider` uses the same words as the banner. `actions this map` counts
+`provider` uses the same words as the banner. From the release after
+v0.9.0 a `ban list:` line follows `cvar rules`, for example
+`serial 1042 (311 entries)` (<<wolfguard-banlist>>). `actions this map` counts
 the enforced {wg-name} actions of the current map: kicks, bans and
 connects refused by the deny cache. Observed and flagged players are
 not counted, because that would publish unreviewed suspicion.

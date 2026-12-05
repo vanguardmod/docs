@@ -27,8 +27,9 @@ connects the game server to an agent process on the same machine; see
 empty *(default)*::
   The bridge is off and completely inert: no socket, no log line, no
   extra work per player command, no deny cache, no serverinfo keys
-  <<cvar.wg_agent>> and <<cvar.wg_proof>>. Nothing is ever kicked or
-  banned by {wg-name}. The start-up banner shows
+  <<cvar.wg_agent>> and <<cvar.wg_proof>>. No agent verdicts are carried
+  out; only the signed global ban list (<<wolfguard-banlist>>, from the
+  release after v0.9.0) is still enforced. The start-up banner shows
   `Provider: bridge off (no enforcement)`. This is the right value for
   every server today: **the {wg-name} agent is not publicly available
   yet**.

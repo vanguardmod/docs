@@ -1,0 +1,52 @@
+// Source: vanguard (release after v0.9.0), src/game/wolfguard/
+// wg_banlist_game.c (CVAR_INIT, default URL) and wg_banlist_io.c
+// (http:// only, no redirects, 15 s timeout, 4 MiB cap). CVAR_INIT for
+// the same reason as wg_bridge and wg_appeal_url.
+[[cvar.wg_banlist_url]]
+=== wg_banlist_url
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `\http://vanguardmod.com/api/v1/wolfguard/banlist`
+| Typ           | string (`http://`-URL)
+| Flags         | `CVAR_INIT`
+| Herkunft      | {vg-name} (globale {wg-name}-Bannliste)
+| Im Cup-Mode   | funktioniert im Cup- und im Fun-Mode gleich
+| Seit          | dem Release nach v0.9.0 (unveröffentlicht)
+| Bereich       | Server
+|===
+
+Von wo der Server die globale {wg-name}-Bannliste lädt
+(<<wolfguard-banlist>>). Normalerweise gibt es keinen Grund, das zu
+ändern.
+
+Es funktionieren nur einfache `http://`-Adressen. **https wird nicht
+unterstützt, und Weiterleitungen werden nicht verfolgt**: Die Mod hat
+keine TLS-Bibliothek und braucht auch keine, denn jede Liste ist
+signiert -- der Server prüft die Ed25519-Signatur gegen den Root-Schlüssel,
+der in die Mod eingebaut ist. Eine unterwegs veränderte Liste wird also
+abgelehnt, egal über welchen Weg sie kam. Antwortet die Adresse mit einer
+Weiterleitung (HTTP 301, 302, ...), schreibt der Server das einmal mit
+dem Ziel ins Log, zum Beispiel:
+
+[source]
+----
+WolfGuard: [warn] global ban list: download failed: HTTP 301 redirect not followed (https unsupported; the list is signed) -> https://vanguardmod.com/api/v1/wolfguard/banlist - keeping serial 1042, retry in 300 s
+----
+
+und behält die Liste, die er schon hat. Ein Download hat 15 Sekunden
+Zeit; eine Liste über 4 MiB wird abgelehnt.
+
+`CVAR_INIT` heißt: Der Wert lässt sich nur beim Start des Servers setzen,
+auf seiner Kommandozeile (`+set wg_banlist_url ...`) oder in einer
+Config-Datei, die die Kommandozeile vor der ersten Map ausführt. Niemand
+mit dem rcon-Passwort kann den Server später auf eine andere Quelle
+umleiten. (Eine fremde Liste würde ohnehin abgelehnt, weil sie nicht mit
+den {vg-name}-Schlüsseln signiert ist.)
+
+[[wg_banlist_url-see-also]]
+==== Siehe auch
+
+* <<cvar.wg_banlist>> -- die globale Bannliste ein- oder ausschalten.
+* <<cvar.wg_banlist_interval>> -- wie oft der Server nachsieht.
+* <<wolfguard-banlist>> -- der ganze Mechanismus.

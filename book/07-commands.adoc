@@ -43,6 +43,10 @@ include::../cmd/vg_status.adoc[]
 
 include::../cmd/vg_throwknife.adoc[]
 
+include::../cmd/wg_banlist_refresh.adoc[]
+
+include::../cmd/wg_banlist_status.adoc[]
+
 include::../cmd/wg_cvarrules_apply.adoc[]
 
 include::../cmd/wg_denycache.adoc[]
