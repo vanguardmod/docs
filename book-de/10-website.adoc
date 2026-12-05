@@ -19,36 +19,40 @@ Englisch (`/en/...`) und Deutsch (`/de/...`).
 [[website-account]]
 == Dein Konto
 
-Registrieren kannst du dich unter {vg-website}/register. Nach dem Anmelden
+Registrieren kannst du dich unter {vg-website}/register. Die Anmelde- und
+Registrierungsseiten erscheinen in der Sprache, in der du die Website zuletzt
+benutzt hast, und haben oben rechts einen Umschalter EN/DE. Nach dem Anmelden
 findest du deine Kontoseite unter {vg-website}/de/account. Sie hat diese Abschnitte:
 
-Profile (Profil)::
+// Labels below are the German UI strings of the website (lang/de/account.php,
+// lang/de/clans.php as of website staging 2026-12-05); keep them in sync.
+Profil::
   Dein Anzeigename und deine E-Mail-Adresse. Eine neue E-Mail-Adresse muss
   erst bestätigt werden; die meisten Aktionen unten brauchen eine bestätigte Adresse.
 
-Password (Passwort)::
+Passwort::
   Passwort ändern (das aktuelle ist erforderlich).
 
-Two-factor authentication (Zwei-Faktor-Authentifizierung)::
+Zwei-Faktor-Authentifizierung::
   Schaltet Einmalcodes aus einer Authenticator-App ein. Scanne den QR-Code (oder
   tippe den Setup-Schlüssel ein) und bestätige dann mit einem Code aus der App. Die Website
   zeigt dir danach einmalig Wiederherstellungscodes; bewahre sie sicher auf -- jeder davon meldet dich
   einmal an, falls du das Gerät verlierst. Zwei-Faktor gilt für jede Anmeldung,
   auch für das Server- und das Clan-Admin-Panel.
 
-Linked player (verknüpfter Spieler)::
+Verknüpfter Spieler::
   Verbindet deinen Spieler aus dem Spiel mit dem Konto; siehe <<website-player-link>>.
 
 Clan::
   Dein Clan oder das Formular, um einen zu gründen; siehe <<website-clans>>.
 
-Ban appeals (Einsprüche gegen Banns)::
+Einsprüche gegen Bans::
   Der Status deiner eingereichten Einsprüche (siehe <<appeals>>).
 
-Server operator (Serverbetreiber)::
+Server-Betreiber::
   Der Weg ins Server-Admin-Panel; siehe <<wolfguard-become-operator>>.
 
-Delete account (Konto löschen)::
+Konto löschen::
   Siehe <<website-account-delete>>.
 
 // Screenshot from https://github.com/vanguardmod/media (website/website-account-de.png); local copy of the
@@ -64,7 +68,7 @@ image::website-account-de.png[Kontoseite,pdfwidth=90%]
 Deine Stats werden unter einem Spieler im Spiel geführt, den das Spiel
 identifiziert, nicht dein Website-Konto. So verbindest du beides:
 
-. Wähle auf der Kontoseite unter *Linked player* den Punkt *Get a link code*
+. Wähle auf der Kontoseite unter *Verknüpfter Spieler* den Button *Verknüpfungscode anfordern*
   (bestätigte E-Mail-Adresse erforderlich). Der Code ist 30 Minuten gültig und
   funktioniert einmal.
 . Verbinde dich mit dem Spieler, den du verknüpfen willst, mit einem {vg-name}-Server,
@@ -112,7 +116,7 @@ sehen andere nicht.
 [[website-account-delete]]
 === Dein Konto löschen
 
-*Delete account* löscht das Konto endgültig, nachdem du mit deinem
+*Mein Konto löschen* (im Abschnitt *Konto löschen*) löscht das Konto endgültig, nachdem du mit deinem
 Passwort bestätigt hast. Gelöscht werden: Profil, Anmeldedaten, Einsprüche gegen Banns, Tracker-Stimmen,
 offene Verknüpfungscodes und Clan-Mitgliedschaften. Erhalten bleiben, ohne deinen Namen:
 Probleme und Kommentare, die du im Tracker gepostet hast, und dein Spieler im Spiel
@@ -130,10 +134,10 @@ Das Löschen ist gesperrt, solange
 == Clans
 
 {vg-website}/de/clans listet jeden Clan mit Tag, Mitgliederzahl und einer
-*Recruiting*-Markierung, dazu eine Suche über Name und Tag. Jeder Clan hat ein
+Markierung *Rekrutiert*, dazu eine Suche über Name und Tag. Jeder Clan hat ein
 Profil unter `/<locale>/clans/<slug>` (der Slug wird aus dem Clannamen gebildet)
 mit Beschreibung, Website- und Discord-Links und der Mitgliederliste: Anzeigename,
-Rolle (*Leader*, *Officer*, *Member*) und Beitrittsdatum jedes Mitglieds.
+Rolle (*Anführer*, *Offizier*, *Mitglied*) und Beitrittsdatum jedes Mitglieds.
 
 Ein Spieler kann jeweils nur in einem Clan sein.
 
@@ -145,51 +149,55 @@ image::website-clan-de.png[Clan,pdfwidth=90%]
 [[_founding_a_clan]]
 === Einen Clan gründen
 
-Auf der Kontoseite hat der Abschnitt *Clan* den Punkt *Found a clan* (bestätigte
+Auf der Kontoseite hat der Abschnitt *Clan* das Formular *Clan gründen* (bestätigte
 E-Mail-Adresse erforderlich):
 
-* *Clan name*: 3–64 Zeichen, eindeutig.
+* *Clanname*: 3–64 Zeichen, eindeutig.
 * *Tag*: 2–12 Zeichen, eindeutig, keine Leerzeichen. Buchstaben, Ziffern und
   `[ ] ( ) - _ . | = + * ! # ^ :` sind erlaubt, also funktionieren {et-name-abbr}-Farbcodes
   wie `^1`.
 
-Du wirst Leader des Clans.
+Mit *Clan gründen* wirst du Anführer des Clans.
 
 [[_managing_a_clan_clan_admin]]
 === Einen Clan verwalten: /clan-admin
 
-Leader und Officers verwalten ihren Clan unter {vg-website}/clan-admin (die
-Kontoseite verlinkt es als *Open clan admin*):
+Anführer und Offiziere verwalten ihren Clan unter {vg-website}/clan-admin (die
+Kontoseite verlinkt es als *Clan-Admin öffnen*). Das Panel erscheint in deiner
+Sprache; über das Benutzermenü oben rechts schaltest du zwischen Deutsch und
+Englisch um.
 
-My clan (Mein Clan)::
+Mein Clan::
   Name, Tag, Beschreibung, Website und Discord-Einladung (beides müssen
-  `https://`-Links sein) und der *Recruiting*-Schalter.
+  `https://`-Links sein) und der Schalter *Rekrutiert*.
 
-Members (Mitglieder)::
-  Die Mitgliederliste. Der Leader kann Members zu Officers und Officers zu Members machen,
-  jeden entfernen und mit *Hand over leadership* die Leitung an ein anderes Mitglied übergeben
-  (der bisherige Leader wird Officer). Officers können nur einfache Members entfernen.
+Mitglieder::
+  Die Mitgliederliste. Der Anführer kann Mitglieder mit *Zum Offizier machen* befördern und
+  Offiziere mit *Zum Mitglied machen* zurückstufen, jeden mit *Aus dem Clan entfernen*
+  entfernen und mit *Leitung übergeben* die Leitung an ein anderes Mitglied abgeben
+  (der bisherige Anführer wird Offizier). Offiziere können nur einfache Mitglieder entfernen.
   Den eigenen Eintrag kann hier niemand ändern.
 
-Invite links (Einladungslinks)::
-  *Create invite link* erzeugt einen Link, der einmal und 7 Tage lang funktioniert. Er wird
+Einladungslinks::
+  *Einladungslink erstellen* erzeugt einen Link, der einmal und 7 Tage lang funktioniert. Er wird
   nur beim Erstellen angezeigt -- schick ihn dem Spieler sofort. Die Liste
   zeigt, ob jeder Link offen, benutzt (und von wem), widerrufen oder
-  abgelaufen ist; offene Links lassen sich widerrufen. Der eingeladene Spieler öffnet den Link
-  angemeldet (mit bestätigter E-Mail-Adresse) und tritt als Member bei.
+  abgelaufen ist; offene Links lassen sich mit *Widerrufen* zurückziehen. Der eingeladene Spieler öffnet den Link
+  angemeldet (mit bestätigter E-Mail-Adresse) und tritt mit *Clan beitreten* als Mitglied bei.
 
-// Screenshot from https://github.com/vanguardmod/media (website/website-clan-admin-members.png); local copy of the
-// site with demo data only, see website/INDEX.md there for how it was taken.
-.Die Mitgliederseite in /clan-admin (das Panel gibt es nur auf Englisch)
-image::website-clan-admin-members.png[Clan admin,pdfwidth=90%]
+// Screenshots from https://github.com/vanguardmod/media (website/website-clan-admin-members-de.png,
+// website-clan-admin-invite-modal-de.png): the German panel, local copy of the site with demo data
+// only, see website/INDEX.md there for how they were taken.
+.Die Mitgliederseite in /clan-admin
+image::website-clan-admin-members-de.png[Clan-Admin,pdfwidth=90%]
 
 .Ein neuer Einladungslink, nur einmal angezeigt
-image::website-clan-admin-invite-modal.png[Einladungslink,pdfwidth=90%]
+image::website-clan-admin-invite-modal-de.png[Einladungslink,pdfwidth=90%]
 
 [[_leaving_a_clan]]
 === Einen Clan verlassen
 
-Members und Officers verlassen den Clan mit *Leave clan* auf der Kontoseite. Der
-Leader kann nur als letztes Mitglied gehen; der Button heißt dann *Dissolve
-clan* und löscht den Clan samt Mitgliederliste und Einladungslinks. Der Leader
+Mitglieder und Offiziere verlassen den Clan mit *Clan verlassen* auf der Kontoseite. Der
+Anführer kann nur als letztes Mitglied gehen; der Button heißt dann *Clan
+auflösen* und löscht den Clan samt Mitgliederliste und Einladungslinks. Der Anführer
 eines Clans mit weiteren Mitgliedern muss die Leitung vorher abgeben.
