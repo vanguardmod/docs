@@ -24,7 +24,7 @@ Whatever mod you come from, its settings can only map onto what
 | Area | {vg-name} equivalent
 
 | Admin system (shrubbot, levels, `!` commands)
-| Own admin system (since the release after v0.9.0): levels, permissions,
+| Own admin system (since v0.10.0): levels, permissions,
   `!` commands and local bans — see <<server-admin>>. Admin files of
   other mods cannot be imported; levels and admins are set up anew.
 

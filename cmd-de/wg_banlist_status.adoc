@@ -1,4 +1,4 @@
-// Source: vanguard (release after v0.9.0), src/game/wolfguard/
+// Source: vanguard v0.10.0, src/game/wolfguard/
 // wg_banlist_game.c (WG_BlG_PrintStatus) and src/game/g_svcmds.c. A
 // command named wg_banlist cannot exist next to the cvar wg_banlist:
 // the engine resolves cvars before game commands.
@@ -9,7 +9,7 @@
 |===
 | Berechtigung  | rcon-Passwort oder Serverkonsole
 | Aufruf        | Serverkonsole, `/rcon`
-| Seit          | dem Release nach v0.9.0 (unveröffentlicht)
+| Seit          | v0.10.0
 | Bereich       | Server
 |===
 

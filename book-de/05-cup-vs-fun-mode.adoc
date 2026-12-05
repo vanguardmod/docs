@@ -57,7 +57,7 @@ den Modus wechseln.
 
 * Auf einem Fun-Server bekommt jeder Spieler beim Betreten eine
   Konsolenzeile mit den eingeschalteten Features (seit dem
-  Fun-Mode-Featurepaket, dem Release nach v0.9.0) und kann sie jederzeit
+  Fun-Mode-Featurepaket in v0.10.0) und kann sie jederzeit
   mit <<cmd.vg_funinfo,`/vg_funinfo`>> erneut abrufen. Siehe
   <<fun-mode-pack-info>>.
 
@@ -254,7 +254,7 @@ Neue Zeilen werden alphabetisch nach dem Cvar-Namen einsortiert. Das Profil
 `public` des {vg-name}-Config-Builders ({vg-tools-repo}) wendet die oben
 genannten Public-Vorschläge für den Fallschaden an.
 
-// Source: vanguard fun-mode feature pack (unreleased, after v0.9.0),
+// Source: vanguard fun-mode feature pack (v0.10.0),
 // src/game/g_vg_funmods.c and docs/VG_FUN_MODE.md ("Fun-mode feature
 // pack"). German counterpart of the English section; keep the ids equal.
 [[fun-mode-pack]]

@@ -107,7 +107,7 @@ sie zeichnen. `cg_vanguardDevMultibox 1` zeichnet die Kapseln,
 regelt die Deckkraft der Linien. Farben: Kopf rot, Hals bernsteinfarben,
 Brust gelb, Bauch orange, Becken rosa, Schultern und Arme blau, Knie grün,
 Unterschenkel türkis. Deine eigenen Regionen siehst du mit `cg_thirdperson`
-(Cheat-Cvar); das funktioniert ab dem Release nach v0.9.0, in v0.9.0 zeichnet
+(Cheat-Cvar); das funktioniert seit v0.10.0, in v0.9.0 zeichnet
 die Anzeige nur andere Spieler.
 
 // Screenshot from https://github.com/vanguardmod/media (hitboxes/); see its INDEX.md for how it was taken.

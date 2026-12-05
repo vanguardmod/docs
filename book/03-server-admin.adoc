@@ -1,4 +1,4 @@
-// Source: vanguard (release after v0.9.0): src/game/g_vg_admin.c,
+// Source: vanguard v0.10.0: src/game/g_vg_admin.c,
 // g_vg_admin_cmds.c, g_vg_admin_core.{c,h}, docs/ADMIN.md. Phase 2
 // (vanguard PR #54, release after v0.10.0): bg_vg_admin_proto.{c,h},
 // src/cgame/cg_vg_admin.c, src/ui/ui_vg_admin.c, etmain/ui/vg_admin.menu. Owner
@@ -18,8 +18,8 @@ idea of permission letters; the files, the letters and the details are
 
 [NOTE]
 ====
-The admin system is part of the release after v0.9.0 (unreleased at the
-time of writing). Decided 2026-12-05: {vg-name} has its own
+The admin system is part of v0.10.0. Decided 2026-12-05:
+{vg-name} has its own
 implementation instead of a Lua suite -- release builds are built without
 Lua (`FEATURE_LUA=OFF`), and an admin system is too central to depend on
 an optional scripting layer. On v0.9.0 and older there are only rcon and

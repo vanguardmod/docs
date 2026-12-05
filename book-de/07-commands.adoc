@@ -4,7 +4,7 @@
 Dieses Kapitel listet die Befehle auf, die ein Admin auf einem {vg-name}-Server
 ausführen kann.
 
-Seit dem Release nach v0.9.0 hat {vg-name} ein eigenes Admin-System mit
+Seit v0.10.0 hat {vg-name} ein eigenes Admin-System mit
 Levels und `!`-Befehlen (`!kick`, `!ban`, `!mute`, ...); diese Befehle
 beschreibt <<server-admin>> (<<admin-commands>>), und nur ihre
 Konsolenformen <<cmd.vg_adm>> und <<cmd.vg_admin_setlevel>> haben hier

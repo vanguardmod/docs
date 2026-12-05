@@ -52,8 +52,8 @@ by clients. `vg_fun` is latched: switching takes effect at the next
   full list of sub-cvars with their cup defaults.
 
 * On a fun server every player gets one console line when joining that
-  lists the switched-on features (since the fun-mode feature pack, the
-  release after v0.9.0), and can repeat it any time with
+  lists the switched-on features (since the fun-mode feature pack in
+  v0.10.0), and can repeat it any time with
   <<cmd.vg_funinfo,`/vg_funinfo`>>. See <<fun-mode-pack-info>>.
 
 // Player-facing summary of the v0.8.1 cup client cvar rules. Deliberately
@@ -242,7 +242,7 @@ New rows go in alphabetical order on the cvar name. The `public` profile
 of the {vg-name} config-builder ({vg-tools-repo}) applies the public
 fall-damage suggestions above.
 
-// Source: vanguard fun-mode feature pack (unreleased, after v0.9.0),
+// Source: vanguard fun-mode feature pack (v0.10.0),
 // src/game/g_vg_funmods.c and docs/VG_FUN_MODE.md ("Fun-mode feature
 // pack"). Every behaviour below was checked on the test rig; the cvar
 // pages carry the exact ranges.

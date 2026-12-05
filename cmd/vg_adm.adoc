@@ -1,4 +1,4 @@
-// Source: vanguard (release after v0.9.0): src/game/g_vg_admin.c
+// Source: vanguard v0.10.0: src/game/g_vg_admin.c
 // (vg_Admin_ConsoleCommand) and src/game/g_svcmds.c (ConsoleCommand).
 [[cmd.vg_adm]]
 === vg_adm
@@ -7,7 +7,7 @@
 |===
 | Privilege     | rcon password or server console
 | Source        | server console, `/rcon`
-| Since         | the release after v0.9.0 (unreleased)
+| Since         | v0.10.0
 | Scope         | server
 |===
 

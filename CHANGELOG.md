@@ -30,6 +30,11 @@ the release workflow uses it as the GitHub Release description.
 
 - Chapter 3: "Planned: GUI and phase 2" is now "Planned: phase 3" (same
   id `admin-gui-plan`); the done items moved to their own sections.
+- "The release after v0.9.0" placeholders now say v0.10.0, both editions:
+  the "Since" rows of the cvar and command pages, the prose in chapters
+  2, 3, 4, 5, 7, 8, 9 and 10 and on the `wg_bridge`, `vg_status` and
+  `wg_status` pages, and the source comments. References to the release
+  after v0.10.0 (admin phase 2) are unchanged.
 
 ## [0.6.1] — 2026-12-05
 
