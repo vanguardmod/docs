@@ -1,0 +1,35 @@
+// Source: vanguard PR #68 (mod v0.13.0, fun-mode group C):
+// src/game/g_vg_fun_insanity.c (vg_FunC_RegisterCvars, cup default,
+// vg_FunC_Refresh clamps, behaviour)
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_nocharge]]
+=== vg_fun_nocharge
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `0` (aus)
+| Typ           | int (0/1)
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name}
+| Im Cup-Mode   | ignoriert; solange <<cvar.vg_fun>> `0` ist, ist die Funktion aus
+| Wertebereich  | `0` – `1`
+| Seit          | v0.13.0
+| Bereich       | Server; eine Map kann ihn setzen (<<fun-mode-map-settings>>)
+|===
+
+`1`: der Ladebalken wird nie leer (Packs, Minen, Dynamit, Luftschläge, Artillerie, Panzerfaust, ...). Er wird jeden Frame zurückgesetzt wie beim normalen Cheat `nostamina`. Die normalen Team-Limits (`team_maxMines`, `team_maxAirstrikes`, ...) gelten weiter.
+
+[[vg_fun_nocharge-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun 1
+set vg_fun_nocharge 1
+----
+
+[[vg_fun_nocharge-see-also]]
+==== Siehe auch
+
+* <<fun-mode-no-charge>>
+* <<cvar.vg_fun>>

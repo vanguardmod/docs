@@ -1,0 +1,35 @@
+// Source: vanguard PR #68 (mod v0.13.0, fun-mode group C):
+// src/game/g_vg_fun_insanity.c (vg_FunC_RegisterCvars, cup default,
+// vg_FunC_Refresh clamps, behaviour)
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_instantspawn]]
+=== vg_fun_instantspawn
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `0` (aus)
+| Typ           | int (0/1)
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name}
+| Im Cup-Mode   | ignoriert; solange <<cvar.vg_fun>> `0` ist, ist die Funktion aus
+| Wertebereich  | `0` – `1`
+| Seit          | v0.13.0
+| Bereich       | Server; eine Map kann ihn setzen (<<fun-mode-map-settings>>)
+|===
+
+`1`: Spieler im Limbo spawnen sofort, statt auf die nächste Verstärkungswelle zu warten. Das nutzt den normalen Sofort-Respawn: ein verwundeter Spieler kann weiter wiederbelebt werden; nach dem Aufgeben oder Gibben spawnt er nach <<cvar.vg_fun_instantspawn_delay>>. Max Lives, Last Man Standing und der Spawnschutz gelten weiter. Der Verstärkungs-Timer des Clients zeigt weiter die Welle (nur optisch).
+
+[[vg_fun_instantspawn-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun 1
+set vg_fun_instantspawn 1
+----
+
+[[vg_fun_instantspawn-see-also]]
+==== Siehe auch
+
+* <<fun-mode-instant-spawn>>
+* <<cvar.vg_fun>>

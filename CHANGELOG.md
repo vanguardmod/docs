@@ -13,6 +13,21 @@ the release workflow uses it as the GitHub Release description.
 
 ## [Unreleased]
 
+### Added
+
+- Chapter 5, both editions, for mod v0.13.0 (fun-mode group C): new
+  sections "Kill announcements", "Killer health and distance", "Fear",
+  "Instant spawn", "Infinite ammo", "No charge cost", "Crazy gravity"
+  and "XP for damage and skills for every class"; 35 rows in the
+  locked sub-cvars table; the map-keys section notes that the sound
+  paths are not map-settable.
+- 35 cvar pages in `cvar/` and `cvar-de/` (`vg_fun_sprees*`,
+  `vg_fun_killerhp*`, `vg_fun_fear*`, `vg_fun_instantspawn*`,
+  `vg_fun_infiniteammo*`, `vg_fun_nocharge*`, `vg_fun_crazygravity*`,
+  `vg_fun_damagexp`, `vg_fun_classmod_carry`), included in chapter 6.
+- Chapter 5: kill-announcement GIF (still in the PDF), killer-info and
+  crazy-gravity stills with links to the GIFs (media repo).
+
 ## [0.8.0] — 2026-12-05
 
 Describes mod v0.12.0 (console-free admin panel, multi-region hitbox

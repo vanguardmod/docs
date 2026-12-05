@@ -1,0 +1,35 @@
+// Source: vanguard PR #68 (mod v0.13.0, fun-mode group C):
+// src/game/g_vg_fun_insanity.c (vg_FunC_RegisterCvars, cup default),
+// src/game/g_vg_fun_sprees.c (vg_FunC_SpreesRefresh clamps, announcements)
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_sprees_sound_ended]]
+=== vg_fun_sprees_sound_ended
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `""` (keiner)
+| Typ           | Zeichenkette
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name}
+| Im Cup-Mode   | ignoriert; solange <<cvar.vg_fun>> `0` ist, ist die Funktion aus
+| Wertebereich  | ein Pfad `sound/...wav` oder `.ogg`
+| Seit          | v0.13.0
+| Bereich       | Server; Maps können ihn nicht setzen
+|===
+
+Optionaler Sound, den alle zu Spree-beendet-Meldungen hören. VanguardMod liefert keine Ansagerstimme mit; nimm eine Sounddatei, die die Clients haben, etwa das normale `sound/misc/referee.wav` oder `sound/osp/fight.wav`, oder eine eigene Datei in einem Server-pk3. Der Pfad muss mit `sound/` beginnen, auf `.wav` oder `.ogg` enden, darf kein `..`, keine Anführungszeichen, kein `;` und keinen `\` enthalten und muss existieren; ein falscher Pfad ergibt eine Konsolenzeile und wird ignoriert. Maps können ihn nicht setzen (die Sounds wählt der Operator).
+
+[[vg_fun_sprees_sound_ended-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun 1
+set vg_fun_sprees_sound_ended sound/misc/referee.wav
+----
+
+[[vg_fun_sprees_sound_ended-see-also]]
+==== Siehe auch
+
+* <<fun-mode-sprees>>
+* <<cvar.vg_fun>>

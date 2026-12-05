@@ -1,0 +1,35 @@
+// Source: vanguard PR #68 (mod v0.13.0, fun-mode group C):
+// src/game/g_vg_fun_insanity.c (vg_FunC_RegisterCvars, cup default,
+// vg_FunC_Refresh clamps, behaviour)
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_crazygravity_mindelta]]
+=== vg_fun_crazygravity_mindelta
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `200`
+| Typ           | Ganzzahl
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name}
+| Im Cup-Mode   | ignoriert; solange <<cvar.vg_fun>> `0` ist, ist die Funktion aus
+| Wertebereich  | `0` – `1500` (begrenzt)
+| Seit          | v0.13.0
+| Bereich       | Server; eine Map kann ihn setzen (<<fun-mode-map-settings>>)
+|===
+
+Ein neuer Wert weicht mindestens so stark vom alten ab, soweit der Bereich das zulässt; sonst springt er ans andere Ende des Bereichs. `0` = jeder Wert.
+
+[[vg_fun_crazygravity_mindelta-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun 1
+set vg_fun_crazygravity_mindelta 300
+----
+
+[[vg_fun_crazygravity_mindelta-see-also]]
+==== Siehe auch
+
+* <<fun-mode-crazy-gravity>>
+* <<cvar.vg_fun>>

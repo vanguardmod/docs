@@ -1,0 +1,34 @@
+// Source: vanguard PR #68 (mod v0.13.0, fun-mode group C):
+// src/game/g_vg_fun_insanity.c (vg_FunC_RegisterCvars, cup default,
+// vg_FunC_Refresh clamps, behaviour)
+[[cvar.vg_fun_crazygravity_warn]]
+=== vg_fun_crazygravity_warn
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `3`
+| Type          | integer
+| Flags         | `CVAR_ARCHIVE`
+| Origin        | {vg-name}
+| In cup mode   | ignored; the feature is off while <<cvar.vg_fun>> is `0`
+| Range         | `0` – `10` s (clamped)
+| Since         | v0.13.0
+| Scope         | server; a map can set it (<<fun-mode-map-settings>>)
+|===
+
+Countdown seconds before a change (popups "Gravity changes in 3..."). `0` = no countdown.
+
+[[vg_fun_crazygravity_warn-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun 1
+set vg_fun_crazygravity_warn 5
+----
+
+[[vg_fun_crazygravity_warn-see-also]]
+==== See also
+
+* <<fun-mode-crazy-gravity>>
+* <<cvar.vg_fun>>

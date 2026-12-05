@@ -1,0 +1,35 @@
+// Source: vanguard PR #68 (mod v0.13.0, fun-mode group C):
+// src/game/g_vg_fun_insanity.c (vg_FunC_RegisterCvars, cup default),
+// src/game/g_vg_fun_sprees.c (vg_FunC_SpreesRefresh clamps, announcements)
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_sprees_revive_step]]
+=== vg_fun_sprees_revive_step
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `5`
+| Typ           | Ganzzahl
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name}
+| Im Cup-Mode   | ignoriert; solange <<cvar.vg_fun>> `0` ist, ist die Funktion aus
+| Wertebereich  | `2` – `50` (begrenzt)
+| Seit          | v0.13.0
+| Bereich       | Server; eine Map kann ihn setzen (<<fun-mode-map-settings>>)
+|===
+
+Eine Wiederbelebungs-Spree-Meldung alle so viele Wiederbelebungen eines Medics in einem Leben. Braucht Bit `32` von <<cvar.vg_fun_sprees>>.
+
+[[vg_fun_sprees_revive_step-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun 1
+set vg_fun_sprees_revive_step 3
+----
+
+[[vg_fun_sprees_revive_step-see-also]]
+==== Siehe auch
+
+* <<fun-mode-sprees>>
+* <<cvar.vg_fun>>

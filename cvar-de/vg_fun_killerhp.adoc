@@ -1,0 +1,35 @@
+// Source: vanguard PR #68 (mod v0.13.0, fun-mode group C):
+// src/game/g_vg_fun_insanity.c (vg_FunC_RegisterCvars, cup default),
+// src/game/g_vg_fun_sprees.c (vg_FunC_SpreesRefresh clamps, announcements)
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_killerhp]]
+=== vg_fun_killerhp
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `0` (aus)
+| Typ           | Ganzzahl (Bitmaske)
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name}
+| Im Cup-Mode   | ignoriert; solange <<cvar.vg_fun>> `0` ist, ist die Funktion aus
+| Wertebereich  | `0` – `7` (begrenzt)
+| Seit          | v0.13.0
+| Bereich       | Server; eine Map kann ihn setzen (<<fun-mode-map-settings>>)
+|===
+
+Killer-Info beim Tod, Bitmaske: `1` ergänzt die Gesundheit des Killers und `2` die Entfernung in der Meldung „Getötet von X“ des Opfers („Getötet von X (37 HP, 24 m)“); `4` zeigt dem Killer „Du hast Y aus 24 m getötet“ als Popup (nicht für Bots). Die Gesundheit ist die des Killers im Moment des Kills.
+
+[[vg_fun_killerhp-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun 1
+set vg_fun_killerhp 3
+----
+
+[[vg_fun_killerhp-see-also]]
+==== Siehe auch
+
+* <<fun-mode-killer-info>>
+* <<cvar.vg_fun>>

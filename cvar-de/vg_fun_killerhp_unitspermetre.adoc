@@ -1,0 +1,35 @@
+// Source: vanguard PR #68 (mod v0.13.0, fun-mode group C):
+// src/game/g_vg_fun_insanity.c (vg_FunC_RegisterCvars, cup default),
+// src/game/g_vg_fun_sprees.c (vg_FunC_SpreesRefresh clamps, announcements)
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_killerhp_unitspermetre]]
+=== vg_fun_killerhp_unitspermetre
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `40`
+| Typ           | Kommazahl
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name}
+| Im Cup-Mode   | ignoriert; solange <<cvar.vg_fun>> `0` ist, ist die Funktion aus
+| Wertebereich  | `8` – `200` (begrenzt)
+| Seit          | v0.13.0
+| Bereich       | Server; eine Map kann ihn setzen (<<fun-mode-map-settings>>)
+|===
+
+Spieleinheiten pro Meter für die Entfernung von <<cvar.vg_fun_killerhp>>. Ein Spieler ist 72 Einheiten groß (etwa 1,8 m), `40` kommt der Wirklichkeit also nahe.
+
+[[vg_fun_killerhp_unitspermetre-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun 1
+set vg_fun_killerhp_unitspermetre 52.5
+----
+
+[[vg_fun_killerhp_unitspermetre-see-also]]
+==== Siehe auch
+
+* <<fun-mode-killer-info>>
+* <<cvar.vg_fun>>
