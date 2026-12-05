@@ -476,6 +476,10 @@ with <<cmd.vg_adminmenu>>; bind it to a key:
 Since mod v0.12.0 the ESC menu also has an **ADMIN** entry under EXIT
 for players with an admin level on the server; it opens the same menu.
 
+// Screenshot from https://github.com/vanguardmod/media (menus/menus-esc-main.png).
+.The ESC menu of an admin: ADMIN under EXIT
+image::menus-esc-admin-en.png[ESC menu with ADMIN,pdfwidth=85%]
+
 It opens only for players the server reports with a level above 0;
 everybody else gets "You have no admin level on this server".
 

@@ -115,7 +115,8 @@ drawn up to about 13 units away from the model: in front of the face of
 a crouching player, or a head above a player looking down. Only the
 drawing was wrong. The server always placed the capsules correctly. Since
 v0.12.0 the overlay uses the server's formulas and draws the head sphere
-from the rendered head.
+from the rendered head. The screenshots and the animation below were
+taken with the v0.12.0 overlay.
 
 // Screenshot from https://github.com/vanguardmod/media (hitboxes/); see its INDEX.md for how it was taken.
 .Multi-region hitbox, standing, front

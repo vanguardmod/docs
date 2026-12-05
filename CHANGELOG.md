@@ -13,6 +13,14 @@ the release workflow uses it as the GitHub Release description.
 
 ## [Unreleased]
 
+### Changed
+
+- Hitbox images (chapter 4, both editions) re-shot with the v0.12.0 overlay:
+  standing front, prone side and the moving comparison GIF (+ PDF still);
+  a sentence says so. Chapter 3: screenshot of the ESC menu with the ADMIN
+  entry per edition. Changelog (chapter 2) and `/wg_status` (chapter 8)
+  screenshots refreshed from the v0.12.0 release build (media#8).
+
 ### Added
 
 - Admin fun commands for mod v0.13.0, both editions: chapter 5 section
