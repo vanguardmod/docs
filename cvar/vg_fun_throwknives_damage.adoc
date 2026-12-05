@@ -21,6 +21,7 @@ Damage per hit before the hitbox region multipliers (head, arms, legs) of the mu
 set vg_fun_throwknives_damage 75
 ----
 
+[[_see_also_45]]
 ==== See also
 
 * <<cvar.vg_fun>>

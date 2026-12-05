@@ -41,6 +41,7 @@ the website -- it is *not* a "{wg-name} protected" claim. That status
 comes only from the {wg-name} backend.
 ====
 
+[[_see_also_58]]
 ==== See also
 
 * <<wolfguard-integrity>>

@@ -49,6 +49,7 @@ not final yet. Until it exists, the ban's detail page is
 <<appeals>>.
 ====
 
+[[_see_also_53]]
 ==== See also
 
 * <<wolfguard-enforcement>>

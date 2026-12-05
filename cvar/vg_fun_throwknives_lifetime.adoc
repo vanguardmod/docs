@@ -21,6 +21,7 @@ Seconds after the throw until the knife disappears, also when it is lying on the
 set vg_fun_throwknives_lifetime 60
 ----
 
+[[_see_also_48]]
 ==== See also
 
 * <<cvar.vg_fun>>

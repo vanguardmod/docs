@@ -20,6 +20,7 @@ nothing, so it is safe to run on a live match server. The output goes
 to the server console (and back to the client when sent through
 `/rcon`).
 
+[[_output]]
 ==== Output
 
 On a v0.7.4 server in Cup Mode (`vg_fun 0`):
@@ -63,6 +64,7 @@ a `(none ...)` placeholder line instead of the list).
 The list shows cup-defaults, not current values. To see what a
 sub-cvar is set to, query it directly, e.g. `/rcon vg_fun_doublejump`.
 
+[[_examples_47]]
 ==== Examples
 
 .From a connected client
@@ -78,6 +80,7 @@ sub-cvar is set to, query it directly, e.g. `/rcon vg_fun_doublejump`.
 vg_status
 ----
 
+[[_see_also_102]]
 ==== See also
 
 * <<cvar.vg_fun>> — the Cup/Fun master switch.

@@ -19,6 +19,7 @@ Cup play conventionally allows `3` per side per match, matching the
 historical ETPro defaults. Public servers either disable timeouts (`0`)
 or raise the count.
 
+[[_examples_41]]
 ==== Examples
 
 .Cup server
@@ -33,6 +34,7 @@ set match_timeoutcount 3
 set match_timeoutcount 0
 ----
 
+[[_see_also_94]]
 ==== See also
 
 * <<cvar.match_readypercent>>

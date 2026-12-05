@@ -20,6 +20,7 @@ prefixed with `VG_DIAG_DUMP:`.
   fires once after <<cvar.vanguard_hitbox_debug>> changes from `0` to `1`.
   The output format is shown in <<multiregion-diagnostics>>.
 
+[[_see_also_6]]
 ==== See also
 
 * <<cvar.vanguard_hitbox_debug>>

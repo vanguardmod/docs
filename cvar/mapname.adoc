@@ -15,6 +15,7 @@ The map currently loaded, set by the engine on every `map` command.
 Read-only — to change the map, issue `map MAPNAME` from `rcon` or the
 server console, not `set mapname`.
 
+[[_examples_43]]
 ==== Examples
 
 .Read the current map
@@ -31,6 +32,7 @@ Look for the `mapname` field.
 ] /rcon map oasis
 ----
 
+[[_see_also_96]]
 ==== See also
 
 * <<cvar.nextmap>>

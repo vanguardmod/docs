@@ -30,6 +30,7 @@ empty (the default) there is no deny cache and the server answers
 `Unknown command`. It works while the agent is down, which is exactly
 when an admin may need it.
 
+[[_listing]]
 ==== Listing
 
 Without arguments the command prints the number of entries, the file,
@@ -49,6 +50,7 @@ show the same time. `until -` means no end (a global ban without an end
 date). A ban without an id shows `(pending)`. The values above are made
 up.
 
+[[_removing]]
 ==== Removing
 
 `remove` takes either a ban id in the form `WG-XXXX-XXXX`, or the GUID
@@ -72,6 +74,7 @@ Anything else prints the usage line:
 usage: wg_denycache [remove <WG-XXXX-XXXX | guid_sha256 or a prefix of >= 8 hex>]
 ----
 
+[[_examples_48]]
 ==== Examples
 
 [source,console]
@@ -82,6 +85,7 @@ usage: wg_denycache [remove <WG-XXXX-XXXX | guid_sha256 or a prefix of >= 8 hex>
 ] /rcon wg_denycache remove e64517ce
 ----
 
+[[_see_also_105]]
 ==== See also
 
 * <<wolfguard-denycache>> -- what the deny cache is and where it lives.

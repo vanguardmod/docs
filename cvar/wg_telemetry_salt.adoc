@@ -73,6 +73,7 @@ anyone who knows the salt can test whether a known GUID matches a hash.
 <<cmd.wg_status>> shows `GUID hashing: HMAC-SHA1, salt set` (or
 `salt missing`) while telemetry is on.
 
+[[_see_also_61]]
 ==== See also
 
 * <<cvar.wg_telemetry>>

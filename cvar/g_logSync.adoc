@@ -19,6 +19,7 @@ Cup play conventionally runs `g_logSync 1` so that the log is durable
 even if the server process crashes mid-match — the audit trail must
 survive an incident, not just a clean shutdown.
 
+[[_examples_46]]
 ==== Examples
 
 .Cup or audit server
@@ -28,6 +29,7 @@ set g_log     "vanguard-cup.log"
 set g_logSync 1
 ----
 
+[[_see_also_99]]
 ==== See also
 
 * <<cvar.g_log>>

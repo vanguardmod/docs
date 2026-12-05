@@ -21,6 +21,7 @@ Launch speed in units per second. The knife also falls with gravity, like a gren
 set vg_fun_throwknives_speed 1200
 ----
 
+[[_see_also_46]]
 ==== See also
 
 * <<cvar.vg_fun>>

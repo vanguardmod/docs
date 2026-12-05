@@ -21,6 +21,7 @@ Which classes may throw knives. `0` means all classes; otherwise add up the bits
 set vg_fun_throwknives_classes 16   // covert ops only
 ----
 
+[[_see_also_47]]
 ==== See also
 
 * <<cvar.vg_fun>>

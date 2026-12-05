@@ -17,6 +17,7 @@ Length of the warmup period before a match starts. Active only when
 Public servers run a long warmup so that arrivals can settle in;
 cup servers run a short warmup because both teams are paired and ready.
 
+[[_examples_34]]
 ==== Examples
 
 .Public newbie server
@@ -33,6 +34,7 @@ set g_doWarmup 1
 set g_warmup   10
 ----
 
+[[_see_also_86]]
 ==== See also
 
 * <<cvar.g_doWarmup>>

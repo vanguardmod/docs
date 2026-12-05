@@ -28,6 +28,7 @@ server cannot verify. Treat `sv_pure 0` as a debugging-only setting.
 — both apply.
 ====
 
+[[_examples_21]]
 ==== Examples
 
 .Default (correct for almost every server)
@@ -36,6 +37,7 @@ server cannot verify. Treat `sv_pure 0` as a debugging-only setting.
 set sv_pure 1
 ----
 
+[[_see_also_74]]
 ==== See also
 
 * <<cvar.sv_allowDownload>>

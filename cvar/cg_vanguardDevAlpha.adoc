@@ -16,6 +16,7 @@ Opacity of the developer hitbox overlay drawn under
 outside the range are clamped. Lower values keep the player models
 visible behind the wire frames.
 
+[[_see_also]]
 ==== See also
 
 * <<cvar.cg_vanguardDevHitboxes>>

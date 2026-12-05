@@ -29,6 +29,7 @@ config in untrusted contexts. To change masters, set the cvar from a
 server-side config (not from a user-uploaded `autoexec.cfg`).
 ====
 
+[[_see_also_64]]
 ==== See also
 
 * `sv_master2`–`sv_master4` — additional master slots, same flags

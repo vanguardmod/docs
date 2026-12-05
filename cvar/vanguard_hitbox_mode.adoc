@@ -26,6 +26,7 @@ takes effect on the next map load.
 At map start the console prints
 `VG_Hitbox: initialized (mode=<mode>, strict=<strict>)`.
 
+[[_see_also_18]]
 ==== See also
 
 * <<cvar.vanguard_hitbox_strict>>

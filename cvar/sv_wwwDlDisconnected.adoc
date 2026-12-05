@@ -19,6 +19,7 @@ slow client otherwise occupies a slot for minutes.
 
 Has no effect unless <<cvar.sv_wwwDownload>> = `1`.
 
+[[_examples_25]]
 ==== Examples
 
 .Public server: free the slot during downloads
@@ -28,6 +29,7 @@ set sv_wwwDownload       1
 set sv_wwwDlDisconnected 1
 ----
 
+[[_see_also_78]]
 ==== See also
 
 * <<cvar.sv_wwwDownload>>

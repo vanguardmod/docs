@@ -19,6 +19,7 @@ ready.
 Cup play conventionally requires `100` so that no one starts with a
 team-mate not yet at the spawn. Public servers may relax this.
 
+[[_examples_40]]
 ==== Examples
 
 .Cup server (everyone must !ready)
@@ -33,6 +34,7 @@ set match_readypercent 100
 set match_readypercent 75
 ----
 
+[[_see_also_93]]
 ==== See also
 
 * <<cvar.g_doWarmup>>

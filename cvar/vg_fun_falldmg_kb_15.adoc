@@ -15,6 +15,7 @@
 
 How long the player is stunned (`PMF_TIME_KNOCKBACK`) after a landing in the `EV_FALL_DMG_15` band.
 
+[[_see_also_39]]
 ==== See also
 
 * <<cvar.vg_fun>>

@@ -20,6 +20,7 @@ Cup servers set this to the cup format's roster (`6` for 3v3, `12` for
 servers set it low (`2` or `4`) so that matches happen even on a
 sparsely-populated server.
 
+[[_examples_39]]
 ==== Examples
 
 .Cup 6v6
@@ -34,6 +35,7 @@ set match_minplayers 12
 set match_minplayers 4
 ----
 
+[[_see_also_92]]
 ==== See also
 
 * <<cvar.g_doWarmup>>

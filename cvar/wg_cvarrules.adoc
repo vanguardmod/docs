@@ -90,6 +90,7 @@ player's userinfo itself and logs a `cvar_violation` line when one
 breaks the rules (log only, after a 10-second grace period; see
 <<cup-cvar-rules-violations>>).
 
+[[_examples_9]]
 ==== Examples
 
 .Own rule set on a public server
@@ -106,6 +107,7 @@ set vanguard_netcode_profile "cup"
 set wg_cvarrules "off"
 ----
 
+[[_see_also_57]]
 ==== See also
 
 * <<cup-cvar-rules>> -- the shipped `cup` rules, what players notice, pitfalls.

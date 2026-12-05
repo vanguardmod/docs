@@ -19,6 +19,7 @@ A short, one-line greeting works best — the message is shown in the
 client's connection screen, which has limited vertical space. {et-name}
 colour codes are accepted.
 
+[[_examples_11]]
 ==== Examples
 
 .Set in `server.cfg`
@@ -27,6 +28,7 @@ colour codes are accepted.
 set g_motd "Welcome to our server"
 ----
 
+[[_see_also_63]]
 ==== See also
 
 * <<cvar.sv_hostname>>

@@ -19,6 +19,7 @@ post-match stats parsers and for the {wg-name} review pipeline.
 Empty disables logging entirely. A real per-server filename is the
 right default for any server that wants stats or audit history.
 
+[[_examples_45]]
 ==== Examples
 
 .Public server
@@ -35,6 +36,7 @@ set g_log     "vanguard-cup-2026-spring.log"
 set g_logSync 1
 ----
 
+[[_see_also_98]]
 ==== See also
 
 * <<cvar.g_logSync>>

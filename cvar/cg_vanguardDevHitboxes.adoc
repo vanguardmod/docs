@@ -22,6 +22,7 @@ nothing.
 the multi-region capsules, both, or neither. Any value other than `0`
 counts as on.
 
+[[_see_also_2]]
 ==== See also
 
 * <<cvar.vanguard_dev>>

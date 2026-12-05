@@ -15,6 +15,7 @@
 
 Vertical velocity of the second jump. The engine's normal jump is `270`; `200` gives a noticeably lower second jump.
 
+[[_see_also_25]]
 ==== See also
 
 * <<cvar.vg_fun>>

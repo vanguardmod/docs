@@ -28,6 +28,7 @@ implementation choice — see <<cup-vs-fun-mode>>. Treat the cup
 convention as a strong recommendation regardless.
 ====
 
+[[_examples_18]]
 ==== Examples
 
 .Public server (engine default)
@@ -42,6 +43,7 @@ set sv_fps 20
 set sv_fps 40
 ----
 
+[[_see_also_71]]
 ==== See also
 
 * <<cvar.sv_maxRate>>

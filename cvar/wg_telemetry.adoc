@@ -52,6 +52,7 @@ The file header still says format `2`. New record types and fields are
 added without changing the format number, so tools that read these
 files should skip record types they do not know.
 
+[[_files]]
 ==== Files
 
 One file per map load (a map change or `map_restart` starts a new one):
@@ -96,6 +97,7 @@ rcon wg_telemetry 2
 rcon wg_telemetry 0
 ----
 
+[[_see_also_60]]
 ==== See also
 
 * <<wolfguard-collectors>> -- what {wg-name} collects in the open

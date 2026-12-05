@@ -31,6 +31,7 @@ set vg_fun 1
 set vg_fun_doublejump 1
 ----
 
+[[_see_also_23]]
 ==== See also
 
 * <<cvar.vg_fun>>

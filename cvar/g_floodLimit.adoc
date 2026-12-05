@@ -16,6 +16,7 @@ Number of chat-class commands a client may issue within the
 <<cvar.g_floodProtection,mod-side flood guard>> kicks in. Lower values
 are stricter.
 
+[[_examples_30]]
 ==== Examples
 
 .Stricter cup-server limit
@@ -25,6 +26,7 @@ set g_floodLimit 4
 set g_floodWait  1000
 ----
 
+[[_see_also_83]]
 ==== See also
 
 * <<cvar.g_floodProtection>>

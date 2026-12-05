@@ -29,6 +29,7 @@ Cup matches run gametype `2` for orthodox single-map Stopwatch
 scoring. Public newbie-friendly servers run gametype `4` for the
 guided campaign progression.
 
+[[_examples_33]]
 ==== Examples
 
 .Cup server
@@ -43,6 +44,7 @@ set g_gametype 2
 set g_gametype 4
 ----
 
+[[_see_also_85]]
 ==== See also
 
 * <<cvar.g_warmup>>

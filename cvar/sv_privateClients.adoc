@@ -21,6 +21,7 @@ Setting `sv_privateClients` to `N` carves the top `N` slots out of
 slots in the browser. The reservation is enforced by the engine on
 connect.
 
+[[_examples_13]]
 ==== Examples
 
 .Public server with 4 reserved admin slots out of 24 total
@@ -31,6 +32,7 @@ set sv_privateClients  4
 set sv_privatePassword "CHANGEME-private"
 ----
 
+[[_see_also_66]]
 ==== See also
 
 * <<cvar.sv_maxclients>>

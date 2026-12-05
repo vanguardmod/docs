@@ -61,6 +61,7 @@ Rules the mod keeps:
 
 Neither the code nor the raw `cl_guid` can be read from the key.
 
+[[_see_also_49]]
 ==== See also
 
 * <<cmd.vg_link>>, <<cvar.vg_link_enable>>

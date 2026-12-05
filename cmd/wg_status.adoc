@@ -20,6 +20,7 @@ The command takes no arguments and changes nothing. Since v0.9.0 players
 can also type `/wg_status` in their own console and get a short,
 server-level summary (<<wg-status-client>>).
 
+[[_output_3]]
 ==== Output
 
 On a v0.9.0 server with the default configuration (no {wg-name} agent,
@@ -199,6 +200,7 @@ the enforced {wg-name} actions of the current map: kicks, bans and
 connects refused by the deny cache. Observed and flagged players are
 not counted, because that would publish unreviewed suspicion.
 
+[[_examples_50]]
 ==== Examples
 
 .From a connected client, as admin
@@ -214,6 +216,7 @@ not counted, because that would publish unreviewed suspicion.
 ] /wg_status
 ----
 
+[[_see_also_107]]
 ==== See also
 
 * <<cmd.vg_status>> -- Cup/Fun mode state and the `vg_fun_*` registry.

@@ -20,6 +20,7 @@ practice 24–32 is typical for public servers and 12–16 for cup servers.
 Some of these slots can be reserved as private — see
 <<cvar.sv_privateClients>>.
 
+[[_examples_12]]
 ==== Examples
 
 .Public server with 24 total slots
@@ -28,6 +29,7 @@ Some of these slots can be reserved as private — see
 set sv_maxclients 24
 ----
 
+[[_see_also_65]]
 ==== See also
 
 * <<cvar.sv_privateClients>>

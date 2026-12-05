@@ -35,6 +35,7 @@ then shows `Checks: off (wg_checks 0)`. The mod's {wg-name} code is close
 to zero cost only with `wg_checks 0`, <<cvar.wg_telemetry>> `0` and the
 bridge off (<<cvar.wg_bridge>> empty, the default).
 
+[[_see_also_56]]
 ==== See also
 
 * <<wolfguard-checks>>
