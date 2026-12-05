@@ -323,6 +323,14 @@ one-letter alias.
 | `seen` | `E` | `!seen`
 | `adminchat` | `A` | `!ac` and `/ac`; also **receives** admin chat and player reports
 | `report` | `T` | `!report` (meant for everybody)
+| `slap` | `x` | `!slap` (fun mode only, <<fun-mode-admin-commands>>)
+| `fling` | `y` | `!fling` (fun mode only, <<fun-mode-admin-commands>>)
+| `launch` | `L` | `!launch` (fun mode only, <<fun-mode-admin-commands>>)
+| `throw` | `o` | `!throw` (fun mode only, <<fun-mode-admin-commands>>)
+| `pip` | `j` | `!pip` (fun mode only, <<fun-mode-admin-commands>>)
+| `pop` | `O` | `!pop` (fun mode only, <<fun-mode-admin-commands>>)
+| `burn` | `U` | `!burn` (fun mode only, <<fun-mode-admin-commands>>)
+| `lol` | `D` | `!lol` (fun mode only, <<fun-mode-admin-commands>>)
 | `immune` | `!` | cannot be targeted by anyone except the console
 |===
 
@@ -439,6 +447,7 @@ Rules worth knowing:
 | `!seen` | `<name\|#id>` | When a player was last here: searches all stored names (old ones too), newest visit first, at most 5 results.
 | `!ac` | `<message>` | Admin chat: goes to every player whose level has `adminchat`, and to the server console. Also `/ac <message>`.
 | `!report` | `<player> <reason>` | Reports a player to the online admins (everybody with `adminchat`) and the admin log. Works on admins too; not on yourself; one report per 30 seconds.
+| `!slap`, `!fling`, `!throw`, `!launch`, `!pip`, `!pop`, `!burn`, `!lol` | `<player\|all>` | Fun-mode toys, only with <<cvar.vg_fun_tyranny>> `1`; see <<fun-mode-admin-commands>>.
 |===
 
 Notes:

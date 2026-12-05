@@ -313,6 +313,22 @@ Doppelsprung v0.7.4 oder neuer.
 
 | <<cvar.vg_fun_sprees_step,`vg_fun_sprees_step`>> | `5` | eine Killing-Spree-Meldung alle N Kills (v0.13.0)
 
+| <<cvar.vg_fun_tyranny,`vg_fun_tyranny`>> | `0` | `1` erlaubt die Admin-Spaßbefehle (v0.13.0)
+
+| <<cvar.vg_fun_tyranny_all,`vg_fun_tyranny_all`>> | `0` | `all` als Ziel erlauben (v0.13.0)
+
+| <<cvar.vg_fun_tyranny_cooldown,`vg_fun_tyranny_cooldown`>> | `2000` | ms zwischen zwei Spaßbefehlen pro Admin (v0.13.0)
+
+| <<cvar.vg_fun_tyranny_fling_speed,`vg_fun_tyranny_fling_speed`>> | `1500` | Geschwindigkeit von fling/throw/launch (v0.13.0)
+
+| <<cvar.vg_fun_tyranny_lol_count,`vg_fun_tyranny_lol_count`>> | `6` | Granaten von `!lol` (v0.13.0)
+
+| <<cvar.vg_fun_tyranny_slap_damage,`vg_fun_tyranny_slap_damage`>> | `10` | Schaden von `!slap` (v0.13.0)
+
+| <<cvar.vg_fun_tyranny_slap_force,`vg_fun_tyranny_slap_force`>> | `400` | Stoß von `!slap` (v0.13.0)
+
+| <<cvar.vg_fun_tyranny_slap_kill,`vg_fun_tyranny_slap_kill`>> | `0` | `!slap` darf töten (v0.13.0)
+
 | <<cvar.vg_fun_weaponwar,`vg_fun_weaponwar`>> | empty | `panzer`, `sniper`, `rifle` oder `knife` = Waffenkrieg (seit v0.10.0); `off` = keiner (seit v0.11.0)
 
 | <<cvar.vg_fun_weaponwar_ammo_regen,`vg_fun_weaponwar_ammo_regen`>> | `0` | Sekunden zwischen Gratis-Magazinen der Kriegswaffe (seit v0.10.0)
@@ -783,6 +799,35 @@ set vg_fun_dogtags 1
 set vg_fun_dogtags_announce 7   // alle erfahren von jeder Marke
 set vg_fun_hurtspeed 1
 ----
+
+// Source: vanguard PR #72 (mod v0.13.0): src/game/g_vg_fun_admin.c and
+// docs/ADMIN.md "Fun commands". Checked with tests/fun_c/admin_smoke.sh.
+[[fun-mode-admin-commands]]
+=== Admin-Spaßbefehle
+
+Die klassischen Admin-Spielzeuge, nur für Fun-Server. Sie laufen nur,
+solange <<cvar.vg_fun>> *und* <<cvar.vg_fun_tyranny>> `1` sind, ein
+Cup-Server kann sie also nie benutzen, und jeder braucht seine eigene
+Admin-Berechtigung (<<privileges>>; standardmäßig nur Levels mit `*`).
+
+[cols="1,3",options="header",frame=all]
+|===
+| Befehl | Was er tut
+| `!slap <player>` | etwas Schaden (<<cvar.vg_fun_tyranny_slap_damage>>, nie tödlich außer mit <<cvar.vg_fun_tyranny_slap_kill>>) und ein Stoß
+| `!fling <player>` | schleudert den Spieler in eine zufällige Richtung (<<cvar.vg_fun_tyranny_fling_speed>>); die Landung kann wehtun
+| `!throw <player>` | dasselbe in seine Blickrichtung
+| `!launch <player>` | dasselbe senkrecht nach oben
+| `!pip <player>` | ein harmloser Funkenregen an seinen Füßen
+| `!pop <player>` | schlägt ihm den Helm ab
+| `!burn <player>` | zündet ihn an wie ein Flammenwerfer-Treffer
+| `!lol <player>` | lässt einen Ring seiner eigenen scharfen Granaten um ihn fallen (<<cvar.vg_fun_tyranny_lol_count>>)
+|===
+
+Jede Benutzung wird im Chat angesagt und ins Admin-Log geschrieben.
+Spieler mit gleichem oder höherem Level und `immune`-Spieler sind nie
+betroffen. `all` als Ziel braucht <<cvar.vg_fun_tyranny_all>>;
+<<cvar.vg_fun_tyranny_cooldown>> verhindert Spam durch Admins. Solange
+der Schalter an ist, listet `/vg_funinfo` „Admin-Spaßbefehle“.
 
 [[fun-mode-pack-info]]
 === Welche Features sind an?

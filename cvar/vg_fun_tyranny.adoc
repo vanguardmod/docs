@@ -1,0 +1,33 @@
+// Source: vanguard PR #72 (mod v0.13.0, admin fun commands):
+// src/game/g_vg_fun_admin.c (vg_FunAdmin_RegisterCvars, clamps where read).
+[[cvar.vg_fun_tyranny]]
+=== vg_fun_tyranny
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `0` (off)
+| Type          | int (0/1)
+| Flags         | `CVAR_ARCHIVE`
+| Origin        | {vg-name}
+| In cup mode   | ignored; the commands are off while <<cvar.vg_fun>> is `0`
+| Range         | `0` – `1`
+| Since         | v0.13.0
+| Scope         | server; maps cannot set it
+|===
+
+`1` allows the admin fun commands `!slap`, `!fling`, `!throw`, `!launch`, `!pip`, `!pop`, `!burn` and `!lol` (<<fun-mode-admin-commands>>). Needs <<cvar.vg_fun>> `1` as well; on a cup server it is always off, whatever you write in it. Each admin also needs the permission of the command (<<privileges>>). Maps cannot set it.
+
+[[vg_fun_tyranny-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun 1
+set vg_fun_tyranny 1
+----
+
+[[vg_fun_tyranny-see-also]]
+==== See also
+
+* <<fun-mode-admin-commands>>
+* <<privileges>>

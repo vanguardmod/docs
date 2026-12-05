@@ -15,6 +15,11 @@ the release workflow uses it as the GitHub Release description.
 
 ### Added
 
+- Admin fun commands for mod v0.13.0, both editions: chapter 5 section
+  "Admin fun commands" (`fun-mode-admin-commands`), the eight new
+  permissions and a command row in chapter 3, and 8 cvar pages
+  (`vg_fun_tyranny*`) in `cvar/` and `cvar-de/`.
+
 - Chapter 5, both editions, for mod v0.13.0 (fun-mode group C): new
   sections "Kill announcements", "Killer health and distance", "Fear",
   "Instant spawn", "Infinite ammo", "No charge cost", "Crazy gravity"

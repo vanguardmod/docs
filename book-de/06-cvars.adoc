@@ -263,6 +263,22 @@ include::../cvar-de/vg_fun_damagexp.adoc[]
 
 include::../cvar-de/vg_fun_classmod_carry.adoc[]
 
+include::../cvar-de/vg_fun_tyranny.adoc[]
+
+include::../cvar-de/vg_fun_tyranny_cooldown.adoc[]
+
+include::../cvar-de/vg_fun_tyranny_all.adoc[]
+
+include::../cvar-de/vg_fun_tyranny_slap_damage.adoc[]
+
+include::../cvar-de/vg_fun_tyranny_slap_kill.adoc[]
+
+include::../cvar-de/vg_fun_tyranny_slap_force.adoc[]
+
+include::../cvar-de/vg_fun_tyranny_fling_speed.adoc[]
+
+include::../cvar-de/vg_fun_tyranny_lol_count.adoc[]
+
 include::../cvar-de/vg_fun_playdead.adoc[]
 
 include::../cvar-de/vg_fun_playdead_classes.adoc[]
