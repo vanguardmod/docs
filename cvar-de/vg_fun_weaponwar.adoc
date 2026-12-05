@@ -12,12 +12,12 @@
 | Flags         | `CVAR_ARCHIVE`
 | Herkunft      | {vg-name}
 | Im Cup-Mode   | ignoriert; die Funktion ist aus, solange <<cvar.vg_fun>> `0` ist
-| Wertebereich  | leer, `panzer`, `sniper`, `rifle`, `knife`
-| Seit          | v0.10.0
+| Wertebereich  | leer, `off`, `none`, `panzer`, `sniper`, `rifle`, `knife`
+| Seit          | v0.10.0 (`off` / `none`: das Release nach v0.10.0, unveröffentlicht)
 | Bereich       | Server
 |===
 
-Startet einen Waffenkrieg: Jeder Spieler spawnt nur mit dieser Waffe plus dem Messer. Leer *(Standard)* = kein Krieg. Groß- und Kleinschreibung spielen keine Rolle; jeder andere Wert schaltet den Krieg aus und schreibt eine Warnung in die Serverkonsole.
+Startet einen Waffenkrieg: Jeder Spieler spawnt nur mit dieser Waffe plus dem Messer. Leer *(Standard)*, `off` oder `none` = kein Krieg (mit `off` schaltet eine Map den Krieg für sich aus, siehe <<fun-mode-map-settings>>; seit dem Release nach v0.10.0). Groß- und Kleinschreibung spielen keine Rolle; jeder andere Wert schaltet den Krieg aus und schreibt eine Warnung in die Serverkonsole.
 
 `panzer`:: Panzerfaust (Allies: Bazooka), 4 Raketen. Die Panzerfaust bleibt nach dem Schuss in der Hand.
 `sniper`:: K43 (Allies: Garand), mit Zielfernrohr.

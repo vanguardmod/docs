@@ -1,0 +1,39 @@
+// Source: vanguard PR #58 (unreleased, after v0.10.0):
+// src/game/g_cvars.c (gameCvarTable row, default 1, CVAR_ARCHIVE, not
+// latched) and src/game/g_vg_funmap.c (vg_FunMap_Lookup checks it on
+// every read; not on the map whitelist in g_vg_funmap_core.c).
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_mapsettings]]
+=== vg_fun_mapsettings
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `1`
+| Typ           | bool (`0` oder `1`)
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name}
+| Im Cup-Mode   | ohne Wirkung; solange <<cvar.vg_fun>> `0` ist, werden Map-Einstellungen immer ignoriert
+| Seit          | das Release nach v0.10.0 (unveröffentlicht)
+| Bereich       | Server
+|===
+
+Entscheidet, ob die Fun-Einstellungen einer Map (Worldspawn-Keys oder eine Datei `maps/<mapname>.vgfun`, siehe <<fun-mode-map-settings>>) verwendet werden.
+
+`1` *(Standard)*:: Im Fun-Mode gelten die Einstellungen einer Map als vorübergehende Überschreibung, nur für diese Map. Deine eigenen Cvars werden nicht verändert.
+`0`:: Map-Einstellungen werden ignoriert; es zählen nur deine eigenen `vg_fun_*`-Cvars.
+
+Nicht gelatcht: Eine Änderung wirkt ab dem nächsten Server-Frame, ohne `map_restart`. Eine Map kann diese Cvar nie selbst setzen. Auch mit `1` gilt: Änderst du während der Map eine Cvar, gewinnt dein Wert für den Rest dieser Map gegen den Wert der Map.
+
+[[vg_fun_mapsettings-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun_mapsettings 0
+----
+
+[[vg_fun_mapsettings-see-also]]
+==== Siehe auch
+
+* <<fun-mode-map-settings>>
+* <<cvar.vg_fun>>
