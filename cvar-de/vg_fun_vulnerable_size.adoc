@@ -1,0 +1,36 @@
+// Source: vanguard fun group B, explosives & projectiles (v0.13.0):
+// src/game/g_vg_fun_explosives.c (vg_FunB_RegisterCvars registration,
+// vg_FunB_Refresh clamps, behaviour) and docs/VG_FUN_MODE.md.
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_vulnerable_size]]
+=== vg_fun_vulnerable_size
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert | `12`
+| Typ          | int
+| Flags        | `CVAR_ARCHIVE`
+| Herkunft     | {vg-name}
+| Im Cup-Mode  | ignoriert; die Funktion ist aus, solange <<cvar.vg_fun>> `0` ist
+| Wertebereich | `2` – `64` (begrenzt)
+| Seit         | v0.13.0
+| Bereich      | Server
+|===
+
+Abschießbare Projektile: Trefferradius für Kugeln in Einheiten.
+
+Mehr dazu in <<fun-mode-shootable>>.
+
+[[vg_fun_vulnerable_size-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun_vulnerable_size 12
+----
+
+[[vg_fun_vulnerable_size-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_vulnerable>>

@@ -1,0 +1,44 @@
+// Source: vanguard fun group B, explosives & projectiles (v0.13.0):
+// src/game/g_vg_fun_explosives.c (vg_FunB_RegisterCvars registration,
+// vg_FunB_Refresh clamps, behaviour) and docs/VG_FUN_MODE.md.
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_kick_classes]]
+=== vg_fun_kick_classes
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert | `0`
+| Typ          | int (bitmask)
+| Flags        | `CVAR_ARCHIVE`
+| Herkunft     | {vg-name}
+| Im Cup-Mode  | ignoriert; die Funktion ist aus, solange <<cvar.vg_fun>> `0` ist
+| Wertebereich | `0` – `31` (Bitmaske)
+| Seit         | v0.13.0
+| Bereich      | Server
+|===
+
+Kick: Klassen, die kicken dürfen (0 = alle Klassen).
+
+Bits addieren; `0` = alle Klassen:
+
+* `1` – Soldat
+* `2` – Sanitäter
+* `4` – Pionier
+* `8` – Field Ops
+* `16` – Covert Ops
+
+Mehr dazu in <<fun-mode-kick>>.
+
+[[vg_fun_kick_classes-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun_kick_classes 16
+----
+
+[[vg_fun_kick_classes-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_kick>>

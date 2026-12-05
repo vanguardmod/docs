@@ -1,0 +1,35 @@
+// Source: vanguard fun group B, explosives & projectiles (v0.13.0):
+// src/game/g_vg_fun_explosives.c (vg_FunB_RegisterCvars registration,
+// vg_FunB_Refresh clamps, behaviour) and docs/VG_FUN_MODE.md.
+[[cvar.vg_fun_kick_lift]]
+=== vg_fun_kick_lift
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default     | `200`
+| Type        | int
+| Flags       | `CVAR_ARCHIVE`
+| Origin      | {vg-name}
+| In cup mode | ignored; the feature is off while <<cvar.vg_fun>> is `0`
+| Range       | `0` – `1000` (clamped)
+| Since       | v0.13.0
+| Scope       | server
+|===
+
+Extra upward speed of a kick in units/s.
+
+More in <<fun-mode-kick>>.
+
+[[vg_fun_kick_lift-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun_kick_lift 200
+----
+
+[[vg_fun_kick_lift-see-also]]
+==== See also
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_kick>>

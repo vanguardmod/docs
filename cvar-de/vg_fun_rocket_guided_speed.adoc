@@ -1,0 +1,36 @@
+// Source: vanguard fun group B, explosives & projectiles (v0.13.0):
+// src/game/g_vg_fun_explosives.c (vg_FunB_RegisterCvars registration,
+// vg_FunB_Refresh clamps, behaviour) and docs/VG_FUN_MODE.md.
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_rocket_guided_speed]]
+=== vg_fun_rocket_guided_speed
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert | `1200`
+| Typ          | int
+| Flags        | `CVAR_ARCHIVE`
+| Herkunft     | {vg-name}
+| Im Cup-Mode  | ignoriert; die Funktion ist aus, solange <<cvar.vg_fun>> `0` ist
+| Wertebereich | `0` oder `300` – `6000` (begrenzt)
+| Seit         | v0.13.0
+| Bereich      | Server
+|===
+
+Geschwindigkeit gelenkter/zielsuchender Raketen in Einheiten/s (0 = vg_fun_rocket_speed).
+
+Mehr dazu in <<fun-mode-rockets>>.
+
+[[vg_fun_rocket_guided_speed-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun_rocket_guided_speed 1200
+----
+
+[[vg_fun_rocket_guided_speed-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_rocket_guided>>

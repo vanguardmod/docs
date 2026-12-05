@@ -1,0 +1,35 @@
+// Source: vanguard fun group B, explosives & projectiles (v0.13.0):
+// src/game/g_vg_fun_explosives.c (vg_FunB_RegisterCvars registration,
+// vg_FunB_Refresh clamps, behaviour) and docs/VG_FUN_MODE.md.
+[[cvar.vg_fun_panzer_medpack_speed]]
+=== vg_fun_panzer_medpack_speed
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default     | `900`
+| Type        | int
+| Flags       | `CVAR_ARCHIVE`
+| Origin      | {vg-name}
+| In cup mode | ignored; the feature is off while <<cvar.vg_fun>> is `0`
+| Range       | `200` – `2500` (clamped)
+| Since       | v0.13.0
+| Scope       | server
+|===
+
+Medpack panzer: launch speed of the packs in units/s.
+
+More in <<fun-mode-party-panzer>>.
+
+[[vg_fun_panzer_medpack_speed-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun_panzer_medpack_speed 900
+----
+
+[[vg_fun_panzer_medpack_speed-see-also]]
+==== See also
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_panzer_suicides>>

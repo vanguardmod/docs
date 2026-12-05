@@ -1,0 +1,35 @@
+// Source: vanguard fun group B, explosives & projectiles (v0.13.0):
+// src/game/g_vg_fun_explosives.c (vg_FunB_RegisterCvars registration,
+// vg_FunB_Refresh clamps, behaviour) and docs/VG_FUN_MODE.md.
+[[cvar.vg_fun_partypanzer_pattern]]
+=== vg_fun_partypanzer_pattern
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default     | `10001/01010/00100/01010/10001`
+| Type        | string
+| Flags       | `CVAR_ARCHIVE`
+| Origin      | {vg-name}
+| In cup mode | ignored; the feature is off while <<cvar.vg_fun>> is `0`
+| Range       | up to 5 × 5 cells
+| Since       | v0.13.0
+| Scope       | server
+|===
+
+Party panzer pattern: up to 5 rows of 1 (rocket) / 0 (empty), top row first, separated by /.
+
+More in <<fun-mode-party-panzer>>.
+
+[[vg_fun_partypanzer_pattern-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun_partypanzer_pattern 010/111/010
+----
+
+[[vg_fun_partypanzer_pattern-see-also]]
+==== See also
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_partypanzer>>

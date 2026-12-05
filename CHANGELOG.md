@@ -13,6 +13,20 @@ the release workflow uses it as the GitHub Release description.
 
 ## [Unreleased]
 
+### Added
+
+- Chapter 5 "Explosives and projectiles", both editions, for mod
+  v0.13.0 (fun group B): kicking grenades away, party panzer and
+  medpack panzer, rocket speed / gravity / guided / homing rockets,
+  shooting projectiles out of the air, dynamite fuse time and chain
+  reactions; a party-panzer pattern note in "Which keys a map may
+  set"; 43 new rows in the locked sub-cvar table.
+- 43 cvar pages (`cvar/` and `cvar-de/`) for `vg_fun_kick*`,
+  `vg_fun_partypanzer*`, `vg_fun_panzer_*`, `vg_fun_rocket_*`,
+  `vg_fun_vulnerable*` and `vg_fun_dynamite_*`, listed in chapter 6.
+- Four animations (with PDF stills) from the media repository:
+  grenade kick, party panzer, guided rocket, dynamite chain.
+
 ## [0.8.0] — 2026-12-05
 
 Describes mod v0.12.0 (console-free admin panel, multi-region hitbox

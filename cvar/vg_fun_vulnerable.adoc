@@ -1,0 +1,45 @@
+// Source: vanguard fun group B, explosives & projectiles (v0.13.0):
+// src/game/g_vg_fun_explosives.c (vg_FunB_RegisterCvars registration,
+// vg_FunB_Refresh clamps, behaviour) and docs/VG_FUN_MODE.md.
+[[cvar.vg_fun_vulnerable]]
+=== vg_fun_vulnerable
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default     | `0`
+| Type        | int (bitmask)
+| Flags       | `CVAR_ARCHIVE`
+| Origin      | {vg-name}
+| In cup mode | ignored; the feature is off while <<cvar.vg_fun>> is `0`
+| Range       | `0` – `255` (bitmask)
+| Since       | v0.13.0
+| Scope       | server
+|===
+
+Shootable projectiles: what bullets and explosions can blow up.
+
+Add the bits; `0` = off:
+
+* `1` – Rockets
+* `2` – Hand grenades
+* `4` – Rifle grenades
+* `8` – Airstrike canisters (cancels the strike)
+* `16` – Satchel charges
+* `32` – Unarmed dynamite
+* `64` – Armed dynamite
+* `128` – Mortar shells
+
+More in <<fun-mode-shootable>>.
+
+[[vg_fun_vulnerable-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun_vulnerable 31
+----
+
+[[vg_fun_vulnerable-see-also]]
+==== See also
+
+* <<cvar.vg_fun>>
