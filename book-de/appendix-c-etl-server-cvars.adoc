@@ -1,8 +1,13 @@
-// German Appendix C. Title and introduction are translated here; the
-// group sections and tables are included from the English file between
-// its tag::tables[] markers (phase 1: not translated yet). The generator
-// (tools/gen_reference.py) reads only the English file, so the rows have
-// one source. Keep the ids identical to book/appendix-c-etl-server-cvars.adoc.
+// German Appendix C. Title, introduction and all group sections and
+// tables are translated here (phase 2). The tables must be kept in sync
+// row by row with book/appendix-c-etl-server-cvars.adoc: same rows, same
+// order, one row per line, same [[etl-cvar.*]] anchors, cvar column and
+// default column byte-identical (only _(empty)_ becomes _(leer)_).
+// tools/check_editions.py checks that every English row exists here with
+// the same default and that no German row lacks an English one. The
+// generator (tools/gen_reference.py) still reads only the English file,
+// so add or change a row there first, then mirror it here.
+// Keep the ids identical to book/appendix-c-etl-server-cvars.adoc.
 [appendix]
 [[etl-server-cvars]]
 = ETLegacy-Server-Cvars
@@ -18,9 +23,500 @@ Die eigenen Cvars von {vg-name} (`vanguard_*`, `vg_*`, `wg_*`) sind ausführlich
 Cvars, deren Erklärung _latched_ sagt, wirken erst beim nächsten Map-Laden. Einige Cvars werden nur beim Start gelesen; setze sie auf der Server-Kommandozeile (`+set name value`) oder in der `server.cfg`, die die Kommandozeile vor der ersten Map ausführt.
 ====
 
-[NOTE]
-====
-Die Gruppen und Tabellen unten sind noch englisch; sie werden in einem späteren Schritt übersetzt.
-====
+[[etl-server-cvars-identity]]
+== Serveridentität
 
-include::../book/appendix-c-etl-server-cvars.adoc[tag=tables]
+Was Spieler im Serverbrowser und auf dem Verbindungsbildschirm sehen, dazu die Masterserver, bei denen sich der Server anmeldet.
+
+[cols="3,2,7",options="header",frame=all,grid=rows]
+|===
+| Cvar | Standardwert | Erklärung
+| [[etl-cvar.sv_hostname]]`sv_hostname` | `+ETLHost+` | Servername im Serverbrowser. Details: <<cvar.sv_hostname>>.
+| [[etl-cvar.g_motd]]`g_motd` | _(leer)_ | Message of the Day, die verbindende Spieler sehen. Details: <<cvar.g_motd>>.
+| [[etl-cvar.rconPassword]]`rconPassword` | _(leer)_ | rcon-Passwort für die Remote-Konsole (GEHEIM HALTEN). Leer = rcon deaktiviert. Details: <<cvar.rconPassword>>.
+| [[etl-cvar.g_password]]`g_password` | `+none+` | Passwort zum Betreten des Servers. Für einen Public-Server leer lassen (der Builder schreibt den ETLegacy-Standardwert „none“, der dasselbe bedeutet). Details: <<cvar.g_password>>.
+| [[etl-cvar.server_motd0]]`server_motd0` | `+" ^NEnemy Territory ^7MOTD "+` | Zeile 1 der MOTD-Box auf dem Verbindungs-/Limbo-Bildschirm (Farbcodes erlaubt).
+| [[etl-cvar.server_motd1]]`server_motd1` | _(leer)_ | Zeile 2 der MOTD-Box auf dem Verbindungs-/Limbo-Bildschirm.
+| [[etl-cvar.server_motd2]]`server_motd2` | _(leer)_ | Zeile 3 der MOTD-Box auf dem Verbindungs-/Limbo-Bildschirm.
+| [[etl-cvar.server_motd3]]`server_motd3` | _(leer)_ | Zeile 4 der MOTD-Box auf dem Verbindungs-/Limbo-Bildschirm.
+| [[etl-cvar.server_motd4]]`server_motd4` | _(leer)_ | Zeile 5 der MOTD-Box auf dem Verbindungs-/Limbo-Bildschirm.
+| [[etl-cvar.server_motd5]]`server_motd5` | _(leer)_ | Zeile 6 der MOTD-Box auf dem Verbindungs-/Limbo-Bildschirm.
+| [[etl-cvar.URL]]`URL` | _(leer)_ | Website des Servers oder Clans, wird für Serverbrowser in der Serverinfo veröffentlicht.
+| [[etl-cvar.sv_fullmsg]]`sv_fullmsg` | `+Server is full.+` | Meldung, die ein Spieler beim Versuch erhält, einen vollen Server zu betreten.
+| [[etl-cvar.sv_hidden]]`sv_hidden` | `+0+` | Verbirgt den Server vor Statusabfragen und vor den Masterservern. `0`/`1`.
+| [[etl-cvar.sv_advert]]`sv_advert` | `+1+` | Wo sich der Server ankündigt. Flags (werden addiert): `1` Bei den Masterservern ankündigen; `2` Statistiken an den Tracker (`sv_tracker`) senden. `0` heißt: gar nicht angekündigt.
+| [[etl-cvar.sv_master1]]`sv_master1` | `+etmaster.idsoftware.com+` | Masterserver 1, bei dem sich der Server anmeldet (Heartbeat); leer = keiner. Slot 2 ist immer der ETLegacy-Master (`sv_master2`, in einer cfg nicht setzbar); für weitere nimm `sv_master3`-5. Details: <<cvar.sv_master1>>.
+| [[etl-cvar.sv_master3]]`sv_master3` | _(leer)_ | Zusätzlicher Masterserver 3; leer = keiner (`sv_master2` ist fest auf den ETLegacy-Master gesetzt).
+| [[etl-cvar.sv_master4]]`sv_master4` | _(leer)_ | Zusätzlicher Masterserver 4; leer = keiner.
+| [[etl-cvar.sv_master5]]`sv_master5` | _(leer)_ | Zusätzlicher Masterserver 5; leer = keiner.
+| [[etl-cvar.sv_tracker]]`sv_tracker` | `+et-tracker.trackbase.net:4444+` | Tracker-Server (host:port), der Serverstatistiken empfängt, wenn `sv_advert` die 2 enthält.
+|===
+
+Der Builder zeigt im selben Tab auch diese {vg-name}-Cvars: <<cvar.vg_link_enable,vg_link_enable>>.
+
+[[etl-server-cvars-network]]
+== Netzwerk & Netcode
+
+Tickrate, Slots, Client-Raten und Pings, Timeouts, der Bewegungs-Netcode und die Netzwerk-Sockets. `net_*` sind latched: Setze sie auf der Kommandozeile (`+set net_port 27961`), nicht in der `server.cfg`.
+
+[cols="3,2,7",options="header",frame=all,grid=rows]
+|===
+| Cvar | Standardwert | Erklärung
+| [[etl-cvar.sv_fps]]`sv_fps` | `+20+` | Tickrate des Servers. Cup-Standard: 40. Public-Standardwert: 20. Wertebereich 20–125. Details: <<cvar.sv_fps>>.
+| [[etl-cvar.sv_maxclients]]`sv_maxclients` | `+20+` | Maximale Anzahl Spieler-Slots. Wertebereich 1–64. Details: <<cvar.sv_maxclients>>.
+| [[etl-cvar.g_antilag]]`g_antilag` | `+1+` | Aktiviert die Lag-Kompensation für die Treffererkennung. `0`/`1`.
+| [[etl-cvar.g_antiwarp]]`g_antiwarp` | `+1+` | Aktiviert Anti-Warp (verwirft ungewöhnliche Client-Bewegungen). `0`/`1`.
+| [[etl-cvar.sv_minRate]]`sv_minRate` | `+0+` | Niedrigste Client-Rate (Bytes/s), die der Server erzwingt; 0 = kein Minimum. Wertebereich 0–1000000. Details: <<cvar.sv_minRate>>.
+| [[etl-cvar.sv_maxRate]]`sv_maxRate` | `+0+` | Höchste Client-Rate (Bytes/s), die der Server erlaubt; 0 = keine Obergrenze. Wertebereich 0–1000000. Details: <<cvar.sv_maxRate>>.
+| [[etl-cvar.sv_minPing]]`sv_minPing` | `+0+` | Weist Spieler ab, deren Ping darunter liegt (ms); 0 = aus. Wertebereich 0–999. Details: <<cvar.sv_minPing>>.
+| [[etl-cvar.sv_maxPing]]`sv_maxPing` | `+0+` | Weist Spieler ab, deren Ping darüber liegt (ms); 0 = aus. Wertebereich 0–999. Details: <<cvar.sv_maxPing>>.
+| [[etl-cvar.sv_timeout]]`sv_timeout` | `+60+` | Sekunden ohne Pakete, bevor ein verbundener Client getrennt wird. Wertebereich 1–3600.
+| [[etl-cvar.sv_zombietime]]`sv_zombietime` | `+2+` | Sekunden, die der Slot eines getrennten Clients reserviert bleibt, bevor er frei wird. Wertebereich 1–60.
+| [[etl-cvar.sv_lanForceRate]]`sv_lanForceRate` | `+1+` | Gibt LAN-Clients unabhängig von ihrer eigenen Einstellung die maximale Rate. `0`/`1`.
+| [[etl-cvar.g_maxWarp]]`g_maxWarp` | `+4+` | Frames, die ein laggender Client überspringen darf, bevor der Server ihn zurückhält (weniger Warpen, aber zu niedrig lässt Spieler mit hohem Ping hängen). Wertebereich 0–100.
+| [[etl-cvar.g_skipCorrection]]`g_skipCorrection` | `+1+` | Extrapoliert die Bewegung eines Clients nicht, wenn er mehrere Frames verpasst hat (flüssiger für die anderen). `0`/`1`.
+| [[etl-cvar.g_fixedphysics]]`g_fixedphysics` | `+1+` | Rechnet die fps-abhängige Bewegungsphysik für jeden Client mit fester Rate (Fairness). `0`/`1`.
+| [[etl-cvar.g_fixedphysicsfps]]`g_fixedphysicsfps` | `+125+` | Framerate, die die feste Physik simuliert (125 = klassisches Sprungverhalten). Wertebereich 1–1000. Wird nur verwendet, solange `g_fixedphysics` auf `1` steht.
+| [[etl-cvar.pmove_fixed]]`pmove_fixed` | `+0+` | Erzwingt Spielerbewegung in festen Intervallen für alle Clients. `0`/`1`.
+| [[etl-cvar.pmove_msec]]`pmove_msec` | `+8+` | Bewegungsschritt in ms bei `pmove_fixed` (das Spiel begrenzt ihn auf 8..33). Wertebereich 8–33.
+| [[etl-cvar.g_teamInfoUpdateRate]]`g_teamInfoUpdateRate` | `+1000+` | Wie oft (ms) Positionen/Gesundheit der Teamkameraden an die Clients gesendet werden. Wertebereich 0–10000.
+| [[etl-cvar.net_ip]]`net_ip` | `+0.0.0.0+` | IPv4-Adresse, an die gebunden wird (latched: mit `+set` auf die Kommandozeile).
+| [[etl-cvar.net_port]]`net_port` | `+27960+` | UDP-Port für IPv4 (latched: mit `+set` auf die Kommandozeile). Wertebereich 1–65535.
+| [[etl-cvar.net_ip6]]`net_ip6` | `+::+` | IPv6-Adresse, an die gebunden wird (latched: Kommandozeile).
+| [[etl-cvar.net_port6]]`net_port6` | `+27960+` | UDP-Port für IPv6 (latched: Kommandozeile). Wertebereich 1–65535.
+| [[etl-cvar.net_enabled]]`net_enabled` | `+1+` | Netzwerkprotokolle, die der Server verwendet (latched: Kommandozeile). Standardwert für dedizierte Server: nur IPv4. Flags (werden addiert): `1` IPv4; `2` IPv6; `4` IPv6 bevorzugen; `8` IPv6-Multicast deaktivieren. `0` heißt: Netzwerk aus.
+|===
+
+Der Builder zeigt im selben Tab auch diese {vg-name}-Cvars: <<cvar.vanguard_netcode_profile,vanguard_netcode_profile>>, <<cvar.vanguard_cup_cvarrules,vanguard_cup_cvarrules>>.
+
+[[etl-server-cvars-security]]
+== Sicherheit & Moderation
+
+Passwörter für Referees, Shoutcaster und private Slots, IP-Banns, Schutz vor Flooding und Reflection-Angriffen, Teamkill-Beschwerden und Kicks bei Inaktivität.
+
+[cols="3,2,7",options="header",frame=all,grid=rows]
+|===
+| Cvar | Standardwert | Erklärung
+| [[etl-cvar.refereePassword]]`refereePassword` | `+none+` | Passwort für den Referee-Login mit /ref. Leer (oder „none“, der ETLegacy-Standardwert) = Referee-Login deaktiviert.
+| [[etl-cvar.shoutcastPassword]]`shoutcastPassword` | `+none+` | Passwort für den Shoutcaster-Login. Leer (oder „none“, der ETLegacy-Standardwert) = deaktiviert.
+| [[etl-cvar.sv_privatePassword]]`sv_privatePassword` | _(leer)_ | Passwort für die reservierten privaten Slots (`sv_privateClients`). Leer = die privaten Slots sind nicht nutzbar. Details: <<cvar.sv_privatePassword>>.
+| [[etl-cvar.sv_privateClients]]`sv_privateClients` | `+0+` | Anzahl der Slots, die für Spieler reserviert sind, die `sv_privatePassword` kennen. Wertebereich 0–64. Details: <<cvar.sv_privateClients>>.
+| [[etl-cvar.g_banIPs]]`g_banIPs` | _(leer)_ | Durch Leerzeichen getrennte IP-Bannliste (verwaltet mit addip/removeip/listip).
+| [[etl-cvar.g_filterBan]]`g_filterBan` | `+1+` | 1 = IPs in `g_banIPs` sind gebannt; 0 = nur diese IPs dürfen joinen (Whitelist). `0`/`1`.
+| [[etl-cvar.g_guidCheck]]`g_guidCheck` | `+1+` | Weist Clients mit ungültiger oder fehlender GUID ab. `0`/`1`.
+| [[etl-cvar.g_protect]]`g_protect` | `+0+` | Zusätzliche Schutzmaßnahmen im Spielmodul. Flags (werden addiert): `1` Kein automatischer Referee für Clients auf localhost; `2` Den Max-Lives-Bann per GUID statt per IP durchsetzen.
+| [[etl-cvar.sv_protect]]`sv_protect` | `+0+` | Schutz der Engine vor Abfrage-Floods und Reflection-Angriffen. Flags (werden addiert): `1` Status-/Info-Abfragen drosseln (Stil von ioquake3); `2` Reflektierten DRDoS-Verkehr verwerfen (Stil von OpenWolf); `4` Angriffswarnungen in der Konsole ausgeben.
+| [[etl-cvar.sv_protectLog]]`sv_protectLog` | _(leer)_ | Datei, in die erkannte Angriffe geloggt werden; leer = keine Logdatei.
+| [[etl-cvar.sv_protectLogInterval]]`sv_protectLogInterval` | `+1000+` | Mindestzeit (ms) zwischen zwei Einträgen im Angriffs-Log. Wertebereich 0–600000.
+| [[etl-cvar.sv_ipMaxClients]]`sv_ipMaxClients` | `+0+` | Maximale Spielerzahl von einer IP-Adresse; 0 = unbegrenzt. Wertebereich 0–64.
+| [[etl-cvar.sv_reconnectlimit]]`sv_reconnectlimit` | `+3+` | Sekunden, die ein Client vor einem erneuten Verbinden warten muss. Wertebereich 0–60.
+| [[etl-cvar.sv_tempbanmessage]]`sv_tempbanmessage` | `+You have been kicked and are temporarily banned from joining this server.+` | Meldung, die ein vorübergehend gebannter Spieler sieht.
+| [[etl-cvar.sv_floodProtect]]`sv_floodProtect` | `+1+` | Flood-Schutz der Engine für Client-Befehle. `0`/`1`. Details: <<cvar.sv_floodProtect>>.
+| [[etl-cvar.sv_userInfoFloodProtect]]`sv_userInfoFloodProtect` | `+1+` | Bremst Clients, die ihre Userinfo (Name usw.) zu oft ändern. `0`/`1`.
+| [[etl-cvar.g_floodProtection]]`g_floodProtection` | `+1+` | Flood-Schutz des Spielmoduls für Chat und Befehle. `0`/`1`. Details: <<cvar.g_floodProtection>>.
+| [[etl-cvar.g_floodLimit]]`g_floodLimit` | `+5+` | Befehle, die ein Client am Stück senden darf, bevor der Flood-Schutz greift. Wertebereich 1–100. Wird nur verwendet, solange `g_floodProtection` auf `1` steht. Details: <<cvar.g_floodLimit>>.
+| [[etl-cvar.g_floodWait]]`g_floodWait` | `+1000+` | Mindestzeit (ms) zwischen Befehlen, sobald das Flood-Limit erreicht ist. Wertebereich 0–60000. Wird nur verwendet, solange `g_floodProtection` auf `1` steht. Details: <<cvar.g_floodWait>>.
+| [[etl-cvar.g_complaintlimit]]`g_complaintlimit` | `+6+` | Teamkill-Beschwerden, nach denen ein Spieler gekickt wird; 0 = aus (die Engine registriert 6 vor der 0 des Spiels). Wertebereich 0–100. Details: <<cvar.g_complaintlimit>>.
+| [[etl-cvar.g_ipcomplaintlimit]]`g_ipcomplaintlimit` | `+3+` | Beschwerden von verschiedenen IPs, die für einen Kick nötig sind; 0 = aus. Wertebereich 0–100.
+| [[etl-cvar.g_teambleedComplaint]]`g_teambleedComplaint` | `+50+` | Teamschaden vor einem Teamkill-Tod in % der maximalen Gesundheit, ab dem ebenfalls eine Beschwerde möglich ist; -1 = aus. Wertebereich -1–100.
+| [[etl-cvar.g_disableComplaints]]`g_disableComplaints` | `+0+` | Teamkills, die nie eine Beschwerde erlauben. Flags (werden addiert): `1` Keine Beschwerden für Teamkills durch Landminen; `2` Keine Beschwerden für Teamkills durch Luftangriff/Artillerie; `4` Keine Beschwerden für Teamkills durch Mörser.
+| [[etl-cvar.g_inactivity]]`g_inactivity` | `+0+` | Sekunden, die ein untätiger Spieler in einem Team bleiben darf, bevor er gekickt wird; 0 = aus. Wertebereich 0–3600. Details: <<cvar.g_inactivity>>.
+| [[etl-cvar.g_spectatorInactivity]]`g_spectatorInactivity` | `+0+` | Sekunden, die ein untätiger Zuschauer bleiben darf, bevor er gekickt wird; 0 = aus. Wertebereich 0–3600.
+| [[etl-cvar.g_voiceChatsAllowed]]`g_voiceChatsAllowed` | `+5+` | Voice-Chats, die ein Spieler pro 30 Sekunden senden darf; 0 = unbegrenzt. Wertebereich 0–100.
+| [[etl-cvar.g_extendedNames]]`g_extendedNames` | `+1+` | Erlaubt erweiterte ASCII-Zeichen in Spielernamen. `0`/`1`.
+|===
+
+[[etl-server-cvars-match]]
+== Warmup & Match
+
+Warmup und Ready-up, Zeitlimit, die `match_*`-Regeln, Stopwatch, Intermission und Last Man Standing.
+
+[cols="3,2,7",options="header",frame=all,grid=rows]
+|===
+| Cvar | Standardwert | Erklärung
+| [[etl-cvar.g_doWarmup]]`g_doWarmup` | `+0+` | Aktiviert eine Warmup-Phase vor dem Rundenstart. `0`/`1`. Details: <<cvar.g_doWarmup>>.
+| [[etl-cvar.g_warmup]]`g_warmup` | `+60+` | Warmup-Dauer in Sekunden (nur bei `g_doWarmup`=1). Wertebereich 0–300. Wird nur verwendet, solange `g_doWarmup` auf `1` steht. Details: <<cvar.g_warmup>>.
+| [[etl-cvar.timelimit]]`timelimit` | `+0+` | Zeitlimit der Map in Minuten; 0 = das Map-Skript entscheidet. Wertebereich 0–1000.
+| [[etl-cvar.match_latejoin]]`match_latejoin` | `+1+` | Erlaubt Spielern, nach Matchbeginn einem Team beizutreten. `0`/`1`.
+| [[etl-cvar.match_minplayers]]`match_minplayers` | `+4+` | Spieler, die nötig sind, bevor der Ready-Check im Warmup das Match starten kann. Wertebereich 0–64. Details: <<cvar.match_minplayers>>.
+| [[etl-cvar.match_mutespecs]]`match_mutespecs` | `+0+` | Schaltet Zuschauer während des Matches für die Spieler stumm. `0`/`1`.
+| [[etl-cvar.match_readypercent]]`match_readypercent` | `+100+` | Prozentsatz der Spieler, die bereit sein müssen, um das Match zu starten. Wertebereich 0–100. Details: <<cvar.match_readypercent>>.
+| [[etl-cvar.match_timeoutcount]]`match_timeoutcount` | `+3+` | Timeouts (Pausen), die jedes Team pro Match nehmen darf. Wertebereich 0–100. Details: <<cvar.match_timeoutcount>>.
+| [[etl-cvar.match_timeoutlength]]`match_timeoutlength` | `+180+` | Länge eines Timeouts in Sekunden. Wertebereich 0–3600.
+| [[etl-cvar.match_warmupDamage]]`match_warmupDamage` | `+1+` | Schaden im Warmup. Werte: `0` Kein Schaden an Spielern; `1` Nur Schaden an Gegnern; `2` Voller Schaden (es gelten die Friendly-Fire-Regeln). Details: <<cvar.match_warmupDamage>>.
+| [[etl-cvar.g_altStopwatchMode]]`g_altStopwatchMode` | `+0+` | Stopwatch-Reihenfolge A-B-A-B statt A-B-B-A. `0`/`1`.
+| [[etl-cvar.g_suddenDeath]]`g_suddenDeath` | `+0+` | Lässt die Map über das Zeitlimit hinaus laufen, solange das letzte Ziel getragen/gelegt wird. `0`/`1`.
+| [[etl-cvar.g_intermissionTime]]`g_intermissionTime` | `+60+` | Länge der Intermission am Map-Ende in Sekunden. Wertebereich 0–600.
+| [[etl-cvar.g_intermissionReadyPercent]]`g_intermissionReadyPercent` | `+100+` | Prozentsatz bereiter Spieler, der die Intermission vorzeitig beendet. Wertebereich 0–100.
+| [[etl-cvar.g_customConfig]]`g_customConfig` | `+defaultpublic+` | ETLegacy-Serverconfig (`configs/<name>.config`), die beim Start geladen wird, z. B. defaultpublic, legacy3, legacy6.
+| [[etl-cvar.g_multiview]]`g_multiview` | `+0+` | Erlaubt Zuschauern die Multiview-Funktion (mehrere Spieler gleichzeitig) (latched). `0`/`1`.
+| [[etl-cvar.g_lms_roundlimit]]`g_lms_roundlimit` | `+3+` | LMS: Runden pro Match. Wertebereich 1–100.
+| [[etl-cvar.g_lms_matchlimit]]`g_lms_matchlimit` | `+2+` | LMS: Matches pro Map, bevor die Map wechselt. Wertebereich 1–100.
+| [[etl-cvar.g_lms_lockTeams]]`g_lms_lockTeams` | `+0+` | LMS: Sperrt beide Teams, sobald die Runde beginnt. `0`/`1`.
+| [[etl-cvar.g_lms_followTeamOnly]]`g_lms_followTeamOnly` | `+1+` | LMS: Tote Spieler dürfen nur ihrem eigenen Team zuschauen. `0`/`1`.
+| [[etl-cvar.g_lms_teamForceBalance]]`g_lms_teamForceBalance` | `+1+` | LMS: Erzwingt ausgeglichene Teams. `0`/`1`.
+|===
+
+[[etl-server-cvars-gameplay]]
+== Gameplay
+
+Respawn-Wellen, Aufladezeiten der Klassen, Leben, Wiederbelebungen, Schubsen und andere Spielregeln.
+
+[cols="3,2,7",options="header",frame=all,grid=rows]
+|===
+| Cvar | Standardwert | Erklärung
+| [[etl-cvar.g_friendlyFire]]`g_friendlyFire` | `+1+` | Erlaubt Spielern, ihren eigenen Teamkameraden Schaden zuzufügen. `0`/`1`. Details: <<cvar.g_friendlyFire>>.
+| [[etl-cvar.g_speed]]`g_speed` | `+320+` | Bewegungsgeschwindigkeit der Spieler (320 = Vanilla). Wertebereich 100–999.
+| [[etl-cvar.g_gravity]]`g_gravity` | `+800+` | Schwerkraft der Welt (800 = Vanilla). Wertebereich 1–9999.
+| [[etl-cvar.g_knockback]]`g_knockback` | `+1000+` | Multiplikator für den Rückstoß durch Schaden (1000 = Vanilla). Wertebereich 0–9999.
+| [[etl-cvar.g_redlimbotime]]`g_redlimbotime` | `+30000+` | Intervall der Respawn-Wellen der Achsenmächte in ms (latched). Wertebereich 1000–600000.
+| [[etl-cvar.g_bluelimbotime]]`g_bluelimbotime` | `+30000+` | Intervall der Respawn-Wellen der Alliierten in ms (latched). Wertebereich 1000–600000.
+| [[etl-cvar.g_soldierChargeTime]]`g_soldierChargeTime` | `+20000+` | Aufladezeit der Ladeleiste des Soldiers in ms (latched). Wertebereich 0–600000.
+| [[etl-cvar.g_medicChargeTime]]`g_medicChargeTime` | `+45000+` | Aufladezeit der Ladeleiste des Medics in ms (latched). Wertebereich 0–600000.
+| [[etl-cvar.g_engineerChargeTime]]`g_engineerChargeTime` | `+30000+` | Aufladezeit der Ladeleiste des Engineers in ms (latched). Wertebereich 0–600000.
+| [[etl-cvar.g_fieldopsChargeTime]]`g_fieldopsChargeTime` | `+40000+` | Aufladezeit der Ladeleiste des Field Ops in ms (latched). Wertebereich 0–600000.
+| [[etl-cvar.g_covertopsChargeTime]]`g_covertopsChargeTime` | `+30000+` | Aufladezeit der Ladeleiste des Covert Ops in ms (latched). Wertebereich 0–600000.
+| [[etl-cvar.g_maxlives]]`g_maxlives` | `+0+` | Leben pro Spieler und Runde; 0 = unbegrenzt (latched). Wertebereich 0–100.
+| [[etl-cvar.g_alliedmaxlives]]`g_alliedmaxlives` | `+0+` | Leben pro alliiertem Spieler; überschreibt `g_maxlives` für die Alliierten, 0 = aus (latched). Wertebereich 0–100.
+| [[etl-cvar.g_axismaxlives]]`g_axismaxlives` | `+0+` | Leben pro Spieler der Achsenmächte; überschreibt `g_maxlives` für die Achsenmächte, 0 = aus (latched). Wertebereich 0–100.
+| [[etl-cvar.g_maxlivesRespawnPenalty]]`g_maxlivesRespawnPenalty` | `+0+` | Respawn-Wellen, die ein Spieler nach jedem Tod aussetzt (latched). Wertebereich 0–100.
+| [[etl-cvar.g_enforcemaxlives]]`g_enforcemaxlives` | `+1+` | Bannt Spieler vorübergehend, die sich in einer Max-Lives-Runde neu verbinden, um neue Leben zu bekommen. `0`/`1`.
+| [[etl-cvar.g_forcerespawn]]`g_forcerespawn` | `+0+` | Sekunden, bevor ein verwundeter Spieler in den Limbo gezwungen wird; 0 = nie. Wertebereich 0–600.
+| [[etl-cvar.g_fastres]]`g_fastres` | `+0+` | Sofortige Wiederbelebung ohne Aufsteh-Animation. `0`/`1`.
+| [[etl-cvar.g_syringeHealing]]`g_syringeHealing` | `+0+` | Medics können lebende Teamkameraden mit der Spritze heilen. `0`/`1`.
+| [[etl-cvar.g_legacyRevives]]`g_legacyRevives` | `+1+` | Wiederbelebungsverhalten von ETLegacy: Ein wiederbelebter Spieler behält die Blickrichtung, mit der er zu Boden ging. `0`/`1`.
+| [[etl-cvar.g_dropHealth]]`g_dropHealth` | `+0+` | Medipacks, die ein Medic beim Tod fallen lässt; -1 = so viele, wie die Ladeleiste erlaubt. Wertebereich -1–5.
+| [[etl-cvar.g_dropAmmo]]`g_dropAmmo` | `+0+` | Munitionspacks, die ein Field Ops beim Tod fallen lässt; -1 = so viele, wie die Ladeleiste erlaubt. Wertebereich -1–5.
+| [[etl-cvar.g_landminetimeout]]`g_landminetimeout` | `+1+` | Entfernt die Landminen eines Spielers, wenn er das Team wechselt oder die Verbindung trennt. `0`/`1`.
+| [[etl-cvar.g_stickyCharge]]`g_stickyCharge` | `+0+` | Ob die Ladeleiste einen Tod übersteht. Werte: `0` Ladeleiste beim Tod zurücksetzen; `1` Nach Selbstkills behalten; `2` Nach jedem Tod behalten.
+| [[etl-cvar.g_pronedelay]]`g_pronedelay` | `+0+` | Einschränkungen beim Hinlegen. Flags (werden addiert): `1` Längere Verzögerung beim Hinlegen (1750 ms statt 750 ms); `2` Kein Hinlegen während eines Sprungs.
+| [[etl-cvar.g_shove]]`g_shove` | `+60+` | Stärke des Schubsens (Aktivieren-Taste auf einen Teamkameraden); 0 = Schubsen aus. Wertebereich 0–1000.
+| [[etl-cvar.g_shoveNoZ]]`g_shoveNoZ` | `+0+` | Schubst nur horizontal, nie nach oben oder unten. `0`/`1`.
+| [[etl-cvar.g_misc]]`g_misc` | `+0+` | Verschiedene Gameplay-Schalter. Flags (werden addiert): `1` Einen Spieler nach oben zu schubsen gibt ihm Auftrieb (Stil von ETPro).
+| [[etl-cvar.g_dropObjDelay]]`g_dropObjDelay` | `+3000+` | Zeit (ms), in der ein fallen gelassenes Ziel nicht wieder aufgenommen werden kann. Wertebereich 0–60000.
+| [[etl-cvar.g_corpses]]`g_corpses` | `+0+` | Dynamische Leichen-Warteschlange statt der festen 8 Leichen (latched). `0`/`1`.
+| [[etl-cvar.g_realHead]]`g_realHead` | `+1+` | Die Kopf-Hitbox folgt der Spieleranimation (Hitbox-Fix von ETLegacy). `0`/`1`.
+| [[etl-cvar.g_filtercams]]`g_filtercams` | `+0+` | Verbirgt Spieler in den Zielkameras des Limbo-Menüs. `0`/`1`.
+| [[etl-cvar.g_moverScale]]`g_moverScale` | `+1+` | Geschwindigkeitsmultiplikator für Mover wie Panzer und Züge. Wertebereich 0.1–10.
+|===
+
+[[etl-server-cvars-teams]]
+== Teams & Limits
+
+Limits für Klassen und schwere Waffen, Teamgröße, Balancing und Fireteams. Die Klassen- und Waffenlimits nehmen eine Zahl oder einen Anteil des Teams an (`25%`).
+
+[cols="3,2,7",options="header",frame=all,grid=rows]
+|===
+| Cvar | Standardwert | Erklärung
+| [[etl-cvar.team_maxSoldiers]]`team_maxSoldiers` | `+-1+` | Max. Soldiers pro Team (-1 = unbegrenzt, N% = Prozentsatz des Teams). Wertebereich -1–32. Akzeptiert auch `N%` (Anteil des Teams, aufgerundet) oder `N%-` (abgerundet).
+| [[etl-cvar.team_maxMedics]]`team_maxMedics` | `+-1+` | Max. Medics pro Team (-1 = unbegrenzt, N% = Prozentsatz des Teams). Wertebereich -1–32. Akzeptiert auch `N%` (Anteil des Teams, aufgerundet) oder `N%-` (abgerundet).
+| [[etl-cvar.team_maxEngineers]]`team_maxEngineers` | `+-1+` | Max. Engineers pro Team (-1 = unbegrenzt, N% = Prozentsatz des Teams). Wertebereich -1–32. Akzeptiert auch `N%` (Anteil des Teams, aufgerundet) oder `N%-` (abgerundet).
+| [[etl-cvar.team_maxFieldops]]`team_maxFieldops` | `+-1+` | Max. Field Ops pro Team (-1 = unbegrenzt, N% = Prozentsatz des Teams). Wertebereich -1–32. Akzeptiert auch `N%` (Anteil des Teams, aufgerundet) oder `N%-` (abgerundet).
+| [[etl-cvar.team_maxCovertops]]`team_maxCovertops` | `+-1+` | Max. Covert Ops pro Team (-1 = unbegrenzt, N% = Prozentsatz des Teams). Wertebereich -1–32. Akzeptiert auch `N%` (Anteil des Teams, aufgerundet) oder `N%-` (abgerundet).
+| [[etl-cvar.team_maxMortars]]`team_maxMortars` | `+-1+` | Mörser pro Team; -1 = unbegrenzt, N% = Prozentsatz des Teams. Wertebereich -1–64. Akzeptiert auch `N%` (Anteil des Teams, aufgerundet) oder `N%-` (abgerundet).
+| [[etl-cvar.team_maxFlamers]]`team_maxFlamers` | `+-1+` | Flammenwerfer pro Team; -1 = unbegrenzt, N% = Prozentsatz des Teams. Wertebereich -1–64. Akzeptiert auch `N%` (Anteil des Teams, aufgerundet) oder `N%-` (abgerundet).
+| [[etl-cvar.team_maxMachineguns]]`team_maxMachineguns` | `+-1+` | MG42s pro Team; -1 = unbegrenzt, N% = Prozentsatz des Teams. Wertebereich -1–64. Akzeptiert auch `N%` (Anteil des Teams, aufgerundet) oder `N%-` (abgerundet).
+| [[etl-cvar.team_maxRockets]]`team_maxRockets` | `+-1+` | Panzerfäuste/Bazookas pro Team; -1 = unbegrenzt, N% = Prozentsatz des Teams. Wertebereich -1–64. Akzeptiert auch `N%` (Anteil des Teams, aufgerundet) oder `N%-` (abgerundet).
+| [[etl-cvar.team_maxRiflegrenades]]`team_maxRiflegrenades` | `+-1+` | Gewehrgranatwerfer pro Team; -1 = unbegrenzt, N% = Prozentsatz des Teams. Wertebereich -1–64. Akzeptiert auch `N%` (Anteil des Teams, aufgerundet) oder `N%-` (abgerundet).
+| [[etl-cvar.team_maxLandmines]]`team_maxLandmines` | `+10+` | Landminen, die ein Team gleichzeitig auf der Map haben darf. Wertebereich 0–100.
+| [[etl-cvar.team_riflegrenades]]`team_riflegrenades` | `+1+` | Erlaubt Gewehrgranaten überhaupt. `0`/`1`.
+| [[etl-cvar.team_maxAirstrikes]]`team_maxAirstrikes` | `+0+` | Luftangriffe pro Team und Minute; 0 = kein Limit. Wertebereich 0–60.
+| [[etl-cvar.team_maxArtillery]]`team_maxArtillery` | `+0+` | Artillerieschläge pro Team und Minute; 0 = kein Limit. Wertebereich 0–60.
+| [[etl-cvar.g_heavyWeaponRestriction]]`g_heavyWeaponRestriction` | `+100+` | Prozentsatz eines Teams, der schwere Waffen tragen darf. Wertebereich 0–100.
+| [[etl-cvar.team_maxplayers]]`team_maxplayers` | `+0+` | Maximale Spielerzahl pro Team; 0 = unbegrenzt. Wertebereich 0–64.
+| [[etl-cvar.team_nocontrols]]`team_nocontrols` | `+1+` | Deaktiviert die Steuerung durch Teamkapitäne (Sperren, Einladen, Bereit für das Team). `0`/`1`.
+| [[etl-cvar.g_maxGameClients]]`g_maxGameClients` | `+0+` | Maximale Spielerzahl in Teams (der Rest muss zuschauen); 0 = kein Limit (latched). Wertebereich 0–64.
+| [[etl-cvar.g_teamForceBalance]]`g_teamForceBalance` | `+0+` | Erlaubt nur den Beitritt zum Team mit weniger Spielern. `0`/`1`. Details: <<cvar.g_teamForceBalance>>.
+| [[etl-cvar.g_noTeamSwitching]]`g_noTeamSwitching` | `+0+` | Spieler können das Team nicht mehr wechseln, sobald sie einem beigetreten sind. `0`/`1`.
+| [[etl-cvar.g_autoFireteams]]`g_autoFireteams` | `+1+` | Automatische Fireteam-Zuteilung. Werte: `0` Aus; `1` Beitritt zu einem Fireteam anbieten; `2` Automatisch einem Fireteam beitreten.
+|===
+
+[[etl-server-cvars-voting]]
+== Abstimmungen
+
+Welche Callvotes Spieler starten dürfen und wie Stimmen gezählt werden.
+
+[cols="3,2,7",options="header",frame=all,grid=rows]
+|===
+| Cvar | Standardwert | Erklärung
+| [[etl-cvar.vote_limit]]`vote_limit` | `+5+` | Abstimmungen, die ein Spieler pro Map starten darf. Wertebereich 0–100.
+| [[etl-cvar.vote_percent]]`vote_percent` | `+50+` | Prozentsatz an Ja-Stimmen, der zum Annehmen nötig ist. Wertebereich 1–100.
+| [[etl-cvar.g_voting]]`g_voting` | `+0+` | Verhalten beim Zählen der Stimmen. Flags (werden addiert): `1` Nur Spieler zählen, die abgestimmt haben, nicht alle Spieler; `2` Angenommene Abstimmungen zählen nicht gegen `vote_limit`; `4` Anzeigen, wer die Abstimmung gestartet hat.
+| [[etl-cvar.vote_allow_antilag]]`vote_allow_antilag` | `+1+` | Erlaubt Abstimmungen über das Ein-/Ausschalten von Antilag. `0`/`1`.
+| [[etl-cvar.vote_allow_balancedteams]]`vote_allow_balancedteams` | `+1+` | Erlaubt Abstimmungen über das Umschalten ausgeglichener Teams. `0`/`1`.
+| [[etl-cvar.vote_allow_cointoss]]`vote_allow_cointoss` | `+1+` | Erlaubt Abstimmungen über einen Münzwurf. `0`/`1`.
+| [[etl-cvar.vote_allow_config]]`vote_allow_config` | `+1+` | Erlaubt Abstimmungen über das Laden einer Serverconfig. `0`/`1`.
+| [[etl-cvar.vote_allow_friendlyfire]]`vote_allow_friendlyfire` | `+1+` | Erlaubt Abstimmungen über das Umschalten von Friendly Fire. `0`/`1`.
+| [[etl-cvar.vote_allow_gametype]]`vote_allow_gametype` | `+1+` | Erlaubt Abstimmungen über das Ändern des Spieltyps. `0`/`1`.
+| [[etl-cvar.vote_allow_kick]]`vote_allow_kick` | `+1+` | Erlaubt Abstimmungen über das Kicken eines Spielers. `0`/`1`.
+| [[etl-cvar.vote_allow_map]]`vote_allow_map` | `+1+` | Erlaubt Abstimmungen über das Wechseln der Map. `0`/`1`.
+| [[etl-cvar.vote_allow_maprestart]]`vote_allow_maprestart` | `+1+` | Erlaubt Abstimmungen über das Neustarten der Map. `0`/`1`.
+| [[etl-cvar.vote_allow_matchreset]]`vote_allow_matchreset` | `+1+` | Erlaubt Abstimmungen über das Zurücksetzen des Matches. `0`/`1`.
+| [[etl-cvar.vote_allow_mutespecs]]`vote_allow_mutespecs` | `+1+` | Erlaubt Abstimmungen über das Stummschalten der Zuschauer. `0`/`1`.
+| [[etl-cvar.vote_allow_muting]]`vote_allow_muting` | `+1+` | Erlaubt Abstimmungen über das Stummschalten eines Spielers. `0`/`1`.
+| [[etl-cvar.vote_allow_nextcampaign]]`vote_allow_nextcampaign` | `+1+` | Erlaubt Abstimmungen über den Sprung zur nächsten Kampagne. `0`/`1`.
+| [[etl-cvar.vote_allow_nextmap]]`vote_allow_nextmap` | `+1+` | Erlaubt Abstimmungen über den Sprung zur nächsten Map. `0`/`1`.
+| [[etl-cvar.vote_allow_poll]]`vote_allow_poll` | `+1+` | Erlaubt Abstimmungen als Umfragen mit freiem Text. `0`/`1`.
+| [[etl-cvar.vote_allow_referee]]`vote_allow_referee` | `+0+` | Erlaubt Abstimmungen darüber, einen Spieler zum Referee zu machen. `0`/`1`.
+| [[etl-cvar.vote_allow_restartcampaign]]`vote_allow_restartcampaign` | `+1+` | Erlaubt Abstimmungen über das Neustarten der Kampagne. `0`/`1`.
+| [[etl-cvar.vote_allow_shuffleteams]]`vote_allow_shuffleteams` | `+1+` | Erlaubt Abstimmungen über das Mischen der Teams (mit Neustart). `0`/`1`.
+| [[etl-cvar.vote_allow_shuffleteams_norestart]]`vote_allow_shuffleteams_norestart` | `+1+` | Erlaubt Abstimmungen über das Mischen der Teams ohne Neustart. `0`/`1`.
+| [[etl-cvar.vote_allow_surrender]]`vote_allow_surrender` | `+1+` | Erlaubt Abstimmungen über das Aufgeben. `0`/`1`.
+| [[etl-cvar.vote_allow_swapteams]]`vote_allow_swapteams` | `+1+` | Erlaubt Abstimmungen über das Tauschen der Teams. `0`/`1`.
+| [[etl-cvar.vote_allow_timelimit]]`vote_allow_timelimit` | `+0+` | Erlaubt Abstimmungen über das Ändern des Zeitlimits. `0`/`1`.
+| [[etl-cvar.vote_allow_warmupdamage]]`vote_allow_warmupdamage` | `+1+` | Erlaubt Abstimmungen über das Ändern des Schadens im Warmup. `0`/`1`.
+|===
+
+[[etl-server-cvars-maps]]
+== Maps & Kampagne
+
+Spieltyp, Kampagnen, Configs pro Map und die Map-Abstimmung am Map-Ende.
+
+[cols="3,2,7",options="header",frame=all,grid=rows]
+|===
+| Cvar | Standardwert | Erklärung
+| [[etl-cvar.g_gametype]]`g_gametype` | `+4+` | Spieltyp (latched: wirkt beim nächsten Map-Laden). Werte: `2` Objective (einzelne Map); `3` Stopwatch; `4` Campaign; `5` Last Man Standing; `6` Map-Voting. Details: <<cvar.g_gametype>>.
+| [[etl-cvar.g_campaignFile]]`g_campaignFile` | _(leer)_ | Zu ladende Kampagnendatei; leer = die mitgelieferten Kampagnen.
+| [[etl-cvar.g_mapConfigs]]`g_mapConfigs` | _(leer)_ | Ordner mit Configs pro Map (`<mapname>.cfg`, beim Map-Laden ausgeführt); leer = aus.
+| [[etl-cvar.g_mapScriptDirectory]]`g_mapScriptDirectory` | `+mapscripts+` | Ordner mit Ersatz-Map-Skripten.
+| [[etl-cvar.g_mapVoteFlags]]`g_mapVoteFlags` | `+0+` | Verhalten des Map-Votings (Spieltyp 6). Flags (werden addiert): `1` Bei Gleichstand gewinnt die seltener gespielte Map; `4` Spieler dürfen für mehrere Maps stimmen; `16` Im Map-Voting-Modus eine Nextmap-Abstimmung erlauben.
+| [[etl-cvar.g_maxMapsVotedFor]]`g_maxMapsVotedFor` | `+6+` | Maps, die in der Abstimmung am Map-Ende angeboten werden. Wertebereich 1–32.
+| [[etl-cvar.g_minMapAge]]`g_minMapAge` | `+3+` | Maps, die gespielt werden müssen, bevor eine Map wieder angeboten werden kann. Wertebereich 0–100.
+| [[etl-cvar.g_excludedMaps]]`g_excludedMaps` | _(leer)_ | Maps, die nie in der Map-Abstimmung angeboten werden, durch Doppelpunkte getrennt (z. B. :map1:map2:).
+| [[etl-cvar.nextmap]]`nextmap` | _(leer)_ | Befehl, der am Map-Ende ausgeführt wird (Maprotation, z. B. „vstr d2“); Kampagnen und Map-Voting setzen ihn selbst. Details: <<cvar.nextmap>>.
+|===
+
+[[etl-server-cvars-progress]]
+== XP, Skills & Ratings
+
+Benötigte XP pro Skill-Level, Skill-Rating, Prestige, Speichern der XP über Reconnects hinweg, GeoIP-Länderflaggen und die SQLite-Datenbank dahinter.
+
+[cols="3,2,7",options="header",frame=all,grid=rows]
+|===
+| Cvar | Standardwert | Erklärung
+| [[etl-cvar.skill_soldier]]`skill_soldier` | `+20 50 90 140+` | Benötigte XP für die Soldier-Skill-Level 1-4 (vier Zahlen).
+| [[etl-cvar.skill_medic]]`skill_medic` | `+20 50 90 140+` | Benötigte XP für die Medic-Skill-Level 1-4.
+| [[etl-cvar.skill_engineer]]`skill_engineer` | `+20 50 90 140+` | Benötigte XP für die Engineer-Skill-Level 1-4.
+| [[etl-cvar.skill_fieldops]]`skill_fieldops` | `+20 50 90 140+` | Benötigte XP für die Field-Ops-Skill-Level 1-4.
+| [[etl-cvar.skill_covertops]]`skill_covertops` | `+20 50 90 140+` | Benötigte XP für die Covert-Ops-Skill-Level 1-4.
+| [[etl-cvar.skill_battlesense]]`skill_battlesense` | `+20 50 90 140+` | Benötigte XP für die Battle-Sense-Level 1-4.
+| [[etl-cvar.skill_lightweapons]]`skill_lightweapons` | `+20 50 90 140+` | Benötigte XP für die Light-Weapons-Level 1-4.
+| [[etl-cvar.g_resetXPMapCount]]`g_resetXPMapCount` | `+0+` | Setzt die XP nach so vielen Maps zurück (mit `g_mapConfigs`); 0 = nie. Wertebereich 0–100.
+| [[etl-cvar.g_skillRating]]`g_skillRating` | `+2+` | Skill-Rating-System (latched, braucht die Datenbank). Werte: `0` Aus; `1` An; `2` An, mit Berücksichtigung der Seitenbevorzugung der Map.
+| [[etl-cvar.g_prestige]]`g_prestige` | `+1+` | Prestige-System (latched, braucht die Datenbank). `0`/`1`.
+| [[etl-cvar.g_xpSaver]]`g_xpSaver` | `+0+` | Behält die XP der Spieler über Reconnects hinweg (braucht die Datenbank). Flags (werden addiert): `1` XP beim Trennen speichern; `2` Beim Map-Neustart nicht zurücksetzen; `4` Nie zurücksetzen; `8` Doppelte GUID trennen; `16` Nicht im Stopwatch; `32` Alte .xp-Dateien importieren.
+| [[etl-cvar.g_xpSaverMaxAge]]`g_xpSaverMaxAge` | `+86400+` | Sekunden, die gespeicherte XP aufbewahrt werden. Wertebereich 0–31536000.
+| [[etl-cvar.g_countryflags]]`g_countryflags` | `+1+` | GeoIP-Länderflaggen (latched). Flags (werden addiert): `1` Länderflaggen anzeigen (GeoIP); `2` Das Land in der Verbindungsmeldung nennen.
+| [[etl-cvar.db_mode]]`db_mode` | `+2+` | SQLite-Datenbank für Rating, Prestige und XP-Speicherung (latched). Werte: `0` Aus; `1` Im Speicher; `2` Datei.
+| [[etl-cvar.db_uri]]`db_uri` | `+etl.db+` | Dateiname der Datenbank unterhalb von `fs_homepath`; muss auf `.db` enden (latched).
+|===
+
+[[etl-server-cvars-logging]]
+== Logs, Demos & IRC
+
+Spiel- und Konsolen-Logs, serverseitige Demos, ETLTV und der eingebaute IRC-Client.
+
+[cols="3,2,7",options="header",frame=all,grid=rows]
+|===
+| Cvar | Standardwert | Erklärung
+| [[etl-cvar.g_log]]`g_log` | _(leer)_ | Spiel-Logdatei (Kills, Chat, Ereignisse); leer = kein Spiel-Log. Details: <<cvar.g_log>>.
+| [[etl-cvar.g_logSync]]`g_logSync` | `+0+` | Schreibt das Spiel-Log ungepuffert (nötig für Live-Log-Reader). `0`/`1`. Details: <<cvar.g_logSync>>.
+| [[etl-cvar.g_logTimestamp]]`g_logTimestamp` | `+1+` | Stellt den Zeilen des Spiel-Logs einen Zeitstempel voran. `0`/`1`.
+| [[etl-cvar.logfile]]`logfile` | `+0+` | Konsolen-Log `etconsole.log`. Werte: `0` Aus; `1` Gepuffert; `2` Jede Zeile sofort schreiben.
+| [[etl-cvar.sv_autoDemo]]`sv_autoDemo` | `+0+` | Automatische serverseitige Demo-Aufnahme. Werte: `0` Aus; `1` Immer aufnehmen; `2` Nur aufnehmen, solange Spieler da sind.
+| [[etl-cvar.sv_demopath]]`sv_demopath` | _(leer)_ | Ordner für Server-Demos; leer = `demos/`.
+| [[etl-cvar.sv_demoTolerant]]`sv_demoTolerant` | `+0+` | Spielt eine Server-Demo nach behebbaren Fehlern weiter ab. `0`/`1`.
+| [[etl-cvar.sv_etltv_maxslaves]]`sv_etltv_maxslaves` | `+0+` | ETLTV-Slave-Server, die sich verbinden dürfen; 0 = keine. Wertebereich 0–64.
+| [[etl-cvar.sv_etltv_password]]`sv_etltv_password` | _(leer)_ | Passwort, das ETLTV-Slaves brauchen; ohne Passwort kann sich kein Slave verbinden.
+| [[etl-cvar.sv_etltv_clientname]]`sv_etltv_clientname` | `+ETLTV+` | Name des ETLTV-Clients.
+| [[etl-cvar.sv_etltv_delay]]`sv_etltv_delay` | `+0+` | Verzögerung des ETLTV-Feeds in Sekunden (nur beim Start). Wertebereich 0–3600.
+| [[etl-cvar.sv_etltv_zoneMegs]]`sv_etltv_zoneMegs` | `+24+` | Speicher (MB) für den verzögerten ETLTV-Feed (nur beim Start). Wertebereich 1–1024.
+| [[etl-cvar.sv_etltv_autorecord]]`sv_etltv_autorecord` | `+0+` | ETLTV-Slave: Nimmt den Feed automatisch auf. `0`/`1`.
+| [[etl-cvar.sv_etltv_autoplay]]`sv_etltv_autoplay` | `+0+` | ETLTV: Spielt aufgenommene Demos automatisch ab. `0`/`1`.
+| [[etl-cvar.sv_etltv_netblast]]`sv_etltv_netblast` | `+1+` | Sendet alle ETLTV-Nachrichtenfragmente auf einmal. `0`/`1`.
+| [[etl-cvar.g_etltv_flags]]`g_etltv_flags` | `+3+` | Wie ETLTV-Clients behandelt werden. Flags (werden addiert): `1` ETLTV-Clients können keinem Team beitreten; `2` ETLTV-Clients werden Shoutcaster.
+| [[etl-cvar.irc_mode]]`irc_mode` | `+0+` | Eingebauter IRC-Client des Servers. Flags (werden addiert): `1` Automatisch verbinden; `2` Den Nickname automatisch ersetzen, wenn er vergeben ist; `4` Den Channel stummschalten; `8` Channel-Nachrichten in den Ingame-Chat weiterleiten.
+| [[etl-cvar.irc_server]]`irc_server` | `+irc.libera.chat+` | IRC-Server.
+| [[etl-cvar.irc_port]]`irc_port` | `+6667+` | Port des IRC-Servers. Wertebereich 1–65535.
+| [[etl-cvar.irc_channel]]`irc_channel` | `+etlegacy+` | IRC-Channel (ohne das `+#+`).
+| [[etl-cvar.irc_nickname]]`irc_nickname` | `+ETLClient+` | IRC-Nickname.
+| [[etl-cvar.irc_kick_rejoin]]`irc_kick_rejoin` | `+0+` | Tritt dem Channel nach einem Kick erneut bei. `0`/`1`.
+| [[etl-cvar.irc_reconnect_delay]]`irc_reconnect_delay` | `+100+` | Sekunden bis zum erneuten Verbinden mit IRC (mindestens 5). Wertebereich 5–3600.
+|===
+
+[[etl-server-cvars-downloads]]
+== Downloads
+
+Die Pure-Server-Prüfung und wie Clients fehlende Dateien herunterladen.
+
+[cols="3,2,7",options="header",frame=all,grid=rows]
+|===
+| Cvar | Standardwert | Erklärung
+| [[etl-cvar.sv_pure]]`sv_pure` | `+1+` | Pure-Server: Clients dürfen nur pk3-Dateien verwenden, die auch der Server hat. `0`/`1`. Details: <<cvar.sv_pure>>.
+| [[etl-cvar.sv_allowDownload]]`sv_allowDownload` | `+1+` | Lässt Clients fehlende pk3-Dateien vom Server herunterladen. `0`/`1`. Details: <<cvar.sv_allowDownload>>.
+| [[etl-cvar.sv_dlRate]]`sv_dlRate` | `+100+` | Obergrenze für Ingame-Downloads in kB/s über alle Clients zusammen; 0 = unbegrenzt. Wertebereich 0–100000.
+| [[etl-cvar.sv_dl_timeout]]`sv_dl_timeout` | `+300+` | Sekunden, die ein Client zum Herunterladen seiner Dateien hat. Wertebereich 10–3600.
+| [[etl-cvar.sv_wwwDownload]]`sv_wwwDownload` | `+0+` | Leitet Downloads auf einen Webserver um (`sv_wwwBaseURL`). `0`/`1`. Details: <<cvar.sv_wwwDownload>>.
+| [[etl-cvar.sv_wwwBaseURL]]`sv_wwwBaseURL` | _(leer)_ | Basis-URL des HTTP-Download-Mirrors (ohne den `fs_game`-Ordner). Details: <<cvar.sv_wwwBaseURL>>.
+| [[etl-cvar.sv_wwwFallbackURL]]`sv_wwwFallbackURL` | _(leer)_ | URL, zu der Clients geschickt werden, wenn der HTTP-Download fehlschlägt.
+| [[etl-cvar.sv_wwwDlDisconnected]]`sv_wwwDlDisconnected` | `+0+` | Clients trennen die Verbindung, während sie über HTTP herunterladen (gibt den Slot frei). `0`/`1`. Details: <<cvar.sv_wwwDlDisconnected>>.
+|===
+
+[[etl-server-cvars-bots]]
+== Bots (Omni-bot)
+
+Omni-bot, das Bot-Framework, das mit ETLegacy ausgeliefert wird.
+
+[cols="3,2,7",options="header",frame=all,grid=rows]
+|===
+| Cvar | Standardwert | Erklärung
+| [[etl-cvar.omnibot_enable]]`omnibot_enable` | `+0+` | Lädt Omni-bot (Bots werden dann mit den Bot-Befehlen hinzugefügt). `0`/`1`.
+| [[etl-cvar.omnibot_path]]`omnibot_path` | `+legacy/omni-bot+` | Ordner der Omni-bot-Bibliothek und -Daten.
+| [[etl-cvar.omnibot_flags]]`omnibot_flags` | `+0+` | Verhalten von Omni-bot. Flags (werden addiert): `1` Keine XP-Speicherung für Bots; `2` Bots steigen nicht in Panzer; `4` Bots bedienen keine fest montierten Geschütze; `8` Bots im Serverbrowser nicht mitzählen; `16` Bots gibben verwundete Gegner; `32` Bots lösen Team- und entdeckte Minen aus; `64` Bots dürfen schubsen.
+| [[etl-cvar.g_allowBotSwap]]`g_allowBotSwap` | `+0+` | Spieler dürfen einen Bot ihres Teams übernehmen, dem sie zuschauen. `0`/`1`.
+|===
+
+[[etl-server-cvars-system]]
+== Engine, Lua & Debug
+
+Speicher, der Watchdog, Lua-Module und die Debug-Schalter des Spielmoduls. `com_hunkMegs` und `com_zoneMegs` sind latched: Setze sie auf der Kommandozeile.
+
+[cols="3,2,7",options="header",frame=all,grid=rows]
+|===
+| Cvar | Standardwert | Erklärung
+| [[etl-cvar.com_hunkMegs]]`com_hunkMegs` | `+128+` | Hunk-Speicher in MB (latched: Kommandozeile). Wertebereich 1–2048.
+| [[etl-cvar.com_zoneMegs]]`com_zoneMegs` | `+24+` | Zone-Speicher in MB, Standardwert für dedizierte Server 24 (latched: Kommandozeile). Wertebereich 1–1024.
+| [[etl-cvar.com_watchdog]]`com_watchdog` | `+60+` | Sekunden, die ein untätiger dedizierter Server ohne Map laufen darf, bevor der Watchdog `com_watchdog_cmd` ausführt; 0 = aus. Wertebereich 0–3600.
+| [[etl-cvar.com_watchdog_cmd]]`com_watchdog_cmd` | _(leer)_ | Befehl, den der Watchdog ausführt; leer = beenden (lass deinen Dienstmanager den Server neu starten).
+| [[etl-cvar.com_ansiColor]]`com_ansiColor` | `+1+` | Farbcodes als ANSI-Farben in Serverkonsole/Terminal. `0`/`1`.
+| [[etl-cvar.lua_modules]]`lua_modules` | _(leer)_ | Zu ladende Lua-Module, durch Leerzeichen getrennt (Pfade relativ zu `fs_game`).
+| [[etl-cvar.lua_allowedModules]]`lua_allowedModules` | _(leer)_ | SHA-1-Prüfsummen der Lua-Module, die geladen werden dürfen; leer = alle.
+| [[etl-cvar.sv_serverTimeReset]]`sv_serverTimeReset` | `+0+` | Setzt die Serverzeit bei jedem Mapwechsel zurück. `0`/`1`.
+| [[etl-cvar.developer]]`developer` | `+0+` | Entwicklermeldungen in der Konsole (sehr ausführlich). `0`/`1`.
+| [[etl-cvar.g_debugMove]]`g_debugMove` | `+0+` | Debug: Loggt Spielerbewegungen. Werte: `0` Aus; `1` Bewegungsdetails; `2` Zusätzliche Details.
+| [[etl-cvar.g_debugAlloc]]`g_debugAlloc` | `+0+` | Debug: Loggt Speicherreservierungen des Spiels. `0`/`1`.
+| [[etl-cvar.g_debugBullets]]`g_debugBullets` | `+0+` | Debug: Zeichnet Geschossbahnen/Hitboxen (1 Spur, 2 Hitbox, 3 beides, -2 Nicht-Spieler). Wertebereich -2–3.
+| [[etl-cvar.g_debugPlayerHitboxes]]`g_debugPlayerHitboxes` | `+0+` | Debug: Zeichnet die Hitboxen der Spieler. Flags (werden addiert): `1` Hitbox am Ende des Frames; `2` Hitbox beim Client-Think; `4` Kollisionsbox.
+| [[etl-cvar.g_debugForSingleClient]]`g_debugForSingleClient` | `+-1+` | Debug: Beschränkt die Debug-Ausgabe auf diesen Client-Slot; -1 = alle. Wertebereich -1–63.
+| [[etl-cvar.g_debugevents]]`g_debugevents` | `+0+` | Debug: Loggt Entity-Ereignisse. `0`/`1`.
+| [[etl-cvar.g_debugSkills]]`g_debugSkills` | `+0+` | Debug: Loggt Skill-XP-Gewinne. Werte: `0` Aus; `1` Skill-XP in die Konsole; `2` Skill-XP in Konsole und Log.
+| [[etl-cvar.sv_padPackets]]`sv_padPackets` | `+0+` | Debug: Füllt jeden Snapshot mit so vielen Bytes auf. Wertebereich 0–1000.
+| [[etl-cvar.sv_showAverageBPS]]`sv_showAverageBPS` | `+0+` | Debug: Gibt die durchschnittliche Bandbreite pro Client aus. `0`/`1`.
+| [[etl-cvar.sv_etltv_shownet]]`sv_etltv_shownet` | `+0+` | Debug: Gibt den ETLTV-Netzwerkverkehr aus. `0`/`1`.
+|===
+
+[[etl-server-cvars-hitbox]]
+== Hitbox / Kampf
+
+Dieser Tab enthält die eigenen Cvars von {vg-name}, dokumentiert in <<cvars>>: <<cvar.vanguard_hitbox_mode,vanguard_hitbox_mode>>, <<cvar.vanguard_hitbox_strict,vanguard_hitbox_strict>>, <<cvar.vanguard_hitbox_debug,vanguard_hitbox_debug>>, <<cvar.vanguard_diag_dump,vanguard_diag_dump>>, <<cvar.vanguard_dmg_head,vanguard_dmg_head>>, <<cvar.vanguard_dmg_chest,vanguard_dmg_chest>>, <<cvar.vanguard_dmg_gut,vanguard_dmg_gut>>, <<cvar.vanguard_dmg_groin,vanguard_dmg_groin>>, <<cvar.vanguard_dmg_shoulder_l,vanguard_dmg_shoulder_l>>, <<cvar.vanguard_dmg_shoulder_r,vanguard_dmg_shoulder_r>>, <<cvar.vanguard_dmg_knee_l,vanguard_dmg_knee_l>>, <<cvar.vanguard_dmg_knee_r,vanguard_dmg_knee_r>>, <<cvar.vanguard_dmg_legs,vanguard_dmg_legs>>, <<cvar.vanguard_dmg_default,vanguard_dmg_default>>.
+
+[[etl-server-cvars-anticheat]]
+== Anti-Cheat & Dev
+
+Der Anti-Wallhack von ETLegacy auf Engine-Seite. Er sendet einem Spieler nur die Positionen der Gegner, die er sehen könnte.
+
+[cols="3,2,7",options="header",frame=all,grid=rows]
+|===
+| Cvar | Standardwert | Erklärung
+| [[etl-cvar.sv_wh_active]]`sv_wh_active` | `+0+` | Anti-Wallhack der Engine: Verbirgt Spieler, die der Client nicht sehen kann. `0`/`1`.
+| [[etl-cvar.sv_wh_bbox_horz]]`sv_wh_bbox_horz` | `+60+` | Horizontale Größe der Box für die Sichtbarkeitsprüfung (ein Spieler ist 36). Wertebereich 10–200. Wird nur verwendet, solange `sv_wh_active` auf `1` steht.
+| [[etl-cvar.sv_wh_bbox_vert]]`sv_wh_bbox_vert` | `+100+` | Vertikale Größe der Box für die Sichtbarkeitsprüfung (ein Spieler ist 72). Wertebereich 10–200. Wird nur verwendet, solange `sv_wh_active` auf `1` steht.
+| [[etl-cvar.wh_check_fov]]`wh_check_fov` | `+0+` | Der Anti-Wallhack verbirgt auch Spieler außerhalb des Sichtfelds. `0`/`1`. Wird nur verwendet, solange `sv_wh_active` auf `1` steht.
+| [[etl-cvar.sv_onlyVisibleClients]]`sv_onlyVisibleClients` | `+0+` | Bittet ETLegacy-Clients, nur Spieler zu zeichnen, die sie tatsächlich sehen können (clientseitige Anti-Wallhack-Hilfe). `0`/`1`.
+|===
+
+Der Builder zeigt im selben Tab auch diese {vg-name}-Cvars: <<cvar.vanguard_dev,vanguard_dev>>, <<cvar.vanguard_perf_stats,vanguard_perf_stats>>, <<cvar.vanguard_diag_movement,vanguard_diag_movement>>.
+
+[[etl-server-cvars-fun]]
+== Fun-Mode (vg_fun)
+
+Dieser Tab enthält die eigenen Cvars von {vg-name}, dokumentiert in <<cvars>>: <<cvar.vg_fun,vg_fun>>, <<cvar.vg_fun_falldmg_dmg_10,vg_fun_falldmg_dmg_10>>, <<cvar.vg_fun_falldmg_dmg_15,vg_fun_falldmg_dmg_15>>, <<cvar.vg_fun_falldmg_dmg_25,vg_fun_falldmg_dmg_25>>, <<cvar.vg_fun_falldmg_dmg_50,vg_fun_falldmg_dmg_50>>, <<cvar.vg_fun_falldmg_gib_health,vg_fun_falldmg_gib_health>>, <<cvar.vg_fun_falldmg_delta_short,vg_fun_falldmg_delta_short>>, <<cvar.vg_fun_falldmg_delta_10,vg_fun_falldmg_delta_10>>, <<cvar.vg_fun_falldmg_delta_15,vg_fun_falldmg_delta_15>>, <<cvar.vg_fun_falldmg_delta_25,vg_fun_falldmg_delta_25>>, <<cvar.vg_fun_falldmg_delta_50,vg_fun_falldmg_delta_50>>, <<cvar.vg_fun_falldmg_delta_die,vg_fun_falldmg_delta_die>>, <<cvar.vg_fun_falldmg_kb_10,vg_fun_falldmg_kb_10>>, <<cvar.vg_fun_falldmg_kb_15,vg_fun_falldmg_kb_15>>, <<cvar.vg_fun_falldmg_kb_25,vg_fun_falldmg_kb_25>>, <<cvar.vg_fun_falldmg_kb_50,vg_fun_falldmg_kb_50>>, <<cvar.vg_fun_doublejump,vg_fun_doublejump>>, <<cvar.vg_fun_doublejump_height,vg_fun_doublejump_height>>, <<cvar.vg_fun_doublejump_classes,vg_fun_doublejump_classes>>, <<cvar.vg_fun_doublejump_stamina,vg_fun_doublejump_stamina>>, <<cvar.vg_fun_fastreload_multiplier,vg_fun_fastreload_multiplier>>, <<cvar.vg_fun_throwknives,vg_fun_throwknives>>, <<cvar.vg_fun_throwknives_count,vg_fun_throwknives_count>>, <<cvar.vg_fun_throwknives_damage,vg_fun_throwknives_damage>>, <<cvar.vg_fun_throwknives_speed,vg_fun_throwknives_speed>>, <<cvar.vg_fun_throwknives_classes,vg_fun_throwknives_classes>>, <<cvar.vg_fun_throwknives_lifetime,vg_fun_throwknives_lifetime>>.
+
+[[etl-server-cvars-wolfguard]]
+== WolfGuard
+
+Dieser Tab enthält die eigenen Cvars von {vg-name}, dokumentiert in <<cvars>>: <<cvar.wg_telemetry,wg_telemetry>>, <<cvar.wg_checks,wg_checks>>, <<cvar.wg_announce,wg_announce>>, <<cvar.wg_appeal_url,wg_appeal_url>>, <<cvar.wg_bridge,wg_bridge>>, <<cvar.wg_bridge_secret,wg_bridge_secret>>, <<cvar.wg_cvarrules,wg_cvarrules>>.
+
+[[etl-server-cvars-not-configurable]]
+== Cvars, die du nicht in der server.cfg setzen kannst
+
+Diese Cvars gibt es, aber eine `set`-Zeile in der `server.cfg` bewirkt nichts. Einige sind schreibgeschützte Statuswerte, die der Server selbst aktuell hält (`CVAR_ROM`). Einige lassen sich nur auf der Kommandozeile setzen, weil die Engine sie anlegt, bevor irgendeine Config läuft (`CVAR_INIT`). Einige sind Debug-Schalter, die nur mit aktivierten Cheats funktionieren (`CVAR_CHEAT`, Map mit `devmap` geladen), und einige sind interner Zustand, den das Spiel selbst schreibt. Der Config Builder bietet sie nicht an. Sein Validator warnt, wenn eine importierte Config eine davon setzt, und nennt den Grund aus dieser Tabelle.
+
+[cols="3,7",options="header",frame=all,grid=rows]
+|===
+| Cvar | Grund
+| [[etl-cvar.gamename]]`gamename` | schreibgeschützte Status-Cvar (CVAR_ROM), vom Server selbst gesetzt
+| [[etl-cvar.gamedate]]`gamedate` | schreibgeschützte Status-Cvar (CVAR_ROM), vom Server selbst gesetzt
+| [[etl-cvar.g_restarted]]`g_restarted` | schreibgeschützte Status-Cvar (CVAR_ROM), vom Server selbst gesetzt
+| [[etl-cvar.sv_mapname]]`sv_mapname` | schreibgeschützte Status-Cvar (CVAR_ROM), vom Server selbst gesetzt
+| [[etl-cvar.mapname]]`mapname` | schreibgeschützte Status-Cvar (CVAR_ROM), vom Server selbst gesetzt
+| [[etl-cvar.g_oss]]`g_oss` | schreibgeschützte Status-Cvar (CVAR_ROM), vom Server selbst gesetzt
+| [[etl-cvar.gamestate]]`gamestate` | schreibgeschützte Status-Cvar (CVAR_ROM), vom Server selbst gesetzt
+| [[etl-cvar.g_swapteams]]`g_swapteams` | schreibgeschützte Status-Cvar (CVAR_ROM), vom Server selbst gesetzt
+| [[etl-cvar.g_needpass]]`g_needpass` | schreibgeschützte Status-Cvar (CVAR_ROM), vom Server selbst gesetzt
+| [[etl-cvar.g_balancedteams]]`g_balancedteams` | schreibgeschützte Status-Cvar (CVAR_ROM), vom Server selbst gesetzt
+| [[etl-cvar.voteFlags]]`voteFlags` | schreibgeschützte Status-Cvar (CVAR_ROM), vom Server selbst gesetzt
+| [[etl-cvar.g_voteFlags]]`g_voteFlags` | schreibgeschützte Status-Cvar (CVAR_ROM), vom Server selbst gesetzt
+| [[etl-cvar.omnibot_playing]]`omnibot_playing` | schreibgeschützte Status-Cvar (CVAR_ROM), vom Server selbst gesetzt
+| [[etl-cvar.g_lms_currentMatch]]`g_lms_currentMatch` | schreibgeschützte Status-Cvar (CVAR_ROM), vom Server selbst gesetzt
+| [[etl-cvar.g_axiswins]]`g_axiswins` | schreibgeschützte Status-Cvar (CVAR_ROM), vom Server selbst gesetzt
+| [[etl-cvar.g_alliedwins]]`g_alliedwins` | schreibgeschützte Status-Cvar (CVAR_ROM), vom Server selbst gesetzt
+| [[etl-cvar.g_axismapxp]]`g_axismapxp` | schreibgeschützte Status-Cvar (CVAR_ROM), vom Server selbst gesetzt
+| [[etl-cvar.g_alliedmapxp]]`g_alliedmapxp` | schreibgeschützte Status-Cvar (CVAR_ROM), vom Server selbst gesetzt
+| [[etl-cvar.g_currentCampaign]]`g_currentCampaign` | schreibgeschützte Status-Cvar (CVAR_ROM), vom Server selbst gesetzt
+| [[etl-cvar.g_currentCampaignMap]]`g_currentCampaignMap` | schreibgeschützte Status-Cvar (CVAR_ROM), vom Server selbst gesetzt
+| [[etl-cvar.mod_version]]`mod_version` | schreibgeschützte Status-Cvar (CVAR_ROM), vom Server selbst gesetzt
+| [[etl-cvar.mod_url]]`mod_url` | schreibgeschützte Status-Cvar (CVAR_ROM), vom Server selbst gesetzt
+| [[etl-cvar.protocol]]`protocol` | schreibgeschützte Status-Cvar (CVAR_ROM), vom Server selbst gesetzt
+| [[etl-cvar.sv_serverid]]`sv_serverid` | schreibgeschützte Status-Cvar (CVAR_ROM), vom Server selbst gesetzt
+| [[etl-cvar.sv_paks]]`sv_paks` | schreibgeschützte Status-Cvar (CVAR_ROM), vom Server selbst gesetzt
+| [[etl-cvar.sv_pakNames]]`sv_pakNames` | schreibgeschützte Status-Cvar (CVAR_ROM), vom Server selbst gesetzt
+| [[etl-cvar.sv_referencedPaks]]`sv_referencedPaks` | schreibgeschützte Status-Cvar (CVAR_ROM), vom Server selbst gesetzt
+| [[etl-cvar.sv_referencedPakNames]]`sv_referencedPakNames` | schreibgeschützte Status-Cvar (CVAR_ROM), vom Server selbst gesetzt
+| [[etl-cvar.sv_mapChecksum]]`sv_mapChecksum` | schreibgeschützte Status-Cvar (CVAR_ROM), vom Server selbst gesetzt
+| [[etl-cvar.sv_demoState]]`sv_demoState` | schreibgeschützte Status-Cvar (CVAR_ROM), vom Server selbst gesetzt
+| [[etl-cvar.sv_democlients]]`sv_democlients` | schreibgeschützte Status-Cvar (CVAR_ROM), vom Server selbst gesetzt
+| [[etl-cvar.sv_running]]`sv_running` | schreibgeschützte Status-Cvar (CVAR_ROM), vom Server selbst gesetzt
+| [[etl-cvar.sv_paused]]`sv_paused` | schreibgeschützte Status-Cvar (CVAR_ROM), vom Server selbst gesetzt
+| [[etl-cvar.com_pid]]`com_pid` | schreibgeschützte Status-Cvar (CVAR_ROM), vom Server selbst gesetzt
+| [[etl-cvar.ettv_queue_ms]]`ettv_queue_ms` | schreibgeschützte Status-Cvar (CVAR_ROM), vom Server selbst gesetzt
+| [[etl-cvar.sv_cheats]]`sv_cheats` | schreibgeschützt (CVAR_ROM); Cheats werden aktiviert, indem du die Map mit devmap lädst
+| [[etl-cvar.g_minGameClients]]`g_minGameClients` | vom Spiel selbst gesetzt (Anzahl der Spieler, die noch nicht bereit sind)
+| [[etl-cvar.dedicated]]`dedicated` | CVAR_INIT: nur auf der Server-Kommandozeile setzbar (`+set` ...)
+| [[etl-cvar.fs_game]]`fs_game` | CVAR_INIT: nur auf der Server-Kommandozeile setzbar (`+set` ...)
+| [[etl-cvar.fs_basepath]]`fs_basepath` | CVAR_INIT: nur auf der Server-Kommandozeile setzbar (`+set` ...)
+| [[etl-cvar.fs_homepath]]`fs_homepath` | CVAR_INIT: nur auf der Server-Kommandozeile setzbar (`+set` ...)
+| [[etl-cvar.fs_basegame]]`fs_basegame` | CVAR_INIT: nur auf der Server-Kommandozeile setzbar (`+set` ...)
+| [[etl-cvar.sv_master2]]`sv_master2` | CVAR_INIT: nur auf der Server-Kommandozeile setzbar (`+set` ...)
+| [[etl-cvar.net_qport]]`net_qport` | CVAR_INIT: nur auf der Server-Kommandozeile setzbar (`+set` ...)
+| [[etl-cvar.com_pidfile]]`com_pidfile` | CVAR_INIT: nur auf der Server-Kommandozeile setzbar (`+set` ...)
+| [[etl-cvar.com_masterServer]]`com_masterServer` | CVAR_INIT: nur auf der Server-Kommandozeile setzbar (`+set` ...)
+| [[etl-cvar.com_motdServer]]`com_motdServer` | CVAR_INIT: nur auf der Server-Kommandozeile setzbar (`+set` ...)
+| [[etl-cvar.com_updateServer]]`com_updateServer` | CVAR_INIT: nur auf der Server-Kommandozeile setzbar (`+set` ...)
+| [[etl-cvar.com_downloadURL]]`com_downloadURL` | CVAR_INIT: nur auf der Server-Kommandozeile setzbar (`+set` ...)
+| [[etl-cvar.g_synchronousClients]]`g_synchronousClients` | cheatgeschützt (CVAR_CHEAT): funktioniert nur mit `sv_cheats` 1 (devmap)
+| [[etl-cvar.g_debugDamage]]`g_debugDamage` | cheatgeschützt (CVAR_CHEAT): funktioniert nur mit `sv_cheats` 1 (devmap)
+| [[etl-cvar.g_userAim]]`g_userAim` | cheatgeschützt (CVAR_CHEAT): funktioniert nur mit `sv_cheats` 1 (devmap)
+| [[etl-cvar.g_scriptName]]`g_scriptName` | cheatgeschützt (CVAR_CHEAT): funktioniert nur mit `sv_cheats` 1 (devmap)
+| [[etl-cvar.g_debugConstruct]]`g_debugConstruct` | cheatgeschützt (CVAR_CHEAT): funktioniert nur mit `sv_cheats` 1 (devmap)
+| [[etl-cvar.g_scriptDebug]]`g_scriptDebug` | cheatgeschützt (CVAR_CHEAT): funktioniert nur mit `sv_cheats` 1 (devmap)
+| [[etl-cvar.g_scriptDebugLevel]]`g_scriptDebugLevel` | cheatgeschützt (CVAR_CHEAT): funktioniert nur mit `sv_cheats` 1 (devmap)
+| [[etl-cvar.g_scriptDebugTarget]]`g_scriptDebugTarget` | cheatgeschützt (CVAR_CHEAT): funktioniert nur mit `sv_cheats` 1 (devmap)
+| [[etl-cvar.g_movespeed]]`g_movespeed` | cheatgeschützt (CVAR_CHEAT): funktioniert nur mit `sv_cheats` 1 (devmap)
+| [[etl-cvar.g_debugHitboxes]]`g_debugHitboxes` | cheatgeschützt (CVAR_CHEAT): funktioniert nur mit `sv_cheats` 1 (devmap)
+| [[etl-cvar.g_debuganim]]`g_debuganim` | cheatgeschützt (CVAR_CHEAT): funktioniert nur mit `sv_cheats` 1 (devmap)
+| [[etl-cvar.net_dropsim]]`net_dropsim` | cheatgeschützt (CVAR_CHEAT): funktioniert nur mit `sv_cheats` 1 (devmap)
+| [[etl-cvar.sv_packetloss]]`sv_packetloss` | cheatgeschützt (CVAR_CHEAT): funktioniert nur mit `sv_cheats` 1 (devmap)
+| [[etl-cvar.sv_packetdelay]]`sv_packetdelay` | cheatgeschützt (CVAR_CHEAT): funktioniert nur mit `sv_cheats` 1 (devmap)
+| [[etl-cvar.g_currentRound]]`g_currentRound` | interner Match-Zustand, vom Spiel geschrieben
+| [[etl-cvar.g_nextTimeLimit]]`g_nextTimeLimit` | interner Stopwatch-Zustand, vom Spiel geschrieben
+| [[etl-cvar.g_userTimeLimit]]`g_userTimeLimit` | Laufzeit-Überschreibung durch Referee-/Vote-Befehle; nimm stattdessen timelimit
+| [[etl-cvar.g_userAlliedRespawnTime]]`g_userAlliedRespawnTime` | Laufzeit-Überschreibung durch Referee-/Vote-Befehle; nimm stattdessen `g_bluelimbotime`
+| [[etl-cvar.g_userAxisRespawnTime]]`g_userAxisRespawnTime` | Laufzeit-Überschreibung durch Referee-/Vote-Befehle; nimm stattdessen `g_redlimbotime`
+| [[etl-cvar.g_luaModuleList]]`g_luaModuleList` | intern: Liste der geladenen Lua-Module, vom Spiel geschrieben (nimm `lua_modules`)
+| [[etl-cvar.nextcampaign]]`nextcampaign` | intern: vom Kampagnen-Code geschrieben
+| [[etl-cvar.sv_killserver]]`sv_killserver` | internes Flag der Engine; nimm die Befehle killserver/quit
+| [[etl-cvar.P]]`P` | intern: Spieler-/Teamliste in der Serverinfo, vom Spiel geschrieben
+| [[etl-cvar.g_fastResMsec]]`g_fastResMsec` | von der Engine registriert, aber vom Spiel nicht verwendet
+| [[etl-cvar.sv_keywords]]`sv_keywords` | vom Server nicht verwendet (nur für die Kompatibilität mit GameTracker vorhanden)
+|===
