@@ -64,6 +64,10 @@ starts in the language of the operating system's locale; the menu
 selects the language of the messages. The generated `server.cfg` and the
 cvar names always stay English, whatever the language.
 
+// Screenshot from https://github.com/vanguardmod/media (config-builder/); see its INDEX.md for how it was taken.
+.The config builder (v0.5.0), Server Identity page
+image::config-builder-identity.png[Config Builder,pdfwidth=100%]
+
 // Facts from server-tools PR #18/#19/#20/#22 (2026-12-05), released in
 // config-builder-v0.6.0. Tab list = categories in
 // config-builder/src/vanguard_config_builder/data/cvars.yaml. Keep it in

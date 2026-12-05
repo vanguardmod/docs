@@ -265,6 +265,13 @@ set vg_fun_instagib 1
 set vg_fun_regen_ammo 10
 ----
 
+// Screenshot from https://github.com/vanguardmod/media (fun-modes/); see its INDEX.md for how it was taken.
+.A thrown knife in flight
+image::fun-modes-throwing-knives-flight.png[Throwing knife,pdfwidth=85%]
+
+.Double jump: in the air after the second jump
+image::fun-modes-double-jump.png[Double jump,pdfwidth=85%]
+
 [[fun-mode-pack-shove]]
 === Shove
 
@@ -296,6 +303,9 @@ pistols, mines, airstrikes and the other class weapons are removed.
 weapon, <<cvar.vg_fun_weaponwar_damage>> and
 <<cvar.vg_fun_weaponwar_reload>> tune its damage and reload time. Bots
 play along with the weapon they get.
+
+.Weapon war `panzer`: every class spawns with the Panzerfaust only
+image::fun-modes-weapon-war-panzer.png[Weapon war,pdfwidth=85%]
 
 [[fun-mode-pack-headshot-instagib]]
 === Headshot-only and instagib
@@ -345,6 +355,9 @@ example `Fun mode: weapon war: panzer, low gravity x0.50, health regen
 5/s (details: /vg_funinfo)`. <<cmd.vg_funinfo,`/vg_funinfo`>> repeats
 it at any time; on a cup server it answers that Fun Mode is off.
 Admins see the same list at the end of <<cmd.vg_status>>.
+
+.`/vg_funinfo` on a fun server
+image::fun-modes-vg-funinfo.png[vg_funinfo,pdfwidth=85%]
 
 // Source of truth: vanguard docs/CVAR_RULES.md (v0.9.0) and the rule file
 // etmain/configs/vanguard_cvarrules_cup.cfg. The rule tables below follow

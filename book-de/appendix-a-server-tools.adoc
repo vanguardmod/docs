@@ -64,6 +64,10 @@ Auf der Kommandozeile wählst du die Sprache der Meldungen mit `--lang en`
 oder `--lang de` (oder mit der Umgebungsvariable `VGM_LANG`). Die erzeugte
 `server.cfg` und die Cvar-Namen bleiben immer englisch, egal in welcher Sprache.
 
+// Screenshot from https://github.com/vanguardmod/media (config-builder/); see its INDEX.md for how it was taken.
+.Der Config Builder (v0.5.0) mit deutscher Oberfläche
+image::config-builder-identity-de.png[Config Builder,pdfwidth=100%]
+
 // Facts from server-tools PR #18/#19/#20/#22 (2026-12-05), released in
 // config-builder-v0.6.0. Tab list = categories in
 // config-builder/src/vanguard_config_builder/data/cvars.yaml. Keep it in

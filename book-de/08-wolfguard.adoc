@@ -533,6 +533,10 @@ Ihr Quellcode ist öffentlich, sie laufen auf jedem Server -- mit oder ohne
 Der geschlossene {wg-name}-Agent ist von diesen Kollektoren getrennt; was er
 erkennt, bleibt undokumentiert, wie oben in diesem Kapitel erklärt.
 
+// Screenshot from https://github.com/vanguardmod/media (console/); see its INDEX.md for how it was taken.
+.`/wg_status` auf einem Server ohne Agent
+image::console-wg-status.png[wg_status,pdfwidth=85%]
+
 // Client cvar rules: v0.8.1 (MOD-11) shipped the cup set; v0.9.0 (MOD-12)
 // moved the choice of set into WolfGuard (wg_cvarrules.c) and added the
 // server-side rate/snaps check. The rule table stays in chapter 05; this

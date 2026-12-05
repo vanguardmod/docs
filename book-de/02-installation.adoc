@@ -158,6 +158,15 @@ auf dem Clients die Client-Module bekommen, denn {etl-name} lädt niemals einzel
 {vg-name}-Server verbindet, lädt der Client die PK3 der Mod in seinen eigenen
 Ordner `vanguard/` herunter; spätere Verbindungen nutzen die zwischengespeicherte Kopie.
 
+Die Release-Notes des Mods sind eingebaut: *CHANGELOG* im Hauptmenü (und im
+Ingame-Menü) zeigt jedes {vg-name}-Release, das neueste zuerst. NEWER und
+OLDER blättern (auch mit den Tasten `N` und `O`), die letzte Seite ist der
+Hinweis auf die {etl-name}-Basis.
+
+// Screenshot from https://github.com/vanguardmod/media (menus/); see its INDEX.md for how it was taken.
+.Das Changelog-Menü im Spiel
+image::menus-changelog-newest.png[Changelog,pdfwidth=85%]
+
 [TIP]
 ====
 Ein erster Download geht über eine HTTP-Weiterleitung (`sv_wwwDownload`,
@@ -588,6 +597,10 @@ funktionierenden {vg-name}-Server.
   Build mode:   community
 ========================================================
 ----
++
+// Screenshot from https://github.com/vanguardmod/media (console/); see its INDEX.md for how it was taken.
+.Das Start-Banner in der Server-Konsole (v0.9.0, mit ET-Farbcodes)
+image::console-server-banner.png[Start-Banner,pdfwidth=85%]
 +
 Die Zeile `WolfGuard:` ist auf jedem v0.9.0-Server gleich. Die Zeile
 `Provider:` sagt, ob {wg-name} irgendetwas durchsetzt: `bridge off

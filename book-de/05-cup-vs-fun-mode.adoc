@@ -276,6 +276,13 @@ set vg_fun_instagib 1
 set vg_fun_regen_ammo 10
 ----
 
+// Screenshot from https://github.com/vanguardmod/media (fun-modes/); see its INDEX.md for how it was taken.
+.Ein geworfenes Messer im Flug
+image::fun-modes-throwing-knives-flight.png[Throwing knife,pdfwidth=85%]
+
+.Doppelsprung: in der Luft nach dem zweiten Sprung
+image::fun-modes-double-jump.png[Double jump,pdfwidth=85%]
+
 [[fun-mode-pack-shove]]
 === Schubsen
 
@@ -308,6 +315,9 @@ weiter funktionieren. Granaten, Pistolen, Minen, Luftschläge und die
 verteilt Gratis-Magazine der Kriegswaffe, <<cvar.vg_fun_weaponwar_damage>>
 und <<cvar.vg_fun_weaponwar_reload>> stellen ihren Schaden und ihre
 Nachladezeit ein. Bots spielen mit der Waffe mit, die sie bekommen.
+
+.Waffenkrieg `panzer`: jede Klasse spawnt nur mit der Panzerfaust
+image::fun-modes-weapon-war-panzer.png[Weapon war,pdfwidth=85%]
 
 [[fun-mode-pack-headshot-instagib]]
 === Nur Kopftreffer und Instagib
@@ -359,6 +369,9 @@ x0.50, health regen 5/s (details: /vg_funinfo)`.
 <<cmd.vg_funinfo,`/vg_funinfo`>> zeigt sie jederzeit erneut an; auf einem
 Cup-Server antwortet der Befehl, dass der Fun-Mode aus ist. Admins sehen
 dieselbe Liste am Ende von <<cmd.vg_status>>.
+
+.`/vg_funinfo` auf einem Fun-Server
+image::fun-modes-vg-funinfo.png[vg_funinfo,pdfwidth=85%]
 
 // Source of truth: vanguard docs/CVAR_RULES.md (v0.9.0) and the rule file
 // etmain/configs/vanguard_cvarrules_cup.cfg. The rule tables below follow
