@@ -1,4 +1,334 @@
-// Not translated yet: falls back to the English chapter so the German
-// book is complete and has the same ids. Replace this file with the
-// German translation (keep every id from book/03-server-admin.adoc).
-include::../book/03-server-admin.adoc[]
+[[server-admin]]
+= Serveradmin
+
+Das Admin-System ist eine Sammlung von Befehlen, die dir bei der
+Serveradministration helfen. Damit kannst du textbasierte Befehle aus
+verschiedenen Quellen absetzen, die dann auf dem Gameserver ausgeführt werden.
+Das System ist von den shrubbot-artigen Befehlen geprägt, die die
+{et-name-abbr}-Modding-Community gewohnt ist, und {vg-name} behält eine gewisse
+äußerliche Ähnlichkeit für Admins bei, die von {mod-jaymod}, {mod-noquarter}
+oder {mod-silent} umsteigen.
+
+[IMPORTANT]
+====
+**Das in diesem Kapitel beschriebene Admin-System mit `!`-Befehlen ist
+derzeit nicht Teil von {vg-name}.** Geprüft am Quellcode der Mod (v0.7.4):
+
+* Das Spielmodul registriert keine Cvar für eine Admin-Datei (kein
+  `g_admin`, `g_adminLog`, `vg_admin` oder Ähnliches) und enthält keinen
+  Parser für `!`-Befehle, Level, Benutzereinträge oder ACL-Rechte. `!help`,
+  `!admintest`, `!readconfig`, `!levadd`, `!setlevel`, `!banuser` und die
+  übrigen Befehle unten gibt es nicht.
+* {etl-name} kann ein shrubbot-artiges System über Lua (WolfAdmin)
+  nachrüsten, aber die Release-Builds von {vg-name} werden ohne Lua-Unterstützung
+  (`FEATURE_LUA=OFF`) und ohne die mitgelieferten Extras
+  (`INSTALL_EXTRA=OFF`) gebaut, daher lässt sich WolfAdmin darauf nicht laden.
+
+Was ein {vg-name}-Admin heute zur Verfügung hat:
+
+* **rcon und die Serverkonsole.** Wer <<cvar.rconPassword>> kennt, kann
+  jeden Befehl der Serverkonsole ausführen, darunter `kick`, `ban`,
+  `mute`, `forceteam`, `makeReferee` und die {vg-name}-Befehle
+  `vg_status`, `wg_status`, `wg_players` sowie (mit konfigurierter
+  {wg-name}-Bridge) `wg_denycache`. Die vollständige Liste findest du in
+  <<commands>>.
+* **Referees und Shoutcaster** aus {etl-name}: Spieler, die das
+  `refereePassword` kennen (oder per `makeReferee` befördert wurden),
+  können im Spiel die `/ref`-Befehle nutzen und seit v0.9.0 auch
+  `/wg_players` (<<cmd.wg_players>>); `shoutcastPassword` und
+  `makeShoutcaster` funktionieren für Shoutcaster genauso.
+
+Der Rest dieses Kapitels beschreibt das shrubbot-artige Modell, das du
+von {mod-jaymod} kennst. Es bleibt als Referenz für Admins, die von
+diesen Mods kommen, und als mögliches Designziel erhalten; es beschreibt
+nicht das aktuelle Verhalten von {vg-name}.
+
+**TODO** (Owner) — entscheiden, ob {vg-name} ein Admin-System bekommt
+(eigene Implementierung, eine unterstützte Lua-Suite mit einem Build mit
+Lua, oder gar keins). Die Abschnitte unten entsprechend neu schreiben oder
+entfernen.
+====
+
+[[_synopsis]]
+== Übersicht
+
+Admin-Befehle sind kurze Textzeichenfolgen mit dem Präfix `!`, gefolgt von
+null oder mehr Argumenten. Du kannst sie aus jeder der folgenden Quellen
+absetzen, und sie verhalten sich unabhängig von der Quelle gleich (vorbehaltlich
+der in <<privileges>> beschriebenen Rechte):
+
+[cols="1,3",options="header",frame=all]
+|===
+| Quelle                  | Wie
+| Client-Konsole          | `!command ARG…` — in die Konsole im Spiel eingegeben
+| Chat (global)           | `!command ARG…` — in den globalen Chat eingegeben
+| Team-Chat               | `!command ARG…` — in den Team-Chat eingegeben
+| Fireteam-Chat           | `!command ARG…` — in den Fireteam-Chat eingegeben
+| Say-Bind                | `bind X "say !command ARG…"` — per Taste ausgelöst
+| Remote-Konsole (rcon)   | `/rcon !command ARG…` — von einem verbundenen Client
+| Serverkonsole           | `!command ARG…` — an der Konsole des Dedicated Servers eingegeben
+|===
+
+Die Konsole des Dedicated Servers führt jeden Befehl mit der höchsten
+Rechtestufe aus. Von einem Client aus gilt die Rechtestufe, die deinem Slot
+über die Admin-Datei zugewiesen ist (siehe <<managing-acls>>).
+
+Ein eingebauter `!help`-Befehl listet die Befehle auf, die dem aufrufenden
+Benutzer auf seiner aktuellen Rechtestufe zur Verfügung stehen.
+`!help COMMAND` zeigt die Verwendung eines bestimmten Befehls.
+
+[source,console]
+----
+] !help
+] !help banuser
+----
+
+[[_operation]]
+== Bedienung
+
+Das Admin-System liest seine Konfiguration aus einer einfachen Datei auf dem
+Server, auf die eine Cvar verweist:
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| `g_admin`
+| Pfad zur Admin-Konfigurationsdatei relativ zum `fs_game`-Verzeichnis der
+  Mod. Enthält Level-Definitionen, Benutzereinträge und ACL-Rechte.
+| `g_adminLog`
+| Pfad zum Log der Admin-Befehle. Jeder ausgeführte Admin-Befehl wird mit
+  Zeitstempel, aufrufendem Benutzer, Quelle und Argumenten an diese Datei
+  angehängt. Dient zur Moderationsprüfung und zur Nachbereitung von Vorfällen.
+|===
+
+[NOTE]
+====
+Keine der beiden Cvars existiert in {vg-name}; die Mod registriert unter
+keinem Namen eine Cvar für eine Admin-Config (siehe den Hinweis am Anfang
+dieses Kapitels). Auch das Spielmodul des Upstream-{etl-name} hat keine
+solche Cvar; sein shrubbot-Pendant WolfAdmin ist ein Lua-Add-on, das über
+eigene Dateien konfiguriert wird, und es läuft nicht auf den Release-Builds
+von {vg-name}, weil diese ohne Lua gebaut werden.
+====
+
+So lädst du die Admin-Datei ohne Serverneustart neu:
+
+[source,console]
+----
+] /rcon !readconfig
+----
+
+`!readconfig` liest die Datei unter `g_admin` erneut ein und wendet die neuen
+Level- und Benutzerdefinitionen auf alle aktuell verbundenen Spieler an.
+
+[[quickstart-checklist]]
+== Checkliste für den Schnellstart
+
+Ein kompakter Durchgang von einer frischen Serverinstallation bis zu einer
+funktionierenden Admin-Liste.
+
+. **Setze ein rcon-Passwort.** In der `server.cfg`:
++
+[source,console]
+----
+set rconpassword "CHANGEME"
+----
++
+Starte den Server neu. Melde dich von einem Client aus an:
++
+[source,console]
+----
+] /rconPassword CHANGEME
+----
+
+. **Prüfe, ob das Admin-System läuft.** In der Client-Konsole:
++
+[source,console]
+----
+] /rcon !admintest
+----
++
+Bei einer Standardinstallation ohne definierte Benutzer meldet `!admintest`
+das Level deines Slots (typischerweise `0`).
+
+. **Lege die Admin-Datei an** (der Pfad entspricht `g_admin`):
++
+[source,console]
+----
+$ touch ~/etlserver/vanguard/admin.dat
+----
++
+Setze dann `!readconfig` ab, damit die Mod sie öffnet.
+
+. **Lege das Head-Admin-Level** mit vollen Rechten an. Per rcon:
++
+[source,console]
+----
+] /rcon !levadd 100 "Head Admin"
+] /rcon !levedit 100 -acl +@all
+----
+
+. **Lege ein Moderator-Level** mit einer ausgewählten ACL an:
++
+[source,console]
+----
+] /rcon !levadd 50 "Moderator"
+] /rcon !levedit 50 -acl +@commands -C/banuser -B/banPermanent
+----
+
+. **Lege ein Donator-Level an**, das nur Vote-Immunität und eine eigene
+  Begrüßung gewährt:
++
+[source,console]
+----
+] /rcon !levadd 10 "Donator"
+] /rcon !levedit 10 -acl +B/voteImmunity
+----
+
+. **Befördere einen Spieler.** Wenn das Ziel in Slot 3 verbunden ist:
++
+[source,console]
+----
+] /rcon !setlevel 3 100
+----
+
+. **Speichern.** Alle Änderungen durch `!levadd`, `!levedit`, `!useredit`
+  und `!setlevel` werden sofort in die Admin-Datei geschrieben. Die
+  Serverkonsole gibt für jeden Schreibvorgang eine Bestätigungszeile aus.
+
+. **Prüfen.** Verfolge die Datei, auf die `g_adminLog` verweist, mit `tail`,
+  um jeden Admin-Befehl bei seiner Ausführung zu sehen.
+
+[[privileges]]
+== Rechte
+
+Ein Recht ist eine einzelne Befugnis, die ein Level oder ein einzelner
+Benutzer besitzt. Rechte sind in drei Kategorien gruppiert:
+
+Pseudo-Rechte::
+  Gruppenselektoren, die zu vielen echten Rechten expandieren. Praktisch,
+  um mit einem einzigen Eintrag eine umfassende Menge an Rechten zu vergeben.
++
+[cols="1,3",options="header",frame=all]
+|===
+| Pseudo        | Expandiert zu
+| `@all`        | Jedes Verhalten und jeder Befehl
+| `@behaviors`  | Jedes Verhalten, keine Befehle
+| `@commands`   | Jeder Befehl, keine Verhaltensrechte
+|===
+
+Verhaltensrechte::
+  Passive Rechte — Dinge, die der Benutzer *sein* darf, nicht Befehle, die
+  er *absetzen* kann. Beispiele (kanonische {mod-jaymod}-Namen; gleiche sie
+  mit deinem Release ab):
++
+[cols="1,3",options="header",frame=all]
+|===
+| Verhalten            | Bedeutung
+| `B/balanceImmunity`  | Vom automatischen Team-Balancing ausgenommen
+| `B/banPermanent`     | Banns, die dieser Benutzer verhängt, sind permanent statt zeitlich begrenzt
+| `B/voteImmunity`     | Kann nicht Ziel eines Callvotes sein (z. B. `!callvote kick`)
+| `B/seeHidden`        | Sieht Admins, die per `!hide` versteckt sind
+| `B/silentLogin`      | Kündigt den Admin-Login beim Verbinden nicht an
+|===
+
+Befehle::
+  Das Recht, einen bestimmten `!command` abzusetzen. In der ACL-Grammatik
+  als `C/<command>` geschrieben:
++
+[cols="1,3",options="header",frame=all]
+|===
+| Recht           | Wirkung
+| `C/banuser`     | Darf `!banuser` absetzen
+| `C/setlevel`    | Darf `!setlevel` absetzen
+| `C/kick`        | Darf `!kick` absetzen
+| `C/mute`        | Darf `!mute` absetzen
+| `C/help`        | Darf `!help` absetzen (typischerweise allen Leveln gewährt)
+|===
+
+[NOTE]
+====
+Eine vollständige Liste gibt es nicht: {vg-name} implementiert keines der
+obigen Verhaltensrechte und keines der `C/`-Rechte. Die Befehle, auf die
+{vg-name} tatsächlich reagiert, sind Befehle der Serverkonsole, aufgelistet
+in <<commands>>; sie sind nur durch das rcon-Passwort geschützt.
+====
+
+[[managing-acls]]
+== ACLs verwalten
+
+ACL-Einträge werden mit dem Flag `-acl` und einer Folge von Rechten auf ein
+Level (`!levedit`) oder auf einen einzelnen Benutzer (`!useredit`) angewendet:
+
+[cols="1,3",options="header",frame=all]
+|===
+| Operator | Bedeutung
+| `+X`     | `X` gewähren
+| `-X`     | `X` verweigern (überschreibt frühere Rechte im selben Eintrag)
+| `!X`     | Einen vorherigen `X`-Eintrag löschen, ohne zu gewähren oder zu verweigern
+|===
+
+Die Reihenfolge zählt: Gewährungen und Verweigerungen werden von links nach
+rechts angewendet.
+
+`!levedit LEVEL -acl …`::
+  Bearbeitet die ACL eines Levels. Alle Benutzer auf diesem Level erben das
+  Ergebnis. Praktisch für grobe Rollendefinitionen (Head Admin, Moderator,
+  Donator).
+
+`!useredit USER -acl …`::
+  Bearbeitet die ACL eines einzelnen Benutzers, identifiziert über GUID oder
+  Slot. Die ACL des Benutzers liegt *über* der ACL seines Levels. Praktisch
+  für Ausnahmen pro Benutzer, ohne ein neues Level erfinden zu müssen.
+
+Zwei gängige Muster:
+
+. **Alles außer einigen riskanten Befehlen gewähren** für ein Moderator-Level:
++
+[source,console]
+----
+] /rcon !levedit 50 -acl +@commands -C/banuser -C/setlevel
+----
+
+. **Einen einzelnen Benutzer über sein Level hinaus befördern**, ohne das
+  Level selbst zu ändern (z. B. einem Moderator das Recht zum Bannen geben):
++
+[source,console]
+----
+] /rcon !useredit GUID -acl +C/banuser
+----
+
+[[_examples]]
+== Beispiele
+
+.Donator-Level nur mit Vote-Immunität
+[source,console]
+----
+] /rcon !levadd 10 "Donator"
+] /rcon !levedit 10 -acl +B/voteImmunity
+----
+
+.Nachträglicher Bann eines Spielers, der bereits getrennt ist
+[source,console]
+----
+] /rcon !banuser -guid GUID -duration 7d -reason "wallhack — see demo r1m3"
+----
+
+.Eine veraltete Level-Definition entfernen
+[source,console]
+----
+] /rcon !levdel 25
+----
+
+.Die ACL eines bestehenden Levels verschärfen, ohne es neu aufzubauen
+[source,console]
+----
+] /rcon !levedit 50 -acl -C/banuser !B/banPermanent
+----
+
+[NOTE]
+====
+Die `!`-Befehle in diesen Beispielen haben keine Seiten in <<commands>>,
+weil {vg-name} sie nicht implementiert. Die nächstliegenden vorhandenen
+Entsprechungen sind die Befehle `ban`, `kick`, `mute` und `makeReferee` der
+Serverkonsole (siehe <<commands>>).
+====

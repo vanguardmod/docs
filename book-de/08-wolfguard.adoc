@@ -1,4 +1,1040 @@
-// Not translated yet: falls back to the English chapter so the German
-// book is complete and has the same ids. Replace this file with the
-// German translation (keep every id from book/08-wolfguard.adoc).
-include::../book/08-wolfguard.adoc[]
+[[wolfguard]]
+= WolfGuard
+
+{wg-name} ist das serverseitige Anti-Cheat von {vg-name}. Es ist auf
+Cup-Mode- und Fun-Mode-Servern aktiv, und seine Banns werden an eine
+zentrale globale Bann-Datenbank weitergegeben, die ähnlich wie Steam VAC aufgebaut ist.
+
+[CAUTION]
+====
+Dieses Kapitel dokumentiert nur das **öffentlich sichtbare** Verhalten von {wg-name} —
+wie {wg-name} aufgebaut ist, wie du einen Server registrierst, wie das Stufensystem
+der Banns funktioniert, was ein gebannter Spieler sieht und was die Mod offen
+sammelt. Die Erkennungslogik ist **bewusst Closed Source** und wird nie
+im Detail dokumentiert; das würde den Schutz schwächen, den sie bietet.
+====
+
+// Owner decision D1 (2026-12-04, mod v0.8.0): there is no "protected
+// build" any more. Everything linked into the GPL mod is open; judging
+// lives in a separate closed agent process and the backend. Older text
+// that talks about community/protected builds describes v0.7.x and earlier.
+[[wolfguard-parts]]
+== Wie {wg-name} aufgebaut ist
+
+Seit v0.8.0 gibt es **einen einzigen {vg-name}-Build**, vollständig Open Source, für
+jeden Server. {wg-name} ist entlang einer klaren Linie aufgeteilt: Die Mod *sammelt
+Signale und vollstreckt Urteile*; das *Urteilen* passiert außerhalb der Mod.
+
+// Mod v0.9.0 (vanguard docs/WOLFGUARD.md "Where the parts live"): the
+// bridge provider wg_bridge*.c replaced the null provider wg_stub.c in
+// every build; the test agent tools/wg_test_agent.py is open; the real
+// agent is closed and not released.
+
+[cols="2,1,3",options="header",frame=all]
+|===
+| Teil | Offen? | Status
+
+| Signal-Kollektoren in der Mod (<<wolfguard-collectors>>)
+| ja
+| Ausgeliefert in v0.8.0. Laufen auf jedem Server.
+
+| Hook-Schnittstelle
+| ja
+| Ausgeliefert (v0.6.0, erweitert in v0.9.0).
+
+| Bridge-Provider -- verbindet die Mod mit dem Agent und vollstreckt dessen
+  Urteile (<<wolfguard-bridge>>, <<wolfguard-enforcement>>)
+| ja
+| Ausgeliefert in v0.9.0, in jeden Build gelinkt. Er hat den untätigen
+  `null`-Provider von v0.6.0 bis v0.8.x ersetzt. Standardmäßig aus (<<cvar.wg_bridge>>).
+
+| Test-Agent `tools/wg_test_agent.py` im Mod-Repository
+| ja
+| Ausgeliefert in v0.9.0. Spricht das Bridge-Protokoll zum Testen; er ist
+  kein Anti-Cheat.
+
+| {wg-name}-Agent -- ein eigenes Programm auf dem Server-Host, das urteilt,
+  Banns zwischenspeichert und mit dem Backend spricht
+| nein
+| Geplant. **Noch nicht öffentlich verfügbar.**
+
+| Backend auf {vg-website}
+| nein
+| Bann-Datenbank, öffentliche Bannliste, Einsprüche (siehe <<public-ban-list>>).
+|===
+
+In die Mod selbst wird nie etwas Geschlossenes gelinkt. Der geschlossene Teil ist der
+separate Agent-Prozess, den der Serveradmin neben dem Gameserver betreibt,
+sobald er verfügbar ist. Die Zulassung für Cups und Ligen sowie die globale
+Bannliste werden einen registrierten Server voraussetzen, auf dem der Agent läuft.
+
+Ohne Agent -- also heute auf jedem Server und als Standard -- kickt oder bannt
+{wg-name} niemanden: Die offenen Kollektoren loggen, und der Server
+läuft wie v0.8.1 plus die neuen Admin-Werkzeuge (<<cmd.wg_players>>,
+<<cmd.wg_status>>) und die serverseitige Log-Prüfung von `rate`/`snaps`
+(<<cup-cvar-rules-violations>>).
+
+[NOTE]
+====
+Versionen bis v0.7.4 beschrieben zwei Builds, einen freien *Community-Build* und
+einen *Protected-Build* mit eingelinktem geschlossenem {wg-name}-Teil. Ein Protected-Build
+wurde nie veröffentlicht, und v0.8.0 hat diese Build-Option entfernt. Das Boot-Banner
+// Banner wording per vanguard v0.9.0 src/game/wolfguard/wg_banner.c
+// (community branch, fixed after rc1). Older wordings are listed on the
+// wg_status page, so this note only names the current one.
+zeigt, was heute läuft: Jeder v0.9.0-Server zeigt
+`WolfGuard: phase 2 bridge (verdicts via agent)` und
+`Build mode: community`, und die Zeile `Provider` sagt, ob irgendetwas
+vollstreckt wird -- `bridge off (no enforcement)` auf jedem Server ohne
+Agent (siehe <<verifying-the-installation>>). Das ist so gewollt und kein
+Fehler. Ältere Versionen gaben `phase 1 (log-only signal collection)` aus
+(v0.8.1 bis v0.9.0-rc1, mit `Provider: null (no enforcement)` in
+v0.8.x) oder `WolfGuard: [ NOT INCLUDED ]` (v0.8.0); siehe <<cmd.wg_status>>.
+====
+
+// Server registration as the website actually implements it (staging,
+// checked 2026-12-04 against the website repo: AccountController
+// becomeServerOperator, Filament ServerAdmin panel -- MyServerResource,
+// ApiKeysRelationManager, LocalBanResource, ServerAppealResource,
+// MyServersOverview -- AuthenticateServerKey and ServerHeartbeatController).
+// URLs are {vg-website} + path so a staging build can override the host.
+// The agent itself is not released: everything about installing it and
+// where its key file lives is marked as planned, not guessed.
+[[wolfguard-registration]]
+== Server-Registrierung
+
+Server werden von ihren Betreibern auf der Website registriert, im
+*Server-Admin*-Panel unter {vg-website}/server-admin. Die Registrierung verknüpft einen
+Server mit deinem Konto, bringt ihn auf die öffentliche Serverliste, sobald das
+{vg-name}-Team ihn verifiziert hat, und gibt dir die API-Schlüssel, mit denen der
+{wg-name}-Agent dieses Servers mit dem Backend sprechen wird.
+
+[[wolfguard-become-operator]]
+=== Serverbetreiber werden
+
+. Lege ein Konto auf {vg-website} an und bestätige deine E-Mail-Adresse.
+. Öffne deine Kontoseite, {vg-website}/de/account.
+. Wähle im Abschnitt *Server operator* den Punkt *Become a server operator*.
+  Der Button funktioniert nur mit bestätigter E-Mail-Adresse.
+
+Die Website bringt dich direkt zu {vg-website}/server-admin. Ab dann zeigt die
+Kontoseite stattdessen *Open server admin*.
+
+[[wolfguard-register-server]]
+=== Einen Server registrieren
+
+Öffne in {vg-website}/server-admin den Punkt *My Servers* und wähle *Register
+server*. Das Formular fragt nach:
+
+[cols="1,3",options="header",frame=all]
+|===
+| Feld | Bedeutung
+
+| Hostname
+| Der Anzeigename auf der Serverliste. Du pflegst ihn selbst; der eigene
+  `sv_hostname` des Servers wird separat als *Reported hostname* angezeigt.
+
+| IP address, Port
+| Die Spieladresse, mit der sich Spieler verbinden. Der Port ist standardmäßig `27960`.
+  Jede Kombination aus IP und Port kann nur einmal registriert werden.
+
+| Region, Country
+| Wo der Server steht, für die Filter und Flaggen auf der Serverliste.
+
+| Listed publicly
+| Standardmäßig an. Ob der Server auf der öffentlichen Liste erscheinen darf.
+|===
+
+Ein neuer Server startet als *Pending verification*. Das {vg-name}-Team prüft
+ihn und markiert ihn als verifiziert. Nur Server, die sowohl *verified* als auch
+*listed publicly* sind, erscheinen auf {vg-website}/de/servers. Änderst du IP-Adresse
+oder Port eines verifizierten Servers, wird er auf *Pending verification* zurückgesetzt.
+
+Um einen Server stillzulegen, löschst du ihn in *My Servers*. Er verschwindet aus deinem
+Panel und von der öffentlichen Liste, und alle seine API-Schlüssel werden sofort
+widerrufen; Banns und Match-Historie behalten ihren Verweis auf ihn.
+
+[[wolfguard-server-keys]]
+=== Server-API-Schlüssel
+
+Der {wg-name}-Agent eines Servers authentifiziert sich mit einem API-Schlüssel dieses
+Servers. Öffne die Bearbeitungsseite des Servers in *My Servers*; der Abschnitt *API keys*
+listet seine Schlüssel. *Create key* fragt nach:
+
+* einem *Label* zu deiner eigenen Orientierung, zum Beispiel `main box agent`;
+* den *Abilities* (Berechtigungen), die der Schlüssel gewährt. `wolfguard.heartbeat` und `bans.check`
+  sind vorausgewählt:
++
+[cols="1,3",options="header",frame=all]
+|===
+| Ability | Erlaubt
+
+| `wolfguard.heartbeat` | den Live-Status des Servers senden (siehe <<wolfguard-heartbeat>>)
+| `wolfguard.observe`   | Beobachtungen und Beweise einreichen
+| `wolfguard.ban`       | lokale Banns einreichen
+| `bans.check`          | die Bannliste abfragen
+|===
+* einem optionalen Datum *Expires on*; ohne Datum läuft der Schlüssel nicht ab.
+
+Der neue Schlüssel beginnt mit `vgm_` und wird *einmal* angezeigt, direkt nach dem
+Erstellen. Die Website speichert nur einen Hash davon, er kann also nie wieder
+angezeigt werden: Kopiere ihn, bevor du den Dialog schließt. Ein verlorener Schlüssel lässt sich nicht
+wiederherstellen; erstelle einen neuen und widerrufe den alten.
+
+[IMPORTANT]
+====
+Der Schlüssel ist ein Zugangsnachweis. Speichere ihn nur in der Schlüsseldatei des {wg-name}-Agents.
+Schreibe ihn *niemals* in eine Cvar oder in `server.cfg`: Cvars lassen sich
+über rcon auslesen und landen in Config-Dumps, und jeder mit rcon-Zugang könnte
+den Schlüssel dann kopieren. Committe ihn in kein Repository und gib ihn nicht
+an Spieler weiter.
+====
+
+*Revoke* sperrt einen Schlüssel sofort und endgültig; er lässt sich nicht
+wieder aktivieren. Die Schlüsselliste behält widerrufene Schlüssel mit Präfix, letzter
+Nutzung und Status (*Active*, *Revoked*, *Expired*), damit du nachvollziehen kannst, was ein
+Schlüssel getan hat.
+
+[NOTE]
+====
+*Geplant:* Der {wg-name}-Agent ist noch nicht veröffentlicht. Wie er installiert wird,
+Name und Ort seiner Schlüsseldatei und was er loggt, wenn der Schlüssel
+fehlt oder ungültig ist, wird hier dokumentiert, sobald er erscheint. Die {vg-name}-Mod
+selbst liest nie einen Server-Schlüssel.
+====
+
+[[wolfguard-heartbeat]]
+=== Heartbeat-API
+
+Der *Live status* eines Servers -- gemeldeter Hostname, Mod-Version,
+Spielerzahl, Map, Spieltyp, letzter Heartbeat -- stammt aus Heartbeats, die der Server
+an die Website schickt. Der Agent wird sie senden; die Schnittstelle ist offen
+und hier dokumentiert:
+
+// subs: listings skip attribute substitution by default; without it the
+// host would print as a literal {vg-website}.
+[source,subs="attributes+"]
+----
+POST {vg-website}/api/v1/wolfguard/heartbeat
+Authorization: Bearer vgm_...
+Content-Type: application/json
+Accept: application/json
+
+{"current_players": 7, "max_players": 12, "hostname_raw": "^8Vanguard^7 Cup #1",
+ "mod_version": "0.8.0", "current_map": "supply", "current_gametype": "6",
+ "wg_integrity": "ok"}
+----
+
+[cols="1,1,3",options="header",frame=all]
+|===
+| Feld | Pflicht | Inhalt
+
+| `current_players`  | ja   | Spieler auf dem Server, `0`–`64`
+| `max_players`      | ja   | Spielerplätze, `0`–`64`
+| `hostname_raw`     | nein | `sv_hostname` mit Farbcodes, bis zu 255 Zeichen
+| `mod_version`      | nein | bis zu 32 Zeichen
+| `current_map`      | nein | Map-Name, bis zu 64 Zeichen aus `A-Z a-z 0-9 _ . -`
+| `current_gametype` | nein | bis zu 32 Zeichen
+| `wg_integrity`     | nein | der Wert von <<cvar.wg_integrity>> (`ok` oder `weak:<list>`)
+|===
+
+Der Schlüssel braucht die Ability `wolfguard.heartbeat` und muss zu einem
+Server gehören, der nicht gelöscht wurde; der Server ist immer der eigene Server
+des Schlüssels, nie ein Feld der Anfrage. Ein unbekannter, widerrufener oder abgelaufener Schlüssel
+oder einer ohne diese Ability bekommt dieselbe Antwort `401`. Jeder Schlüssel darf
+12 Anfragen pro Minute senden.
+
+Ein Heartbeat ändert nie den Hostnamen, den du gesetzt hast, die Adresse, die
+Verifizierung oder die Listung. Ein gültiger `wg_integrity`-Wert erscheint auf
+{vg-website}/de/servers als neutraler Chip (`config ok` oder `weak: ...`,
+als selbst gemeldet gekennzeichnet). Er wird nie zum Abzeichen
+„{wg-name} protected“; ein fehlender oder ungültiger Wert entfernt den Chip.
+
+[[wolfguard-operator-panel]]
+=== Das Server-Admin-Panel
+
+Neben *My Servers* bietet {vg-website}/server-admin:
+
+* ein *Dashboard* mit deinen Servern, die gerade online sind, Servern, die auf
+  Verifizierung warten, aktiven API-Schlüsseln und offenen Einsprüchen gegen deine Banns;
+* *Bans on my servers*: Kicks, Temp-Banns und globale Banns auf deinen
+  Servern -- öffentliche Bann-ID, Spielername, Server, Stufe, Grund und Daten.
+  Nur lesend. Beobachtete und markierte Ereignisse werden nicht angezeigt, ebenso wenig
+  GUIDs, IP-Adressen oder Beweise;
+* *Appeals*: Einsprüche gegen Banns auf deinen Servern, nur mit Status und
+  Daten. Die Stellungnahme des Spielers geht an das {vg-name}-Team, das
+  entscheidet (siehe <<appeals>>).
+
+[[wolfguard-ban-tiers]]
+== Bann-Stufen
+
+{wg-name} verwendet fünf Stufen. Die Stufe legt fest, ob der Spieler etwas
+bemerkt, wie weit der Bann reicht (dieser Server oder jeder {wg-name}-geschützte Server) und
+wie der Bann in der öffentlichen Bannliste erscheint (siehe <<public-ban-list>>). Dieselben
+fünf Stufen in derselben Reihenfolge verwenden die Mod (`wg_ban_tier_t` in
+`src/game/wolfguard/wg_interface.h` seit v0.8.0), `docs/WOLFGUARD.md` und
+die Bann-Datenbank der Website.
+
+[cols="1,1,1,3",options="header",frame=all]
+|===
+| Stufe       | Auswirkung auf den Spieler | Reichweite                  | Öffentliche Bannliste
+
+| Observed (beobachtet)
+| Keine
+| -- (nur Log-Eintrag)
+| Nicht gelistet
+
+| Flagged (markiert)
+| Noch keine
+| -- (wartet auf Prüfung durch einen Menschen)
+| Nicht gelistet
+
+| Kick
+| Aus dem laufenden Match entfernt, darf wieder beitreten
+| Lokal -- dieser Server
+| Nicht gelistet
+
+| Temp-Bann
+| Kann für begrenzte Zeit nicht beitreten
+| Lokal -- nur dieser Server
+| Gelistet, solange er läuft
+
+| Globaler Bann
+| Kann keinem geschützten Server beitreten
+| Jeder {wg-name}-geschützte Server
+| Gelistet, solange er gilt (nicht widerrufen, nicht abgelaufen)
+|===
+
+*Observed* und *Flagged* wirken sich nie auf den Spieler aus: Observed ist ein reiner
+Log-Eintrag, Flagged legt den Fall einem menschlichen Prüfer vor. Ein *Kick*
+entfernt den Spieler nur aus dem laufenden Match. Ein *Temp-Bann* ist ein lokaler,
+zeitlich begrenzter Bann, den das Admin-Team des Servers oder das {wg-name}-Backend
+verhängt. Ein *globaler Bann* ist die härteste Maßnahme und wird nur nach einer
+bestätigten Erkennung oder einer manuellen Prüfung der Beweise verhängt; er gilt auf jedem
+geschützten Server.
+
+Ein hardwarebasierter „Netzwerk-Bann“ ist vorerst bewusst nicht Teil des
+Modells.
+
+[NOTE]
+====
+**TODO** (Owner) -- Standarddauer von Temp-Banns und welche Stufen
+automatisch und welche nur nach menschlicher Prüfung verhängt werden dürfen.
+====
+
+// The ban list lives on the website, not in the mod. The URLs are written as
+// {vg-website} + path so the same source builds against the staging host
+// (override the attribute with -a vg-website=...) and production.
+[[public-ban-list]]
+=== Öffentliche Bannliste
+
+Die Website veröffentlicht die Banns, die einen Spieler aktuell aussperren:
+
+* {vg-website}/en/bans (Englisch)
+* {vg-website}/de/bans (Deutsch)
+
+Weitere Sprachen gibt es nicht. Jeder Eintrag öffnet eine Detailseite, deren
+Adresse auf die Bann-ID endet, `/<locale>/bans/WG-XXXX-XXXX`; zum Beispiel
+{vg-website}/de/bans/WG-7K3D-QX9M (eine erfundene ID). Die älteren numerischen
+Detailadressen (`/en/bans/42`) funktionieren nicht mehr und liefern „nicht gefunden“.
+
+Was die Liste zeigt und was sie nie zeigt:
+
+* **Gelistet:** jeder Temp-Bann und jeder globale Bann, der weder
+  widerrufen wurde noch sein Enddatum erreicht hat. Ein globaler
+  Bann, dessen Ablauf in der Vergangenheit liegt, fällt aus der Liste.
+* **Nie gelistet:** Observed-, Flagged- und Kick-Ereignisse. Sie sind interne
+  Schritte des Prüfverfahrens, keine Sanktionen.
+* **Nie angezeigt:** IP-Adressen, Hardware-IDs, GUIDs und jegliche Daten über
+  den Admin, der den Bann verhängt hat. Die öffentliche Bann-API liefert genau
+  dieselbe Teilmenge wie die Webseite, nicht mehr.
+
+Solange ein Bann gelistet ist, wird der Spieler auch in den Cup- und Fun-Bestenlisten
+ausgeblendet; seine Profilseite zeigt einen Hinweis *Banned* mit Link zum Bann
+(siehe <<cup-vs-fun-mode>>).
+
+Jeder ab jetzt erstellte Temp-Bann muss ein Enddatum haben; das Admin-Formular
+und das Datenmodell der Website lehnen einen Temp-Bann ohne Enddatum ab. Ältere
+Temp-Banns, die aus der früheren Stufe „Soft-Bann“ migriert wurden, können noch
+ohne Enddatum sein. Sie bleiben gelistet und zeigen *No end date*, bis ein Admin
+sie aufhebt oder ihnen eines gibt.
+
+// The JSON API is part of the website, not the mod. Document only the public,
+// unauthenticated contract here; the planned authenticated endpoint for
+// registered servers gets its own section once it exists.
+[[public-ban-api]]
+==== Öffentliche Bann-API
+
+Dieselben Daten gibt es als JSON für Bots, Liga-Tools und Server-Skripte,
+ohne Konto:
+
+* `GET {vg-website}/api/v1/bans` -- die Liste;
+* `GET {vg-website}/api/v1/bans/WG-XXXX-XXXX` -- ein einzelner Bann.
+
+Die API liefert genau das, was die Webliste zeigt, nicht mehr. Jeder Eintrag hat
+diese Felder:
+
+[cols="1,3",options="header",frame=all]
+|===
+| Feld         | Inhalt
+
+| `public_id`  | Die Bann-ID, `WG-XXXX-XXXX`.
+| `player`     | Der Name des Spielers zum Zeitpunkt des Banns.
+| `tier`       | `TEMP_BAN` oder `GLOBAL_BAN`.
+| `reason`     | Der kurze öffentliche Grund.
+| `server`     | Hostname des Servers, der den Bann verhängt hat, oder `null`, wenn dieser Server nicht öffentlich ist.
+| `banned_at`  | Beginn des Banns, ISO-8601.
+| `expires_at` | Ende des Banns, ISO-8601; `null` heißt: kein Enddatum.
+|===
+
+Optionale Query-Parameter für die Liste:
+
+* `?tier=` -- `TEMP_BAN`, `GLOBAL_BAN` oder beides, durch Komma getrennt;
+* `?search=` -- ein Spielername, der Anfang einer GUID oder eine Bann-ID (die
+  GUID wird als Suchbegriff akzeptiert, aber nie zurückgegeben);
+* `?per_page=` -- Einträge pro Seite, höchstens 100.
+
+Numerische IDs, GUIDs sowie Observed-, Flagged- und Kick-Einträge sind nicht Teil
+der API. Frühere Testversionen akzeptierten `?source=` und `?active=`; beide
+gibt es nicht mehr. Registrierte {wg-name}-Server bekommen die vollständigen Daten später
+über einen separaten, authentifizierten Endpunkt, den es noch nicht gibt.
+
+[[appeals]]
+=== Einsprüche
+
+Ein Spieler, der einen Temp-Bann oder globalen Bann für falsch hält, kann auf der
+Website Einspruch einlegen:
+
+* {vg-website}/en/appeal (Englisch)
+* {vg-website}/de/appeal (Deutsch)
+
+So funktioniert es:
+
+. Melde dich auf {vg-website} an. Das Konto braucht eine bestätigte E-Mail-Adresse.
+. Öffne das Einspruchsformular. Kommst du von der Detailseite eines Banns in der
+  öffentlichen Bannliste, ist die Bann-ID schon eingetragen (die Adresse des Formulars
+  endet dann auf `?ban=WG-...`); sonst tippe sie ein.
+. Schreibe eine Stellungnahme mit 30 bis 5000 Zeichen. Optional kannst du einen `https`-Link
+  zu Beweisen hinzufügen, etwa einer Demo oder einem Video.
+. Absenden. Den Status deiner Einsprüche siehst du unter
+  `/<locale>/appeal/mine` auf der Website, zum Beispiel
+  {vg-website}/de/appeal/mine; das Prüfteam antwortet dort über
+  dein Konto. Die Website verschickt noch keine E-Mail-Benachrichtigungen, also
+  schau auf dieser Seite nach.
+
+Regeln des Formulars:
+
+* Nur Temp-Banns und globale Banns, die nicht widerrufen wurden, können
+  angefochten werden. Gegen einen Kick gibt es keinen Einspruch -- der Spieler kann einfach wieder beitreten.
+* Jeder Spieler kann pro Bann nur einen offenen Einspruch haben.
+* Höchstens fünf Einreichungen pro zehn Minuten werden angenommen.
+* Globale Banns werden immer von einem Menschen geprüft.
+
+[NOTE]
+====
+Eine Antwortzeit wird nicht garantiert. Das {wg-name}-Team hat keine festgelegt,
+darum verspricht dieses Handbuch auch keine.
+
+**TODO** (Owner) — die Zeit bis zur ersten Antwort pro Stufe, falls je eine
+zugesagt wird.
+====
+
+[[banned-user-view]]
+== Was ein gebannter Spieler sieht
+
+// Message texts as of vanguard v0.9.0, src/game/wolfguard/wg_messages.c
+// (WG_TXT_* templates, the only place the wording lives). The owner
+// approved this wording as final on 2026-12-05 (design D21). The pre-v0.9.0 "illustrative" multi-line example
+// was dropped: it never matched any released build.
+Nur ein Server mit verbundenem {wg-name}-Agent entfernt Spieler
+(<<wolfguard-enforcement>>). Ein entfernter Spieler sieht eine Zeile, die die Mod
+aus festen Vorlagen formatiert -- der Agent liefert nur die Stufe, die
+Bann-ID, einen kurzen öffentlichen Grund und die Endzeit:
+
+[source]
+----
+Kicked by WolfGuard: <reason>
+Banned from this server by WolfGuard until <YYYY-MM-DD HH:MM> UTC. Ban ID <WG-XXXX-XXXX>. Appeal: <URL>
+Banned from all VanguardMod servers by WolfGuard. Ban ID <WG-XXXX-XXXX>. Appeal: <URL>
+----
+
+* Die erste Zeile ist ein *Kick*: kein Bann, der Spieler darf sofort wieder beitreten.
+  Ohne Grund lautet sie `Kicked by WolfGuard.`
+* Die zweite Zeile ist ein *Temp-Bann* auf diesem Server. Die Endzeit ist
+  in UTC und wird auf die volle Minute **aufgerundet**, sodass ein Spieler, der
+  bis zur angezeigten Zeit wartet, hineingelassen wird.
+* Die dritte Zeile ist ein *globaler Bann*.
+* `<URL>` ist <<cvar.wg_appeal_url>>, gefolgt von der Bann-ID; standardmäßig
+  `https://vanguardmod.com/bans/WG-XXXX-XXXX`. Ein Bann, der noch keine ID hat,
+  zeigt `Ban ID pending. See https://vanguardmod.com/bans` statt der
+  ID und des Einspruchslinks.
+
+Im Spiel zeigt der Client die Zeile als `Server Disconnected - <text>`;
+die anderen Spieler sehen die übliche Kick-Zeile der Engine in ihrer Konsole
+und, abhängig von <<cvar.wg_announce>>, eine Chatzeile wie
+`<name> was banned by WolfGuard (WG-XXXX-XXXX).` Ein gebannter Spieler, der
+wieder beitreten will, sieht dieselbe Bann-Zeile auf dem **Verbindungsbildschirm**,
+ohne den Server je zu betreten (<<wolfguard-denycache>>). Mit der
+Bann-ID findet der Spieler den Bann in der öffentlichen Bannliste und kann Einspruch einlegen
+(<<appeals>>).
+
+Die Texte sind nur auf Englisch (der Server kennt die Sprache des Spielers
+nicht), reines ASCII ohne Farbcodes und kurz genug, dass der
+Disconnect-Dialog von {et-name-abbr} sie vollständig anzeigt.
+
+Der Kurzlink `https://vanguardmod.com/bans/WG-XXXX-XXXX` funktioniert in
+jeder Sprache: Die Website leitet ihn auf die Bannseite in der Sprache des
+Besuchers weiter oder zur Bannsuche, wenn der Bann nicht öffentlich ist.
+
+Die Bann-ID hat die feste Form `WG-XXXX-XXXX`: das Präfix `WG-` und
+acht zufällige Zeichen in Crockford-Base32 in zwei Vierergruppen.
+Crockford-Base32 verwendet die Ziffern `0`–`9` und die Buchstaben `A`–`Z` ohne
+`I`, `L`, `O` und `U`, damit die ID auch vorgelesen oder von einem
+Screenshot abgetippt werden kann. IDs sind zufällig, eindeutig und ändern sich nie; jeder Bann auf der
+Website hat eine, auch die aus der Zeit vor diesem Format. Die IDs in diesem
+Kapitel sind erfunden.
+
+Die Website ist beim Eintippen einer ID nachsichtig: Groß- oder Kleinschreibung,
+mit oder ohne Bindestriche und mit oder ohne das Präfix `WG` funktionieren alle,
+und `I` oder `L` werden als `1` gelesen, `O` als `0`. `wg7k3dqx9m` findet denselben
+Bann wie `WG-7K3D-QX9M`.
+
+// Everything below up to "Privacy and logging" is the *open* part of
+// WolfGuard: host-side collectors whose source and thresholds are public in
+// the mod repo (docs/WOLFGUARD.md, docs/WG_TELEMETRY.md). Documenting them
+// does not conflict with the CAUTION at the top of this chapter, which is
+// about the closed provider's detection logic.
+[[wolfguard-collectors]]
+== Offene Signalsammlung (v0.8.0)
+
+Seit v0.8.0 enthält die Mod selbst drei kleine {wg-name}-Kollektoren.
+Ihr Quellcode ist öffentlich, sie laufen auf jedem Server -- mit oder ohne
+{wg-name}-Agent -- und sie sammeln nur: Keiner davon kickt, bannt oder
+ändert irgendetwas.
+
+[cols="1,1,2",options="header",frame=all]
+|===
+| Kollektor | Schalter (Standard) | Ausgabe
+
+| Telemetrie-Rekorder
+| <<cvar.wg_telemetry>> (`0`, aus)
+| JSON-Lines-Dateien unter `wolfguard/telemetry/`
+
+| Plausibilitätsprüfungen
+| <<cvar.wg_checks>> (`1`, an)
+| `WolfGuard: check=...`-Zeilen in der Konsole und im Game-Log
+
+| Config-Integrität
+| -- (immer an)
+| der Serverinfo-Schlüssel <<cvar.wg_integrity>> und `WolfGuard: integrity ...`-Zeilen
+|===
+
+<<cmd.wg_status>> zeigt den Zustand aller drei unter dem Start-Banner.
+Der geschlossene {wg-name}-Agent ist von diesen Kollektoren getrennt; was er
+erkennt, bleibt undokumentiert, wie oben in diesem Kapitel erklärt.
+
+// Client cvar rules: v0.8.1 (MOD-11) shipped the cup set; v0.9.0 (MOD-12)
+// moved the choice of set into WolfGuard (wg_cvarrules.c) and added the
+// server-side rate/snaps check. The rule table stays in chapter 05; this
+// is only the WolfGuard view (what is logged).
+Seit v0.9.0 ist {wg-name} auch für die *Client-Cvar-Regeln* zuständig
+(<<cup-cvar-rules>>): <<cvar.wg_cvarrules>> wählt den Regelsatz auf jedem
+Server (leer = das Verhalten von v0.8.1, der Satz `cup` auf Cup-Servern). Das
+Spiel des Spielers selbst setzt die Regeln stillschweigend durch. Der Server sieht selbst nur
+`rate` und `snaps`, in der Userinfo; für diese beiden schreibt er eine
+Zeile `WolfGuard: cvar_violation`, wenn ein Spieler gegen die aktiven Regeln verstößt
+(nur Log, kein Kick; siehe <<cup-cvar-rules-violations>>). Das Melden der
+übrigen Regeln durch den Client ist für v0.9.x geplant.
+
+[[wolfguard-checks]]
+=== Plausibilitätsprüfungen
+
+Die Prüfungen sind standardmäßig an (<<cvar.wg_checks>> `1`): Jeder Befehl, den ein
+menschlicher Spieler sendet -- Bots werden übersprungen --, wird gegen fünf Grenzwerte geprüft. Ein unveränderter {et-name-abbr}-Client kann sie
+im normalen Spiel nicht überschreiten; ein modifizierter Client, ein Speedhack, ein Feuer-Makro -- oder
+manchmal ein kaputtes Netzwerk -- schon. Ein Befund schreibt eine Zeile in die
+Serverkonsole und ins Game-Log (<<cvar.g_log>>):
+
+[source]
+----
+WolfGuard: check=<name> client=<slot> guid_hash=<16 hex|-> value=<v> limit=<l> suppressed=<k>
+----
+
+// Mod v0.8.0 (vanguard#28, owner decision D9): no name field, because
+// games.log is often published or fed into stats sites. The pseudonym is
+// the one telemetry uses (wg_checks.c, wg_ChkReport -> WG_Tel_ClientGuidHash).
+`client` ist die Slot-Nummer und `guid_hash` dasselbe gesalzene GUID-Pseudonym,
+das auch die Telemetrie-Dateien verwenden (siehe <<cvar.wg_telemetry_salt>>), sodass sich ein
+Befund mit der Telemetrie abgleichen lässt; `-` heißt, der Client hat keine GUID.
+Die Zeile enthält nie den Spielernamen oder die rohe GUID: Game-Logs werden
+oft veröffentlicht oder in Statistik-Websites eingespeist. Wer zu dem Zeitpunkt in dem
+Slot saß, findest du über den Rest des Game-Logs heraus (Connect- und
+`ClientUserinfoChanged`-Zeilen). `value` ist der gemessene Wert und
+`limit` der überschrittene Grenzwert. Damit das Log lesbar bleibt, loggt jede Prüfung
+höchstens einmal pro Spieler und 30 Sekunden; `suppressed` zählt die Befunde
+derselben Art, die seit der vorigen Zeile übersprungen wurden.
+
+Die Prüfungen kosten pro Befehl ein paar Dutzend Ganzzahl- und Gleitkommaoperationen,
+ohne Platten- oder Netzwerkzugriff. Der {wg-name}-Code der Mod kostet
+nur dann nahezu nichts, wenn <<cvar.wg_checks>> `0`, <<cvar.wg_telemetry>>
+`0` und die Bridge aus ist (<<cvar.wg_bridge>> leer, der Standardwert; mit
+verbundenem Agent kosten nur die Ereignisklassen etwas, die er abonniert).
+
+[cols="1,3,1",options="header",frame=all]
+|===
+| Prüfung | Schlägt an, wenn | `value` / `limit`
+
+| `clock_ahead`
+| 5 Befehle in Folge mehr als 250{nbsp}ms vor der Serveruhr liegen.
+  Unveränderte Clients laufen 40–160{nbsp}ms *hinter* ihr.
+| Vorsprung in ms / `250`
+
+| `clock_drift`
+| in zwei 10-Sekunden-Fenstern hintereinander die Befehle des Spielers mehr
+  als 115{nbsp}% der tatsächlich vergangenen Zeit abdecken (ein Speedhack).
+| Promille / `1150`
+
+| `msec_spikes`
+| 20 oder mehr Befehle in einem 10-Sekunden-Fenster jeweils mehr als
+  250{nbsp}ms abdecken.
+| Anzahl / `20`
+
+| `turn_rate`
+| ein Befehl die Sicht um 90° oder mehr dreht, mit 15° pro Millisekunde oder
+  schneller.
+| Grad / `90`
+
+| `fire_periodic`
+| 10 Angriffstastendrücke in Folge Abstände zwischen 40 und 1000{nbsp}ms haben,
+  die sich um höchstens 1{nbsp}ms unterscheiden (ein Feuer-Makro).
+| Abstand in ms / `1`
+|===
+
+Am Ende jeder Map folgt, falls etwas gefunden wurde, eine Zusammenfassungszeile:
+
+[source]
+----
+WolfGuard: checks summary clock_ahead=<n> clock_drift=<n> msec_spikes=<n> turn_rate=<n> fire_periodic=<n>
+----
+
+[IMPORTANT]
+====
+Die Grenzwerte sind erste Werte, die so gewählt sind, dass sie im normalen Spiel keine Fehlalarme
+auslösen; Telemetrie von echten Servern soll sie bestätigen oder anpassen. Eine
+Prüfzeile ist ein Grund, einen Spieler zu beobachten oder eine Demo aufzunehmen, *kein* Beweis für
+Cheating und für sich allein kein Grund für einen Bann. Bewegungswerte und der
+Blickwinkel nach oben/unten (Pitch) werden gar nicht geprüft, weil ein unveränderter Client jeden
+Wert legitim erzeugen kann.
+====
+
+[[wolfguard-integrity]]
+=== Config-Integrität
+
+// v0.8.0 (vanguard#28): the first evaluation is 1 s into the map, after
+// the engine's settle frames and after SV_Map_f has reset sv_cheats --
+// evaluating earlier logged a false "weak:sv_cheats" on every map load.
+Die Mod prüft vier Sicherheitseinstellungen eine Sekunde nach dem Start jeder
+Map und danach alle fünf Sekunden: `sv_pure 1`, `sv_cheats 0`, `g_antiwarp 1` und
+`sv_wh_active 1` (Details auf der Seite <<cvar.wg_integrity>>). Sie veröffentlicht
+das Ergebnis im Serverinfo-Schlüssel `wg_integrity` -- `ok` oder `weak:`,
+gefolgt von den Einstellungen, die aus sind --, damit Spieler und Serverbrowser
+es sehen können. Sie schreibt eine Log-Zeile pro Spielstart -- Laden der Map,
+`map_restart`, Neustart nach dem Warmup -- und eine weitere, sobald sich das Ergebnis
+ändert, nie eine pro Fünf-Sekunden-Prüfung:
+
+[source]
+----
+WolfGuard: integrity ok
+WolfGuard: integrity weak:<list>
+WolfGuard: [warn] integrity weak:<list> - cup/protected servers should run sv_pure 1, sv_cheats 0, g_antiwarp 1, sv_wh_active 1
+----
+
+Die Form `[warn]` erscheint, wenn der Server
+<<cvar.vanguard_netcode_profile,`vanguard_netcode_profile cup`>> verwendet oder
+einen vom Backend verifizierten {wg-name}-Provider hat -- also Server, die beanspruchen,
+wettkampftauglich zu sein. (Kein veröffentlichter Build hat einen solchen Provider; die Bridge
+von v0.9.0 zählt nicht als solcher, also löst heute nur das Cup-Profil
+die Form `[warn]` aus.) Auf einem öffentlichen Fun-Server kann ein fehlendes `sv_wh_active`
+eine bewusste Entscheidung sein, deshalb wird es als reine Information geloggt. Ein Cup-Server,
+der „weak“ bleibt, schreibt daher pro Spielstart eine `[warn]`-Zeile.
+
+Der Schlüssel ist eine *Selbstauskunft* des Servers, keine Garantie: Ein modifizierter
+Build kann alles veröffentlichen. Das Abzeichen „{wg-name} protected“ in der Serverliste
+auf {vg-website} soll nur vom {wg-name}-Backend kommen,
+nie von diesem Schlüssel (das Abzeichen wird bisher für keinen Server angezeigt).
+
+[[_provider_actions_in_the_log]]
+=== Provider-Aktionen im Log
+
+// Heading kept unchanged on purpose: it has no explicit id, so its
+// auto-generated id is what the website links to. Content per vanguard
+// v0.9.0 wg_host.c (enforcement path, one "act" line per request).
+Jedes Urteil, das der {wg-name}-Provider weitergibt -- seit v0.9.0 die
+Bridge, die eine Entscheidung des Agents weiterreicht --, schreibt eine Zeile in die
+Konsole und ins Game-Log, mit dem Ergebnis am Ende:
+
+[source]
+----
+WolfGuard: act client=<slot> tier=<TIER> ban=<ban-id or -> reason="<public reason>" until=<YYYY-MM-DDTHH:MMZ or -> src=<source> result=<outcome>
+----
+
+Zum Beispiel (erfundene Werte):
+
+[source]
+----
+WolfGuard: act client=3 tier=TEMP_BAN ban=WG-7K2M-Q9XE reason="cheat detection" until=2026-12-05T22:31Z src=agent:local result=done
+WolfGuard: act client=0 tier=TEMP_BAN ban=WG-7K2M-Q9XE reason="cheat detection" until=2026-12-05T22:31Z src=denycache result=rejected at connect guid_hash=e64517ce20ff9494
+----
+
+`TIER` ist einer der Werte `OBSERVED`, `FLAGGED`, `KICK`, `TEMP_BAN` und
+`GLOBAL_BAN` (siehe <<wolfguard-ban-tiers>>); `src` sagt, woher das Urteil
+kam (`agent`, `agent:local`, `agent:backend`, `agent:banlist`,
+`denycache`, ...). Das zweite Beispiel ist ein gebannter Spieler, den der Deny-Cache
+beim Verbinden abweist. Die Zeile enthält nie den Namen des Spielers.
+Was jede Stufe bewirkt, steht in <<wolfguard-enforcement>>.
+
+Bis v0.8.x führte die Mod keine Aktion aus: Bei `KICK` und höher endete die
+Zeile mit `(refused: enforcement not implemented yet)`. Ein Server
+ohne Agent (der Standard) schreibt nie eine `act`-Zeile.
+
+// The bridge and the enforcement path are open code (mod v0.9.0,
+// src/game/wolfguard/wg_bridge*.c, wg_host.c, wg_denycache.c,
+// wg_messages.c) with a public protocol (vanguard docs/WG_BRIDGE.md), so
+// documenting them does not conflict with the CAUTION at the top of this
+// chapter. What the agent decides, and why, stays undocumented.
+[[wolfguard-bridge]]
+== Die Bridge zum Agent (v0.9.0)
+
+Die *Bridge* ist seit v0.9.0 der {wg-name}-Provider in jedem Build. Sie
+verbindet den Gameserver mit einem separaten {wg-name}-Agent-Prozess auf
+derselben Maschine -- über einen Unix-Domain-Socket unter Linux und macOS oder eine Named
+Pipe unter Windows --, schickt ihm Spielereignisse und empfängt seine Urteile. Das
+gesamte Protokoll ist öffentlich
+(link:{vg-repo}/blob/v0.9.0/docs/WG_BRIDGE.md[`docs/WG_BRIDGE.md`] im
+Mod-Repository): Jedes Programm, das es implementiert, kann der Agent sein.
+
+**Der {wg-name}-Agent ist noch nicht öffentlich verfügbar.** Bis dahin lass
+die Bridge aus; das ist der Standard.
+
+[cols="1,1,3",options="header",frame=all]
+|===
+| Cvar | Standard | Bedeutung
+
+| <<cvar.wg_bridge>>
+| leer
+| Socket-Pfad oder Pipe-Name des Agents; leer = Bridge aus
+
+| <<cvar.wg_bridge_secret>>
+| leer
+| Pfad der Datei mit dem gemeinsamen Secret; leer = `bridge.secret` neben dem
+  Socket (Windows: `%ProgramData%\WolfGuard\bridge\bridge.secret`)
+|===
+
+Beide sind `CVAR_INIT`: Sie werden auf der Kommandozeile des Servers gesetzt und
+lassen sich nicht über rcon ändern, damit niemand mit dem rcon-Passwort die
+Bridge auf einen falschen Agent umlenken kann.
+
+Was die Bridge garantiert:
+
+* **Standardmäßig wirkungslos.** Mit leerem `wg_bridge` gibt es keinen Socket, keine
+  Log-Zeile, keine Zusatzarbeit pro Spielerbefehl, keinen Deny-Cache und keine
+  Serverinfo-Schlüssel. Der Server verhält sich wie v0.8.x.
+* **Das Spiel wartet nie.** Alle Ein-/Ausgaben sind nicht blockierend und pro
+  Server-Frame begrenzt. Ein fehlender oder verlorener Agent wird nach 1, 2, 4, ... bis
+  30 Sekunden erneut versucht. Kommt der Agent nicht hinterher, verwirft die
+  Bridge zuerst die Ereignisse mit hohem Aufkommen und nie die Connect-/Disconnect-Ereignisse oder
+  die Antworten auf Urteile; verworfene Ereignisse werden in <<cmd.wg_status>> gezählt.
+* **Beidseitige Authentifizierung.** Das Betriebssystem bestätigt, dass der
+  Agent als Eigentümer des Socket-Verzeichnisses läuft (unter Windows: des
+  Verzeichnisses der Secret-Datei), und beide Seiten beweisen mit einer HMAC-SHA-256-Challenge
+  über frische Zufallswerte, dass sie das Secret kennen, das der Agent
+  bei jedem Start schreibt. SHA-256 und HMAC sind in der Mod selbst
+  implementiert; keine neue Bibliothek.
+* **Keine personenbezogenen Daten auf der Leitung.** Keine Spielernamen, keine IP-Adressen,
+  keine rohen GUIDs: Der Agent sieht Slot-Nummern, eine Session-ID pro
+  Spielerverbindung und `guid_sha256`, den SHA-256-Hash der `cl_guid` des Spielers
+  -- denselben Schlüssel, den die {wg-name}-Bannliste verwendet.
+* **Die Mod behält die Kontrolle.** Jedes Urteil wird von der Bridge und
+  noch einmal vom Spiel geprüft, bevor etwas passiert, und die Texte, die ein Spieler
+  sieht, sind die eigenen der Mod (<<wolfguard-enforcement>>).
+* **Eine Verbindung pro Map.** Das Spielmodul wird bei jedem Map-Wechsel
+  neu geladen, also verbindet sich die Bridge bei jeder Map neu; Session-IDs überstehen den
+  Map-Wechsel.
+
+Befehle in Serverkonsole und rcon, die mit `wg_` beginnen und der Mod
+unbekannt sind, werden an einen verbundenen Agent weitergereicht, und seine Antwort erscheint
+in der Konsole. Ohne verbundenen Agent meldet die Konsole
+`WolfGuard: agent not connected - command not forwarded`.
+
+[[wolfguard-bridge-log]]
+=== Log-Zeilen der Bridge
+
+Die Bridge schreibt ihre Zustandsänderungen in die Konsole und ins Game-Log,
+jedes Problem einmal, bis es sich ändert (und, solange es besteht, noch einmal zu Beginn jeder
+Map):
+
+// Texts per vanguard v0.9.0 wg_bridge.c (wgb_Log / wgb_Problem /
+// wgb_Disconnect callers); WG_LOG_WARN adds the "[warn] " tag in
+// wg_host.c (wg_HostLog). Agent name and peer uids are examples.
+[source]
+----
+WolfGuard: bridge: agent connected (wg-test-agent/1.0, protocol 1)
+WolfGuard: bridge: agent disconnected
+WolfGuard: bridge: agent not connected (agent not running), retrying with backoff
+WolfGuard: [warn] bridge: refused peer: peer uid 1001 is not the bridge directory owner uid 998
+WolfGuard: [warn] bridge: agent failed authentication (wrong bridge secret?) - connection refused
+WolfGuard: [warn] bridge: agent refused the connection: <reason>
+WolfGuard: [warn] bridge: handshake timed out - peer is not answering like a WolfGuard agent
+WolfGuard: [warn] bridge: agent is not reading (queue full), reconnecting
+WolfGuard: [warn] bridge: the bridge secret file is readable by every local user - restrict it to the agent and the game server accounts
+WolfGuard: bridge: deny cache: <n> active entries loaded
+WolfGuard: [warn] bridge: deny cache <path> ignored: <reason>
+----
+
+Ein fehlender Agent ist Normalbetrieb und wird als reine Information geloggt;
+alles, was auf ein Konfigurations- oder Sicherheitsproblem hindeutet, trägt
+die Markierung `[warn]`. <<cmd.wg_status>> zeigt den aktuellen Zustand, das letzte
+Problem und die I/O-Zähler.
+
+[[wolfguard-bridge-test]]
+=== Ausprobieren: der Test-Agent
+
+Das Mod-Repository enthält einen offenen Test-Agent,
+`tools/wg_test_agent.py` (Python 3, nur Standardbibliothek). Er spricht
+das Bridge-Protokoll, damit Admins und Entwickler der Bridge bei der
+Arbeit zusehen und jedes Urteil auf einem Testserver ausprobieren können. Er ist **kein
+Anti-Cheat**: Er entscheidet nichts von selbst.
+
+[source,console]
+----
+# terminal 1: the test agent creates the directory and the secret
+tools/wg_test_agent.py --socket /tmp/wg/wg.sock
+
+# terminal 2: a server with the bridge on
+./etlded +set fs_game vanguard +set wg_bridge /tmp/wg/wg.sock +map oasis
+----
+
+Tippe `help` in den Test-Agent, um seine Befehle zu sehen, zum Beispiel `players`,
+`act 3 KICK - announce=1 cheat detection` oder
+`act 3 TEMP_BAN WG-7K2M-Q9XE until=+2h source=local cheat detection`.
+Betreibe ihn nicht auf einem Public-Server: Wer darin tippt, kickt und bannt
+Spieler.
+
+[[wolfguard-enforcement]]
+== Durchsetzung (v0.9.0)
+
+Mit verbundenem Agent (`wg_bridge` gesetzt und der Agent authentifiziert)
+vollstreckt die Mod die Urteile des Agents. Der Agent nennt nur die Stufe,
+die Bann-ID, einen kurzen öffentlichen Grund und die Endzeit; alles, was der Spieler
+sieht, formatiert die Mod aus festen Vorlagen. Gegen Bots wird nie
+vorgegangen. Ohne Agent passiert nichts von dem, was folgt, außer dass Banns, die bereits im
+Deny-Cache stehen, weiter durchgesetzt werden (<<wolfguard-denycache>>).
+
+[cols="1,2,3",options="header",frame=all]
+|===
+| Stufe | Was die Mod tut | Was der Spieler sieht
+
+| Observed, Flagged
+| eine `WolfGuard: act`-Zeile im Game-Log; die Stufe erscheint in
+  <<cmd.wg_players>>
+| nichts
+
+| Kick
+| entfernt den Spieler; kein Bann, der Spieler darf sofort wieder beitreten
+| `Kicked by WolfGuard: <reason>`
+
+| Temp-Bann
+| entfernt den Spieler und legt einen Deny-Cache-Eintrag bis zur Endzeit an
+| `Banned from this server by WolfGuard until <YYYY-MM-DD HH:MM> UTC. Ban ID <WG-XXXX-XXXX>. Appeal: <URL>`
+
+| Globaler Bann
+| entfernt den Spieler und legt einen Deny-Cache-Eintrag an (ohne Ende, sofern der
+  Agent keines angibt)
+| `Banned from all VanguardMod servers by WolfGuard. Ban ID <WG-XXXX-XXXX>. Appeal: <URL>`
+|===
+
+Die Meldungen und ihre Varianten sind in <<banned-user-view>> beschrieben.
+Für die anderen Spieler entscheidet <<cvar.wg_announce>>, ob eine Chatzeile
+wie `<name> was banned by WolfGuard (WG-XXXX-XXXX).` erscheint (Standard:
+bei Banns, nicht bei Kicks). Der Einspruchslink kommt aus
+<<cvar.wg_appeal_url>>.
+
+Bevor etwas passiert, prüfen erst die Bridge und dann das Spiel das Urteil:
+Der Spieler muss noch mit derselben Session verbunden sein (ein Urteil für
+einen Spieler, der gegangen ist, wird ignoriert), darf kein Bot sein, die Stufe muss
+bekannt sein, die Bann-ID muss die Form `WG-XXXX-XXXX` haben, ein Temp-Bann
+braucht eine Endzeit in der Zukunft, und der öffentliche Grund wird auf höchstens
+48 druckbare ASCII-Zeichen gekürzt, ohne Farbcodes, Anführungszeichen,
+Backslashes, `%` oder `;`. Jedes Urteil schreibt eine `WolfGuard: act`-Zeile
+(siehe „Provider-Aktionen im Log“ oben), nie mit dem Namen des Spielers.
+
+[[wolfguard-denycache]]
+=== Deny-Cache: gebannte Spieler beim Verbinden abweisen
+
+Der *Deny-Cache* ist die Liste der Bridge mit Spielern, die nicht beitreten dürfen: bis
+zu 4096 Einträge, jeder nur über **SHA-256(cl_guid)** geschlüsselt -- keine IP-Adresse,
+kein Name, keine rohe GUID --, mit Bann-ID, Stufe, Endzeit und
+Grund. Der Agent füllt ihn mit seiner Bannliste, und jeder Temp-Bann und
+globale Bann, den die Mod vollstreckt, wird hinzugefügt.
+
+Wenn sich ein Spieler verbindet, prüft der Server den Cache nach seinen eigenen
+Prüfungen (Passwort, IP-Banns) und bevor irgendetwas Sichtbares passiert. Ein gebannter
+Spieler wird genau dort abgewiesen und sieht die Bannmeldung auf dem Verbindungs-Bildschirm:
+keine „connected“-Zeile, kein Slot, kein Laden der Map. Die Abweisung schreibt eine
+Zeile `WolfGuard: act ... src=denycache result=rejected at connect` und
+erscheint in <<cmd.wg_players>>; eine Chatzeile gibt es nicht. Bots werden nie
+geprüft.
+
+Der Cache wird gespeichert unter
+
+[source]
+----
+<homepath>/vanguard/wolfguard/denycache
+----
+
+(`<homepath>` ist das `fs_homepath` des Servers; das Verzeichnis wird
+mit dem Modus `0750` angelegt). Er wird höchstens alle zwei Sekunden geschrieben, wenn er sich
+geändert hat, sowie am Map-Ende, und bei jedem Map-Start geladen; abgelaufene Einträge
+werden verworfen. So wirkt ein Bann auch, **während der Agent nicht läuft**, und
+über Map-Wechsel und Server-Neustarts hinweg, bis er endet. Eine Datei, die
+abgeschnitten oder bearbeitet wurde, besteht ihre Prüfsumme nicht und wird komplett ignoriert, mit
+einer Warnung im Log; die nächste vollständige Synchronisierung des Agents baut sie neu auf. Ist dein
+Homepath das Installationsverzeichnis, behalte `vanguard/wolfguard/`, wenn du
+die Mod-Dateien ersetzt.
+
+Der Cache wird nur verwendet, solange <<cvar.wg_bridge>> gesetzt ist. Mit
+ausgeschalteter Bridge wird er weder gelesen noch geschrieben, und niemand wird abgewiesen.
+
+Admins listen Einträge mit <<cmd.wg_denycache>> auf und heben sie damit auf. Einen Bann
+dort aufzuheben, wirkt nur lokal und hält nur, bis die nächste vollständige Synchronisierung des Agents ihn
+zurückbringt; ein globaler Bann wird auf der Website aufgehoben. <<cmd.wg_status>> zeigt eine
+Zeile `Deny cache:` mit der Zahl der Einträge, den auf
+dieser Map abgewiesenen Verbindungen und dem Zustand der Datei.
+
+[[wolfguard-serverinfo]]
+=== Serverinfo-Schlüssel `wg_agent` und `wg_proof`
+
+Mit konfigurierter Bridge veröffentlicht der Server zwei schreibgeschützte Schlüssel in
+seiner Serverinfo, sichtbar für Spieler, Serverbrowser und die Website:
+
+[cols="1,3",options="header",frame=all]
+|===
+| Schlüssel | Wert
+
+| <<cvar.wg_agent>>
+| `down`, solange kein Agent verbunden ist; `up` mit verbundenem Agent oder
+  das eigene Statuswort des Agents (zum Beispiel `ok`)
+
+| <<cvar.wg_proof>>
+| das Adressnachweis-Token des Agents, solange er verbunden ist, sonst
+  nicht vorhanden
+|===
+
+Mit leerem <<cvar.wg_bridge>> fehlen beide. Niemand kann sie über
+die Konsole oder rcon setzen; nur die Bridge schreibt sie, und nur als kurze
+Tokens. Wie <<cvar.wg_integrity>> sind sie eine Selbstauskunft des Servers,
+kein Abzeichen „{wg-name} protected“.
+
+[[wolfguard-privacy]]
+== Datenschutz und Logging
+
+{wg-name} ist ein serverseitiges Anti-Cheat. Die {vg-name}-Mod nutzt übliche
+serverseitige Mittel, um Spielereignisse auszuwerten; die konkreten Signale,
+die {wg-name} verwendet, werden hier grundsätzlich nicht dokumentiert.
+
+Der Rest dieses Abschnitts beschreibt nur die Datenflüsse, die
+für den Betreiber und den Spieler sichtbar sind.
+
+[cols="1,3",options="header",frame=all]
+|===
+| Daten                    | Wohin sie fließen
+
+// v0.9.0 bridge facts (vanguard docs/WG_BRIDGE.md §6 "Privacy",
+// docs/WOLFGUARD.md "Trust boundary"): no name, no IP, no raw GUID ever
+// leaves the mod over the bridge; the deny cache is keyed by
+// SHA-256(cl_guid) only. The backend sentences are the owner's earlier
+// policy text and are kept, worded so they do not claim the mod supplies
+// data it does not.
+| Spieler-GUID
+| Von der Mod verwendet, um einen Slot zu identifizieren. Die Mod gibt die rohe GUID nie
+  weiter: Die Bridge gibt dem {wg-name}-Agent nur `guid_sha256`, den
+  SHA-256-Hash der `cl_guid`, der zugleich der Schlüssel der globalen Bannliste
+  ist, damit ein Bann den Spieler auf anderen geschützten Servern wiedererkennt.
+  Wenn ein Spieler <<cmd.vg_link>> verwendet, zeigt der Server außerdem die
+  `guid_sha256` dieses Spielers zwei Minuten lang in seinem öffentlichen Serverinfo-Schlüssel
+  <<cvar.vg_link>>, damit die Website sie mit dem Konto verknüpfen kann.
+
+| IP-Adresse des Spielers
+| Von der Server-Engine zum Routen von Paketen verwendet. Vom Server
+  selbst für die Dauer der Verbindung geloggt. Die Bridge gibt nie IP-Adressen
+  an den Agent weiter, und der Deny-Cache enthält keine. Auf
+  Backend-Seite kann ein Bann-Ereignis die IP zum Zeitpunkt des Banns enthalten,
+  die nur so lange aufbewahrt wird, wie der Bann gilt.
+
+| Name im Spiel
+| Wird vom Spiel selbst mit jedem Spielereignis geloggt. Nie Teil einer
+  {wg-name}-Log-Zeile und nie an den Agent weitergegeben. <<cmd.wg_players>>
+  zeigt Namen nur live in der Konsole, nie im Game-Log.
+
+| Bridge-Ereignisse (v0.9.0)
+| Nur wenn <<cvar.wg_bridge>> gesetzt ist: Slot-Nummern, Session-IDs,
+  `guid_sha256`, Spielereignisse und Prüfbefunde, über einen lokalen
+  Socket oder eine Pipe an den Agent auf derselben Maschine gesendet.
+
+| Deny-Cache (v0.9.0)
+| Nur wenn <<cvar.wg_bridge>> gesetzt ist: die Datei
+  `<homepath>/vanguard/wolfguard/denycache` auf der eigenen Platte des Servers,
+  mit `guid_sha256`, Bann-ID, Stufe, Endzeit und öffentlichem Grund pro Bann.
+  Einträge werden verworfen, wenn der Bann endet.
+
+| Telemetrie-Dateien (v0.8.0)
+| Nur wenn der Admin <<cvar.wg_telemetry>> einschaltet. Werden auf die
+  eigene Platte des Servers geschrieben. Sie enthalten Spieldatensätze, geschlüsselt nach Slot-Nummer
+  und einem GUID-Pseudonym pro Server (siehe <<cvar.wg_telemetry_salt>>), aber keine
+  IP-Adressen, keine Spielernamen und keine rohen GUIDs. Die Mod sendet sie
+  nirgendwohin; der Admin entscheidet, wie lange er sie aufbewahrt.
+
+| Zeilen der Plausibilitätsprüfungen (v0.8.0)
+| Slot-Nummer, das GUID-Pseudonym pro Server (`guid_hash`, dasselbe
+  wie in den Telemetrie-Dateien) und der gemessene Wert, in der
+  Serverkonsole und im Game-Log. Kein Spielername, keine rohe GUID. Die Mod sendet sie
+  nirgendwohin.
+
+| Bann-Ereignisse
+| Stufe, Bann-ID, GUID, IP zum Zeitpunkt des Banns, Server-ID, Zeitstempel und der
+  kurze öffentliche Grund. Vom {wg-name}-Backend so lange aufbewahrt,
+  wie der Bann gilt; Observed-, Flagged- und Kick-Ereignisse werden nach einem
+  kurzen Zeitraum zusammengefasst. Die öffentliche Bannliste zeigt weder GUID noch IP noch
+  Admin-Daten (<<public-ban-list>>).
+
+// Website, not the mod (owner decision 2026-12-04; website
+// config/vgm.php privacy.audit_ip_retention_days = 183, command
+// audit:prune-ip). Kept in this table because it is the book's only
+// privacy section.
+| Sicherheits-Logs der Website
+| Aktionen auf der Website ({vg-website}), zum Beispiel Änderungen an Konto, Server, API-Schlüssel und
+  Clan, werden in einem Audit-Log mit IP-Adresse und
+  Browser-User-Agent erfasst; ein Konto speichert außerdem seine letzte Anmelde-IP und ein
+  API-Schlüssel seine zuletzt verwendete IP. Nach sechs Monaten werden IP-Adressen und User-Agents
+  gelöscht; die Log-Einträge selbst bleiben.
+|===
+
+[NOTE]
+====
+**TODO** (Owner, rechtlich) — die Aufbewahrungsdauer jeder Datenart in
+der Tabelle oben (GUID, IP, Name, Bann-Ereignisse, Zusammenfassungen der Stufen ohne Bann), die
+Rechtsgrundlage der Verarbeitung und die URL der Datenschutzerklärung auf
+{vg-website}. Ersetze die Tabelle durch einen Link auf diese Erklärung, sobald sie
+veröffentlicht ist.
+====
+
+[CAUTION]
+====
+Dieses Kapitel lässt jede Beschreibung der Erkennungslogik, Heuristiken,
+Signaturen oder Fingerprinting-Strategie von {wg-name} bewusst weg.
+Diese Details zu dokumentieren würde den Schutz von {wg-name} schwächen,
+ohne ehrlichen Serveradmins oder Spielern irgendeine verwertbare
+Information zu geben. Serveradmins sollten {wg-name} als Blackbox behandeln: Halte
+die Mod und, sobald verfügbar, den {wg-name}-Agent aktuell und die
+Registrierung auf dem neuesten Stand; alles andere ist Aufgabe des {wg-name}-Teams.
+====

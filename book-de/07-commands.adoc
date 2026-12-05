@@ -1,4 +1,170 @@
-// Not translated yet: falls back to the English chapter so the German
-// book is complete and has the same ids. Replace this file with the
-// German translation (keep every id from book/07-commands.adoc).
-include::../book/07-commands.adoc[]
+[[commands]]
+= Befehlsreferenz
+
+Dieses Kapitel listet die Befehle auf, die ein Admin auf einem {vg-name}-Server
+ausführen kann.
+
+{vg-name} hat **kein** eigenes Chat-Befehlssystem mit `!`-Präfix (siehe
+<<server-admin>>). Die Admin-Arbeit erledigst du mit **Befehlen der Serverkonsole**:
+direkt in der Konsole des Dedicated Servers eingetippt oder von einem Client aus
+per rcon gesendet, nachdem du das rcon-Passwort gesetzt hast:
+
+[source,console]
+----
+] /rconPassword YOUR-RCON-PASSWORD
+] /rcon COMMAND ARG…
+----
+
+Wer <<cvar.rconPassword>> kennt, kann jeden Serverbefehl in diesem Kapitel
+ausführen; feiner abgestufte Rechte gibt es nicht. Zwei Befehle von
+{vg-name} können Spieler auch in ihrer eigenen Konsole eingeben:
+`/wg_status` (alle) und `/wg_players` (nur angemeldete Referees).
+`vg_throwknife` ist ein Spielerbefehl für Fun-Server, und `/vg_link`
+verknüpft einen Spieler mit einem Website-Konto.
+
+Client-Befehle (`/ready`, `/callvote`, `/ref`, `/team`, …) und Engine-Befehle
+(`map`, `map_restart`, `status`, `serverinfo`, …) sind unverändert von
+{etl-name} übernommen und werden vom {etl-name}-Projekt dokumentiert
+({etl-website}).
+
+// Phase-1 note: the per-command reference pages included below (cmd/*.adoc)
+// are still English in the German edition; drop this note once they are
+// translated.
+[NOTE]
+====
+Die einzelnen Befehlsseiten in diesem Kapitel sind noch englisch; sie werden in einem späteren Schritt übersetzt.
+====
+
+[[_vanguardmod_commands]]
+== Befehle von {vg-name}
+
+Diese Befehle fügt {vg-name} hinzu. Jede Seite ist genauso aufgebaut wie
+die Cvar-Seiten in <<cvars>>.
+
+// Alphabetical. wg_denycache only exists while wg_bridge is set (it is
+// handled by the bridge provider); wg_cvarrules_apply is an internal
+// marker, documented because it shows up in the command list.
+include::../cmd/vg_link.adoc[]
+
+include::../cmd/vg_status.adoc[]
+
+include::../cmd/vg_throwknife.adoc[]
+
+include::../cmd/wg_cvarrules_apply.adoc[]
+
+include::../cmd/wg_denycache.adoc[]
+
+include::../cmd/wg_players.adoc[]
+
+include::../cmd/wg_status.adoc[]
+
+[[_inherited_server_console_commands]]
+== Übernommene Befehle der Serverkonsole
+
+Das Spielmodul von {vg-name} behält die Befehle der Serverkonsole von
+{etl-name} bei. Sie sind hier aufgeführt, damit ein Admin den vollständigen
+Befehlssatz sieht, auf den das Spielmodul reagiert; ihr Verhalten ist gegenüber
+{etl-name} unverändert. Wo ein Befehl einen Spieler erwartet, akzeptiert er
+eine Slot-Nummer oder einen (teilweisen) Spielernamen.
+
+[cols="2,4",options="header",frame=all]
+|===
+| Befehl | Zweck
+
+| `addip IP-MASK`
+| Fügt dem Bannfilter eine IP-Maske hinzu.
+
+| `removeip IP-MASK`
+| Entfernt eine IP-Maske aus dem Bannfilter.
+
+| `listip`
+| Listet den IP-Bannfilter auf.
+
+| `listmaxlivesip`
+| Schreibt die GUID-Filterliste für Max-Lives ins Spiel-Log.
+
+| `ban PLAYER`
+| Fügt die aktuelle IP des Spielers dem Bannfilter hinzu (Bots können nicht gebannt werden).
+
+| `kick PLAYER [TIMEOUT]`, `clientkick`
+| Kickt einen Spieler; `clientkick` ist ein aus Kompatibilitätsgründen beibehaltener Alias.
+
+| `mute PLAYER`, `unmute PLAYER`
+| Schaltet den Chat eines Spielers stumm oder wieder frei. Referees können nicht stummgeschaltet werden.
+
+| `makeReferee PLAYER`, `removeReferee PLAYER`
+| Vergibt oder entzieht den Referee-Status.
+
+| `makeShoutcaster PLAYER`, `removeShoutcaster PLAYER`
+| Vergibt oder entzieht den Shoutcaster-Status (nur wenn Shoutcaster auf dem
+  Server aktiviert sind).
+
+| `ref ARG…`
+| Führt einen Referee-Befehl von der Konsole aus.
+
+| `forceteam PLAYER TEAM`
+| Verschiebt einen Spieler in ein Team.
+
+| `start_match`
+| Setzt alle Spieler auf „ready“ und startet das Match.
+
+| `reset_match`
+| Setzt den Match-Status zurück und startet die Map neu.
+
+| `swap_teams`
+| Tauscht die beiden Teams (startet die Map neu, wenn ein Match läuft).
+
+| `shuffle_teams`, `shuffle_teams_norestart`
+| Mischt die Spieler nach XP neu auf die Teams, mit oder ohne Map-Neustart.
+
+| `campaign NAME`
+| Startet die genannte Kampagne.
+
+| `listcampaigns`
+| Listet die verfügbaren Kampagnen auf.
+
+| `passvote`, `cancelvote`
+| Nimmt die laufende Abstimmung an oder bricht sie ab.
+
+| `say TEXT`, `chat TEXT`, `qsay TEXT`, `cp TEXT`
+| Sendet eine Nachricht an alle Spieler (`cp` zeigt sie in der Bildschirmmitte).
+
+| `revive PLAYER`
+| Belebt einen Spieler wieder.
+
+| `gib [PLAYER]`, `die [PLAYER]`, `freeze [PLAYER]`, `unfreeze [PLAYER]`,
+  `burn [PLAYER]`, `pip [PLAYER]`
+| Spaß- und Strafbefehle. Ohne Argument wirken sie auf alle Spieler.
+  Während der Intermission nicht erlaubt (außer `unfreeze`).
+
+| `throw PLAYER`
+| Schleudert einen Spieler durch die Luft.
+
+| `playsound [PLAYER] SOUND`, `playsound_env [PLAYER] SOUND`
+| Spielt einen Sound für alle oder für einen einzelnen Spieler ab.
+
+| `reloadConfig`
+| Wendet die in `g_customConfig` angegebene Config erneut an.
+
+| `loadConfig NAME`
+| Lädt die genannte Config und wendet sie an.
+
+| `sv_cvar CVAR MODE VALUE1 [VALUE2]`, `sv_cvarempty`
+| Zwingt eine Client-Cvar in einen Bereich oder auf einen Wert; `sv_cvarempty`
+  hebt alle solchen Einschränkungen auf.
+
+| `entitylist`, `csinfo`, `game_memory`
+| Diagnose: Entity-Liste, Configstring-Belegung, Speicherpool des Spiels.
+
+| `bot ARG…`
+| Omni-Bot-Steuerung (Release-Builds enthalten Omni-Bot-Unterstützung).
+|===
+
+[NOTE]
+====
+Einige {etl-name}-Befehle gibt es nur in Builds mit aktivierten optionalen
+Features. Die Release-Builds von {vg-name} sind ohne Lua und ohne das
+Skill-Rating-System konfiguriert, daher sind `lua_status`, `lua_restart`,
+`lua_shutdown`, `lua_init`, `lua_api`, `gLoadLua`, `shuffle_teams_sr`
+und `shuffle_teams_sr_norestart` dort nicht verfügbar.
+====

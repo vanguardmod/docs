@@ -54,6 +54,16 @@ not an error. From the release after `config-builder-v0.5.0` it is a
 more specific "cannot be set from a cfg" warning (see
 <<config-builder-tabs>>).
 
+// Facts from server-tools PR #21 (2026-12-05, unreleased; the next
+// config-builder release after v0.5.0): bilingual user interface.
+The builder's user interface is available in English and German. It
+starts in the language of the operating system's locale; the menu
+*Language / Sprache* switches it at runtime and remembers the choice in
+`settings.json` in your user configuration folder. On the command line,
+`--lang en` or `--lang de` (or the environment variable `VGM_LANG`)
+selects the language of the messages. The generated `server.cfg` and the
+cvar names always stay English, whatever the language.
+
 // Facts from server-tools PR #18/#19/#20 (2026-12-05, unreleased; the next
 // config-builder release after v0.5.0). Tab list = categories in
 // config-builder/src/vanguard_config_builder/data/cvars.yaml. Keep it in

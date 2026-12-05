@@ -15,6 +15,10 @@ the release workflow uses it as the GitHub Release description.
 
 ### Added
 
+- Appendix A, config builder: the user interface is bilingual
+  (English/German; OS locale, menu *Language / Sprache*, `--lang en|de`,
+  `VGM_LANG`); generated `server.cfg` and cvar names stay English
+  (server-tools PR #21).
 - German edition of the manual (`book-de/`, `make pdf-de html-de
   web-de`; `make all` builds both editions). Same section ids as the
   English book, German captions (Kapitel, Anhang, Hinweis, ...).
