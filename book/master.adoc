@@ -69,3 +69,9 @@ include::appendix-a-server-tools.adoc[leveloffset=+1]
 // below is used and the book still builds offline and warning-free.
 :vg-reference: appendix-b-generated-reference-stub.adoc
 include::{vg-reference}[leveloffset=+1]
+
+// Appendix C: every ETLegacy server cvar, grouped like the Config Builder's
+// tabs. Hand-maintained; tools/gen_reference.py checks it against the mod
+// source (names and defaults) and links its rows from Appendix B. After
+// Appendix B so the existing appendix letters stay the same.
+include::appendix-c-etl-server-cvars.adoc[leveloffset=+1]
