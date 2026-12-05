@@ -99,6 +99,18 @@ IRC_, _Downloads_, _Bots (Omni-bot)_, _Engine, Lua & Debug_, _Hitbox /
 Combat_, _Anti-Cheat & Dev_, _Fun Mode (vg_fun)_ und _WolfGuard_. <<etl-server-cvars>> erklärt jedes Feld von {etl-name} in
 denselben Gruppen.
 
+// See the English edition (fields without effect on release builds).
+[NOTE]
+====
+Der Builder bietet auch Felder an, die auf einem Release-Build von
+{vg-name} nichts bewirken: `lua_modules` und `lua_allowedModules`
+(_Engine, Lua & Debug_), `g_skillRating`, `g_prestige`, `g_xpSaver`,
+`g_xpSaverMaxAge`, `db_mode` und `db_uri` (_XP, Skills & Ratings_) sowie
+`g_allowBotSwap` (_Bots (Omni-bot)_); die Omni-bot-Felder bewirken auf linux-armv7
+nichts. Lass sie auf ihren Standardwerten.
+<<etl-server-cvars-release-builds>> erklärt, warum.
+====
+
 * Jedes Feld zeigt unter seiner Eingabe eine kurze Erklärung. Wenn du mit der Maus
   darüberfährst, siehst du den vollständigen Text mit Standardwert und erlaubtem Bereich bzw.
   den Flags. Das Formular scrollt mit dem Mausrad.

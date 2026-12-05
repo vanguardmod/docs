@@ -79,7 +79,8 @@ therefore keep working. What changes:
   home path (configs, map configs, rotation) move to `vanguard/`.
 * {vg-name} release builds are compiled **without Lua, without the
   database, skill rating and prestige**, and with the XP saver switched
-  off. Lua scripts — including WolfAdmin, the admin suite {etl-name}
+  off; the affected cvars are marked in <<etl-server-cvars>> (see
+  <<etl-server-cvars-release-builds>>). Lua scripts — including WolfAdmin, the admin suite {etl-name}
   can install next to the mod — do not load. Use the built-in admin
   system instead (<<server-admin>>); the command table below maps
   WolfAdmin's commands.
@@ -399,19 +400,133 @@ shares most shrubbot names, and verify each one with `!help` on
 == From {mod-etpub}
 
 {mod-etpub} occupies similar ground to {mod-silent} for public-server
-admins. Its shrubbot-derived admin model maps onto {vg-name}'s own admin
-system only by hand (see <<server-admin>>); its gameplay tuning cvars need to be re-evaluated against the cup-defaults
-locked by <<cvar.vg_fun>>.
+admins. Its shrubbot admin system does not port 1:1: {vg-name} has its
+own admin system with mostly the same command names, but its own files,
+permission names and letters (see <<server-admin>>). The `shrubbot.cfg`
+file (levels, admins, bans, warnings and custom `[command]` entries)
+cannot be imported: set the levels up again in `vg_adminlevels.cfg` and
+promote your admins with `!setlevel`; custom commands have no
+equivalent. Its gameplay tuning cvars need to be re-evaluated against
+the cup defaults locked by <<cvar.vg_fun>>: most {mod-etpub} fun toggles
+exist in {vg-name} only in Fun Mode (see <<cup-vs-fun-mode>>).
 
-// No table yet: the ETPub source is public (GPL), but its cvar and
-// command lists were not checked row by row during the 2026-12-05 pass.
-[NOTE]
-====
-There is no mapping table for {mod-etpub} yet. For admin commands, start
-from the {mod-jaymod} command table (<<migration-jaymod>>) and verify
-each one with `!help` on {vg-name}. Rows checked against a named
-{mod-etpub} release are welcome.
-====
+The tables are checked against {mod-etpub} 1.0.0. Cvar names are not
+case-sensitive, so {mod-etpub} spellings such as `g_countryFlags` or
+`team_maxCovertOps` are the same cvar in {vg-name}, and {mod-etpub}
+cvars that {etl-name} kept with the same meaning (for example
+`g_antiwarp`, `g_fixedphysics`, `g_mapConfigs`, `g_realHead`,
+`shoutcastPassword`) are not listed. Any {mod-etpub} cvar that is
+neither in the table nor in <<etl-server-cvars>> does not exist in
+{vg-name}.
+
+// Sources: etpub 1.0.0, public source tree (Wolfenstein: ET SDK
+// "Limited Use Software License Agreement", not GPL; only cvar names and
+// documented behaviour are used, no code). Cvar documentation and cvar
+// table:
+//   https://github.com/rorgoroth/ETPub/blob/master/docs/index.html
+//   https://github.com/rorgoroth/ETPub/blob/master/src/game/g_main.c
+//   https://github.com/rorgoroth/ETPub/blob/master/src/game/etpub.h
+//   https://github.com/rorgoroth/ETPub/blob/master/src/game/g_shrubbot.c (!warn auto-kick)
+//   https://github.com/rorgoroth/ETPub/blob/master/src/game/bg_pmove.c (double jump)
+// VanguardMod side: vanguard src/game/g_cvars.c, src/game/g_vanguard.c,
+// src/game/g_vg_funmods.c, src/game/g_vg_admin_cmds.c (warn limit), the
+// cvar pages of chapter 6 and Appendix C.
+[cols="2,2,1,3",options="header",frame=all]
+|===
+| {mod-etpub} cvar | {vg-name} cvar | Status | Notes
+
+| `g_shrubbot` | <<cvar.vg_admin>>, <<cvar.vg_adminlevels>>, <<cvar.vg_admindb>> | different | {mod-etpub} switches shrubbot on by naming one file; {vg-name} has a master switch, a levels file and an admin database (<<server-admin>>).
+| `g_logAdmin` | <<cvar.vg_adminlog>> | renamed | Own line format (<<admin-logging>>).
+| `g_maxWarnings`, `g_warningOptions` | <<cvar.vg_admin_warnlimit>> | different | Warnings are always stored per player. {mod-etpub} kicks at the warning after `g_maxWarnings` (only with flag `8`); {vg-name} kicks when the count reaches the limit, so set `g_maxWarnings` + 1. Plain kick, no temporary ban.
+| `g_warningDecay` | <<cvar.vg_admin_warnexpire>> | different | Hours in {mod-etpub}, a duration with a unit in {vg-name} (`24` → `1d`).
+| `g_minConnectLevel`, `g_tyranny` | — | not available | {vg-name} has no joke commands that `g_tyranny` could unlock.
+| `g_XPSave`, `g_XPSaveFile`, `g_XPSaveMaxAge`, `g_XPSaveMaxAge_xp`, `g_XPDecay`, `g_XPDecayRate`, `g_XPDecayFloor`, `g_maxXP`, `g_maxXPResetWarn` | — | not available | {etl-name}'s <<etl-cvar.g_xpSaver>> exists but has no effect in {vg-name}.
+| `g_killRating`, `g_playerRating`, `g_shuffle_rating`, `g_ATB`, `g_ATB_diff`, `g_ATB_swap`, `g_ATB_offtime`, `g_ATB_rating` | — | not available | No rating and no active team balancing; release builds also lack {etl-name}'s <<etl-cvar.g_skillRating>>.
+| `lua_modules`, `lua_allowedModules` | — | not available | Release builds have no Lua (<<migration-legacy>>).
+| `g_floodprotect` | <<cvar.g_floodProtection>> | renamed |
+| `g_floodthreshold` | <<cvar.g_floodLimit>> | different | {mod-etpub}: messages per second; {etl-name}: commands in a burst before the protection starts.
+| `g_maxConnsPerIP` | <<etl-cvar.sv_ipMaxClients>> | renamed | Engine cvar; default `0` (no limit) instead of `4`.
+| `g_LTChargeTime` | <<etl-cvar.g_fieldopsChargeTime>> | renamed |
+| `g_maxTeamLandmines` | <<etl-cvar.team_maxLandmines>> | renamed |
+| `team_maxPanzers` | <<etl-cvar.team_maxRockets>> | renamed |
+| `team_maxMG42s` | <<etl-cvar.team_maxMachineguns>> | renamed |
+| `team_maxGrenLaunchers` | <<etl-cvar.team_maxRiflegrenades>> | renamed |
+| `g_minAirstrikeTime`, `g_minArtyTime` | <<etl-cvar.team_maxAirstrikes>>, <<etl-cvar.team_maxArtillery>> | different | {mod-etpub}: seconds between two strikes of a team; {etl-name}: strikes per team per minute.
+| `vote_allow_shuffleteamsxp` | <<etl-cvar.vote_allow_shuffleteams>> | renamed |
+| `vote_allow_shufflenorestart` | <<etl-cvar.vote_allow_shuffleteams_norestart>> | renamed |
+| `vote_allow_comp`, `vote_allow_pub`, `vote_allow_putspec` | — | not available | {etl-name} votes: <<etl-server-cvars-voting>>.
+| `g_voting` | <<etl-cvar.g_voting>> | different | Flags `1`, `2` and `4` are the same; flag `8` (show the vote count) does not exist.
+| `g_mapVoteFlags` | <<etl-cvar.g_mapVoteFlags>> | different | Flags `2` and `8` do not exist in {etl-name}.
+| `g_misc` | <<etl-cvar.g_misc>>, <<cvar.vg_fun_doublejump>> | different | Same name, other flag bits: in {etl-name} flag `1` is the shove boost. {mod-etpub}'s flag `1` (double jump) is <<cvar.vg_fun_doublejump>> in Fun Mode; its other flags have no equivalent.
+| `g_doubleJumpHeight` | <<cvar.vg_fun_doublejump_height>> | different | {mod-etpub}: multiple of the normal jump; {vg-name}: jump velocity. Multiply by `270` (`1.4` → `378`).
+| `g_goomba` | <<cvar.vg_fun_goomba>> | different | Fun Mode only (<<cvar.vg_fun>> `1`); {mod-etpub}: damage multiplier, {vg-name}: on/off, damage scale in <<cvar.vg_fun_goomba_damage>> (own formula).
+| `g_goombaFlags` | — | not available | {vg-name} stomps only enemies.
+| `g_dragCorpse` | <<cvar.vg_fun_dragbodies>> | different | Fun Mode only; only medics drag, and only wounded teammates.
+| `g_throwableKnives` | <<cvar.vg_fun_throwknives>>, <<cvar.vg_fun_throwknives_count>> | different | Fun Mode only. A value `N` = `vg_fun_throwknives 1` and `vg_fun_throwknives_count N` (knives per life). Thrown with `weapalt` or `vg_throwknife`, not `/throwknife`.
+| `g_knifeDamage` | <<cvar.vg_fun_throwknives_damage>> | different | {mod-etpub}: random damage up to the value; {vg-name}: fixed damage before the hit-region multipliers.
+| `g_maxKnives`, `g_throwKnifeWait` | — | not available |
+| `g_headshot`, `g_instagibDamage` | <<cvar.vg_fun_headshotonly>>, <<cvar.vg_fun_instagib>> | different | Fun Mode only. Flag `1` = `vg_fun_headshotonly 1`; flag `2` = `vg_fun_instagib 1`; `3` = both. Instagib always kills, there is no damage value.
+| `g_panzerwar` | <<cvar.vg_fun_weaponwar>> `panzer` | different | Fun Mode only.
+| `g_sniperwar` | <<cvar.vg_fun_weaponwar>> `sniper` | different | Fun Mode only.
+| `g_riflewar` | <<cvar.vg_fun_weaponwar>> `rifle` | different | Fun Mode only.
+| `g_dmg`, `g_dmgHeadShotMin`, `g_dmgHeadShotRatio` | <<cvar.vanguard_hitbox_mode>>, <<cvar.vanguard_dmg_head>> | different | Flag `1` of `g_dmg` (head, body, arm and leg damage) is the default multi-region model with the `vanguard_dmg_*` multipliers (<<multiregion-hitbox>>); the head multiplier replaces the ratio. No minimum headshot damage; the other `g_dmg` flags have no equivalent.
+| `g_dmgKnife`, `g_dmgPistol`, `g_dmgSMG` and the other per-weapon `g_dmg*` cvars | — | not available | No per-weapon damage settings.
+| `g_hitboxes` | — | not available | Superseded by the multi-region capsules (<<multiregion-hitbox>>).
+| `g_censor`, `g_censorNames`, `g_censorPenalty`, `g_censorMuteTime`, `g_censorXP`, `g_censorNeil`, `g_censorNeilNames` | — | not available |
+| `g_settings`, `g_spreeOptions`, `g_multikillTime`, `g_firstBloodMsg`, `g_firstBloodMsgPos` | — | not available | No killing sprees, multikill messages or banners.
+| `g_teamDamageRestriction`, `g_minHits`, `g_autoTempBan`, `g_autoTempBanTime` | — | not available |
+| `g_reflectFriendlyFire`, `g_reflectFFWeapons`, `g_friendlyFireOpts` | — | not available |
+| `g_playDead`, `g_poison`, `g_poisonFlags`, `g_fear`, `g_classChange`, `g_spawnInvul`, `g_alliedSpawnInvul`, `g_axisSpawnInvul`, `g_privateMessages`, `g_shortcuts` | — | not available |
+| `g_weapons`, `g_skills`, `g_medics`, `g_coverts`, `g_unlockWeapons`, `g_noSkillUpgrades`, `g_panzerLevelUp` | — | not available | {mod-etpub}'s class, weapon and skill bit flags have no counterpart.
+|===
+
+// Sources: etpub 1.0.0 public source (see above); the name, letter and
+// usage of each shrubbot command come from its command table, the !kick
+// temp ban from the g_autoTempBan documentation:
+//   https://github.com/rorgoroth/ETPub/blob/master/src/game/g_shrubbot.c
+//   https://github.com/rorgoroth/ETPub/blob/master/docs/index.html
+// VanguardMod side: chapter 3 (admin-commands, phase 2 included),
+// vanguard src/game/g_vg_admin.c, src/game/g_vg_admin_cmds.c.
+[cols="2,2,1,3",options="header",frame=all]
+|===
+| {mod-etpub} command | {vg-name} command | Status | Notes
+
+| `!admintest` | `!admintest` | same |
+| `!help` | `!help` | same |
+| `!time` | `!time` | same |
+| `!listplayers` | `!listplayers` | same |
+| `!kick` | `!kick` | different | No temporary ban after the kick ({mod-etpub}: 120 seconds).
+| `!ban` | `!ban` | different | Duration needs a unit (`2h`, `7d`, `perm`); a bare number ({mod-etpub}: seconds) is refused (<<admin-durations>>). Also offline with `#id` (<<admin-targeting>>).
+| `!showbans` | `!showbans` | different | The argument is a page, not the ban number to start at.
+| `!unban` | `!unban` | same | Takes the ban number from `!showbans`.
+| `!mute`, `!unmute` | `!mute`, `!unmute` | different | The duration needs a unit.
+| `!warn` | `!warn` | different | Counts warnings for <<cvar.vg_admin_warnexpire>>; kick at <<cvar.vg_admin_warnlimit>>.
+| `!dewarn` | — | not available | Warnings expire after <<cvar.vg_admin_warnexpire>>.
+| `!putteam` | `!put` | renamed | `r`, `b` or `s`.
+| `!spec999` | `!spec999` | same |
+| `!setlevel` | `!setlevel` | same | Levels are defined in <<cvar.vg_adminlevels>>.
+| `!readconfig` | `!readconfig` | same | Reloads the levels file and the admin database.
+| `!userinfo` | `!finger` | different | Also offline with `#id`.
+| `!lock`, `!unlock` | `!lock`, `!unlock` | different | Always both teams; no team argument.
+| `!shuffle` | `!shuffle` | different | Always by XP (no `g_shuffle_rating`) and restarts the map.
+| `!balance`, `!howfair`, `!listteams` | — | not available | No active team balancing and no rating.
+| `!swap` | `!swap` | same |
+| `!restart` | `!restart` | same |
+| `!reset` | — | not available |
+| `!nextmap` | `!nextmap` | same |
+| `!cancelvote`, `!passvote` | `!cancelvote`, `!passvote` | same |
+| `!pause`, `!unpause` | — | not available | {etl-name} referee commands `ref pause` / `ref unpause`.
+| `!rename` | `!rename` | same | Does not need `g_tyranny`.
+| `!resetxp`, `!resetmyxp` | — | not available |
+| `!panzerwar`, `!sniperwar`, `!riflewar` | — | not available | Set <<cvar.vg_fun_weaponwar>> instead.
+| `!spree`, `!spreerecord`, `!tspree`, `!stats`, `!news`, `!uptime` | — | not available |
+| `!slap`, `!gib`, `!giba`, `!burn`, `!fling`, `!flinga`, `!launch`, `!launcha`, `!throw`, `!throwa`, `!freeze`, `!unfreeze`, `!orient`, `!disorient`, `!lol`, `!pip`, `!pop` | — | not available | No joke commands on purpose.
+| — | `!levlist`, `!levinfo` | {vg-name}-only |
+| — | `!seen` | {vg-name}-only | Search by name or `#id`, at most 5 results.
+| — | `!map` | {vg-name}-only |
+| — | `!ac`, `/ac` | {vg-name}-only | Admin chat.
+| — | `!report` | {vg-name}-only | Players call the online admins.
+|===
 
 [[migration-etpro]]
 == From {mod-etpro}

@@ -169,7 +169,8 @@ eine Slot-Nummer oder einen (teilweisen) Spielernamen.
 | Diagnose: Entity-Liste, Configstring-Belegung, Speicherpool des Spiels.
 
 | `bot ARG…`
-| Omni-Bot-Steuerung (Release-Builds enthalten Omni-Bot-Unterstützung).
+| Omni-Bot-Steuerung (Release-Builds enthalten Omni-Bot-Unterstützung,
+  außer dem linux-armv7-Build, siehe <<etl-server-cvars-release-builds>>).
 |===
 
 [NOTE]

@@ -7,7 +7,7 @@
 #   make html-de   German edition -> build/vanguardmod-manual-de.html
 #   make web-de    German website bundle build/vanguardmod-manual-$(VERSION)-de-web.zip
 #   make all       pdf + html of both editions
-#   make check     Editions in sync (tools/check_editions.py)
+#   make check     Editions in sync (tools/check_editions.py) + generator unit tests
 #   make reference Generate Appendix B from the mod source (needs network;
 #                  MOD_TAG=v0.7.4 for a given tag, default: latest release)
 #   make web       Build the website bundle build/vanguardmod-manual-$(VERSION)-web.zip
@@ -182,8 +182,11 @@ web-de:
 
 # Fails when book/ and book-de/ drift apart (missing chapter file, different
 # section ids, a heading without an explicit id). CI runs it before building.
+# Second step: unit tests of tools/gen_reference.py (release-build check);
+# stdlib only, no network. -B: no __pycache__ left in tools/.
 check:
 	$(PYTHON) tools/check_editions.py --docs $(CONTENT)
+	$(PYTHON) -B -m unittest discover -s tools -p 'test_*.py'
 
 watch:
 	@command -v entr >/dev/null || { echo "entr not installed"; exit 1; }
