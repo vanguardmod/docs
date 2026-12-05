@@ -15,6 +15,11 @@ the release workflow uses it as the GitHub Release description.
 
 ### Added
 
+- Appendix A, config builder: explanation under every field, the
+  section list, empty password fields for the `none` default, and the
+  `VanguardMod Server` placeholder host name in the profiles
+  (server-tools PR #20). Appendix C: clearer password and `sv_master1`
+  explanations.
 - Appendix C "ETLegacy server cvars": every server-side ETLegacy 2.83.2
   cvar with its source default and a short explanation, grouped like the
   Config Builder's tabs, plus the cvars that cannot be set in

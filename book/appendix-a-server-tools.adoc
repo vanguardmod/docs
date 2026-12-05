@@ -54,7 +54,7 @@ not an error. From the release after `config-builder-v0.5.0` it is a
 more specific "cannot be set from a cfg" warning (see
 <<config-builder-tabs>>).
 
-// Facts from server-tools PR #18/#19 (2026-12-05, unreleased; the next
+// Facts from server-tools PR #18/#19/#20 (2026-12-05, unreleased; the next
 // config-builder release after v0.5.0). Tab list = categories in
 // config-builder/src/vanguard_config_builder/data/cvars.yaml. Keep it in
 // step with Appendix C, which uses the same groups.
@@ -63,16 +63,21 @@ more specific "cannot be set from a cfg" warning (see
 
 From the release after `config-builder-v0.5.0` the editor covers every
 server-side cvar of {etl-name} 2.83.2, not only the ones this manual
-documents in <<cvars>>: 307 cvars in 17 tabs, shown down the left side
-of the window. The tabs are _Server Identity_, _Network & Netcode_,
+documents in <<cvars>>: 307 cvars in 17 tabs, shown as a list on the
+left side of the window; the selected tab is highlighted. The tabs are _Server Identity_, _Network & Netcode_,
 _Security & Moderation_, _Warmup & Match_, _Gameplay_, _Teams & Limits_,
 _Voting_, _Maps & Campaign_, _XP, Skills & Ratings_, _Logging, Demos &
 IRC_, _Downloads_, _Bots (Omni-bot)_, _Engine, Lua & Debug_, _Hitbox /
 Combat_, _Anti-Cheat & Dev_, _Fun Mode (vg_fun)_ and _WolfGuard_. <<etl-server-cvars>> explains every {etl-name} field, in the
 same groups.
 
-* Every field has a tooltip with the explanation, the default and the
-  allowed range.
+* Every field shows a short explanation under its input. Hovering over
+  it shows the full text with the default and the allowed range or
+  flags. The form scrolls with the mouse wheel.
+* Password fields are empty when no password is set. For `g_password`,
+  `refereePassword` and `shoutcastPassword`, whose {etl-name} default
+  is `none`, an empty field means the same as `none` and does not end
+  up in the file.
 * Cvars that are a sum of flags (bit masks such as `g_misc`,
   `sv_advert` or `vg_fun_doublejump_classes`) are a row of check boxes;
   the file gets the resulting number.
@@ -196,11 +201,12 @@ The profiles are YAML files and you can add your own, for example a
 format, including inheritance with `extends:`, is described in
 `config-builder/docs/PROFILE_FORMAT.md` in the repository.
 
-A generated file contains only the cvars the profile sets. Server
-identity and secrets -- <<cvar.sv_hostname,`sv_hostname`>>,
-<<cvar.rconPassword,`rconPassword`>>, passwords, the map rotation --
-still have to be filled in by you, in the editor or afterwards in the
-file. Compare the result with the annotated templates in
+A generated file contains only the cvars the profile sets. From the
+release after `config-builder-v0.5.0` all three profiles set the
+placeholder `sv_hostname "VanguardMod Server"`; replace it with your
+server's name. Secrets -- <<cvar.rconPassword,`rconPassword`>>,
+passwords -- and the map rotation still have to be filled in by you,
+in the editor or afterwards in the file. Compare the result with the annotated templates in
 <<config-walkthrough>>.
 
 [[config-builder-cli]]
