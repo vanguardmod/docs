@@ -444,8 +444,7 @@ committed to.
 
 // Message texts as of vanguard v0.9.0, src/game/wolfguard/wg_messages.c
 // (WG_TXT_* templates, the only place the wording lives). The owner
-// decision on the final wording (design D21) is still open, hence the
-// "not final" sentence. The pre-v0.9.0 "illustrative" multi-line example
+// approved this wording as final on 2026-12-05 (design D21). The pre-v0.9.0 "illustrative" multi-line example
 // was dropped: it never matched any released build.
 Only a server with a connected {wg-name} agent removes players
 (<<wolfguard-enforcement>>). A removed player sees one line, formatted
@@ -483,12 +482,9 @@ The texts are English only (the server does not know the player's
 language), plain ASCII without colour codes, and short enough for the
 {et-name-abbr} disconnect dialog to show them whole.
 
-[NOTE]
-====
-**The wording is not final** and may change in a later release.
-
-**TODO** (owner) -- the final message texts (design decision D21).
-====
+The short link `https://vanguardmod.com/bans/WG-XXXX-XXXX` works in
+every language: the website forwards it to the ban's page in the
+visitor's language, or to the ban search if the ban is not public.
 
 The ban-id has the fixed shape `WG-XXXX-XXXX`: the prefix `WG-` and
 eight random characters of Crockford base32 in two groups of four.
