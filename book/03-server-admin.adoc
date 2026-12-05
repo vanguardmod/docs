@@ -216,7 +216,8 @@ without `expires`). Expired bans, mutes and warnings are removed
 automatically.
 
 Why text files: they are easy to back up (copy one file), to compare
-(`diff`) and to generate (the config builder, <<config-builder>>);
+(`diff`) and to generate (the config builder edits the levels file
+since v0.7.0, <<config-builder-admin-levels>>);
 a damaged line only loses that record, the rest loads. Unknown keys and
 sections are skipped, so newer versions can add fields without breaking
 older files.
