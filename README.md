@@ -90,6 +90,8 @@ override it with `make pdf VERSION=0.5.0`.
     tools/check_editions.py
                  fails when book/ and book-de/ differ in files or section ids
     CHANGELOG.md manual changelog (Keep a Changelog), also the release text
+    CONTRIBUTING.md, CONTRIBUTING.de.md
+                 how to contribute (English / German)
     ROADMAP.md   roadmap across all vanguardmod repositories
 
 ## Editions
@@ -258,6 +260,13 @@ picks up **published** releases: the draft from step 3 becomes visible on
 vanguardmod.com/docs within an hour of publishing it.
 
 ## Contributing
+
+Start with [`CONTRIBUTING.md`](CONTRIBUTING.md) (Deutsch:
+[`CONTRIBUTING.de.md`](CONTRIBUTING.de.md)): build and check, the
+editions rule and the changelog rule. Rules shared by all VanguardMod
+repositories (workflow, Conventional Commits, security reports):
+[organisation guide](https://github.com/vanguardmod/.github/blob/main/CONTRIBUTING.md).
+What changed: [`CHANGELOG.md`](CHANGELOG.md). In short:
 
 - One cvar = one file in `cvar/`, one command = one file in `cmd/`;
   include new pages from `book/06-cvars.adoc` / `book/07-commands.adoc`

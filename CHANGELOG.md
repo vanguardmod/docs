@@ -22,6 +22,9 @@ the release workflow uses it as the GitHub Release description.
   offline `!ban #id`, the permissions `finger`, `seen`, `adminchat`,
   `report`, the new default levels with an upgrade note, the cvar page
   `vg_admin_historyexpire` and the command page `vg_adminmenu`.
+- Contributor guide for the manual: `CONTRIBUTING.md` and
+  `CONTRIBUTING.de.md` (build and check, English + German rule, section
+  ids, changelog rule), linked from the README. No change to the book.
 
 ### Changed
 
