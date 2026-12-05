@@ -1,0 +1,27 @@
+[[cvar.vg_fun_throwknives_lifetime]]
+=== vg_fun_throwknives_lifetime
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `30`
+| Type          | int (seconds)
+| Flags         | `CVAR_ARCHIVE`
+| Origin        | {vg-name}
+| In cup mode   | ignored; the feature is off while <<cvar.vg_fun>> is `0`
+| Range         | `5` – `300` (clamped)
+| Since         | unreleased
+| Scope         | server
+|===
+
+Seconds after the throw until the knife disappears, also when it is lying on the ground unclaimed.
+
+.Example
+[source,console]
+----
+set vg_fun_throwknives_lifetime 60
+----
+
+==== See also
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_throwknives>>

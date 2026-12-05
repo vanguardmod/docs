@@ -1,0 +1,27 @@
+[[cvar.vg_fun_throwknives_damage]]
+=== vg_fun_throwknives_damage
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `50`
+| Type          | int
+| Flags         | `CVAR_ARCHIVE`
+| Origin        | {vg-name}
+| In cup mode   | ignored; the feature is off while <<cvar.vg_fun>> is `0`
+| Range         | `1` – `500` (clamped)
+| Since         | unreleased
+| Scope         | server
+|===
+
+Damage per hit before the hitbox region multipliers (head, arms, legs) of the multi-region hitbox mode. No backstab or covert-ops bonus for thrown knives.
+
+.Example
+[source,console]
+----
+set vg_fun_throwknives_damage 75
+----
+
+==== See also
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_throwknives>>
