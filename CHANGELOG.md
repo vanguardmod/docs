@@ -13,6 +13,12 @@ the release workflow uses it as the GitHub Release description.
 
 ## [Unreleased]
 
+### Added
+
+- Contributor guide for the manual: `CONTRIBUTING.md` and
+  `CONTRIBUTING.de.md` (build and check, English + German rule, section
+  ids, changelog rule), linked from the README. No change to the book.
+
 ## [0.6.1] — 2026-12-05
 
 ### Fixed
