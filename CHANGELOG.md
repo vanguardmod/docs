@@ -20,6 +20,17 @@ the release workflow uses it as the GitHub Release description.
   permissions and a command row in chapter 3, and 8 cvar pages
   (`vg_fun_tyranny*`) in `cvar/` and `cvar-de/`; still of the admin-fun
   GIF with a link (media repo).
+- Chapter 5 "Explosives and projectiles", both editions, for mod
+  v0.13.0 (fun group B): kicking grenades away, party panzer and
+  medpack panzer, rocket speed / gravity / guided / homing rockets,
+  shooting projectiles out of the air, dynamite fuse time and chain
+  reactions; a party-panzer pattern note in "Which keys a map may
+  set"; 43 new rows in the locked sub-cvar table.
+- 43 cvar pages (`cvar/` and `cvar-de/`) for `vg_fun_kick*`,
+  `vg_fun_partypanzer*`, `vg_fun_panzer_*`, `vg_fun_rocket_*`,
+  `vg_fun_vulnerable*` and `vg_fun_dynamite_*`, listed in chapter 6.
+- Four animations (with PDF stills) from the media repository:
+  grenade kick, party panzer, guided rocket, dynamite chain.
 - Chapter 5, both editions: media for the fun-pack features that had
   none (mod v0.11.1, media repo PR #5): infinite-sprint, knockback,
   fast-reload and map-gravity GIFs (still in the PDF), headshot-only +

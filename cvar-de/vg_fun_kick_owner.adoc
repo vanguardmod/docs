@@ -1,0 +1,42 @@
+// Source: vanguard fun group B, explosives & projectiles (v0.13.0):
+// src/game/g_vg_fun_explosives.c (vg_FunB_RegisterCvars registration,
+// vg_FunB_Refresh clamps, behaviour) and docs/VG_FUN_MODE.md.
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_kick_owner]]
+=== vg_fun_kick_owner
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert | `0`
+| Typ          | int
+| Flags        | `CVAR_ARCHIVE`
+| Herkunft     | {vg-name}
+| Im Cup-Mode  | ignoriert; die Funktion ist aus, solange <<cvar.vg_fun>> `0` ist
+| Wertebereich | `0`, `1`, `2`
+| Seit         | v0.13.0
+| Bereich      | Server
+|===
+
+Kick: wer die Kills eines gekickten Projektils bekommt (Dynamit und Satchels wechseln nie den Besitzer).
+
+Werte:
+
+* `0` – Werfer behält die Kills
+* `1` – Kicker wird Besitzer
+* `2` – Kicker wird nur bei gegnerischen Projektilen Besitzer
+
+Mehr dazu in <<fun-mode-kick>>.
+
+[[vg_fun_kick_owner-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun_kick_owner 0
+----
+
+[[vg_fun_kick_owner-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_kick>>

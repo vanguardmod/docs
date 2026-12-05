@@ -1,0 +1,36 @@
+// Source: vanguard fun group B, explosives & projectiles (v0.13.0):
+// src/game/g_vg_fun_explosives.c (vg_FunB_RegisterCvars registration,
+// vg_FunB_Refresh clamps, behaviour) and docs/VG_FUN_MODE.md.
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_dynamite_time]]
+=== vg_fun_dynamite_time
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert | `0`
+| Typ          | int
+| Flags        | `CVAR_ARCHIVE`
+| Herkunft     | {vg-name}
+| Im Cup-Mode  | ignoriert; die Funktion ist aus, solange <<cvar.vg_fun>> `0` ist
+| Wertebereich | `0` oder `5` – `120` (begrenzt)
+| Seit         | v0.13.0
+| Bereich      | Server
+|===
+
+Dynamit-Zündzeit in Sekunden (0 = Standard 30).
+
+Mehr dazu in <<fun-mode-dynamite>>.
+
+[[vg_fun_dynamite_time-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun_dynamite_time 15
+----
+
+[[vg_fun_dynamite_time-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_dynamite_chain>>

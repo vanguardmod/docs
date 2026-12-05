@@ -1,0 +1,35 @@
+// Source: vanguard fun group B, explosives & projectiles (v0.13.0):
+// src/game/g_vg_fun_explosives.c (vg_FunB_RegisterCvars registration,
+// vg_FunB_Refresh clamps, behaviour) and docs/VG_FUN_MODE.md.
+[[cvar.vg_fun_partypanzer_maxlive]]
+=== vg_fun_partypanzer_maxlive
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default     | `60`
+| Type        | int
+| Flags       | `CVAR_ARCHIVE`
+| Origin      | {vg-name}
+| In cup mode | ignored; the feature is off while <<cvar.vg_fun>> is `0`
+| Range       | `10` – `300` (clamped)
+| Since       | v0.13.0
+| Scope       | server
+|===
+
+Party panzer: rockets alive on the whole map at most.
+
+More in <<fun-mode-party-panzer>>.
+
+[[vg_fun_partypanzer_maxlive-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun_partypanzer_maxlive 60
+----
+
+[[vg_fun_partypanzer_maxlive-see-also]]
+==== See also
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_partypanzer>>

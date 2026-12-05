@@ -1,0 +1,41 @@
+// Source: vanguard fun group B, explosives & projectiles (v0.13.0):
+// src/game/g_vg_fun_explosives.c (vg_FunB_RegisterCvars registration,
+// vg_FunB_Refresh clamps, behaviour) and docs/VG_FUN_MODE.md.
+[[cvar.vg_fun_partypanzer_teams]]
+=== vg_fun_partypanzer_teams
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default     | `3`
+| Type        | int
+| Flags       | `CVAR_ARCHIVE`
+| Origin      | {vg-name}
+| In cup mode | ignored; the feature is off while <<cvar.vg_fun>> is `0`
+| Range       | `1`, `2`, `3`
+| Since       | v0.13.0
+| Scope       | server
+|===
+
+Party panzer: which teams fire patterns.
+
+Values:
+
+* `1` – Axis only
+* `2` – Allies only
+* `3` – Both teams
+
+More in <<fun-mode-party-panzer>>.
+
+[[vg_fun_partypanzer_teams-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun_partypanzer_teams 3
+----
+
+[[vg_fun_partypanzer_teams-see-also]]
+==== See also
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_partypanzer>>

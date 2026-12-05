@@ -1,0 +1,35 @@
+// Source: vanguard fun group B, explosives & projectiles (v0.13.0):
+// src/game/g_vg_fun_explosives.c (vg_FunB_RegisterCvars registration,
+// vg_FunB_Refresh clamps, behaviour) and docs/VG_FUN_MODE.md.
+[[cvar.vg_fun_dynamite_chain_delay]]
+=== vg_fun_dynamite_chain_delay
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default     | `300`
+| Type        | int
+| Flags       | `CVAR_ARCHIVE`
+| Origin      | {vg-name}
+| In cup mode | ignored; the feature is off while <<cvar.vg_fun>> is `0`
+| Range       | `0` – `5000` (clamped)
+| Since       | v0.13.0
+| Scope       | server
+|===
+
+Dynamite chain: ms between the blast and the chained explosion.
+
+More in <<fun-mode-dynamite>>.
+
+[[vg_fun_dynamite_chain_delay-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun_dynamite_chain_delay 300
+----
+
+[[vg_fun_dynamite_chain_delay-see-also]]
+==== See also
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_dynamite_chain>>

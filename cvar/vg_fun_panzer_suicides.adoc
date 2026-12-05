@@ -1,0 +1,34 @@
+// Source: vanguard fun group B, explosives & projectiles (v0.13.0):
+// src/game/g_vg_fun_explosives.c (vg_FunB_RegisterCvars registration,
+// vg_FunB_Refresh clamps, behaviour) and docs/VG_FUN_MODE.md.
+[[cvar.vg_fun_panzer_suicides]]
+=== vg_fun_panzer_suicides
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default     | `0`
+| Type        | int
+| Flags       | `CVAR_ARCHIVE`
+| Origin      | {vg-name}
+| In cup mode | ignored; the feature is off while <<cvar.vg_fun>> is `0`
+| Range       | `0` – `50` (clamped)
+| Since       | v0.13.0
+| Scope       | server
+|===
+
+Medpack panzer: after this many panzer self-kills on a map the player's panzer fires med packs (0 = off).
+
+More in <<fun-mode-party-panzer>>.
+
+[[vg_fun_panzer_suicides-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun_panzer_suicides 3
+----
+
+[[vg_fun_panzer_suicides-see-also]]
+==== See also
+
+* <<cvar.vg_fun>>

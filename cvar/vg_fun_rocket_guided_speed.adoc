@@ -1,0 +1,35 @@
+// Source: vanguard fun group B, explosives & projectiles (v0.13.0):
+// src/game/g_vg_fun_explosives.c (vg_FunB_RegisterCvars registration,
+// vg_FunB_Refresh clamps, behaviour) and docs/VG_FUN_MODE.md.
+[[cvar.vg_fun_rocket_guided_speed]]
+=== vg_fun_rocket_guided_speed
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default     | `1200`
+| Type        | int
+| Flags       | `CVAR_ARCHIVE`
+| Origin      | {vg-name}
+| In cup mode | ignored; the feature is off while <<cvar.vg_fun>> is `0`
+| Range       | `0` or `300` – `6000` (clamped)
+| Since       | v0.13.0
+| Scope       | server
+|===
+
+Speed of guided/homing rockets in units/s (0 = vg_fun_rocket_speed).
+
+More in <<fun-mode-rockets>>.
+
+[[vg_fun_rocket_guided_speed-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun_rocket_guided_speed 1200
+----
+
+[[vg_fun_rocket_guided_speed-see-also]]
+==== See also
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_rocket_guided>>

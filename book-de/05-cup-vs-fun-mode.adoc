@@ -174,6 +174,49 @@ Doppelsprung v0.7.4 oder neuer.
 | Cvar               | Cup-Standard | Fun-Mode
 
 | <<cvar.vg_fun_classmod_carry,`vg_fun_classmod_carry`>> | `0` | Splitterschutzweste, Gegnererkennung, MG-Abkühlung für jede Klasse, Bitmaske (v0.13.0)
+| <<cvar.vg_fun_dynamite_chain,`vg_fun_dynamite_chain`>> | `0` | Dynamit-Kettenreaktionen (seit v0.13.0)
+| <<cvar.vg_fun_dynamite_chain_delay,`vg_fun_dynamite_chain_delay`>> | `300` | Dynamit-Kette: ms zwischen der Explosion und der Kettenexplosion (seit v0.13.0)
+| <<cvar.vg_fun_dynamite_chain_radius,`vg_fun_dynamite_chain_radius`>> | `0` | Radius der Dynamit-Kettenreaktion in Einheiten (0 = Splash-Radius der Explosion) (seit v0.13.0)
+| <<cvar.vg_fun_dynamite_chain_team,`vg_fun_dynamite_chain_team`>> | `0` | Dynamit-Kette: wessen Dynamit gezündet wird (seit v0.13.0)
+| <<cvar.vg_fun_dynamite_chain_unarmed,`vg_fun_dynamite_chain_unarmed`>> | `0` | Dynamit-Kette: auch unscharfes Dynamit wird gezündet (seit v0.13.0)
+| <<cvar.vg_fun_dynamite_time,`vg_fun_dynamite_time`>> | `0` | Dynamit-Zündzeit in Sekunden (0 = Standard 30) (seit v0.13.0)
+| <<cvar.vg_fun_kick,`vg_fun_kick`>> | `0` | Granaten wegkicken: was ein Spieler mit +activate wegkicken kann (seit v0.13.0)
+| <<cvar.vg_fun_kick_angle,`vg_fun_kick_angle`>> | `30` | Kick: halber Öffnungswinkel in Grad um die Blickrichtung (seit v0.13.0)
+| <<cvar.vg_fun_kick_classes,`vg_fun_kick_classes`>> | `0` | Kick: Klassen, die kicken dürfen (0 = alle Klassen) (seit v0.13.0)
+| <<cvar.vg_fun_kick_cooldown,`vg_fun_kick_cooldown`>> | `1000` | Kick: ms zwischen zwei Kicks eines Spielers (seit v0.13.0)
+| <<cvar.vg_fun_kick_force,`vg_fun_kick_force`>> | `500` | Kick-Geschwindigkeit in Einheiten/s (seit v0.13.0)
+| <<cvar.vg_fun_kick_lift,`vg_fun_kick_lift`>> | `200` | Zusätzliche Aufwärtsgeschwindigkeit eines Kicks in Einheiten/s (seit v0.13.0)
+| <<cvar.vg_fun_kick_owner,`vg_fun_kick_owner`>> | `0` | Kick: wer die Kills eines gekickten Projektils bekommt (Dynamit und Satchels wechseln nie den Besitzer) (seit v0.13.0)
+| <<cvar.vg_fun_kick_range,`vg_fun_kick_range`>> | `80` | Kick-Reichweite vom Körper des Spielers in Einheiten (seit v0.13.0)
+| <<cvar.vg_fun_kick_teams,`vg_fun_kick_teams`>> | `3` | Kick: wessen Projektile gekickt werden können (seit v0.13.0)
+| <<cvar.vg_fun_panzer_medpack_count,`vg_fun_panzer_medpack_count`>> | `1` | Medpack-Panzer: Medipacks pro Schuss (seit v0.13.0)
+| <<cvar.vg_fun_panzer_medpack_speed,`vg_fun_panzer_medpack_speed`>> | `900` | Medpack-Panzer: Abschussgeschwindigkeit der Packs in Einheiten/s (seit v0.13.0)
+| <<cvar.vg_fun_panzer_suicides,`vg_fun_panzer_suicides`>> | `0` | Medpack-Panzer: nach so vielen Panzer-Selbstkills auf einer Map feuert die Panzerfaust des Spielers Medipacks (0 = aus) (seit v0.13.0)
+| <<cvar.vg_fun_partypanzer,`vg_fun_partypanzer`>> | `0` | Party-Panzer: ein Panzerfaust-/Bazooka-Schuss feuert ein Raketenmuster (seit v0.13.0)
+| <<cvar.vg_fun_partypanzer_cooldown,`vg_fun_partypanzer_cooldown`>> | `0` | Party-Panzer: ms zwischen zwei Mustern eines Spielers (0 = keine) (seit v0.13.0)
+| <<cvar.vg_fun_partypanzer_damage,`vg_fun_partypanzer_damage`>> | `1.0` | Party-Panzer: Schadensfaktor jeder Musterrakete (0 = harmloses Feuerwerk) (seit v0.13.0)
+| <<cvar.vg_fun_partypanzer_max,`vg_fun_partypanzer_max`>> | `9` | Party-Panzer: höchstens so viele Raketen pro Schuss (seit v0.13.0)
+| <<cvar.vg_fun_partypanzer_maxlive,`vg_fun_partypanzer_maxlive`>> | `60` | Party-Panzer: höchstens so viele Raketen gleichzeitig auf der Map (seit v0.13.0)
+| <<cvar.vg_fun_partypanzer_pattern,`vg_fun_partypanzer_pattern`>> | `10001/01010/00100/01010/10001` | Party-Panzer-Muster: bis zu 5 Zeilen aus 1 (Rakete) / 0 (leer), oberste Zeile zuerst, getrennt durch / (seit v0.13.0)
+| <<cvar.vg_fun_partypanzer_spread,`vg_fun_partypanzer_spread`>> | `3.0` | Party-Panzer: Grad zwischen zwei benachbarten Musterzellen (seit v0.13.0)
+| <<cvar.vg_fun_partypanzer_teams,`vg_fun_partypanzer_teams`>> | `3` | Party-Panzer: welche Teams Muster feuern (seit v0.13.0)
+| <<cvar.vg_fun_rocket_gravity,`vg_fun_rocket_gravity`>> | `0` | Raketen-Schwerkraft in Einheiten/s² (0 = gerade Linie, 800 = Spieler-Schwerkraft) (seit v0.13.0)
+| <<cvar.vg_fun_rocket_guided,`vg_fun_rocket_guided`>> | `0` | Gelenkte oder zielsuchende Raketen (seit v0.13.0)
+| <<cvar.vg_fun_rocket_guided_speed,`vg_fun_rocket_guided_speed`>> | `1200` | Geschwindigkeit gelenkter/zielsuchender Raketen in Einheiten/s (0 = vg_fun_rocket_speed) (seit v0.13.0)
+| <<cvar.vg_fun_rocket_homing_angle,`vg_fun_rocket_homing_angle`>> | `60` | Zielsuchende Raketen: halber Öffnungswinkel des Suchkegels in Grad (seit v0.13.0)
+| <<cvar.vg_fun_rocket_homing_range,`vg_fun_rocket_homing_range`>> | `2000` | Zielsuchende Raketen: Suchreichweite in Einheiten (seit v0.13.0)
+| <<cvar.vg_fun_rocket_homing_warn,`vg_fun_rocket_homing_warn`>> | `1` | Zielsuchende Raketen: das Ziel mit einer Meldung in der Bildschirmmitte warnen (seit v0.13.0)
+| <<cvar.vg_fun_rocket_maxsteered,`vg_fun_rocket_maxsteered`>> | `16` | Höchstens so viele gesteuerte Raketen auf der Map (weitere fliegen gerade) (seit v0.13.0)
+| <<cvar.vg_fun_rocket_speed,`vg_fun_rocket_speed`>> | `0` | Raketengeschwindigkeit in Einheiten/s (0 = Standard 2500) (seit v0.13.0)
+| <<cvar.vg_fun_rocket_steer_delay,`vg_fun_rocket_steer_delay`>> | `150` | ms gerader Flug, bevor eine Rakete zu lenken beginnt (seit v0.13.0)
+| <<cvar.vg_fun_rocket_turnrate,`vg_fun_rocket_turnrate`>> | `120` | Wendegeschwindigkeit gesteuerter Raketen in Grad/s (seit v0.13.0)
+| <<cvar.vg_fun_vulnerable,`vg_fun_vulnerable`>> | `0` | Abschießbare Projektile: was Kugeln und Explosionen zerstören können (seit v0.13.0)
+| <<cvar.vg_fun_vulnerable_credit,`vg_fun_vulnerable_credit`>> | `0` | Abschießbare Projektile: wer ein Projektil zerstört, bekommt die Kills seiner Explosion (seit v0.13.0)
+| <<cvar.vg_fun_vulnerable_delay,`vg_fun_vulnerable_delay`>> | `100` | Abschießbare Projektile: ms von der Zerstörung bis zur Explosion (seit v0.13.0)
+| <<cvar.vg_fun_vulnerable_health,`vg_fun_vulnerable_health`>> | `20` | Abschießbare Projektile: Trefferpunkte eines Projektils (seit v0.13.0)
+| <<cvar.vg_fun_vulnerable_size,`vg_fun_vulnerable_size`>> | `12` | Abschießbare Projektile: Trefferradius für Kugeln in Einheiten (seit v0.13.0)
+| <<cvar.vg_fun_vulnerable_splash,`vg_fun_vulnerable_splash`>> | `1` | Abschießbare Projektile: Explosionen beschädigen Projektile ebenfalls (seit v0.13.0)
+| <<cvar.vg_fun_vulnerable_team,`vg_fun_vulnerable_team`>> | `0` | Abschießbare Projektile: auch Projektile des eigenen Teams sind treffbar (seit v0.13.0)
 
 | <<cvar.vg_fun_crazygravity,`vg_fun_crazygravity`>> | `0` | `1` ändert die Schwerkraft der Spieler in Abständen zufällig (v0.13.0)
 
@@ -891,6 +934,204 @@ der Schalter an ist, listet `/vg_funinfo` „Admin-Spaßbefehle“.
 .`!pop` schlägt den Helm ab, `!launch` schießt den Spieler in die Luft. https://github.com/vanguardmod/media/blob/main/gifs/fun-modes-admin-fun.gif[Animation]
 image::fun-modes-admin-fun-still.png[Admin-Spaßbefehle,pdfwidth=60%]
 
+// Source: vanguard fun group B, explosives & projectiles (v0.13.0),
+// src/game/g_vg_fun_explosives.c and docs/VG_FUN_MODE.md ("Fun mode:
+// explosives & projectiles"). Checked with headless bot soaks and on
+// the test rig; the cvar pages carry the exact ranges.
+[[fun-mode-explosives]]
+=== Sprengstoff und Projektile
+
+Fünf weitere Spielereien rund um Granaten, Raketen und Dynamit (seit
+v0.13.0). Wie alles im Fun-Mode sind sie standardmäßig aus, werden
+ignoriert, solange <<cvar.vg_fun>> `0` ist, wirken innerhalb eines
+Server-Frames und können von einer Map gesetzt werden
+(<<fun-mode-map-settings>>). Clients brauchen keinen Download.
+
+[source,console]
+----
+set vg_fun 1
+set vg_fun_kick 15
+set vg_fun_partypanzer 1
+set vg_fun_rocket_guided 2
+set vg_fun_vulnerable 31
+set vg_fun_dynamite_time 15
+set vg_fun_dynamite_chain 1
+----
+
+[[fun-mode-kick]]
+==== Granaten wegkicken
+
+Mit <<cvar.vg_fun_kick>> geht ein Spieler zu einer Granate, Rauchgranate,
+einem Luftschlag-Kanister, Dynamit oder einer Satchel und kickt sie mit
+`+activate` weg. Die Cvar ist eine Bitmaske dessen, was gekickt werden
+kann: `1` Handgranaten, `2` Gewehrgranaten, `4` Rauchgranaten, `8`
+Luftschlag-Kanister, `16` Dynamit, `32` Satchels (`15` = alles außer
+Dynamit und Satchels).
+
+* *Reichweite:* Das Projektil muss höchstens
+  <<cvar.vg_fun_kick_range>> Einheiten vom Körper entfernt sein,
+  innerhalb von ±<<cvar.vg_fun_kick_angle>> Grad um die Blickrichtung,
+  höchstens 64 Einheiten darüber oder darunter, ohne Wand dazwischen.
+  Das nächste wird gekickt.
+* *Richtung:* wohin der Spieler schaut, mit <<cvar.vg_fun_kick_force>>
+  und <<cvar.vg_fun_kick_lift>>. Wer nach unten schaut, kickt flach
+  über den Boden; wer nach oben schaut, lobbt (höchstens 60°).
+* *Reihenfolge bei `+activate`:* zuerst Körper ziehen, dann der Kick,
+  dann das normale Schubsen. Steht ein Spieler näher davor, wird er
+  geschubst, <<cvar.vg_fun_shove>> funktioniert also auch neben einer
+  Granate.
+* *Zünder laufen weiter:* Eine gekickte Granate explodiert pünktlich,
+  gekicktes scharfes Dynamit tickt weiter. Dynamit, das vom Objective
+  weggekickt wurde, zerstört es nicht mehr.
+* *Kills:* <<cvar.vg_fun_kick_owner>> `0` lässt sie beim Werfer, `1`
+  gibt sie dem Kicker, `2` nur, wenn er ein gegnerisches Projektil
+  zurückkickt. Dynamit und Satchels wechseln nie den Besitzer.
+* *Grenzen:* <<cvar.vg_fun_kick_cooldown>> zwischen zwei Kicks;
+  <<cvar.vg_fun_kick_classes>> und <<cvar.vg_fun_kick_teams>> legen
+  fest, wer kicken darf und wessen Projektile. Bots kicken nie. Jeder
+  Kick steht im Server-Log (`Kick: <client> <entity> <weapon>`).
+
+// Animation from https://github.com/vanguardmod/media (gifs/fun-modes-grenade-kick.gif); how it was
+// recorded is in gifs/INDEX.md. The PDF cannot animate, so it shows a still frame
+// of the GIF (fun-modes-grenade-kick-still.png) with a note pointing to the HTML/online version.
+ifdef::backend-pdf[]
+.Ein Covert Ops kickt seine Rauchgranate weg Animation in der HTML-/Online-Version.
+image::fun-modes-grenade-kick-still.png[Granaten-Kick,pdfwidth=100%]
+endif::[]
+ifndef::backend-pdf[]
+.Ein Covert Ops kickt seine Rauchgranate weg
+image::fun-modes-grenade-kick.gif[Granaten-Kick]
+endif::[]
+
+[[fun-mode-party-panzer]]
+==== Party-Panzer und Medpack-Panzer
+
+Mit <<cvar.vg_fun_partypanzer>> feuert ein Panzerfaust- oder
+Bazooka-Schuss ein ganzes Raketenmuster.
+<<cvar.vg_fun_partypanzer_pattern>> zeichnet es: bis zu 5 Zeilen aus
+`1` (Rakete) und `0` (leer), oberste Zeile zuerst, getrennt durch `/`.
+Der Standard `10001/01010/00100/01010/10001` ist ein X aus 9 Raketen;
+`010/111/010` ist ein Plus. Jede Zeile wird auf das Fadenkreuz
+zentriert.
+
+* <<cvar.vg_fun_partypanzer_spread>> ist der Winkel zwischen zwei
+  benachbarten Zellen, <<cvar.vg_fun_partypanzer_damage>> skaliert den
+  Schaden jeder Musterrakete (`0` = harmloses Feuerwerk).
+* *Grenzen:* <<cvar.vg_fun_partypanzer_max>> Raketen pro Schuss,
+  <<cvar.vg_fun_partypanzer_maxlive>> auf der ganzen Map,
+  <<cvar.vg_fun_partypanzer_cooldown>> zwischen zwei Mustern eines
+  Spielers, <<cvar.vg_fun_partypanzer_teams>> für die Teams. Die
+  zusätzlichen Raketen kosten keine Munition. Ein Muster mit Tippfehler
+  feuert eine normale Rakete und schreibt eine Warnung ins Log.
+
+*Medpack-Panzer:* Steht <<cvar.vg_fun_panzer_suicides>> auf N, feuert
+ein Spieler, der sich auf dieser Map N-mal mit der eigenen Panzerfaust
+getötet hat, Medipacks statt Raketen
+(<<cvar.vg_fun_panzer_medpack_count>> pro Schuss,
+<<cvar.vg_fun_panzer_medpack_speed>>). Er bekommt dabei einmal eine
+Meldung. Auf der nächsten Map beginnt der Zähler neu.
+
+// Animation from https://github.com/vanguardmod/media (gifs/fun-modes-party-panzer.gif); how it was
+// recorded is in gifs/INDEX.md. The PDF cannot animate, so it shows a still frame
+// of the GIF (fun-modes-party-panzer-still.png) with a note pointing to the HTML/online version.
+ifdef::backend-pdf[]
+.Party-Panzer: ein Schuss, neun Raketen als X Animation in der HTML-/Online-Version.
+image::fun-modes-party-panzer-still.png[Party-Panzer,pdfwidth=100%]
+endif::[]
+ifndef::backend-pdf[]
+.Party-Panzer: ein Schuss, neun Raketen als X
+image::fun-modes-party-panzer.gif[Party-Panzer]
+endif::[]
+
+[[fun-mode-rockets]]
+==== Raketen: Geschwindigkeit, Schwerkraft, gelenkt und zielsuchend
+
+* <<cvar.vg_fun_rocket_speed>> setzt die Raketengeschwindigkeit
+  (Standard 2500).
+* <<cvar.vg_fun_rocket_gravity>> lässt Raketen wie eine Mörsergranate
+  fallen (`800` = dieselbe Schwerkraft wie für Spieler).
+* <<cvar.vg_fun_rocket_guided>> `1`: Die Rakete folgt dem Fadenkreuz
+  des Schützen, solange er lebt. `2`: zielsuchend, sie sucht den
+  nächsten sichtbaren Gegner innerhalb von
+  <<cvar.vg_fun_rocket_homing_range>> und ±<<cvar.vg_fun_rocket_homing_angle>>
+  Grad vor sich und bleibt an ihm, solange er sichtbar ist. Spieler mit
+  Spawnschutz und verkleidete Covert Ops werden ignoriert. Das Ziel
+  wird gewarnt (<<cvar.vg_fun_rocket_homing_warn>>).
+* Gesteuerte Raketen fliegen mit <<cvar.vg_fun_rocket_guided_speed>>,
+  drehen höchstens <<cvar.vg_fun_rocket_turnrate>> Grad pro Sekunde und
+  beginnen nach <<cvar.vg_fun_rocket_steer_delay>> ms zu lenken.
+  <<cvar.vg_fun_rocket_maxsteered>> begrenzt, wie viele gleichzeitig
+  gesteuert werden; weitere fliegen gerade.
+
+Das gilt auch für Party-Panzer-Raketen: neun zielsuchende Raketen auf
+einmal sind möglich.
+
+// Animation from https://github.com/vanguardmod/media (gifs/fun-modes-guided-rocket.gif); how it was
+// recorded is in gifs/INDEX.md. The PDF cannot animate, so it shows a still frame
+// of the GIF (fun-modes-guided-rocket-still.png) with a note pointing to the HTML/online version.
+ifdef::backend-pdf[]
+.Eine gelenkte Rakete folgt dem Blick Animation in der HTML-/Online-Version.
+image::fun-modes-guided-rocket-still.png[Gelenkte Rakete,pdfwidth=100%]
+endif::[]
+ifndef::backend-pdf[]
+.Eine gelenkte Rakete folgt dem Blick
+image::fun-modes-guided-rocket.gif[Gelenkte Rakete]
+endif::[]
+
+[[fun-mode-shootable]]
+==== Projektile aus der Luft schießen
+
+Mit <<cvar.vg_fun_vulnerable>> können Kugeln und Explosionen
+Projektile zerstören. Bitmaske: `1` fliegende Raketen, `2`
+Handgranaten, `4` Gewehrgranaten, `8` Luftschlag-Kanister (bevor der
+Angriff gerufen ist; ein zerstörter Kanister bricht ihn ab), `16`
+Satchels, `32` unscharfes Dynamit, `64` scharfes Dynamit, `128`
+Mörsergranaten.
+
+* Ein Projektil hat <<cvar.vg_fun_vulnerable_health>> Trefferpunkte und
+  einen Trefferradius von <<cvar.vg_fun_vulnerable_size>> Einheiten.
+  Kugeln werden dort geprüft, wo der Schütze das Projektil gesehen hat,
+  so lassen sich auch schnelle Raketen treffen.
+* <<cvar.vg_fun_vulnerable_splash>> lässt auch Explosionen Projektile
+  beschädigen (eine Kette hochgehender Granaten).
+* <<cvar.vg_fun_vulnerable_team>> `0`: nur gegnerische Projektile sind
+  treffbar. <<cvar.vg_fun_vulnerable_credit>> `1` gibt die Kills der
+  Explosion dem, der das Projektil zerstört hat.
+* Ein zerstörtes Projektil explodiert, wo es ist, nach
+  <<cvar.vg_fun_vulnerable_delay>> ms, mit seinem normalen Schaden.
+  Scharfes Dynamit, das auf einem Objective zerschossen wird, zerstört
+  das Objective; darum hat es ein eigenes Bit.
+
+[[fun-mode-dynamite]]
+==== Dynamit: Zündzeit und Kettenreaktionen
+
+* <<cvar.vg_fun_dynamite_time>> setzt die Zündzeit von scharfem Dynamit
+  in Sekunden (Standard 30). Der Pionier sieht "Dynamit ist jetzt scharf
+  mit N Sekunden Zünder!" (mit `cl_lang de`). Das pulsierende
+  Licht des Dynamits und die Bots rechnen weiter mit 30 Sekunden.
+* <<cvar.vg_fun_dynamite_chain>> `1`: Explodierendes Dynamit zündet
+  anderes Dynamit im Umkreis von <<cvar.vg_fun_dynamite_chain_radius>>
+  (`0` = Explosionsradius). `2`: Jede Explosion tut das. Das
+  mitgerissene Dynamit geht <<cvar.vg_fun_dynamite_chain_delay>> ms
+  später hoch; eine Wand dazwischen unterbricht die Kette.
+* <<cvar.vg_fun_dynamite_chain_unarmed>> lässt auch unscharfes Dynamit
+  mitgehen, <<cvar.vg_fun_dynamite_chain_team>> beschränkt die Kette auf
+  ein Team.
+* Mitgerissenes scharfes Dynamit auf einem Objective zerstört es genau
+  so, als wäre seine Zündzeit abgelaufen (Map-Skripte, Ansagen, XP).
+
+// Animation from https://github.com/vanguardmod/media (gifs/fun-modes-dynamite-chain.gif); how it was
+// recorded is in gifs/INDEX.md. The PDF cannot animate, so it shows a still frame
+// of the GIF (fun-modes-dynamite-chain-still.png) with a note pointing to the HTML/online version.
+ifdef::backend-pdf[]
+.Ein Pistolenschuss löst eine Kette aus drei Dynamitstangen aus Animation in der HTML-/Online-Version.
+image::fun-modes-dynamite-chain-still.png[Dynamit-Kette,pdfwidth=100%]
+endif::[]
+ifndef::backend-pdf[]
+.Ein Pistolenschuss löst eine Kette aus drei Dynamitstangen aus
+image::fun-modes-dynamite-chain.gif[Dynamit-Kette]
+endif::[]
+
 [[fun-mode-pack-info]]
 === Welche Features sind an?
 
@@ -973,6 +1214,9 @@ müssen 1 bis 31 Zeichen aus `A-Z a-z 0-9 . + -` sein; Zahlen werden auf
 dieselben Bereiche begrenzt wie bei den Cvars. Um einen Waffenkrieg für
 deine Map auszuschalten, schreib `vg_fun_weaponwar off`; leere Werte
 werden abgelehnt.
+Ein Party-Panzer-Muster (<<fun-mode-party-panzer>>) schreibst du mit
+`+` zwischen den Zeilen, weil `/` in einem Wert nicht erlaubt ist:
+`vg_fun_partypanzer_pattern 010+111+010`.
 
 Eine Map kann *nie* <<cvar.vg_fun>> selbst setzen (sie kann keinen
 Cup-Server zum Fun-Server machen), auch nicht

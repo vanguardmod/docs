@@ -1,0 +1,35 @@
+// Source: vanguard fun group B, explosives & projectiles (v0.13.0):
+// src/game/g_vg_fun_explosives.c (vg_FunB_RegisterCvars registration,
+// vg_FunB_Refresh clamps, behaviour) and docs/VG_FUN_MODE.md.
+[[cvar.vg_fun_rocket_turnrate]]
+=== vg_fun_rocket_turnrate
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default     | `120`
+| Type        | int
+| Flags       | `CVAR_ARCHIVE`
+| Origin      | {vg-name}
+| In cup mode | ignored; the feature is off while <<cvar.vg_fun>> is `0`
+| Range       | `10` – `720` (clamped)
+| Since       | v0.13.0
+| Scope       | server
+|===
+
+Turn rate of steered rockets in degrees/s.
+
+More in <<fun-mode-rockets>>.
+
+[[vg_fun_rocket_turnrate-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun_rocket_turnrate 120
+----
+
+[[vg_fun_rocket_turnrate-see-also]]
+==== See also
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_rocket_guided>>

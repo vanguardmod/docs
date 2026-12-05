@@ -1,0 +1,35 @@
+// Source: vanguard fun group B, explosives & projectiles (v0.13.0):
+// src/game/g_vg_fun_explosives.c (vg_FunB_RegisterCvars registration,
+// vg_FunB_Refresh clamps, behaviour) and docs/VG_FUN_MODE.md.
+[[cvar.vg_fun_vulnerable_delay]]
+=== vg_fun_vulnerable_delay
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default     | `100`
+| Type        | int
+| Flags       | `CVAR_ARCHIVE`
+| Origin      | {vg-name}
+| In cup mode | ignored; the feature is off while <<cvar.vg_fun>> is `0`
+| Range       | `0` – `2000` (clamped)
+| Since       | v0.13.0
+| Scope       | server
+|===
+
+Shootable projectiles: ms from destroyed to the explosion.
+
+More in <<fun-mode-shootable>>.
+
+[[vg_fun_vulnerable_delay-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun_vulnerable_delay 100
+----
+
+[[vg_fun_vulnerable_delay-see-also]]
+==== See also
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_vulnerable>>

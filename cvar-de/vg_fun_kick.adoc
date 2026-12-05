@@ -1,0 +1,44 @@
+// Source: vanguard fun group B, explosives & projectiles (v0.13.0):
+// src/game/g_vg_fun_explosives.c (vg_FunB_RegisterCvars registration,
+// vg_FunB_Refresh clamps, behaviour) and docs/VG_FUN_MODE.md.
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_kick]]
+=== vg_fun_kick
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert | `0`
+| Typ          | int (bitmask)
+| Flags        | `CVAR_ARCHIVE`
+| Herkunft     | {vg-name}
+| Im Cup-Mode  | ignoriert; die Funktion ist aus, solange <<cvar.vg_fun>> `0` ist
+| Wertebereich | `0` – `63` (Bitmaske)
+| Seit         | v0.13.0
+| Bereich      | Server
+|===
+
+Granaten wegkicken: was ein Spieler mit +activate wegkicken kann.
+
+Bits addieren; `0` = aus:
+
+* `1` – Handgranaten
+* `2` – Gewehrgranaten
+* `4` – Rauchgranaten
+* `8` – Luftschlag-Kanister
+* `16` – Dynamit
+* `32` – Sprengladungen (Satchel)
+
+Mehr dazu in <<fun-mode-kick>>.
+
+[[vg_fun_kick-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun_kick 15
+----
+
+[[vg_fun_kick-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun>>
