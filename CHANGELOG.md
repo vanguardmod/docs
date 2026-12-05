@@ -52,6 +52,14 @@ the release workflow uses it as the GitHub Release description.
   offline `!ban #id`, the permissions `finger`, `seen`, `adminchat`,
   `report`, the new default levels with an upgrade note, the cvar page
   `vg_admin_historyexpire` and the command page `vg_adminmenu`.
+- Fun Mode for map makers (mod release after v0.10.0, vanguard PR #58),
+  both editions: chapter 5 section "For map makers" / "Für Mapper"
+  (`[[fun-mode-map-settings]]` with `-worldspawn`, `-sidecar`, `-keys`,
+  `-server`, `-no-script`, `-testing`): worldspawn keys, the sidecar
+  `maps/<mapname>.vgfun`, the key whitelist, how overrides apply and are
+  logged, why there is no mapscript command. New cvar pages
+  `vg_fun_gravity` and `vg_fun_mapsettings`.
+
 - Contributor guide for the manual: `CONTRIBUTING.md` and
   `CONTRIBUTING.de.md` (build and check, English + German rule, section
   ids, changelog rule), linked from the README. No change to the book.
@@ -79,11 +87,19 @@ the release workflow uses it as the GitHub Release description.
   `vg_admin_historyexpire` in the _Server Admin_ tab. The fun-pack note no
   longer calls the pack unreleased (it shipped in mod v0.10.0).
 
+- Chapter 3, admin menu (EN + DE): the unmute button is labelled UNMUTE
+  (was UN-MUTE), REFRESH added to the list; the German edition gives the
+  German button labels with the English names in brackets.
+
 - Chapter 9: the "what VanguardMod offers" table is updated to v0.10.0
   (full `vg_fun_*` list, admin phase 2). The placeholder rows for
   NoQuarter, silEnT, ETPub and ETPro are replaced by short notes, and the
   unverified ETPro `g_realBody` row is removed (no public ETPro source
   confirmed it; `g_realBody` now appears in the N!tmod table).
+- Chapter 5 "Infinite sprint and gravity" (id `fun-mode-pack-movement`
+  unchanged) and "Which features are on?" describe `vg_fun_gravity` and
+  the map-settings info; `vg_fun_weaponwar` accepts `off` / `none`;
+  `vg_fun_lowgrav` explains how it combines with `vg_fun_gravity`.
 - Chapter 3: "Planned: GUI and phase 2" is now "Planned: phase 3" (same
   id `admin-gui-plan`); the done items moved to their own sections.
 - "The release after v0.9.0" placeholders now say v0.10.0, both editions:

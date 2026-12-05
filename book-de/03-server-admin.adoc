@@ -485,11 +485,16 @@ meldet; alle anderen bekommen „You have no admin level on this server“.
 * **Felder:** Grund (für Kick, Ban, Mute und Warn), Dauer (10 Minuten, 30
   Minuten, 1 Stunde, 1 Tag, 1 Woche, dauerhaft) und ein neuer Name für
   RENAME.
-* **Spieler-Knöpfe:** FINGER, KICK, BAN, MUTE, UN-MUTE, WARN, PUT AXIS,
-  PUT ALLIES, PUT SPEC, RENAME, LIST PLAYERS, SHOW BANS.
-* **Match-Knöpfe:** RESTART MAP, NEXT MAP, LOCK TEAMS, UNLOCK TEAMS,
-  SHUFFLE TEAMS, SWAP TEAMS, CANCEL VOTE, PASS VOTE, SPEC 999 und eine
-  Liste der installierten Maps mit CHANGE MAP.
+* **Spieler-Knöpfe** (mit `cl_lang de` deutsch beschriftet, englischer
+  Name in Klammern): FINGER, KICK, VERBANNEN (BAN), STUMM (MUTE), STUMM
+  AUFHEBEN (UNMUTE), WARNEN (WARN), ZU AXIS (PUT AXIS), ZU ALLIES (PUT
+  ALLIES), ZU ZUSCHAUERN (PUT SPEC), UMBENENNEN (RENAME), AKTUALISIEREN
+  (REFRESH), SPIELERLISTE (LIST PLAYERS), BANNS ZEIGEN (SHOW BANS).
+* **Spiel-Knöpfe:** KARTEN NEUSTART (RESTART MAP), NÄCHSTE KARTE (NEXT
+  MAP), SPERRE TEAMS (LOCK TEAMS), ENTSPERRE TEAMS (UNLOCK TEAMS), TEAMS
+  MISCHEN (SHUFFLE TEAMS), TAUSCHE TEAMS (SWAP TEAMS), ABSTIMMUNG
+  ABBRECHEN (CANCEL VOTE), ABSTIMMUNG ANNEHMEN (PASS VOTE), SPEC 999 und
+  eine Liste der installierten Maps mit MAP WECHSELN (CHANGE MAP).
 
 Jeder Knopf sendet denselben Befehl, den du auch tippen könntest, immer
 mit der **Slot-Nummer** des ausgewählten Spielers (`!kick 3 reason`,

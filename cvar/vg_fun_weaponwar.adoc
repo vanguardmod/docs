@@ -11,12 +11,12 @@
 | Flags         | `CVAR_ARCHIVE`
 | Origin        | {vg-name}
 | In cup mode   | ignored; the feature is off while <<cvar.vg_fun>> is `0`
-| Range         | empty, `panzer`, `sniper`, `rifle`, `knife`
-| Since         | v0.10.0
+| Range         | empty, `off`, `none`, `panzer`, `sniper`, `rifle`, `knife`
+| Since         | v0.10.0 (`off` / `none`: the release after v0.10.0, unreleased)
 | Scope         | server
 |===
 
-Starts a weapon war: every player spawns with only this weapon plus the knife. Empty *(default)* = no war. Upper or lower case does not matter; any other value switches the war off and prints one warning on the server console.
+Starts a weapon war: every player spawns with only this weapon plus the knife. Empty *(default)*, `off` or `none` = no war (`off` is how a map switches a war off for itself, see <<fun-mode-map-settings>>; since the release after v0.10.0). Upper or lower case does not matter; any other value switches the war off and prints one warning on the server console.
 
 `panzer`:: Panzerfaust (Allies: Bazooka), 4 rockets. The player keeps the panzer after a shot.
 `sniper`:: K43 (Allies: Garand), scoped.

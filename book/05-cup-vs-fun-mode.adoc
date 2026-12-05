@@ -207,6 +207,8 @@ was effectively unreachable, so use v0.7.4 or later for double-jump too.
 
 | <<cvar.vg_fun_goomba_damage,`vg_fun_goomba_damage`>> | `1.0` | goomba damage factor, `0.1`–`10` (since v0.10.0)
 
+| <<cvar.vg_fun_gravity,`vg_fun_gravity`>> | `0` | player gravity in units/s², `100`–`1600`, `0` = off (unreleased)
+
 | <<cvar.vg_fun_headshotonly,`vg_fun_headshotonly`>> | `0` | `1` = only headshots hurt players (since v0.10.0)
 
 | <<cvar.vg_fun_infinitesprint,`vg_fun_infinitesprint`>> | `0` | `1` = sprint never drains stamina (since v0.10.0)
@@ -229,7 +231,7 @@ was effectively unreachable, so use v0.7.4 or later for double-jump too.
 
 | <<cvar.vg_fun_shove_strength,`vg_fun_shove_strength`>> | `300` | shove speed in units/s (since v0.10.0)
 
-| <<cvar.vg_fun_weaponwar,`vg_fun_weaponwar`>> | empty | `panzer`, `sniper`, `rifle` or `knife` = weapon war (since v0.10.0)
+| <<cvar.vg_fun_weaponwar,`vg_fun_weaponwar`>> | empty | `panzer`, `sniper`, `rifle` or `knife` = weapon war (since v0.10.0); `off` = none (unreleased)
 
 | <<cvar.vg_fun_weaponwar_ammo_regen,`vg_fun_weaponwar_ammo_regen`>> | `0` | seconds between free war-weapon clips (since v0.10.0)
 
@@ -317,13 +319,19 @@ any hit that damages an enemy kills him. Together, body shots do
 nothing and every headshot kills.
 
 [[fun-mode-pack-movement]]
-=== Infinite sprint and low gravity
+=== Infinite sprint and gravity
 
 <<cvar.vg_fun_infinitesprint>> keeps the stamina bar full while
 sprinting. <<cvar.vg_fun_lowgrav>> scales the gravity of players (for
 example `0.5` = half gravity) without touching
 <<etl-cvar.g_gravity>>; grenades and items keep the normal gravity. Both
 are predicted by the client, so movement stays smooth.
+
+<<cvar.vg_fun_gravity>> sets the players' gravity to a fixed value
+instead (`100`–`1600`, stock is `800`; `0` = off), for example for a
+moon map (<<fun-mode-map-settings>>). If both are set,
+`vg_fun_gravity` is the base and `vg_fun_lowgrav` scales it:
+`vg_fun_gravity 400` with `vg_fun_lowgrav 0.5` gives 200.
 
 [[fun-mode-pack-regeneration]]
 === Regeneration
@@ -354,10 +362,128 @@ On a fun server every player gets a console line when joining, for
 example `Fun mode: weapon war: panzer, low gravity x0.50, health regen
 5/s (details: /vg_funinfo)`. <<cmd.vg_funinfo,`/vg_funinfo`>> repeats
 it at any time; on a cup server it answers that Fun Mode is off.
-Admins see the same list at the end of <<cmd.vg_status>>.
+Admins see the same list at the end of <<cmd.vg_status>>. Settings
+that the map chose (<<fun-mode-map-settings>>) are named separately,
+for example `(map: weapon war sniper; details: /vg_funinfo)`.
 
 .`/vg_funinfo` on a fun server
 image::fun-modes-vg-funinfo.png[vg_funinfo,pdfwidth=85%]
+
+// Source: vanguard PR #58 (unreleased, after v0.10.0):
+// src/game/g_vg_funmap.c (game glue: worldspawn, sidecar, overrides, log),
+// src/game/g_vg_funmap_core.c (whitelist, value check, parser) and
+// docs/VG_FUN_MODE.md "For mappers". Checked with tests/funmap/smoke.sh.
+[[fun-mode-map-settings]]
+=== For map makers
+
+A map can choose its own Fun Mode settings: a weapon-war map that is
+always `sniper`, a moon map with low gravity, a knife arena with
+instagib. Servers in Fun Mode apply them automatically for that map;
+cup servers ignore them. There are two ways to ship them.
+
+[[fun-mode-map-settings-worldspawn]]
+==== Worldspawn keys in the .bsp
+
+Add keys to the map's *worldspawn* entity in your editor (in Radiant:
+select the world, open the entity window), then compile as usual:
+
+[source]
+----
+"vg_fun_weaponwar" "sniper"
+"vg_fun_gravity"   "400"
+----
+
+Stock ETLegacy and other mods ignore keys they do not know, so the map
+stays playable everywhere.
+
+[[fun-mode-map-settings-sidecar]]
+==== Sidecar file for maps you cannot recompile
+
+Put a small text file next to the .bsp *inside the map's pk3*, named
+after the map in lower case: `maps/<mapname>.vgfun`, for example
+`maps/oasis.vgfun`:
+
+[source]
+----
+# moon arena: low gravity, snipers only
+vg_fun_weaponwar sniper
+vg_fun_gravity   200     // plays better than the real moon
+vg_fun_infinitesprint 1
+----
+
+One `key value` per line; the value may be in double quotes. Blank
+lines and `#` or `//` comments are allowed, also after the value. A
+line the server does not accept is skipped and logged with its line
+number; the other lines still apply. At most 8 KB.
+
+If the .bsp and the sidecar set the same key, the *sidecar wins*, so a
+sidecar can correct a map that is already released. Server operators
+can give any map fun settings the same way, with their own sidecar in a
+pk3 or in `<fs_homepath>/vanguard/maps/`.
+
+[[fun-mode-map-settings-keys]]
+==== Which keys a map may set
+
+Only Fun Mode game-play settings: every `vg_fun_*` cvar from
+<<_locked_sub_cvars>> (fall damage, double jump, fast reload, throwing
+knives and all features above, including <<cvar.vg_fun_gravity>>).
+Values must be 1 to 31 characters of `A-Z a-z 0-9 . + -`; numbers are
+limited to the same ranges as the cvars. To switch a weapon war off
+for your map, write `vg_fun_weaponwar off`; empty values are refused.
+
+A map can *never* set <<cvar.vg_fun>> itself (it cannot turn a cup
+server into a fun server), <<cvar.vg_fun_mapsettings>> (the operator's
+switch) or any other cvar (`g_*`, `sv_*`, passwords and so on). Such
+keys are refused and logged. Upper or lower case does not matter.
+
+[[fun-mode-map-settings-server]]
+==== What the server does with them
+
+* *Only in Fun Mode.* With <<cvar.vg_fun>> `0`, map settings are ignored
+  completely, and the log says so.
+* *For this map only.* The map's values take the place of the cvars
+  while the map runs. The operator's own cvars are never written, and
+  nothing ends up in `etconfig_server.cfg`. The next map (or a
+  `map_restart`) starts from that map's own keys, so nothing has to be
+  restored.
+* *The operator decides.* <<cvar.vg_fun_mapsettings>> `0` ignores all
+  map settings, at once and without a restart. If the operator changes
+  one of the overridden cvars during the map (for example
+  `rcon vg_fun_weaponwar panzer`), his value wins for the rest of that
+  map; the other map settings stay.
+* *Logged.* At map start the console and the game log get one line:
++
+[source,console]
+----
+VG_FunMap: map oasis settings applied for this map: vg_fun_weaponwar=sniper vg_fun_gravity=400 (from worldspawn + maps/oasis.vgfun)
+----
++
+or `... - ignored: cup mode (vg_fun 0)` / `... - ignored: vg_fun_mapsettings 0`.
+Refused keys get their own line, for example
+`VG_FunMap: maps/oasis.vgfun line 5: "vg_fun" ignored: not a map-settable fun setting`.
+* *Visible to players.* The join line ends with
+  `(map: weapon war sniper, gravity 400; details: /vg_funinfo)`,
+  <<cmd.vg_funinfo,`/vg_funinfo`>> adds `Set by this map (oasis): ...`
+  and <<cmd.vg_status>> shows a `Map settings:` line.
+* *Client prediction* works as with values the operator sets.
+
+[[fun-mode-map-settings-no-script]]
+==== Why there is no mapscript command
+
+A `.script` action such as `vg_fun weaponwar sniper` was left out on
+purpose: ETLegacy stops loading a map whose script uses an action it
+does not know, so such a map would no longer start on stock ETLegacy or
+any other mod. Worldspawn keys and the sidecar file are simply ignored
+there.
+
+[[fun-mode-map-settings-testing]]
+==== Testing your map
+
+Start a local server with `vg_fun 1`, load the map and look for the
+`VG_FunMap:` line in the console, or type `/vg_funinfo` in the game. To
+try worldspawn keys without recompiling, use the stock ETLegacy entity
+override: a copy of the map's entities as `maps/<mapname>.ent` next to
+the .bsp is loaded instead of the entities inside it.
 
 // Source of truth: vanguard docs/CVAR_RULES.md (v0.9.0) and the rule file
 // etmain/configs/vanguard_cvarrules_cup.cfg. The rule tables below follow

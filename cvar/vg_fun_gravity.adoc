@@ -1,0 +1,43 @@
+// Source: vanguard PR #58 (unreleased, after v0.10.0):
+// src/game/g_vanguard.c (vg_Fun_Init registration, cup default 0),
+// src/game/g_vg_funmods.c (vg_FunMods_Refresh clamp 100..1600,
+// vg_FunGravity_Base) and src/game/g_active.c (ps.gravity = base x lowgrav).
+[[cvar.vg_fun_gravity]]
+=== vg_fun_gravity
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `0` (off)
+| Type          | integer
+| Flags         | `CVAR_ARCHIVE`
+| Origin        | {vg-name}
+| In cup mode   | ignored; players use <<etl-cvar.g_gravity>> while <<cvar.vg_fun>> is `0`
+| Range         | `0` = off, otherwise `100` – `1600` units/s² (clamped)
+| Since         | the release after v0.10.0 (unreleased)
+| Scope         | server; a map can set it (<<fun-mode-map-settings>>)
+|===
+
+Sets the gravity of players to this value, independent of <<etl-cvar.g_gravity>> (stock `800`). `0` *(default)* = off, players use `g_gravity`. Made for moon or space maps, which can set it themselves (<<fun-mode-map-settings>>), but an operator can set it as well.
+
+Only each player's own gravity changes; `g_gravity` is never written, so grenades, items and bodies keep the map's gravity and nothing has to be restored. The client predicts it, so movement stays smooth.
+
+*Together with <<cvar.vg_fun_lowgrav>>:* `vg_fun_gravity` replaces `g_gravity` as the base, `vg_fun_lowgrav` then scales that base. `vg_fun_gravity 400` alone gives 400; with `vg_fun_lowgrav 0.5` it gives 200.
+
+Not the same as the stock worldspawn key `"gravity"`: that one sets `g_gravity` itself, on every server including cup servers.
+
+[[vg_fun_gravity-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun 1
+set vg_fun_gravity 300
+----
+
+[[vg_fun_gravity-see-also]]
+==== See also
+
+* <<cvar.vg_fun_lowgrav>>
+* <<etl-cvar.g_gravity>>
+* <<fun-mode-pack-movement>>
+* <<fun-mode-map-settings>>

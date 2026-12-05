@@ -158,9 +158,9 @@ Ein Server mit einem Mod-Release ohne das Pack kennt diese Cvars nicht; lass sie
 dort auf ihren Standardwerten.
 
 Seit `config-builder-v0.8.0` enthält der Tab außerdem den Schalter für
-Map-Einstellungen `vg_fun_mapsettings` (Standard `1`: Fun-Einstellungen,
+Map-Einstellungen <<cvar.vg_fun_mapsettings,`vg_fun_mapsettings`>> (Standard `1`: Fun-Einstellungen,
 die eine Map mitbringt, gelten) und die freie Spieler-Schwerkraft
-`vg_fun_gravity` (`0` = aus, sonst 100–1600; Werte dazwischen meldet die
+<<cvar.vg_fun_gravity,`vg_fun_gravity`>> (`0` = aus, sonst 100–1600; Werte dazwischen meldet die
 Prüfung, weil der Server sie stillschweigend ändern würde).
 `vg_fun_weaponwar` akzeptiert zusätzlich `off` und `none`. Beide Cvars
 sind neu nach {vg-name} v0.10.0; siehe <<etl-server-cvars-fun>>.

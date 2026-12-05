@@ -159,8 +159,8 @@ server that runs a mod release without the pack does not know these
 cvars; leave them at their defaults there.
 
 Since `config-builder-v0.8.0` the tab also has the map settings switch
-`vg_fun_mapsettings` (default `1`: apply the fun settings a map ships)
-and the free player gravity `vg_fun_gravity` (`0` = off, otherwise
+<<cvar.vg_fun_mapsettings,`vg_fun_mapsettings`>> (default `1`: apply the fun settings a map ships)
+and the free player gravity <<cvar.vg_fun_gravity,`vg_fun_gravity`>> (`0` = off, otherwise
 100–1600; validation reports values in between, because the server
 would silently change them). `vg_fun_weaponwar` also accepts `off` and
 `none`. Both cvars are new after {vg-name} v0.10.0; see
