@@ -1141,8 +1141,8 @@ endif::[]
 // g_vg_fun_classsteal.c, g_vg_fun_livesteal.c, maths in
 // g_vg_fun_a_core.c (unit-tested in tests/fun_a/); docs/VG_FUN_MODE.md
 // "Fun mode: items & classes". The cvar pages carry the exact ranges.
-// Animations follow in a later change (same pattern as the sections
-// above: GIF in HTML, still frame in the PDF).
+// Each feature below ends with its animation (same pattern as the sections
+// above: GIF in HTML, still frame in the PDF; media repo gifs/fun-modes-*).
 [[fun-mode-items-classes]]
 === Items and classes
 
@@ -1209,6 +1209,18 @@ all).
 | <<cvar.vg_fun_drop_perplayer>> | `4` | `1` – `16`
 |===
 
+// Animation from https://github.com/vanguardmod/media (gifs/fun-modes-drop-items.gif); how it was
+// recorded is in gifs/INDEX.md (rig C, bots only). The PDF cannot animate, so it shows a still frame
+// of the GIF (fun-modes-drop-items-still.png) with a note pointing to the HTML/online version.
+ifdef::backend-pdf[]
+.A soldier drops a grenade, a magazine and his MP40 Animation in the HTML/online version.
+image::fun-modes-drop-items-still.png[Drop items,pdfwidth=100%]
+endif::[]
+ifndef::backend-pdf[]
+.A soldier drops a grenade, a magazine and his MP40
+image::fun-modes-drop-items.gif[Drop items]
+endif::[]
+
 [[fun-mode-pickany]]
 ==== Any class picks up any weapon
 
@@ -1232,6 +1244,18 @@ medic's panzer kill is heavy-weapons XP.
 | <<cvar.vg_fun_pickany_weapons>> | `15` | `1` – `15`
 |===
 
+// Animation from https://github.com/vanguardmod/media (gifs/fun-modes-pick-any-weapon.gif); how it was
+// recorded is in gifs/INDEX.md (rig C, bots only). The PDF cannot animate, so it shows a still frame
+// of the GIF (fun-modes-pick-any-weapon-still.png) with a note pointing to the HTML/online version.
+ifdef::backend-pdf[]
+.A medic picks up a panzerfaust Animation in the HTML/online version.
+image::fun-modes-pick-any-weapon-still.png[Pick up any weapon,pdfwidth=100%]
+endif::[]
+ifndef::backend-pdf[]
+.A medic picks up a panzerfaust
+image::fun-modes-pick-any-weapon.gif[Pick up any weapon]
+endif::[]
+
 [[fun-mode-packthrow]]
 ==== Throwing packs further
 
@@ -1252,6 +1276,18 @@ touched at all.
 | <<cvar.vg_fun_packthrow_up>> | `0` | `0` – `600`
 | <<cvar.vg_fun_packthrow_packs>> | `3` | `1` – `3`
 |===
+
+// Animation from https://github.com/vanguardmod/media (gifs/fun-modes-pack-throw.gif); how it was
+// recorded is in gifs/INDEX.md (rig C, bots only). The PDF cannot animate, so it shows a still frame
+// of the GIF (fun-modes-pack-throw-still.png) with a note pointing to the HTML/online version.
+ifdef::backend-pdf[]
+.A medic throws health packs far Animation in the HTML/online version.
+image::fun-modes-pack-throw-still.png[Pack throw,pdfwidth=100%]
+endif::[]
+ifndef::backend-pdf[]
+.A medic throws health packs far
+image::fun-modes-pack-throw.gif[Pack throw]
+endif::[]
 
 [[fun-mode-adrenshare]]
 ==== Medics share adrenaline
@@ -1276,6 +1312,18 @@ share earns <<cvar.vg_fun_adrenshare_xp>> first-aid XP.
 | <<cvar.vg_fun_adrenshare_self>> | `0` | `0` – `1`
 | <<cvar.vg_fun_adrenshare_xp>> | `1` | `0` – `10`
 |===
+
+// Animation from https://github.com/vanguardmod/media (gifs/fun-modes-adrenaline-share.gif); how it was
+// recorded is in gifs/INDEX.md (rig C, bots only). The PDF cannot animate, so it shows a still frame
+// of the GIF (fun-modes-adrenaline-share-still.png) with a note pointing to the HTML/online version.
+ifdef::backend-pdf[]
+.A medic gives adrenaline to a team mate Animation in the HTML/online version.
+image::fun-modes-adrenaline-share-still.png[Adrenaline sharing,pdfwidth=100%]
+endif::[]
+ifndef::backend-pdf[]
+.A medic gives adrenaline to a team mate
+image::fun-modes-adrenaline-share.gif[Adrenaline sharing]
+endif::[]
 
 [[fun-mode-classsteal]]
 ==== Taking over a dead teammate's class
@@ -1311,6 +1359,18 @@ the new class (`1`) or goes back to his own (`0`).
 | <<cvar.vg_fun_classsteal_limits>> | `1` | `0` – `1`
 |===
 
+// Animation from https://github.com/vanguardmod/media (gifs/fun-modes-class-takeover.gif); how it was
+// recorded is in gifs/INDEX.md (rig C, bots only). The PDF cannot animate, so it shows a still frame
+// of the GIF (fun-modes-class-takeover-still.png) with a note pointing to the HTML/online version.
+ifdef::backend-pdf[]
+.A medic takes over a dead field ops's class Animation in the HTML/online version.
+image::fun-modes-class-takeover-still.png[Class takeover,pdfwidth=100%]
+endif::[]
+ifndef::backend-pdf[]
+.A medic takes over a dead field ops's class
+image::fun-modes-class-takeover.gif[Class takeover]
+endif::[]
+
 [[fun-mode-livesteal]]
 ==== Stealing a uniform from behind
 
@@ -1342,6 +1402,18 @@ his uniform exactly as after a stock steal from a body.
 | <<cvar.vg_fun_livesteal_notify>> | `1` | `0` – `1`
 | <<cvar.vg_fun_livesteal_xp>> | `5` | `0` – `20`
 |===
+
+// Animation from https://github.com/vanguardmod/media (gifs/fun-modes-uniform-steal-alive.gif); how it was
+// recorded is in gifs/INDEX.md (rig C, bots only). The PDF cannot animate, so it shows a still frame
+// of the GIF (fun-modes-uniform-steal-alive-still.png) with a note pointing to the HTML/online version.
+ifdef::backend-pdf[]
+.A covert ops steals a living enemy's uniform from behind Animation in the HTML/online version.
+image::fun-modes-uniform-steal-alive-still.png[Uniform steal,pdfwidth=100%]
+endif::[]
+ifndef::backend-pdf[]
+.A covert ops steals a living enemy's uniform from behind
+image::fun-modes-uniform-steal-alive.gif[Uniform steal]
+endif::[]
 
 [[fun-mode-items-classes-log]]
 ==== Server log
