@@ -17,8 +17,9 @@ and **German** (`book-de/`, a full translation). See [Editions](#editions).
 
 ## Status
 
-- **Latest release: [v0.5.0](https://github.com/vanguardmod/docs/releases/tag/v0.5.0)**
-  (2026-12-05), assets `vanguardmod-manual-v0.5.0.pdf` and `.html`.
+- **Latest release: [v0.6.0](https://github.com/vanguardmod/docs/releases/tag/v0.6.0)**
+  (2026-12-05), English and German: `vanguardmod-manual-v0.6.0.pdf`/`.html`
+  and `vanguardmod-manual-v0.6.0-de.pdf`/`-de.html` (plus web bundles).
 - Changes since then: see `[Unreleased]` in [`CHANGELOG.md`](CHANGELOG.md).
 - Cross-repo plan and progress: [`ROADMAP.md`](ROADMAP.md).
 
@@ -26,11 +27,11 @@ and **German** (`book-de/`, a full translation). See [Editions](#editions).
 
 Download the PDF or HTML from
 [GitHub Releases](https://github.com/vanguardmod/docs/releases).
-<!-- The mod's release zips do NOT contain the manual (checked against
-     vanguard/.github/workflows/release.yml); the old README claimed
-     they did. -->
-The mod release zips do not bundle the manual; get it here (or, once
-it is live, from the downloads page on [vanguardmod.com](https://vanguardmod.com)).
+<!-- Since vanguard PR #41 the mod's SERVER zip bundles the English PDF
+     under manual/ (version pinned in vanguard/docs/MANUAL_VERSION); the
+     client zip does not. -->
+The mod's server zip bundles the PDF (under `manual/`); otherwise get it
+here or from the downloads page on [vanguardmod.com](https://vanguardmod.com).
 
 ## Building locally
 
