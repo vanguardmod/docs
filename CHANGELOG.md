@@ -24,6 +24,9 @@ the release workflow uses it as the GitHub Release description.
 
 ### Added
 
+- Chapter 5 "Items and classes" (both editions): one GIF per feature
+  (drop, pick up any weapon, pack throw, adrenaline sharing, class
+  takeover, uniform steal), a still frame in the PDF (media#10).
 - Admin fun commands for mod v0.13.0, both editions: chapter 5 section
   "Admin fun commands" (`fun-mode-admin-commands`), the eight new
   permissions and a command row in chapter 3, and 8 cvar pages
