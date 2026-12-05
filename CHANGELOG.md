@@ -13,6 +13,13 @@ the release workflow uses it as the GitHub Release description.
 
 ## [Unreleased]
 
+### Changed
+
+- Multi-region hitbox diagnostics (EN + DE): the `VG_DIAG: mdx_hit_test`
+  line now shows `attacker=`/`target=`, and the new `VG_DIAG: hit` line
+  (region, damage, health before the hit, helmet state) is documented
+  (mod v0.10.0).
+
 ## [0.6.1] — 2026-12-05
 
 ### Fixed
