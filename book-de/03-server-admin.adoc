@@ -475,6 +475,10 @@ es mit <<cmd.vg_adminmenu>>; leg es auf eine Taste:
 ] /bind F9 vg_adminmenu
 ----
 
+Seit Mod v0.12.0 hat auch das ESC-Menü unter EXIT einen Eintrag
+**ADMIN** für Spieler mit Admin-Level auf dem Server; er öffnet
+dasselbe Menü.
+
 Es öffnet sich nur für Spieler, die der Server mit einem Level über 0
 meldet; alle anderen bekommen „You have no admin level on this server“.
 
@@ -490,8 +494,12 @@ meldet; alle anderen bekommen „You have no admin level on this server“.
   Name in Klammern): FINGER, KICK, VERBANNEN (BAN), STUMMSCHALTEN (MUTE
   CHAT), STUMM AUFHEBEN (UNMUTE CHAT), WARNEN (WARN), ZU AXIS (PUT
   AXIS), ZU ALLIES (PUT ALLIES), ZU ZUSCHAUERN (PUT SPEC), UMBENENNEN
-  (RENAME), MELDEN (REPORT), AKTUALISIEREN (REFRESH), SPIELER AUFLISTEN
-  (LIST PLAYERS), BANNS ZEIGEN (SHOW BANS).
+  (RENAME), MELDEN (REPORT), INFO-PANEL (INFO PANEL, öffnet das
+  <<admin-panel>>), AKTUALISIEREN (REFRESH), SPIELER AUFLISTEN (LIST
+  PLAYERS), BANNS ZEIGEN (SHOW BANS).
+* **Letzte Ergebnisse** (seit Mod v0.12.0): unter den Feldern die
+  neuesten Antworten des Servers auf deine Befehle, so siehst du das
+  Ergebnis eines Knopfs sofort.
 * **Spiel-Knöpfe:** MAP NEU STARTEN (RESTART THIS MAP), NÄCHSTE MAP
   (LOAD NEXT MAP), TEAMS SPERREN (LOCK BOTH TEAMS), TEAMS ENTSPERREN
   (UNLOCK BOTH TEAMS), TEAMS MISCHEN (SHUFFLE TEAMS), TEAMS TAUSCHEN
@@ -515,7 +523,8 @@ Jeder Knopf sendet denselben Befehl, den du auch tippen könntest, immer
 mit der **Slot-Nummer** des ausgewählten Spielers (`!kick 3 reason`,
 `!ban 3 1d reason`, `!put 3 r`). Der Server prüft also Recht, Schutz und
 Rate-Limit genau wie bei getippten Befehlen und loggt die Aktion;
-Ergebnisse und Ablehnungen erscheinen in der Konsole und im Chat. Die
+Ergebnisse und Ablehnungen erscheinen unter LETZTE ERGEBNISSE, im
+<<admin-panel>> und wie bisher in der Konsole und im Chat. Die
 ausgegrauten Knöpfe sind nur eine Hilfe: Der Server prüft jeden Befehl
 noch einmal. Das Menü sendet nie den Namen eines Spielers.
 
@@ -525,6 +534,50 @@ Team- oder Klassenmenü geöffnet wurde; behoben in v0.11.1.)
 
 Die Beschriftungen folgen der Spielsprache (`cl_lang`), wie die übrigen
 {vg-name}-Menüs.
+
+[[admin-panel]]
+=== Admin-Panel
+
+Seit Mod v0.12.0 brauchst du für keine Admin-Aufgabe mehr die Konsole.
+Das Admin-Panel öffnest du mit INFO-PANEL im Admin-Menü oder mit
+<<cmd.vg_adminpanel>> (auf eine Taste legbar, auch direkt mit einem
+Tab: `/vg_adminpanel bans`). Es hat drei Tabs:
+
+* **ERGEBNISSE:** die Antwort des Servers auf jeden Admin-Befehl, den du
+  gibst, aus den Menüs oder getippt: Finger, Gesehen, Hilfe,
+  Level-Info, Bestätigungen von Kick, Bann, Mute und Verwarnung,
+  Ablehnungen. Jede Antwort steht unter einer Zeile `> !befehl`, die
+  neueste unten; LEEREN leert die Liste.
+* **BANNS:** die lokalen Banns dieses Servers, zehn pro Seite
+  (Bann-Nummer, kurze ID, Restzeit, Name, gebannt von, Grund), mit
+  VORIGE SEITE, NÄCHSTE SEITE, NEU LADEN und ENTBANNEN für die
+  ausgewählte Zeile. Braucht das Recht `showbans` (ENTBANNEN: `unban`).
+  {wg-name}-Banns stehen nicht darin: Die kann kein Admin aufheben
+  (<<admin-local-bans>>).
+* **ADMIN-CHAT:** Admin-Chat (`/ac`) und Spielermeldungen (`!report`)
+  mit der Uhrzeit, zu der sie ankamen, und ein Feld zum Antworten (AN
+  ADMINS SENDEN). Ein Zähler „neu:“ neben den Tabs zeigt Zeilen, die du
+  noch nicht gelesen hast.
+
+Über den Tabs: ein Suchfeld (Name, Teil eines Namens, Slot-Nummer oder
+`#id`) mit FINGER und GESEHEN (FINGER mit leerem Feld nimmt den im
+Admin-Menü ausgewählten Spieler) sowie SPIELERLISTE, LEVEL, LEVEL-INFO
+(das Level im Suchfeld, sonst dein eigenes), HILFE, ADMIN-TEST und
+ZEIT. Wie im Admin-Menü richtet sich jeder Knopf nach deinem Level.
+
+Konsole und Chat zeigen alles wie bisher; das Panel bekommt eine Kopie.
+Nur ein Spiel mit Mod v0.12.0 oder neuer erhält diese Kopie, ältere
+Clients auf demselben Server merken keinen Unterschied.
+
+// Screenshots from https://github.com/vanguardmod/media (menus/); see its INDEX.md for how they were taken.
+.Admin-Panel, ERGEBNISSE: Antworten auf Finger, Admin-Test, Zeit und Meldung
+image::menus-adminpanel-results-de.png[Admin-Panel Ergebnisse,pdfwidth=100%]
+
+.Admin-Panel, BANNS: eine Seite lokaler Banns mit ENTBANNEN
+image::menus-adminpanel-bans-de.png[Admin-Panel Banns,pdfwidth=100%]
+
+.Admin-Panel, ADMIN-CHAT: Admin-Chat und eine Meldung
+image::menus-adminpanel-chat-de.png[Admin-Panel Admin-Chat,pdfwidth=100%]
 
 [[admin-tab-completion]]
 === Tab-Vervollständigung

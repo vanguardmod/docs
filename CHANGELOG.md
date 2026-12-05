@@ -13,6 +13,19 @@ the release workflow uses it as the GitHub Release description.
 
 ## [Unreleased]
 
+## [0.8.0] — 2026-12-05
+
+Describes mod v0.12.0 (console-free admin panel, multi-region hitbox
+overlay). Bundled in the v0.12.0 server download.
+
+### Added
+
+- Chapter 3 "Admin panel" and command page `vg_adminpanel`, both
+  editions, for mod v0.12.0: the console-free admin panel (RESULTS,
+  BANS with UNBAN, ADMIN CHAT, player search), the LAST RESULTS strip
+  and INFO PANEL button of the admin menu, the ESC-menu ADMIN entry;
+  screenshots per edition.
+
 ### Changed
 
 - The website (chapter 10, EN + DE): screenshots of the account page, a

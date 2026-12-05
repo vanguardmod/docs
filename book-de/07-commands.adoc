@@ -25,7 +25,8 @@ Admin-Systems. Zwei Befehle von
 `/wg_status` (alle) und `/wg_players` (nur angemeldete Referees).
 `vg_throwknife` und `/vg_funinfo` sind Spielerbefehle für Fun-Server,
 `/vg_link` verknüpft einen Spieler mit einem Website-Konto, und Admins
-öffnen das Admin-Menü im Spiel mit `/vg_adminmenu` (<<cmd.vg_adminmenu>>).
+öffnen das Admin-Menü im Spiel mit `/vg_adminmenu` (<<cmd.vg_adminmenu>>)
+und das Admin-Panel mit `/vg_adminpanel` (<<cmd.vg_adminpanel>>).
 
 Client-Befehle (`/ready`, `/callvote`, `/ref`, `/team`, …) und Engine-Befehle
 (`map`, `map_restart`, `status`, `serverinfo`, …) sind unverändert von
@@ -49,6 +50,8 @@ include::../cmd-de/vg_adm.adoc[]
 include::../cmd-de/vg_admin_setlevel.adoc[]
 
 include::../cmd-de/vg_adminmenu.adoc[]
+
+include::../cmd-de/vg_adminpanel.adoc[]
 
 include::../cmd-de/vg_funinfo.adoc[]
 
