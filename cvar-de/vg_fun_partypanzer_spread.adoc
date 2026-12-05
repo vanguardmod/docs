@@ -1,0 +1,36 @@
+// Source: vanguard fun group B, explosives & projectiles (v0.13.0):
+// src/game/g_vg_fun_explosives.c (vg_FunB_RegisterCvars registration,
+// vg_FunB_Refresh clamps, behaviour) and docs/VG_FUN_MODE.md.
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_partypanzer_spread]]
+=== vg_fun_partypanzer_spread
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert | `3.0`
+| Typ          | float
+| Flags        | `CVAR_ARCHIVE`
+| Herkunft     | {vg-name}
+| Im Cup-Mode  | ignoriert; die Funktion ist aus, solange <<cvar.vg_fun>> `0` ist
+| Wertebereich | `0.5` – `20` (begrenzt)
+| Seit         | v0.13.0
+| Bereich      | Server
+|===
+
+Party-Panzer: Grad zwischen zwei benachbarten Musterzellen.
+
+Mehr dazu in <<fun-mode-party-panzer>>.
+
+[[vg_fun_partypanzer_spread-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun_partypanzer_spread 3.0
+----
+
+[[vg_fun_partypanzer_spread-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_partypanzer>>

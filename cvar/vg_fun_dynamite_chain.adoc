@@ -1,0 +1,40 @@
+// Source: vanguard fun group B, explosives & projectiles (v0.13.0):
+// src/game/g_vg_fun_explosives.c (vg_FunB_RegisterCvars registration,
+// vg_FunB_Refresh clamps, behaviour) and docs/VG_FUN_MODE.md.
+[[cvar.vg_fun_dynamite_chain]]
+=== vg_fun_dynamite_chain
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default     | `0`
+| Type        | int
+| Flags       | `CVAR_ARCHIVE`
+| Origin      | {vg-name}
+| In cup mode | ignored; the feature is off while <<cvar.vg_fun>> is `0`
+| Range       | `0`, `1`, `2`
+| Since       | v0.13.0
+| Scope       | server
+|===
+
+Dynamite chain reactions.
+
+Values:
+
+* `0` – Off
+* `1` – Dynamite sets off dynamite
+* `2` – Any explosion sets off dynamite
+
+More in <<fun-mode-dynamite>>.
+
+[[vg_fun_dynamite_chain-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun_dynamite_chain 1
+----
+
+[[vg_fun_dynamite_chain-see-also]]
+==== See also
+
+* <<cvar.vg_fun>>

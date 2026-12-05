@@ -1,0 +1,41 @@
+// Source: vanguard fun group B, explosives & projectiles (v0.13.0):
+// src/game/g_vg_fun_explosives.c (vg_FunB_RegisterCvars registration,
+// vg_FunB_Refresh clamps, behaviour) and docs/VG_FUN_MODE.md.
+[[cvar.vg_fun_kick_owner]]
+=== vg_fun_kick_owner
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default     | `0`
+| Type        | int
+| Flags       | `CVAR_ARCHIVE`
+| Origin      | {vg-name}
+| In cup mode | ignored; the feature is off while <<cvar.vg_fun>> is `0`
+| Range       | `0`, `1`, `2`
+| Since       | v0.13.0
+| Scope       | server
+|===
+
+Kick: who gets the kills of a kicked projectile (dynamite and satchels never change owner).
+
+Values:
+
+* `0` – Thrower keeps the kills
+* `1` – Kicker becomes owner
+* `2` – Kicker becomes owner of enemy projectiles only
+
+More in <<fun-mode-kick>>.
+
+[[vg_fun_kick_owner-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun_kick_owner 0
+----
+
+[[vg_fun_kick_owner-see-also]]
+==== See also
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_kick>>

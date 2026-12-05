@@ -1,0 +1,46 @@
+// Source: vanguard fun group B, explosives & projectiles (v0.13.0):
+// src/game/g_vg_fun_explosives.c (vg_FunB_RegisterCvars registration,
+// vg_FunB_Refresh clamps, behaviour) and docs/VG_FUN_MODE.md.
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_vulnerable]]
+=== vg_fun_vulnerable
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert | `0`
+| Typ          | int (bitmask)
+| Flags        | `CVAR_ARCHIVE`
+| Herkunft     | {vg-name}
+| Im Cup-Mode  | ignoriert; die Funktion ist aus, solange <<cvar.vg_fun>> `0` ist
+| Wertebereich | `0` – `255` (Bitmaske)
+| Seit         | v0.13.0
+| Bereich      | Server
+|===
+
+Abschießbare Projektile: was Kugeln und Explosionen zerstören können.
+
+Bits addieren; `0` = aus:
+
+* `1` – Raketen
+* `2` – Handgranaten
+* `4` – Gewehrgranaten
+* `8` – Luftschlag-Kanister (bricht den Angriff ab)
+* `16` – Sprengladungen (Satchel)
+* `32` – Unscharfes Dynamit
+* `64` – Scharfes Dynamit
+* `128` – Mörsergranaten
+
+Mehr dazu in <<fun-mode-shootable>>.
+
+[[vg_fun_vulnerable-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun_vulnerable 31
+----
+
+[[vg_fun_vulnerable-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun>>

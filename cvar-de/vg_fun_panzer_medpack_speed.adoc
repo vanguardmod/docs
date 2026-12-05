@@ -1,0 +1,36 @@
+// Source: vanguard fun group B, explosives & projectiles (v0.13.0):
+// src/game/g_vg_fun_explosives.c (vg_FunB_RegisterCvars registration,
+// vg_FunB_Refresh clamps, behaviour) and docs/VG_FUN_MODE.md.
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_panzer_medpack_speed]]
+=== vg_fun_panzer_medpack_speed
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert | `900`
+| Typ          | int
+| Flags        | `CVAR_ARCHIVE`
+| Herkunft     | {vg-name}
+| Im Cup-Mode  | ignoriert; die Funktion ist aus, solange <<cvar.vg_fun>> `0` ist
+| Wertebereich | `200` – `2500` (begrenzt)
+| Seit         | v0.13.0
+| Bereich      | Server
+|===
+
+Medpack-Panzer: Abschussgeschwindigkeit der Packs in Einheiten/s.
+
+Mehr dazu in <<fun-mode-party-panzer>>.
+
+[[vg_fun_panzer_medpack_speed-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun_panzer_medpack_speed 900
+----
+
+[[vg_fun_panzer_medpack_speed-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_panzer_suicides>>
