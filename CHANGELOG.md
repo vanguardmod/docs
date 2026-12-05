@@ -15,6 +15,15 @@ the release workflow uses it as the GitHub Release description.
 
 ### Added
 
+- Animated GIFs of the config builder v0.7.0 in Appendix A, both
+  editions (from the media repository's `gifs/`; the German edition
+  shows the German UI): switching the language, choosing a profile with
+  a validation warning and the live preview, the admin levels editor
+  with a duplicate level number, and the export of `server.cfg` plus
+  `vg_adminlevels.cfg`. The PDF shows a still frame of each with the
+  note "Animation in the HTML/online version"; about 0.5 MB of GIFs per
+  edition. No new headings.
+
 - Admin system phase 2 (mod release after v0.10.0), both editions:
   in-game admin menu (`[[admin-menu]]`) and tab completion
   (`[[admin-tab-completion]]`), name history (`[[admin-name-history]]`),

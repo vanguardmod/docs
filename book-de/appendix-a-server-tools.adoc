@@ -64,6 +64,18 @@ Auf der Kommandozeile wählst du die Sprache der Meldungen mit `--lang en`
 oder `--lang de` (oder mit der Umgebungsvariable `VGM_LANG`). Die erzeugte
 `server.cfg` und die Cvar-Namen bleiben immer englisch, egal in welcher Sprache.
 
+// Animation from https://github.com/vanguardmod/media (gifs/config-builder-language-switch.gif); how it was
+// recorded is in gifs/INDEX.md. The PDF cannot animate, so it shows a still frame
+// of the GIF (config-builder-language-switch-still.png) with a note pointing to the HTML/online version.
+ifdef::backend-pdf[]
+.Sprache im laufenden Betrieb wechseln: _Language / Sprache_ -> _Deutsch_ (Config Builder v0.7.0). Animation in der HTML-/Online-Version.
+image::config-builder-language-switch-still.png[Config Builder: Sprache wechseln,pdfwidth=100%]
+endif::[]
+ifndef::backend-pdf[]
+.Sprache im laufenden Betrieb wechseln: _Language / Sprache_ -> _Deutsch_ (Config Builder v0.7.0).
+image::config-builder-language-switch.gif[Config Builder: Sprache wechseln]
+endif::[]
+
 // Screenshot from https://github.com/vanguardmod/media (config-builder/); see its INDEX.md for how it was taken.
 .Der Config Builder (v0.5.0) mit deutscher Oberfläche
 image::config-builder-identity-de.png[Config Builder,pdfwidth=100%]
@@ -156,6 +168,18 @@ prüft die Level schon beim Bearbeiten: doppelte Level-Nummern, unbekannte
 Rechte, mehr als 32 Level und Texte, die länger sind, als der Server
 annimmt, sind Fehler.
 
+// Animation from https://github.com/vanguardmod/media (gifs/config-builder-admin-levels-de.gif); how it was
+// recorded is in gifs/INDEX.md. The PDF cannot animate, so it shows a still frame
+// of the GIF (config-builder-admin-levels-de-still.png) with a note pointing to the HTML/online version.
+ifdef::backend-pdf[]
+.Admin-Level-Datei: Rechte für Level 1 anhaken; ein zweites Level 3 meldet der Editor als Fehler (v0.7.0). Animation in der HTML-/Online-Version.
+image::config-builder-admin-levels-de-still.png[Config Builder: Admin-Level-Editor,pdfwidth=100%]
+endif::[]
+ifndef::backend-pdf[]
+.Admin-Level-Datei: Rechte für Level 1 anhaken; ein zweites Level 3 meldet der Editor als Fehler (v0.7.0).
+image::config-builder-admin-levels-de.gif[Config Builder: Admin-Level-Editor]
+endif::[]
+
 *Export levels file...* speichert die Datei an beliebiger Stelle; *Import
 levels file...* lädt eine vorhandene. Beim Export der `server.cfg` schreibt
 der Builder die Level-Datei zusätzlich in denselben Ordner, unter dem Namen
@@ -164,6 +188,18 @@ schaltet das ab; mit `vg_admin 0` entfällt es ebenfalls). Liegt dort schon
 eine andere Datei dieses Namens, fragt er vor dem Ersetzen nach. Die
 Admin-Datenbank (`vg_admin.db`: Admins, Bans, Mutes, Verwarnungen) schreibt
 nur der Server; der Builder fasst sie nie an.
+
+// Animation from https://github.com/vanguardmod/media (gifs/config-builder-export-de.gif); how it was
+// recorded is in gifs/INDEX.md. The PDF cannot animate, so it shows a still frame
+// of the GIF (config-builder-export-de-still.png) with a note pointing to the HTML/online version.
+ifdef::backend-pdf[]
+._Exportieren..._ schreibt `server.cfg` und `vg_adminlevels.cfg` in denselben Ordner (v0.7.0). Animation in der HTML-/Online-Version.
+image::config-builder-export-de-still.png[Config Builder: Export,pdfwidth=100%]
+endif::[]
+ifndef::backend-pdf[]
+._Exportieren..._ schreibt `server.cfg` und `vg_adminlevels.cfg` in denselben Ordner (v0.7.0).
+image::config-builder-export-de.gif[Config Builder: Export]
+endif::[]
 
 Auf der Kommandozeile:
 
@@ -293,6 +329,18 @@ deines Servers. Secrets -- <<cvar.rconPassword,`rconPassword`>>,
 Passwörter -- und die Map-Rotation musst du weiterhin selbst eintragen,
 im Editor oder danach in der Datei. Vergleiche das Ergebnis mit den kommentierten Vorlagen in
 <<config-walkthrough>>.
+
+// Animation from https://github.com/vanguardmod/media (gifs/config-builder-profile-validation-de.gif); how it was
+// recorded is in gifs/INDEX.md. The PDF cannot animate, so it shows a still frame
+// of the GIF (config-builder-profile-validation-de-still.png) with a note pointing to the HTML/online version.
+ifdef::backend-pdf[]
+.Cup-Profil wählen, dann `g_antilag` abwählen: die Validierung warnt, die Vorschau ändert sich (v0.7.0). Animation in der HTML-/Online-Version.
+image::config-builder-profile-validation-de-still.png[Config Builder: Profil und Validierung,pdfwidth=100%]
+endif::[]
+ifndef::backend-pdf[]
+.Cup-Profil wählen, dann `g_antilag` abwählen: die Validierung warnt, die Vorschau ändert sich (v0.7.0).
+image::config-builder-profile-validation-de.gif[Config Builder: Profil und Validierung]
+endif::[]
 
 [[config-builder-cli]]
 === Kommandozeile: erzeugen und prüfen
