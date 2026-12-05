@@ -274,6 +274,30 @@ image::fun-modes-throwing-knives-flight.png[Throwing knife,pdfwidth=85%]
 .Double jump: in the air after the second jump
 image::fun-modes-double-jump.png[Double jump,pdfwidth=85%]
 
+// Animation from https://github.com/vanguardmod/media (gifs/fun-modes-double-jump.gif); how it was
+// recorded is in gifs/INDEX.md. The PDF cannot animate, so it shows a still frame
+// of the GIF (fun-modes-double-jump-still.png) with a note pointing to the HTML/online version.
+ifdef::backend-pdf[]
+.Double jump: a second jump in mid-air Animation in the HTML/online version.
+image::fun-modes-double-jump-still.png[Double jump,pdfwidth=100%]
+endif::[]
+ifndef::backend-pdf[]
+.Double jump: a second jump in mid-air
+image::fun-modes-double-jump.gif[Double jump]
+endif::[]
+
+// Animation from https://github.com/vanguardmod/media (gifs/fun-modes-throwing-knives.gif); how it was
+// recorded is in gifs/INDEX.md. The PDF cannot animate, so it shows a still frame
+// of the GIF (fun-modes-throwing-knives-still.png) with a note pointing to the HTML/online version.
+ifdef::backend-pdf[]
+.Throwing knives fly in an arc and stick Animation in the HTML/online version.
+image::fun-modes-throwing-knives-still.png[Throwing knives,pdfwidth=100%]
+endif::[]
+ifndef::backend-pdf[]
+.Throwing knives fly in an arc and stick
+image::fun-modes-throwing-knives.gif[Throwing knives]
+endif::[]
+
 [[fun-mode-pack-shove]]
 === Shove
 
@@ -284,6 +308,18 @@ with `+activate`, with <<cvar.vg_fun_shove_strength>> and
 spawn shield can shove teammates but not enemies, so nobody gets pushed
 out of the spawn; a shielded player is never pushed.
 
+// Animation from https://github.com/vanguardmod/media (gifs/fun-modes-shove.gif); how it was
+// recorded is in gifs/INDEX.md. The PDF cannot animate, so it shows a still frame
+// of the GIF (fun-modes-shove-still.png) with a note pointing to the HTML/online version.
+ifdef::backend-pdf[]
+.Shove: `+activate` pushes the enemy in front through the doorway Animation in the HTML/online version.
+image::fun-modes-shove-still.png[Shove,pdfwidth=100%]
+endif::[]
+ifndef::backend-pdf[]
+.Shove: `+activate` pushes the enemy in front through the doorway
+image::fun-modes-shove.gif[Shove]
+endif::[]
+
 [[fun-mode-pack-goomba]]
 === Goomba stomp
 
@@ -292,6 +328,18 @@ about 56 units or more hurts him; the faster the fall, the more damage
 (about 40 for 100 units, 80 for 400 units, times
 <<cvar.vg_fun_goomba_damage>>). The stomper bounces off. The kill shows
 as "was crushed".
+
+// Animation from https://github.com/vanguardmod/media (gifs/fun-modes-goomba-stomp.gif); how it was
+// recorded is in gifs/INDEX.md. The PDF cannot animate, so it shows a still frame
+// of the GIF (fun-modes-goomba-stomp-still.png) with a note pointing to the HTML/online version.
+ifdef::backend-pdf[]
+.Goomba stomp: landing on an enemy kills him Animation in the HTML/online version.
+image::fun-modes-goomba-stomp-still.png[Goomba stomp,pdfwidth=100%]
+endif::[]
+ifndef::backend-pdf[]
+.Goomba stomp: landing on an enemy kills him
+image::fun-modes-goomba-stomp.gif[Goomba stomp]
+endif::[]
 
 [[fun-mode-pack-weapon-wars]]
 === Weapon wars
@@ -308,6 +356,11 @@ play along with the weapon they get.
 
 .Weapon war `panzer`: every class spawns with the Panzerfaust only
 image::fun-modes-weapon-war-panzer.png[Weapon war,pdfwidth=85%]
+
+// Still frame of https://github.com/vanguardmod/media (gifs/fun-modes-weapon-war-panzer.gif); the GIF
+// itself is only linked to keep the embedded GIF weight per edition small.
+.Weapon war `panzer`: a rocket into the pillars. https://github.com/vanguardmod/media/blob/main/gifs/fun-modes-weapon-war-panzer.gif[Animation]
+image::fun-modes-weapon-war-panzer-still.png[Weapon war panzer,pdfwidth=100%]
 
 [[fun-mode-pack-headshot-instagib]]
 === Headshot-only and instagib
@@ -333,6 +386,11 @@ moon map (<<fun-mode-map-settings>>). If both are set,
 `vg_fun_gravity` is the base and `vg_fun_lowgrav` scales it:
 `vg_fun_gravity 400` with `vg_fun_lowgrav 0.5` gives 200.
 
+// Still frame of https://github.com/vanguardmod/media (gifs/fun-modes-low-gravity.gif); the GIF
+// itself is only linked to keep the embedded GIF weight per edition small.
+.Low gravity (`vg_fun_lowgrav 0.3`): slow, floating jumps. https://github.com/vanguardmod/media/blob/main/gifs/fun-modes-low-gravity.gif[Animation]
+image::fun-modes-low-gravity-still.png[Low gravity,pdfwidth=100%]
+
 [[fun-mode-pack-regeneration]]
 === Regeneration
 
@@ -354,6 +412,18 @@ With <<cvar.vg_fun_dragbodies>>, a medic aims at a wounded teammate and
 holds `+activate` to drag him into cover, then revives him there.
 Releasing the key drops the body. Bot medics do not drag; wounded bots
 can be dragged.
+
+// Animation from https://github.com/vanguardmod/media (gifs/fun-modes-drag-bodies.gif); how it was
+// recorded is in gifs/INDEX.md. The PDF cannot animate, so it shows a still frame
+// of the GIF (fun-modes-drag-bodies-still.png) with a note pointing to the HTML/online version.
+ifdef::backend-pdf[]
+.A medic drags a wounded teammate backwards Animation in the HTML/online version.
+image::fun-modes-drag-bodies-still.png[Dragging,pdfwidth=100%]
+endif::[]
+ifndef::backend-pdf[]
+.A medic drags a wounded teammate backwards
+image::fun-modes-drag-bodies.gif[Dragging]
+endif::[]
 
 [[fun-mode-pack-info]]
 === Which features are on?

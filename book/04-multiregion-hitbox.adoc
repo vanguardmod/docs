@@ -117,6 +117,38 @@ image::hitboxes-prone-side.png[Hitbox prone,pdfwidth=85%]
 .`cg_debugBullets` traces ending in the head, chest and leg regions of a bot
 image::hitboxes-bullet-traces.png[Bullet traces,pdfwidth=85%]
 
+// Animation from https://github.com/vanguardmod/media (gifs/hitboxes-helmet-pop.gif); how it was
+// recorded is in gifs/INDEX.md. The PDF cannot animate, so it shows a still frame
+// of the GIF (hitboxes-helmet-pop-still.png) with a note pointing to the HTML/online version.
+ifdef::backend-pdf[]
+.The first head hit knocks the helmet off; the next shot hits a bareheaded target Animation in the HTML/online version.
+image::hitboxes-helmet-pop-still.png[Helmet pop,pdfwidth=100%]
+endif::[]
+ifndef::backend-pdf[]
+.The first head hit knocks the helmet off; the next shot hits a bareheaded target
+image::hitboxes-helmet-pop.gif[Helmet pop]
+endif::[]
+
+// Screenshot from https://github.com/vanguardmod/media (hitboxes/); see its INDEX.md for how it was taken.
+.HUD head icon of the hit player before the first head hit
+image::hitboxes-hud-head-helmet.png[HUD head with helmet,pdfwidth=60%]
+
+// Screenshot from https://github.com/vanguardmod/media (hitboxes/); see its INDEX.md for how it was taken.
+.The same icon after the first head hit: drawn without helmet
+image::hitboxes-hud-head-no-helmet.png[HUD head without helmet,pdfwidth=60%]
+
+// Animation from https://github.com/vanguardmod/media (gifs/hitboxes-moving-compare.gif); how it was
+// recorded is in gifs/INDEX.md. The PDF cannot animate, so it shows a still frame
+// of the GIF (hitboxes-moving-compare-still.png) with a note pointing to the HTML/online version.
+ifdef::backend-pdf[]
+.A running bot with both overlays: the stock boxes (yellow, red) stay rigid, the multi-region capsules follow the limbs Animation in the HTML/online version.
+image::hitboxes-moving-compare-still.png[Hitbox comparison,pdfwidth=100%]
+endif::[]
+ifndef::backend-pdf[]
+.A running bot with both overlays: the stock boxes (yellow, red) stay rigid, the multi-region capsules follow the limbs
+image::hitboxes-moving-compare.gif[Hitbox comparison]
+endif::[]
+
 [[_strict_vs_legacy_mode]]
 == Strict vs legacy mode
 

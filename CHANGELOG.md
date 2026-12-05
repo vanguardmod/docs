@@ -13,6 +13,16 @@ the release workflow uses it as the GitHub Release description.
 
 ## [Unreleased]
 
+### Added
+
+- In-game GIFs from the test rig, both editions (HTML shows the GIF, the
+  PDF a still frame with a note): chapter 4 helmet pop, HUD head icon with
+  and without helmet, stock boxes vs. multi-region hitboxes on a running
+  bot; chapter 5 double jump, throwing knives, shove, goomba stomp,
+  dragging. Low gravity and weapon war `panzer` show a still with a link
+  to the GIF in the media repository, to keep the embedded GIF weight per
+  edition under 6 MB.
+
 ### Changed
 
 - Appendix A, both editions: `vg_admin_historyexpire`, `vg_fun_mapsettings`,
