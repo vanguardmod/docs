@@ -1,0 +1,36 @@
+[[cvar.sv_hostname]]
+=== sv_hostname
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `"ETLHost"`
+| Typ           | string
+| Flags         | `CVAR_SERVERINFO` `CVAR_ARCHIVE`
+| Herkunft      | Engine ({et-name} / {etl-name})
+| Im Cup-Mode   | einstellbar
+| Bereich       | Server
+|===
+
+Der Anzeigename dieses Servers im Serverbrowser im Spiel und
+in jeder Serverliste von Drittanbietern, die den Serverinfo-String des Protokolls
+ausliest. Farbcodes von {et-name} werden akzeptiert (z. B. `^8` für die
+Markenfarbe von {vg-name-colored}).
+
+Der Standardwert `ETLHost` ist der Fallback der nackten Engine; jeder echte Server
+sollte einen eigenen Namen setzen. Lange Namen werden von manchen Browsern abgeschnitten — halte
+den sichtbaren Teil unter etwa 60 Zeichen.
+
+[[_examples_10]]
+==== Beispiele
+
+.In der `server.cfg` setzen
+[source]
+----
+set sv_hostname "{vg-name-colored} ^7Public Server"
+----
+
+[[_see_also_62]]
+==== Siehe auch
+
+* <<cvar.g_motd>>
+* <<config-walkthrough>>

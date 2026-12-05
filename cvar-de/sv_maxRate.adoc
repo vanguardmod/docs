@@ -1,0 +1,42 @@
+[[cvar.sv_maxRate]]
+=== sv_maxRate
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `0` (keine Obergrenze pro Client)
+| Typ           | int (Bytes pro Sekunde)
+| Flags         | `CVAR_ARCHIVE_ND` `CVAR_SERVERINFO`
+| Herkunft      | Engine ({et-name} / {etl-name})
+| Im Cup-Mode   | einstellbar; Cup-Konvention ist `45000` oder höher
+| Bereich       | Server
+|===
+
+Obergrenze der Upload-Rate pro Client, in Bytes pro Sekunde. Der Server
+begrenzt die `rate`-Cvar jedes Clients beim Verbinden auf diesen Wert. `0`
+schaltet die Obergrenze ab und übernimmt die `rate`, die der Client anfordert.
+
+Eine Obergrenze schützt Server mit begrenztem Upload davor, dass ein
+einzelner Client zu viel verlangt, aber bei modernem Hosting ist die
+historisch niedrige Grenze (25000) zu restriktiv — Cup-Spiel mit `sv_fps 40`
+profitiert von `45000` oder mehr.
+
+[[_examples_19]]
+==== Beispiele
+
+.Public-Server mit vorsichtiger Obergrenze
+[source]
+----
+set sv_maxRate 25000
+----
+
+.Cup-Server (hohe Tickrate, großzügige Obergrenze)
+[source]
+----
+set sv_maxRate 45000
+----
+
+[[_see_also_72]]
+==== Siehe auch
+
+* <<cvar.sv_minRate>>
+* <<cvar.sv_fps>>

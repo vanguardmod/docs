@@ -1,0 +1,40 @@
+[[cvar.vg_fun_doublejump]]
+=== vg_fun_doublejump
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `0`
+| Typ           | bool (`0` oder `1`)
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name}
+| Im Cup-Mode   | ignoriert; der Engine-Wert `0` gilt, solange <<cvar.vg_fun>> `0` ist
+| Wertebereich  | `0` oder `1`
+| Seit          | v0.7.2
+| Bereich       | Server
+|===
+
+Erlaubt einen zusätzlichen Sprung in der Luft. Das Guthaben wird bei der Landung wiederhergestellt. Die Client-Vorhersage ist exakt: Der Server spiegelt die Doppelsprung-Cvars in einen eigenen Configstring, den das cgame ausliest.
+
+[NOTE]
+====
+Die Cvar gibt es seit v0.7.2, aber in v0.7.2 bis v0.7.2.3 war der zweite Sprung
+in der Luft praktisch nicht erreichbar, und der Client hat ihn nicht vorhergesagt.
+Beides wurde in v0.7.4 behoben (die geplanten Fixes v0.7.2.4 und v0.7.2.5 wurden
+nie eigenständig veröffentlicht). Verwende v0.7.4 oder neuer, wenn du den
+Doppelsprung aktivierst.
+====
+
+.Beispiel
+[source,console]
+----
+set vg_fun 1
+set vg_fun_doublejump 1
+----
+
+[[_see_also_23]]
+==== Siehe auch
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_doublejump_height>>
+* <<cvar.vg_fun_doublejump_classes>>
+* <<cvar.vg_fun_doublejump_stamina>>

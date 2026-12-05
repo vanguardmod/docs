@@ -8,27 +8,23 @@ Cvars, die du als {vg-name}-Admin vom ersten Tag an verstehen musst, sind ebenfa
 hier dokumentiert, in <<cvars-inherited>>, mit ihren {etl-name}-Standardwerten
 und jedem {vg-name}-spezifischen Verhalten im Cup-Mode.
 
-// Phase-1 note: the per-cvar reference pages (cvar/*.adoc) are still English;
-// they get translated in a later step. Remove this note once they are German.
+// The per-cvar pages below are the German ones from cvar-de/ (same file
+// names and ids as cvar/, checked by tools/check_editions.py).
 [NOTE]
 ====
-Die einzelnen Cvar-Seiten in diesem Kapitel sind noch englisch; sie werden in einem späteren Schritt übersetzt.
-====
-
-[NOTE]
-====
-**Konvention** — jede Cvar hat ihre eigene Datei unter `cvar/` im Docs-Repository,
+**Konvention** — jede Cvar hat ihre eigene Datei unter `cvar/` im Docs-Repository
+(die deutsche Fassung unter `cvar-de/`, mit demselben Dateinamen),
 nach dem Vorbild des `doc/cvar/`-Layouts von {mod-jaymod}. Neue Cvars müssen
 unten in alphabetischer Reihenfolge per `include::` eingebunden werden.
 
-Die Zeile `Origin` in der Kopftabelle jeder Cvar gibt an, woher die Cvar
+Die Zeile `Herkunft` in der Kopftabelle jeder Cvar gibt an, woher die Cvar
 stammt:
 
 * **Engine ({et-name} / {etl-name})** — Cvars der Server-Engine: `sv_*`,
   `com_*`, `net_*`, `fs_*`.
-* **Game ({etl-name})** — Cvars des Spielmoduls: `g_*`, `match_*`,
+* **Spielmodul ({etl-name})** — Cvars des Spielmoduls: `g_*`, `match_*`,
   `vote_allow_*`.
-* **Game ({etl-name}, overridden by {vg-name})** — Spiel-Cvars, deren
+* **Spielmodul ({etl-name}, von {vg-name} überschrieben)** — Spiel-Cvars, deren
   Standardwert die {vg-name}-Mod gegenüber Upstream ändert.
 * **{vg-name}** — von {vg-name} hinzugefügt: `vg_*`, `vanguard_*`, `wg_*`.
 ====
@@ -39,115 +35,115 @@ stammt:
 [[_c_cg_vanguard_client]]
 == C (cg_vanguard*, Client)
 
-include::../cvar/cg_vanguardDevAlpha.adoc[]
+include::../cvar-de/cg_vanguardDevAlpha.adoc[]
 
-include::../cvar/cg_vanguardDevHitboxes.adoc[]
+include::../cvar-de/cg_vanguardDevHitboxes.adoc[]
 
-include::../cvar/cg_vanguardDevMultibox.adoc[]
+include::../cvar-de/cg_vanguardDevMultibox.adoc[]
 
 [[_i_v_vanguard]]
 == I-V (vanguard_*)
 
-include::../cvar/vanguard_cup_cvarrules.adoc[]
+include::../cvar-de/vanguard_cup_cvarrules.adoc[]
 
-include::../cvar/vanguard_dev.adoc[]
+include::../cvar-de/vanguard_dev.adoc[]
 
-include::../cvar/vanguard_diag_branding.adoc[]
+include::../cvar-de/vanguard_diag_branding.adoc[]
 
-include::../cvar/vanguard_diag_dump.adoc[]
+include::../cvar-de/vanguard_diag_dump.adoc[]
 
-include::../cvar/vanguard_diag_movement.adoc[]
+include::../cvar-de/vanguard_diag_movement.adoc[]
 
-include::../cvar/vanguard_dmg_chest.adoc[]
+include::../cvar-de/vanguard_dmg_chest.adoc[]
 
-include::../cvar/vanguard_dmg_default.adoc[]
+include::../cvar-de/vanguard_dmg_default.adoc[]
 
-include::../cvar/vanguard_dmg_groin.adoc[]
+include::../cvar-de/vanguard_dmg_groin.adoc[]
 
-include::../cvar/vanguard_dmg_gut.adoc[]
+include::../cvar-de/vanguard_dmg_gut.adoc[]
 
-include::../cvar/vanguard_dmg_head.adoc[]
+include::../cvar-de/vanguard_dmg_head.adoc[]
 
-include::../cvar/vanguard_dmg_knee_l.adoc[]
+include::../cvar-de/vanguard_dmg_knee_l.adoc[]
 
-include::../cvar/vanguard_dmg_knee_r.adoc[]
+include::../cvar-de/vanguard_dmg_knee_r.adoc[]
 
-include::../cvar/vanguard_dmg_legs.adoc[]
+include::../cvar-de/vanguard_dmg_legs.adoc[]
 
-include::../cvar/vanguard_dmg_shoulder_l.adoc[]
+include::../cvar-de/vanguard_dmg_shoulder_l.adoc[]
 
-include::../cvar/vanguard_dmg_shoulder_r.adoc[]
+include::../cvar-de/vanguard_dmg_shoulder_r.adoc[]
 
-include::../cvar/vanguard_hitbox_debug.adoc[]
+include::../cvar-de/vanguard_hitbox_debug.adoc[]
 
-include::../cvar/vanguard_hitbox_mode.adoc[]
+include::../cvar-de/vanguard_hitbox_mode.adoc[]
 
-include::../cvar/vanguard_hitbox_strict.adoc[]
+include::../cvar-de/vanguard_hitbox_strict.adoc[]
 
-include::../cvar/vanguard_netcode_profile.adoc[]
+include::../cvar-de/vanguard_netcode_profile.adoc[]
 
-include::../cvar/vanguard_perf_stats.adoc[]
+include::../cvar-de/vanguard_perf_stats.adoc[]
 
 [[_v_vg]]
 == V (vg_*)
 
-include::../cvar/vg_fun.adoc[]
+include::../cvar-de/vg_fun.adoc[]
 
-include::../cvar/vg_fun_doublejump.adoc[]
+include::../cvar-de/vg_fun_doublejump.adoc[]
 
-include::../cvar/vg_fun_doublejump_classes.adoc[]
+include::../cvar-de/vg_fun_doublejump_classes.adoc[]
 
-include::../cvar/vg_fun_doublejump_height.adoc[]
+include::../cvar-de/vg_fun_doublejump_height.adoc[]
 
-include::../cvar/vg_fun_doublejump_stamina.adoc[]
+include::../cvar-de/vg_fun_doublejump_stamina.adoc[]
 
-include::../cvar/vg_fun_falldmg_delta_10.adoc[]
+include::../cvar-de/vg_fun_falldmg_delta_10.adoc[]
 
-include::../cvar/vg_fun_falldmg_delta_15.adoc[]
+include::../cvar-de/vg_fun_falldmg_delta_15.adoc[]
 
-include::../cvar/vg_fun_falldmg_delta_25.adoc[]
+include::../cvar-de/vg_fun_falldmg_delta_25.adoc[]
 
-include::../cvar/vg_fun_falldmg_delta_50.adoc[]
+include::../cvar-de/vg_fun_falldmg_delta_50.adoc[]
 
-include::../cvar/vg_fun_falldmg_delta_die.adoc[]
+include::../cvar-de/vg_fun_falldmg_delta_die.adoc[]
 
-include::../cvar/vg_fun_falldmg_delta_short.adoc[]
+include::../cvar-de/vg_fun_falldmg_delta_short.adoc[]
 
-include::../cvar/vg_fun_falldmg_dmg_10.adoc[]
+include::../cvar-de/vg_fun_falldmg_dmg_10.adoc[]
 
-include::../cvar/vg_fun_falldmg_dmg_15.adoc[]
+include::../cvar-de/vg_fun_falldmg_dmg_15.adoc[]
 
-include::../cvar/vg_fun_falldmg_dmg_25.adoc[]
+include::../cvar-de/vg_fun_falldmg_dmg_25.adoc[]
 
-include::../cvar/vg_fun_falldmg_dmg_50.adoc[]
+include::../cvar-de/vg_fun_falldmg_dmg_50.adoc[]
 
-include::../cvar/vg_fun_falldmg_gib_health.adoc[]
+include::../cvar-de/vg_fun_falldmg_gib_health.adoc[]
 
-include::../cvar/vg_fun_falldmg_kb_10.adoc[]
+include::../cvar-de/vg_fun_falldmg_kb_10.adoc[]
 
-include::../cvar/vg_fun_falldmg_kb_15.adoc[]
+include::../cvar-de/vg_fun_falldmg_kb_15.adoc[]
 
-include::../cvar/vg_fun_falldmg_kb_25.adoc[]
+include::../cvar-de/vg_fun_falldmg_kb_25.adoc[]
 
-include::../cvar/vg_fun_falldmg_kb_50.adoc[]
+include::../cvar-de/vg_fun_falldmg_kb_50.adoc[]
 
-include::../cvar/vg_fun_fastreload_multiplier.adoc[]
+include::../cvar-de/vg_fun_fastreload_multiplier.adoc[]
 
-include::../cvar/vg_fun_throwknives.adoc[]
+include::../cvar-de/vg_fun_throwknives.adoc[]
 
-include::../cvar/vg_fun_throwknives_count.adoc[]
+include::../cvar-de/vg_fun_throwknives_count.adoc[]
 
-include::../cvar/vg_fun_throwknives_damage.adoc[]
+include::../cvar-de/vg_fun_throwknives_damage.adoc[]
 
-include::../cvar/vg_fun_throwknives_speed.adoc[]
+include::../cvar-de/vg_fun_throwknives_speed.adoc[]
 
-include::../cvar/vg_fun_throwknives_classes.adoc[]
+include::../cvar-de/vg_fun_throwknives_classes.adoc[]
 
-include::../cvar/vg_fun_throwknives_lifetime.adoc[]
+include::../cvar-de/vg_fun_throwknives_lifetime.adoc[]
 
-include::../cvar/vg_link.adoc[]
+include::../cvar-de/vg_link.adoc[]
 
-include::../cvar/vg_link_enable.adoc[]
+include::../cvar-de/vg_link_enable.adoc[]
 
 [[_w_wg]]
 == W (wg_*)
@@ -158,27 +154,27 @@ include::../cvar/vg_link_enable.adoc[]
 // (wg_announce, wg_appeal_url) and the client cvar rule set
 // (wg_cvarrules). All run in every build; the closed agent has no cvars
 // in the mod.
-include::../cvar/wg_agent.adoc[]
+include::../cvar-de/wg_agent.adoc[]
 
-include::../cvar/wg_announce.adoc[]
+include::../cvar-de/wg_announce.adoc[]
 
-include::../cvar/wg_appeal_url.adoc[]
+include::../cvar-de/wg_appeal_url.adoc[]
 
-include::../cvar/wg_bridge.adoc[]
+include::../cvar-de/wg_bridge.adoc[]
 
-include::../cvar/wg_bridge_secret.adoc[]
+include::../cvar-de/wg_bridge_secret.adoc[]
 
-include::../cvar/wg_checks.adoc[]
+include::../cvar-de/wg_checks.adoc[]
 
-include::../cvar/wg_cvarrules.adoc[]
+include::../cvar-de/wg_cvarrules.adoc[]
 
-include::../cvar/wg_integrity.adoc[]
+include::../cvar-de/wg_integrity.adoc[]
 
-include::../cvar/wg_proof.adoc[]
+include::../cvar-de/wg_proof.adoc[]
 
-include::../cvar/wg_telemetry.adoc[]
+include::../cvar-de/wg_telemetry.adoc[]
 
-include::../cvar/wg_telemetry_salt.adoc[]
+include::../cvar-de/wg_telemetry_salt.adoc[]
 
 [[cvars-inherited]]
 == Geerbt von ET / ETLegacy
@@ -197,101 +193,101 @@ dieselbe Gruppierung.
 [[_server_identity_motd]]
 === Server-Identität & MOTD
 
-include::../cvar/sv_hostname.adoc[]
+include::../cvar-de/sv_hostname.adoc[]
 
-include::../cvar/g_motd.adoc[]
+include::../cvar-de/g_motd.adoc[]
 
-include::../cvar/sv_master1.adoc[]
+include::../cvar-de/sv_master1.adoc[]
 
 [[_capacity_access]]
 === Kapazität & Zugang
 
-include::../cvar/sv_maxclients.adoc[]
+include::../cvar-de/sv_maxclients.adoc[]
 
-include::../cvar/sv_privateClients.adoc[]
+include::../cvar-de/sv_privateClients.adoc[]
 
-include::../cvar/sv_privatePassword.adoc[]
+include::../cvar-de/sv_privatePassword.adoc[]
 
-include::../cvar/g_password.adoc[]
+include::../cvar-de/g_password.adoc[]
 
-include::../cvar/rconPassword.adoc[]
+include::../cvar-de/rconPassword.adoc[]
 
 [[_networking]]
 === Netzwerk
 
-include::../cvar/fs_game.adoc[]
+include::../cvar-de/fs_game.adoc[]
 
-include::../cvar/sv_fps.adoc[]
+include::../cvar-de/sv_fps.adoc[]
 
-include::../cvar/sv_maxRate.adoc[]
+include::../cvar-de/sv_maxRate.adoc[]
 
-include::../cvar/sv_minRate.adoc[]
+include::../cvar-de/sv_minRate.adoc[]
 
-include::../cvar/sv_pure.adoc[]
+include::../cvar-de/sv_pure.adoc[]
 
-include::../cvar/sv_allowDownload.adoc[]
+include::../cvar-de/sv_allowDownload.adoc[]
 
-include::../cvar/sv_wwwDownload.adoc[]
+include::../cvar-de/sv_wwwDownload.adoc[]
 
-include::../cvar/sv_wwwBaseURL.adoc[]
+include::../cvar-de/sv_wwwBaseURL.adoc[]
 
-include::../cvar/sv_wwwDlDisconnected.adoc[]
+include::../cvar-de/sv_wwwDlDisconnected.adoc[]
 
-include::../cvar/sv_minPing.adoc[]
+include::../cvar-de/sv_minPing.adoc[]
 
-include::../cvar/sv_maxPing.adoc[]
+include::../cvar-de/sv_maxPing.adoc[]
 
 [[_security_flood_protection]]
 === Sicherheit & Flood-Schutz
 
-include::../cvar/sv_floodProtect.adoc[]
+include::../cvar-de/sv_floodProtect.adoc[]
 
-include::../cvar/g_floodProtection.adoc[]
+include::../cvar-de/g_floodProtection.adoc[]
 
-include::../cvar/g_floodLimit.adoc[]
+include::../cvar-de/g_floodLimit.adoc[]
 
-include::../cvar/g_floodWait.adoc[]
+include::../cvar-de/g_floodWait.adoc[]
 
-include::../cvar/g_inactivity.adoc[]
+include::../cvar-de/g_inactivity.adoc[]
 
 [[_match_gametype]]
 === Match & Spieltyp
 
-include::../cvar/g_gametype.adoc[]
+include::../cvar-de/g_gametype.adoc[]
 
-include::../cvar/g_warmup.adoc[]
+include::../cvar-de/g_warmup.adoc[]
 
-include::../cvar/g_doWarmup.adoc[]
+include::../cvar-de/g_doWarmup.adoc[]
 
-include::../cvar/g_friendlyFire.adoc[]
+include::../cvar-de/g_friendlyFire.adoc[]
 
-include::../cvar/g_teamForceBalance.adoc[]
+include::../cvar-de/g_teamForceBalance.adoc[]
 
-include::../cvar/g_balancedteams.adoc[]
+include::../cvar-de/g_balancedteams.adoc[]
 
-include::../cvar/g_complaintlimit.adoc[]
+include::../cvar-de/g_complaintlimit.adoc[]
 
-include::../cvar/match_minplayers.adoc[]
+include::../cvar-de/match_minplayers.adoc[]
 
-include::../cvar/match_readypercent.adoc[]
+include::../cvar-de/match_readypercent.adoc[]
 
-include::../cvar/match_timeoutcount.adoc[]
+include::../cvar-de/match_timeoutcount.adoc[]
 
-include::../cvar/match_warmupDamage.adoc[]
+include::../cvar-de/match_warmupDamage.adoc[]
 
 [[_maps_rotation]]
 === Maps & Rotation
 
-include::../cvar/mapname.adoc[]
+include::../cvar-de/mapname.adoc[]
 
-include::../cvar/nextmap.adoc[]
+include::../cvar-de/nextmap.adoc[]
 
 [[_logging]]
 === Logging
 
-include::../cvar/g_log.adoc[]
+include::../cvar-de/g_log.adoc[]
 
-include::../cvar/g_logSync.adoc[]
+include::../cvar-de/g_logSync.adoc[]
 
 [[_debugging]]
 === Debugging
@@ -299,7 +295,7 @@ include::../cvar/g_logSync.adoc[]
 // g_debugHitboxes is an upstream ETLegacy cheat cvar. It lives here, not in
 // the vanguard_* section, because the mod does not change it; it is listed
 // because admins confuse it with vanguard_hitbox_debug (see that page).
-include::../cvar/g_debugHitboxes.adoc[]
+include::../cvar-de/g_debugHitboxes.adoc[]
 
 [NOTE]
 ====

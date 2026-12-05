@@ -1,0 +1,105 @@
+[[cvar.wg_telemetry]]
+=== wg_telemetry
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `0`
+| Typ           | int (`0`, `1` oder `2`)
+| Flags         | keine (nicht archiviert)
+| Herkunft      | {vg-name} ({wg-name}, Host-Seite)
+| Im Cup-Mode   | einstellbar; wirkt im Cup- und Fun-Mode gleich
+| Seit          | v0.8.0
+| Bereich       | Server
+|===
+
+Schaltet den *Telemetrie-Rekorder* von {wg-name}. Er schreibt, was Spieler tun --
+Zielbewegungen, Schüsse, Treffer, Sitzungsereignisse -- in eine Datei, damit das Verhalten
+später offline analysiert werden kann. Der Rekorder sammelt nur; nichts in der
+Mod bewertet die Daten oder reagiert darauf. Er läuft in jedem Build, mit oder ohne
+{wg-name}-Provider.
+
+`wg_telemetry 0` *(Standard)*::
+  Aus. Es wird keine Datei geöffnet, und der Server verhält sich und läuft genau so
+  wie ohne die Funktion.
+
+`wg_telemetry 1`::
+  Sitzungsereignisse (ein Spieler tritt bei, ändert seine Userinfo, verlässt das Spiel), jeder Schuss,
+  jeder Treffer auf einen Spieler und eine Zielzusammenfassung pro Spieler etwa einmal pro
+  Sekunde. Grob 1–2 Zeilen pro Spieler und Sekunde plus eine pro Schuss und
+  Treffer.
+
+`wg_telemetry 2`::
+  Alles aus Stufe 1, dazu jeder einzelne User-Command jedes Spielers
+  (etwa 125 Zeilen pro Spieler und Sekunde bei `com_maxfps 125`, rund
+  10{nbsp}KB/s pro Spieler). Gedacht für kurze Aufnahmesitzungen, nicht für
+  den Dauerbetrieb.
+
+Der Wert wird jede Sekunde neu gelesen, du kannst ihn also mitten in einer
+Map ändern; ein Wechsel auf `0` schließt die Datei sauber. Ein Wechsel zwischen `1` und
+`2` lässt die Datei offen und schreibt einen Marker-Datensatz, sodass eine Analyse
+erkennen kann, ab welchem Zeitpunkt Zeilen pro Befehl geschrieben werden (oder nicht mehr
+geschrieben werden):
+
+// v0.8.0 (vanguard#28, wg_telemetry.c wg_TelUpdateCvar): a new record type
+// without a format bump; docs/WG_TELEMETRY.md says readers must skip
+// unknown types.
+[source]
+----
+{"type":"level","t":<level time in ms>,"level":2,"prev":1}
+----
+
+Der Dateikopf nennt weiterhin Format `2`. Neue Datensatztypen und Felder werden
+hinzugefügt, ohne die Formatnummer zu ändern, daher sollten Tools, die diese
+Dateien lesen, Datensatztypen überspringen, die sie nicht kennen.
+
+[[_files]]
+==== Dateien
+
+Eine Datei pro Map-Laden (ein Mapwechsel oder `map_restart` beginnt eine neue):
+
+[source]
+----
+<fs_homepath>/<fs_game>/wolfguard/telemetry/YYYYMMDD-HHMMSS_<map>.jsonl
+----
+
+Der Zeitstempel ist die lokale Zeit des Servers beim Öffnen der Datei. Das
+Format ist JSON Lines -- ein JSON-Objekt pro Zeile -- und ist in
+`docs/WG_TELEMETRY.md` im Mod-Repository ({vg-repo}) spezifiziert. Datensätze werden
+gepuffert und etwa einmal pro Sekunde geschrieben, sodass ein Absturz höchstens
+etwa eine Sekunde an Daten verliert. Falls der Puffer jemals überläuft, werden Datensätze
+verworfen (nie umsortiert), und ihre Anzahl wird gemeldet.
+
+[IMPORTANT]
+====
+Telemetrie-Dateien enthalten *keine IP-Adressen, keine Spielernamen und keine rohen
+GUIDs*. Ein Spieler erscheint nur als Slot-Nummer und, beim Betreten des
+Spiels, als `guid_hash`: ein Pseudonym, das aus der GUID mit dem
+geheimen <<cvar.wg_telemetry_salt>> des Servers berechnet wird. Derselbe Spieler behält auf deinem Server
+denselben Hash, aber die Dateien verschiedener Server lassen sich nicht
+miteinander abgleichen. Die Dateien sind trotzdem pseudonyme Daten über deine Spieler; halte
+sie privat, lösche sie, wenn du sie nicht mehr brauchst, und sag deinen
+Spielern, dass du aufzeichnest (siehe <<wolfguard-privacy>>).
+====
+
+Die Cvar wird absichtlich nicht archiviert: Aufzeichnen soll eine sichtbare
+Entscheidung in der `server.cfg` sein, kein Wert, der unbemerkt in der
+`etconfig_server.cfg` überlebt.
+
+<<cmd.wg_status>> zeigt die aktuelle Stufe, die Anzahl geschriebener Zeilen,
+die Anzahl verworfener Datensätze, die gerade geschriebene Datei und ob der
+GUID-Salt gesetzt ist.
+
+.Eine Sitzung in voller Detailtiefe aufzeichnen
+[source,console]
+----
+rcon wg_telemetry 2
+// ... play ...
+rcon wg_telemetry 0
+----
+
+[[_see_also_60]]
+==== Siehe auch
+
+* <<wolfguard-collectors>> -- was {wg-name} offen sammelt
+* <<cvar.wg_telemetry_salt>>
+* <<cvar.wg_checks>>

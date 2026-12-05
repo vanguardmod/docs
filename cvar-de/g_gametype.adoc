@@ -1,0 +1,51 @@
+[[cvar.g_gametype]]
+=== g_gametype
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `4` (`GT_WOLF_CAMPAIGN`)
+| Typ           | int (Enum)
+| Flags         | `CVAR_SERVERINFO` `CVAR_LATCH`
+| Herkunft      | Spielmodul ({etl-name})
+| Im Cup-Mode   | einstellbar; Cup-Konvention ist `2` (Stopwatch)
+| Bereich       | Server
+|===
+
+Der Spieltyp, den der Server ausführt. Latched: Eine Änderung wirkt erst
+beim nächsten `map` oder `map_restart`. Die Standardwerte von {etl-name}:
+
+[cols="1,3,3",options="header",frame=all]
+|===
+| Wert  | Name           | Beschreibung
+
+| `2`   | `GT_WOLF`      | Wolfenstein-Spieltyp mit einer Map (Stopwatch im Cup-Spiel).
+| `3`   | `GT_WOLF_STOPWATCH` | Variante mit zwei Runden Angriff/Verteidigung.
+| `4`   | `GT_WOLF_CAMPAIGN`  | Kampagne über mehrere Maps — der Standardwert für Public-Server.
+| `5`   | `GT_WOLF_LMS`  | Last Man Standing.
+| `6`   | `GT_WOLF_MAPVOTING` | Variante mit Map-Voting.
+|===
+
+Cup-Matches laufen mit Spieltyp `2` für die klassische Stopwatch-Wertung
+auf einer einzelnen Map. Einsteigerfreundliche Public-Server laufen mit Spieltyp `4` für den
+geführten Kampagnenverlauf.
+
+[[_examples_33]]
+==== Beispiele
+
+.Cup-Server
+[source]
+----
+set g_gametype 2
+----
+
+.Public-Server mit Kampagne
+[source]
+----
+set g_gametype 4
+----
+
+[[_see_also_85]]
+==== Siehe auch
+
+* <<cvar.g_warmup>>
+* <<cvar.match_minplayers>>

@@ -1,0 +1,44 @@
+[[cvar.g_log]]
+=== g_log
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `""` (leer — Logging deaktiviert)
+| Typ           | string (Dateiname)
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | Spielmodul ({etl-name})
+| Im Cup-Mode   | einstellbar; im Cup üblich ist eine eigene Log-Datei pro Server
+| Bereich       | Server
+|===
+
+Pfad der Gameplay-Log-Datei relativ zum `fs_game`-Verzeichnis der Mod.
+Ist sie gesetzt, hängt der Gamecode pro Spielereignis (Kills, Eroberungen,
+Chat, Admin-Befehle) eine strukturierte Ereigniszeile an — die maßgebliche
+Eingabe für Stats-Parser nach dem Match und für die {wg-name}-Review-Pipeline.
+
+Leer deaktiviert das Logging vollständig. Ein echter Dateiname pro Server ist
+der richtige Standardwert für jeden Server, der Stats oder eine Audit-Historie
+haben will.
+
+[[_examples_45]]
+==== Beispiele
+
+.Public-Server
+[source]
+----
+set g_log     "vanguard-public.log"
+set g_logSync 1
+----
+
+.Cup-Server (Log-Datei pro Cup)
+[source]
+----
+set g_log     "vanguard-cup-2026-spring.log"
+set g_logSync 1
+----
+
+[[_see_also_98]]
+==== Siehe auch
+
+* <<cvar.g_logSync>>
+* <<stats-endpoints>>

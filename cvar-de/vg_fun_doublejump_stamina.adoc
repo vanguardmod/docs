@@ -1,0 +1,21 @@
+[[cvar.vg_fun_doublejump_stamina]]
+=== vg_fun_doublejump_stamina
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `0`
+| Typ           | int
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name}
+| Im Cup-Mode   | ignoriert; der Engine-Wert `0` gilt, solange <<cvar.vg_fun>> `0` ist
+| Wertebereich  | `0` – `200`
+| Seit          | v0.7.2
+| Bereich       | Server
+|===
+
+Kosten jedes zweiten Sprungs auf der Sprintleiste, in Einheiten von 100 auf der Sprintskala 0–20000. `0` macht den Doppelsprung kostenlos; `50` leert ein Viertel einer vollen Leiste.
+
+[[_see_also_26]]
+==== Siehe auch
+
+* <<cvar.vg_fun>>

@@ -1,0 +1,51 @@
+[[cvar.sv_fps]]
+=== sv_fps
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `20`
+| Typ           | int (Hz)
+| Flags         | `CVAR_SYSTEMINFO`
+| Herkunft      | Engine ({et-name} / {etl-name})
+| Im Cup-Mode   | einstellbar; im Cup üblich ist `40`
+| Bereich       | Server (muss auf Client-Seite als `cl_maxpackets` passen)
+|===
+
+Simulationsrate des Servers in Ticks pro Sekunde. Mit dieser Rate führt der
+Server seine Spielschleife aus, verarbeitet Eingaben und sendet Snapshots an
+die Clients.
+
+Höhere Tickraten sorgen für flüssigere Bewegung und genauere
+Trefferregistrierung, kosten aber CPU und Upload-Bandbreite. Die
+{etl-name}-Engine wird mit `20 Hz` als zurückhaltendem Standardwert für
+Public-Server ausgeliefert. Im Cup-Spiel sind üblicherweise `40 Hz` gesetzt,
+damit die Snapshots dicht genug sind, um das Lag-Compensation-Fenster der
+Multi-Region-Kapseln (<<multiregion-hitbox>>) eng zu halten.
+
+[NOTE]
+====
+Ob `vg_fun 0` aktiv `sv_fps 40` erzwingt, ist eine
+Implementierungsentscheidung von {vg-name} — siehe <<cup-vs-fun-mode>>.
+Betrachte die Cup-Konvention unabhängig davon als dringende Empfehlung.
+====
+
+[[_examples_18]]
+==== Beispiele
+
+.Public-Server (Engine-Standardwert)
+[source]
+----
+set sv_fps 20
+----
+
+.Cup-Server
+[source]
+----
+set sv_fps 40
+----
+
+[[_see_also_71]]
+==== Siehe auch
+
+* <<cvar.sv_maxRate>>
+* <<multiregion-hitbox>>

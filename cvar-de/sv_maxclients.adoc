@@ -1,0 +1,36 @@
+[[cvar.sv_maxclients]]
+=== sv_maxclients
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `20`
+| Typ           | int
+| Flags         | `CVAR_SERVERINFO` `CVAR_LATCH`
+| Herkunft      | Engine ({et-name} / {etl-name})
+| Im Cup-Mode   | einstellbar
+| Bereich       | Server
+|===
+
+Gesamtzahl der Spieler-Slots auf dem Server, Zuschauer eingeschlossen. Eine
+Erhöhung dieses Werts erfordert wegen des `_LATCH`-Flags einen `map_restart`
+— sie wird erst wirksam, wenn der Server neu lädt.
+
+Die harte Obergrenze ist das `MAX_CLIENTS` der Engine (64 in {etl-name}); in
+der Praxis sind 24–32 für Public-Server und 12–16 für Cup-Server üblich.
+Einige dieser Slots lassen sich als privat reservieren — siehe
+<<cvar.sv_privateClients>>.
+
+[[_examples_12]]
+==== Beispiele
+
+.Public-Server mit insgesamt 24 Slots
+[source]
+----
+set sv_maxclients 24
+----
+
+[[_see_also_65]]
+==== Siehe auch
+
+* <<cvar.sv_privateClients>>
+* <<cvar.sv_privatePassword>>

@@ -1,0 +1,38 @@
+[[cvar.g_doWarmup]]
+=== g_doWarmup
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `0` (deaktiviert)
+| Typ           | bool (`0` oder `1`)
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | Spielmodul ({etl-name})
+| Im Cup-Mode   | einstellbar; üblicherweise `1`
+| Bereich       | Server
+|===
+
+Hauptschalter für die Warmup-Phase vor dem Match. Bei `0` beginnt das Match
+sofort beim Map-Laden; bei `1` wartet die Engine <<cvar.g_warmup>> Sekunden
+(und bei Cup-Spieltypen, bis
+<<cvar.match_readypercent,genug Spieler !ready gemeldet haben>>), bevor sie
+startet.
+
+Fast jeder Server sollte das auf `1` betreiben — der Engine-Standardwert `0`
+ist nur für sofortiges LAN-Spiel sinnvoll.
+
+[[_examples_35]]
+==== Beispiele
+
+.Standard für jeden echten Server
+[source]
+----
+set g_doWarmup 1
+set g_warmup   30
+----
+
+[[_see_also_87]]
+==== Siehe auch
+
+* <<cvar.g_warmup>>
+* <<cvar.match_warmupDamage>>
+* <<cvar.match_readypercent>>

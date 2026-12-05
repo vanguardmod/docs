@@ -1,0 +1,43 @@
+[[cvar.g_teamForceBalance]]
+=== g_teamForceBalance
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `0` (deaktiviert)
+| Typ           | bool (`0` oder `1`)
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | Spielmodul ({etl-name})
+| Im Cup-Mode   | einstellbar; Cup-Konvention ist `0` (Referees/Admins sorgen für die Balance)
+| Bereich       | Server
+|===
+
+Wenn aktiviert, lehnt die Engine Team-Beitritte ab, die ein Ungleichgewicht
+der Teamgrößen erzeugen oder verschlimmern würden. Ein Spieler, der einem
+Team beitreten will, das größer ist als das andere, bekommt die Meldung
+„team is full / unbalanced“ und muss das andere Team wählen oder Zuschauer
+bleiben.
+
+Nützlich auf Public-Servern, auf denen Spieler ihre Teams selbst wählen;
+Cup-Server schalten das ab, weil die Team-Aufstellungen feststehen und
+Referees die Balance von Hand regeln.
+
+[[_examples_37]]
+==== Beispiele
+
+.Public-Server
+[source]
+----
+set g_teamForceBalance 1
+----
+
+.Cup-Server
+[source]
+----
+set g_teamForceBalance 0
+----
+
+[[_see_also_89]]
+==== Siehe auch
+
+* <<cvar.g_balancedteams>>
+* <<cvar.g_friendlyFire>>

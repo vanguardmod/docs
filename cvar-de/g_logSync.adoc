@@ -1,0 +1,36 @@
+[[cvar.g_logSync]]
+=== g_logSync
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `0` (deaktiviert — gepufferte Schreibvorgänge)
+| Typ           | bool (`0` oder `1`)
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | Spielmodul ({etl-name})
+| Im Cup-Mode   | einstellbar; im Cup üblich ist `1` (Flush nach jeder Zeile)
+| Bereich       | Server
+|===
+
+Bei `1` wird das Gameplay-Log (<<cvar.g_log>>) nach jeder Zeile auf die
+Platte geschrieben. Bei `0` puffert das Betriebssystem die Schreibvorgänge
+und kann bei einem Absturz die letzten Einträge verlieren.
+
+Im Cup-Spiel läuft üblicherweise `g_logSync 1`, damit das Log auch dann
+erhalten bleibt, wenn der Serverprozess mitten im Match abstürzt — der
+Audit-Trail muss einen Zwischenfall überstehen, nicht nur ein sauberes
+Herunterfahren.
+
+[[_examples_46]]
+==== Beispiele
+
+.Cup- oder Audit-Server
+[source]
+----
+set g_log     "vanguard-cup.log"
+set g_logSync 1
+----
+
+[[_see_also_99]]
+==== Siehe auch
+
+* <<cvar.g_log>>

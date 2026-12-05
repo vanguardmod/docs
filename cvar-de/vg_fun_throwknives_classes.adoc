@@ -1,0 +1,28 @@
+[[cvar.vg_fun_throwknives_classes]]
+=== vg_fun_throwknives_classes
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `0`
+| Typ           | int (Bitmaske)
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name}
+| Im Cup-Mode   | ignoriert; die Funktion ist aus, solange <<cvar.vg_fun>> `0` ist
+| Wertebereich  | `0` – `31`
+| Seit          | v0.9.0
+| Bereich       | Server
+|===
+
+Welche Klassen Messer werfen dürfen. `0` bedeutet alle Klassen; ansonsten addierst du die Bits: `1` Soldier, `2` Medic, `4` Engineer, `8` Field Ops, `16` Covert Ops.
+
+.Beispiel
+[source,console]
+----
+set vg_fun_throwknives_classes 16   // covert ops only
+----
+
+[[_see_also_47]]
+==== Siehe auch
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_throwknives>>

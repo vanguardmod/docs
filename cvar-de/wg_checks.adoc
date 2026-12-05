@@ -1,0 +1,42 @@
+[[cvar.wg_checks]]
+=== wg_checks
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `1`
+| Typ           | bool (`0` oder `1`)
+| Flags         | keine
+| Herkunft      | {vg-name} ({wg-name}, Host-Seite)
+| Im Cup-Mode   | einstellbar; wirkt im Cup- und Fun-Mode gleich
+| Seit          | v0.8.0
+| Bereich       | Server
+|===
+
+Schaltet die *Plausibilitätsprüfungen der User-Commands* von {wg-name}. Mit `1`
+betrachtet der Server jeden Befehl, den ein menschlicher Spieler sendet (Bots werden übersprungen), und
+schreibt eine Zeile `WolfGuard: check=...` in die Konsole und ins Game-Log, wenn
+ein Befehl für einen unveränderten Client physikalisch unplausibel ist: eine vorauslaufende
+Uhr, unmöglich schnelle Drehungen, ein Feuerrhythmus, der für einen Menschen zu gleichmäßig ist, und
+Ähnliches. Die fünf Prüfungen, ihre Grenzwerte und das Log-Format sind in
+<<wolfguard-checks>> aufgeführt.
+
+Die Prüfungen sind **reine Log-Einträge**. Sie kicken, blockieren oder ändern nie etwas,
+und eine einzelne Zeile ist kein Beweis für Cheating -- Lag, ein defekter Client oder ein
+sehr ungewöhnliches Setup können sie ebenfalls auslösen. Sie sind Signale für einen Admin
+und für spätere Analysen. Wenn <<cvar.wg_telemetry>> an ist, wird jeder Befund
+auch in die Telemetrie-Datei geschrieben, und bei verbundenem {wg-name}-Agent
+(<<cvar.wg_bridge>>) wird er auch an den Agent weitergegeben. Die
+Summen pro Spieler in der aktuellen Sitzung zeigt <<cmd.wg_players>>.
+
+Die Prüfungen sind standardmäßig an. Sie kosten ein paar Dutzend Ganzzahl- und
+Gleitkommaoperationen pro Befehl jedes menschlichen Spielers, ohne
+Festplatten- oder Netzwerkzugriff. `wg_checks 0` schaltet sie ab; <<cmd.wg_status>>
+zeigt dann `Checks: off (wg_checks 0)`. Der {wg-name}-Code der Mod kostet nur dann nahezu
+nichts, wenn `wg_checks 0`, <<cvar.wg_telemetry>> `0` und die
+Bridge aus ist (<<cvar.wg_bridge>> leer, der Standardwert).
+
+[[_see_also_56]]
+==== Siehe auch
+
+* <<wolfguard-checks>>
+* <<cvar.wg_telemetry>>

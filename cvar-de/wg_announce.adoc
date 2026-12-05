@@ -1,0 +1,57 @@
+// Source: vanguard v0.9.0, src/game/wolfguard/wg_host.c (registration,
+// wg_HostAnnounce) and the chat templates in wg_messages.c
+// (WG_TXT_ANNOUNCE_*). The agent's per-verdict flags can switch the line
+// on or off, but never against an admin's 0 -- that rule is in
+// wg_HostAnnounce and is the reason for the "0 always wins" sentence.
+[[cvar.wg_announce]]
+=== wg_announce
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `1`
+| Typ           | int (`0`, `1` oder `2`)
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name} ({wg-name}-Durchsetzung)
+| Seit          | v0.9.0
+| Bereich       | Server
+|===
+
+Ob die anderen Spieler eine Chatzeile sehen, wenn {wg-name} einen
+Spieler entfernt. Spielt nur auf einem Server mit verbundenem {wg-name}-Agent
+(<<cvar.wg_bridge>>) eine Rolle; ohne Agent entfernt {wg-name} nie jemanden.
+
+`0`::
+  Nie eine Chatzeile.
+`1` *(Standard)*::
+  Eine Chatzeile für jeden temporären und globalen Bann. Bei einem Kick nur, wenn
+  der Agent eine verlangt; der Agent kann die Zeile auch für einen
+  einzelnen Bann unterdrücken.
+`2`::
+  Zusätzlich eine Chatzeile für jeden Kick.
+
+`0` gewinnt immer: Der Agent kann die Zeile pro Urteil ein- oder ausschalten,
+aber nicht auf einem Server, der `wg_announce 0` gesetzt hat. Banns, die schon beim Verbinden
+vom Deny-Cache abgewiesen werden, erzeugen nie eine Chatzeile (der Spieler ist nie beigetreten).
+
+Die Zeilen, genau so, wie die Mod sie schreibt (der Name des Spielers behält seine
+Farben):
+
+[source]
+----
+<name> was banned by WolfGuard (<ban-id>).
+<name> was banned by WolfGuard.
+<name> was kicked by WolfGuard.
+----
+
+Die zweite Form wird für einen Bann ohne Bann-ID verwendet. Die Chatzeile wird
+auch auf der Serverkonsole ausgegeben (`WolfGuard: chat: ...`), aber nie
+ins Game-Log geschrieben, weil sie den Namen enthält. Der Wortlaut ist
+nicht endgültig und kann sich in einem späteren Release ändern.
+
+Die Cvar kann jederzeit geändert werden.
+
+[[_see_also_52]]
+==== Siehe auch
+
+* <<wolfguard-enforcement>> -- was jede Stufe bewirkt und was der Spieler sieht.
+* <<cvar.wg_appeal_url>>

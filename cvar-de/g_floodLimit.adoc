@@ -1,0 +1,34 @@
+[[cvar.g_floodLimit]]
+=== g_floodLimit
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `5`
+| Typ           | int (Nachrichten)
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | Spielmodul ({etl-name})
+| Im Cup-Mode   | einstellbar
+| Bereich       | Server
+|===
+
+Anzahl der Chat-Befehle, die ein Client innerhalb des
+<<cvar.g_floodWait>>-Zeitfensters absetzen darf, bevor der
+<<cvar.g_floodProtection,Flood-Schutz der Mod>> greift. Niedrigere Werte
+sind strenger.
+
+[[_examples_30]]
+==== Beispiele
+
+.Strengeres Limit für Cup-Server
+[source]
+----
+set g_floodLimit 4
+set g_floodWait  1000
+----
+
+[[_see_also_83]]
+==== Siehe auch
+
+* <<cvar.g_floodProtection>>
+* <<cvar.g_floodWait>>
+* <<cvar.sv_floodProtect>>

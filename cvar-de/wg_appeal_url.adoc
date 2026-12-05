@@ -1,0 +1,57 @@
+// Source: vanguard v0.9.0, src/game/wolfguard/wg_host.c (registration with
+// WG_MSG_APPEAL_DEFAULT, validation and fallback warning) and
+// wg_messages.c / wg_messages.h (WG_Msg_ValidAppealBase, WG_MSG_APPEAL_MAX
+// = 64, the {url}/{site} placeholders). CVAR_INIT so an rcon user cannot
+// send banned players to another site.
+[[cvar.wg_appeal_url]]
+=== wg_appeal_url
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `+https://vanguardmod.com/bans/+`
+| Typ           | string (URL)
+| Flags         | `CVAR_INIT`
+| Herkunft      | {vg-name} ({wg-name}-Durchsetzung)
+| Seit          | v0.9.0
+| Bereich       | Server
+|===
+
+Der Anfang des Einspruchslinks in den Bann-Meldungen, die {wg-name} einem
+gebannten Spieler zeigt (<<banned-user-view>>). Die Mod hängt die Bann-ID
+an, sodass ein Spieler, der mit der ID `WG-7K2M-Q9XE` gebannt wurde, mit
+dem Standardwert
+`Appeal: https://vanguardmod.com/bans/WG-7K2M-Q9XE` liest. Ein Bann ohne ID
+zeigt stattdessen `Ban ID pending. See https://vanguardmod.com/bans`: den
+Wert ohne abschließenden Schrägstrich.
+
+Der Wert muss mit `https://` oder `http://` beginnen, darf höchstens 64
+Zeichen lang sein und nur druckbares ASCII ohne Leerzeichen,
+Anführungszeichen, Backslashes, `%`, `;`, `^` oder `'` enthalten. Alles
+andere wird nicht verwendet: Der Server loggt einmal pro Map
+
+[source]
+----
+WolfGuard: [warn] wg_appeal_url is not a usable http(s) URL of at most 64 characters - using https://vanguardmod.com/bans/
+----
+
+und verwendet den Standardwert.
+
+Die Cvar ist `CVAR_INIT`: Setze sie auf der Kommandozeile des Servers (oder
+in einer Konfiguration, die die Kommandozeile vor der ersten Map
+ausführt). Sie kann nicht über rcon geändert werden, damit niemand, der
+das rcon-Passwort kennt, gebannte Spieler auf eine andere Seite schicken
+kann. Die meisten Server sollten den Standardwert behalten.
+
+[NOTE]
+====
+Die kurze Website-Adresse `/bans/WG-...`, auf die der Standardwert zeigt,
+ist noch nicht endgültig. Bis es sie gibt, ist die Detailseite des Banns
+`{vg-website}/en/bans/WG-XXXX-XXXX`, und das Einspruchsformular ist in
+<<appeals>> beschrieben.
+====
+
+[[_see_also_53]]
+==== Siehe auch
+
+* <<wolfguard-enforcement>>
+* <<cvar.wg_announce>>

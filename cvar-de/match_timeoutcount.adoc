@@ -1,0 +1,40 @@
+[[cvar.match_timeoutcount]]
+=== match_timeoutcount
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `3`
+| Typ           | int (Timeouts pro Seite)
+| Flags         | keine
+| Herkunft      | Spielmodul ({etl-name})
+| Im Cup-Mode   | einstellbar; Cup-Konvention ist `3`
+| Bereich       | Server
+|===
+
+Anzahl der taktischen Timeouts, die jedes Team während eines Matches nehmen
+darf. Ein Team, das alle Timeouts verbraucht hat, kann bis zur nächsten
+Runde kein `!timeout` mehr auslösen.
+
+Im Cup-Spiel sind üblicherweise `3` pro Seite und Match erlaubt, wie bei den
+historischen ETPro-Standardwerten. Public-Server deaktivieren Timeouts
+entweder (`0`) oder erhöhen die Anzahl.
+
+[[_examples_41]]
+==== Beispiele
+
+.Cup-Server
+[source]
+----
+set match_timeoutcount 3
+----
+
+.Timeouts deaktivieren
+[source]
+----
+set match_timeoutcount 0
+----
+
+[[_see_also_94]]
+==== Siehe auch
+
+* <<cvar.match_readypercent>>

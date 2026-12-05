@@ -1,0 +1,33 @@
+[[cvar.vanguard_hitbox_mode]]
+=== vanguard_hitbox_mode
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `1`
+| Typ           | integer (`0` oder `1`)
+| Flags         | `CVAR_LATCH`, `CVAR_ARCHIVE`, `CVAR_SERVERINFO`
+| Seit          | v0.3.3
+| Bereich       | Server
+|===
+
+Schaltet die Multi-Region-Treffererkennung ein oder aus. Latched: Eine Änderung
+wird beim nächsten Map-Laden wirksam.
+
+`vanguard_hitbox_mode 1` *(Standard)*::
+  Kugeltreffer auf Spieler werden gegen die Multi-Region-Kapseln aufgelöst
+  und mit den `vanguard_dmg_*`-Multiplikatoren skaliert (siehe
+  <<multiregion-hitbox>>).
+
+`vanguard_hitbox_mode 0`::
+  Der Multi-Region-Pfad wird komplett übersprungen; die unveränderte Treffererkennung
+  von {etl-name} gilt. <<cvar.vanguard_hitbox_strict>> und die
+  `vanguard_dmg_*`-Cvars haben keine Wirkung.
+
+Beim Map-Start gibt die Konsole
+`VG_Hitbox: initialized (mode=<mode>, strict=<strict>)` aus.
+
+[[_see_also_18]]
+==== Siehe auch
+
+* <<cvar.vanguard_hitbox_strict>>
+* <<multiregion-hitbox>>

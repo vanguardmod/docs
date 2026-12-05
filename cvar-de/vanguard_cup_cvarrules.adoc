@@ -1,0 +1,92 @@
+// Source: vanguard v0.8.1, src/game/g_vanguard.c (vg_Netcode_Init /
+// vg_Netcode_ApplyCupProfile) and docs/CVAR_RULES.md; v0.9.0: the exec
+// moved to src/game/wolfguard/wg_cvarrules.c (wg_CvrDecide), which reads
+// this cvar only while wg_cvarrules is empty. Registered with
+// CVAR_ARCHIVE only (not latched): the mod reads it once per map load, so
+// a change still only takes effect at the next map. Registered for every
+// profile so it can be set before switching to cup; only the cup branch
+// reads it. The rule table itself lives in <<cup-cvar-rules>> (chapter 05)
+// so it is not duplicated here.
+[[cvar.vanguard_cup_cvarrules]]
+=== vanguard_cup_cvarrules
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `1`
+| Typ           | bool (`0` oder `1`)
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name}
+| Seit          | v0.8.1
+| Bereich       | Server
+|===
+
+[NOTE]
+====
+Seit v0.9.0 wählt <<cvar.wg_cvarrules>> den Regelsatz auf jedem Server.
+`vanguard_cup_cvarrules` funktioniert unverändert weiter, aber nur solange
+`wg_cvarrules` leer ist (der Standardwert); ein nicht leeres `wg_cvarrules` hat Vorrang.
+====
+
+Legt fest, ob ein Server mit <<cvar.vanguard_netcode_profile>> `cup`
+zusätzlich die mitgelieferten *Client-Cvar-Regeln* anwendet: 30 Einschränkungen
+für Spielereinstellungen wie `cg_fov`, `rate`, `snaps` oder `cl_timenudge`,
+gelesen aus `configs/vanguard_cvarrules_cup.cfg` im Mod-PK3. Die Regeln, der
+Grund für jede einzelne und was Spieler davon bemerken, sind in
+<<cup-cvar-rules>> beschrieben.
+
+`1` *(Standardwert)*::
+  Auf einem Cup-Server werden die Regeln bei jedem Map-Laden und jedem
+  `map_restart` angewendet. Die Konsole zeigt (v0.9.0)
++
+[source]
+----
+WolfGuard: cvarrules applying configs/vanguard_cvarrules_cup.cfg (auto: cup profile + vanguard_cup_cvarrules 1)
+----
++
+v0.8.1 zeigte stattdessen `VG_Netcode: applying cup client cvar rules (...)`.
+
+`0`::
+  Das Cup-Profil läuft ohne die Regeln (`sv_fps 40`, `g_antilag 1`
+  und `g_antiwarp 1` gelten weiterhin). Die Konsole zeigt (v0.9.0)
++
+[source]
+----
+WolfGuard: cvarrules none (vanguard_cup_cvarrules 0)
+----
++
+v0.8.1 zeigte `VG_Netcode: cup client cvar rules disabled (...)`.
++
+Seit v0.9.0 ist `wg_cvarrules off` (keine Regeln) oder `wg_cvarrules <name>`
+(dein eigener Satz) der klarere Weg, dasselbe zu erreichen (siehe
+<<cup-cvar-rules-custom>>).
+
+Mit dem Profil `public` oder `custom` hat die Cvar keine Wirkung, und ebenso
+keine, wenn <<cvar.wg_cvarrules>> gesetzt ist. Sie ist nicht latched, aber die
+Mod liest sie nur beim Map-Laden, daher wirkt eine Änderung erst auf der
+nächsten Map. Um die Regeln auf der aktuellen Map sofort aufzuheben, führe
+`rcon sv_cvarempty` aus (das entfernt *alle* Client-Cvar-Regeln, auch die
+einer `.config`).
+
+[[_examples_2]]
+==== Beispiele
+
+.Cup-Server mit den mitgelieferten Regeln (der Standardwert)
+[source,console]
+----
+set vanguard_netcode_profile "cup"
+set vanguard_cup_cvarrules   1
+----
+
+.Cup-Server mit eigenen Regeln aus einer `.config`-Datei
+[source,console]
+----
+set vanguard_netcode_profile "cup"
+set vanguard_cup_cvarrules   0
+----
+
+[[_see_also_4]]
+==== Siehe auch
+
+* <<cup-cvar-rules>> -- die Regeltabelle, was Spieler sehen, Stolperfallen.
+* <<cvar.vanguard_netcode_profile>> -- das Profil, das die Regeln einschaltet.
+* <<cvar.wg_cvarrules>> -- wählt den Regelsatz bei jedem Profil (v0.9.0).

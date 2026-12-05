@@ -1,0 +1,43 @@
+[[cvar.match_readypercent]]
+=== match_readypercent
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `100`
+| Typ           | int (Prozent, 1–100)
+| Flags         | keine
+| Herkunft      | Spielmodul ({etl-name})
+| Im Cup-Mode   | einstellbar; Cup-Konvention ist `100`
+| Bereich       | Server
+|===
+
+Prozentsatz der verbundenen Spieler, die `!ready` (oder `/ready`) aufrufen
+müssen, bevor das Warmup endet und das Match beginnt. `100` verlangt, dass
+jeder Spieler bereit ist; niedrigere Werte lassen das Match beginnen,
+sobald genug Spieler bereit sind.
+
+Im Cup-Spiel ist üblicherweise `100` vorgeschrieben, damit niemand mit
+einem Teamkollegen startet, der noch nicht am Spawn ist. Public-Server
+können das lockern.
+
+[[_examples_40]]
+==== Beispiele
+
+.Cup-Server (alle müssen !ready geben)
+[source]
+----
+set match_readypercent 100
+----
+
+.Großzügiger Public-Server (Schwelle 75 %)
+[source]
+----
+set match_readypercent 75
+----
+
+[[_see_also_93]]
+==== Siehe auch
+
+* <<cvar.g_doWarmup>>
+* <<cvar.match_minplayers>>
+* <<cvar.match_warmupDamage>>

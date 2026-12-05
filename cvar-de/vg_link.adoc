@@ -1,0 +1,70 @@
+// Source: vanguard PR #42 (unreleased, after v0.9.0):
+// src/game/g_vg_link_core.h (the contract, shared with the website's
+// getstatus poller) and src/game/g_vg_link.c (registration as
+// CVAR_SERVERINFO | CVAR_ROM without a vmCvar, life time, space check).
+// Documented like wg_agent: a read-only serverinfo key that happens to
+// be a cvar.
+[[cvar.vg_link]]
+=== vg_link
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | leer (nicht in der Serverinfo); gesetzt von <<cmd.vg_link>>
+| Typ           | string, schreibgeschützt
+| Flags         | `CVAR_SERVERINFO` `CVAR_ROM`
+| Herkunft      | {vg-name}
+| Seit          | dem Release nach v0.9.0 (unveröffentlicht)
+| Bereich       | Server (für Clients sichtbar)
+|===
+
+Ein schreibgeschützter Serverinfo-Schlüssel mit den offenen
+Kontoverknüpfungs-Anfragen, die mit <<cmd.vg_link>> gestellt wurden. Der
+Server-Poller der Website liest ihn einmal pro Minute per UDP-`getstatus`
+von jedem verifizierten Server. Nur das Spielmodul schreibt ihn;
+`set vg_link ...` in der Konsole oder über rcon schlägt mit
+`vg_link is read only` fehl.
+
+Der Wert ist leer (und der Schlüssel fehlt), wenn nichts offen ist,
+ansonsten enthält er ein bis drei durch `,` getrennte Einträge. Jeder
+Eintrag hat die Form `<c>.<g>`:
+
+`c`::
+  Die ersten 16 hexadezimalen Kleinbuchstaben-Zeichen von SHA-256 über `VGLINK:`
+  gefolgt vom normalisierten Code (Großbuchstaben, ohne Bindestriche oder
+  Leerzeichen, `I`/`L` als `1`, `O` als `0`; 8 Zeichen).
+`g`::
+  Der `guid_sha256` des Spielers: der SHA-256 von `cl_guid` als 64
+  hexadezimale Kleinbuchstaben-Zeichen, berechnet genau wie in der
+  {wg-name}-Bridge (dieselbe Funktion in der Mod), also derselbe
+  Spielerschlüssel, den die Website schon für Banns und Stats verwendet.
+
+Beispiel mit einer Anfrage (Code `ABCD-1234`, `cl_guid`
+`0123456789ABCDEF0123456789ABCDEF`):
+
+[source,text]
+----
+107c36942ffda5e0.cd6c1f7d1dc6717d6371d2647910ca71ba3bf0b611083d322466b8843b4285b6
+----
+
+Regeln, die die Mod einhält:
+
+* Ein Eintrag wird 120 Sekunden nach seiner Erstellung entfernt -- nicht,
+  wenn der Spieler die Verbindung trennt, denn der Poller ist dann
+  vielleicht noch nicht gelaufen. Nach einem Mapwechsel bleiben die offenen
+  Einträge erhalten, und ihre 120 Sekunden beginnen neu.
+* Ein Eintrag pro Spieler (eine neue Anfrage ersetzt die alte); sind drei
+  Einträge belegt, wird der älteste verworfen. Die Website akzeptiert bis zu
+  vier, die Mod veröffentlicht aber höchstens drei, damit der Wert unter der
+  Grenze von 255 Zeichen für einen Cvar-Wert bleibt (drei Einträge sind 245
+  Zeichen).
+* Eine Anfrage, die die gesamte Serverinfo über 1024 Zeichen bringen würde,
+  wird im Spiel abgelehnt; andere Schlüssel werden nie verdrängt.
+* <<cvar.vg_link_enable>> `0` leert den Schlüssel sofort.
+
+Weder der Code noch die rohe `cl_guid` lassen sich aus dem Schlüssel auslesen.
+
+[[_see_also_49]]
+==== Siehe auch
+
+* <<cmd.vg_link>>, <<cvar.vg_link_enable>>
+* <<website-player-link>>

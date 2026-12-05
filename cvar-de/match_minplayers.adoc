@@ -1,0 +1,42 @@
+[[cvar.match_minplayers]]
+=== match_minplayers
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `4`
+| Typ           | int (Spieler)
+| Flags         | keine
+| Herkunft      | Spielmodul ({etl-name})
+| Im Cup-Mode   | einstellbar; Cup-Konvention ist die Kadergröße des Cups (z. B. `6` für 3v3)
+| Bereich       | Server
+|===
+
+Mindestanzahl an Spielern insgesamt (über beide Teams), bevor ein Match
+starten darf. Bis so viele Spieler beigetreten sind, bleibt der Server
+im Warmup.
+
+Cup-Server setzen dies auf die Kadergröße des Cup-Formats (`6` für 3v3, `12` für
+6v6), damit das Match nicht in Unterzahl starten kann. Public-Server für Einsteiger
+setzen es niedrig (`2` oder `4`), damit Matches auch auf einem
+spärlich besetzten Server zustande kommen.
+
+[[_examples_39]]
+==== Beispiele
+
+.Cup 6v6
+[source]
+----
+set match_minplayers 12
+----
+
+.Public-Server für Einsteiger
+[source]
+----
+set match_minplayers 4
+----
+
+[[_see_also_92]]
+==== Siehe auch
+
+* <<cvar.g_doWarmup>>
+* <<cvar.match_readypercent>>

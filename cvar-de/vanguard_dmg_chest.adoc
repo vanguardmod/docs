@@ -1,0 +1,23 @@
+[[cvar.vanguard_dmg_chest]]
+=== vanguard_dmg_chest
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `1.3`
+| Typ           | float (Multiplikator)
+| Flags         | `CVAR_ARCHIVE`
+| Seit          | v0.3.3
+| Bereich       | Server
+|===
+
+Schadensmultiplikator für Treffer, die auf den Impactpoint
+`CHEST` (2) aufgelöst werden, einschließlich der Halskugel (siehe <<multiregion-hitbox>>). Der Schaden der Waffe wird mit
+diesem Wert multipliziert. Nicht latched: Eine Änderung gilt ab dem nächsten Treffer.
+
+Wird nur verwendet, solange `vanguard_hitbox_mode` auf `1` steht.
+
+[[_see_also_7]]
+==== Siehe auch
+
+* <<cvar.vanguard_dmg_default>>
+* <<multiregion-hitbox>>

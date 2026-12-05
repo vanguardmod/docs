@@ -1,0 +1,38 @@
+[[cvar.sv_master1]]
+=== sv_master1
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `"etmaster.idsoftware.com"`
+| Typ           | string (Hostname)
+| Flags         | `CVAR_PROTECTED`
+| Herkunft      | Engine ({et-name} / {etl-name})
+| Im Cup-Mode   | einstellbar
+| Bereich       | Server
+|===
+
+Hostname des primären Masterservers, bei dem sich der dedizierte Server
+anmeldet. Der ursprüngliche Master von id Software unter dem Standardwert ist
+nicht mehr in Betrieb; Public-Server der {etl-name}-Ära erreichen den
+funktionierenden Master über `sv_master2`, den die Engine aus
+`com_masterServer` (`master.etlegacy.com`) vorbelegt.
+
+Die meisten Admins ändern diese Cvar nicht direkt. Sie ist hier
+dokumentiert, damit die Kette der Masterserver nachvollziehbar ist: Ein
+{etl-name}-Server meldet sich typischerweise sowohl bei `sv_master1`
+(alter id-Master, ungenutzt) als auch bei `sv_master2` (dem aktiven
+{etl-name}-Master) an.
+
+[NOTE]
+====
+Das Flag `_PROTECTED` bedeutet, dass der Wert in nicht vertrauenswürdigen
+Kontexten nicht über eine Benutzer-Config geändert werden kann. Um die
+Master zu ändern, setz die Cvar aus einer serverseitigen Config (nicht aus
+einer vom Benutzer hochgeladenen `autoexec.cfg`).
+====
+
+[[_see_also_64]]
+==== Siehe auch
+
+* `sv_master2`–`sv_master4` — weitere Master-Slots, gleiche Flags
+* {etl-website} für das aktive ET-Ökosystem

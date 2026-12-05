@@ -27,13 +27,8 @@ Client-Befehle (`/ready`, `/callvote`, `/ref`, `/team`, …) und Engine-Befehle
 {etl-name} übernommen und werden vom {etl-name}-Projekt dokumentiert
 ({etl-website}).
 
-// Phase-1 note: the per-command reference pages included below (cmd/*.adoc)
-// are still English in the German edition; drop this note once they are
-// translated.
-[NOTE]
-====
-Die einzelnen Befehlsseiten in diesem Kapitel sind noch englisch; sie werden in einem späteren Schritt übersetzt.
-====
+// The per-command pages below are the German ones from cmd-de/ (same file
+// names and ids as cmd/, checked by tools/check_editions.py).
 
 [[_vanguardmod_commands]]
 == Befehle von {vg-name}
@@ -44,19 +39,19 @@ die Cvar-Seiten in <<cvars>>.
 // Alphabetical. wg_denycache only exists while wg_bridge is set (it is
 // handled by the bridge provider); wg_cvarrules_apply is an internal
 // marker, documented because it shows up in the command list.
-include::../cmd/vg_link.adoc[]
+include::../cmd-de/vg_link.adoc[]
 
-include::../cmd/vg_status.adoc[]
+include::../cmd-de/vg_status.adoc[]
 
-include::../cmd/vg_throwknife.adoc[]
+include::../cmd-de/vg_throwknife.adoc[]
 
-include::../cmd/wg_cvarrules_apply.adoc[]
+include::../cmd-de/wg_cvarrules_apply.adoc[]
 
-include::../cmd/wg_denycache.adoc[]
+include::../cmd-de/wg_denycache.adoc[]
 
-include::../cmd/wg_players.adoc[]
+include::../cmd-de/wg_players.adoc[]
 
-include::../cmd/wg_status.adoc[]
+include::../cmd-de/wg_status.adoc[]
 
 [[_inherited_server_console_commands]]
 == Übernommene Befehle der Serverkonsole

@@ -1,0 +1,48 @@
+// Source: vanguard v0.9.0, src/game/wolfguard/wg_host.c (registration as
+// CVAR_SERVERINFO | CVAR_ROM, serverinfo_set service: only wg_agent and
+// wg_proof, short tokens only) and wg_bridge.c (down/up/status word).
+// Documented like wg_integrity: a read-only serverinfo key that happens
+// to be a cvar.
+[[cvar.wg_agent]]
+=== wg_agent
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | leer (nicht in der Serverinfo); gesetzt von der Bridge
+| Typ           | string, schreibgeschützt
+| Flags         | `CVAR_SERVERINFO` `CVAR_ROM`
+| Herkunft      | {vg-name} ({wg-name}-Bridge)
+| Seit          | v0.9.0
+| Bereich       | Server (für Clients sichtbar)
+|===
+
+Ein schreibgeschützter Serverinfo-Schlüssel, der Spielern, Serverbrowsern
+und der Website mitteilt, ob der {wg-name}-Agent des Servers verbunden ist.
+Nur die {wg-name}-Bridge schreibt ihn; `set wg_agent ...` in der Konsole
+oder über rcon schlägt mit `wg_agent is read only` fehl.
+
+fehlt::
+  <<cvar.wg_bridge>> ist leer (der Standardwert): Die Bridge ist aus, und
+  der Schlüssel steht überhaupt nicht in der Serverinfo.
+`down`::
+  Die Bridge ist konfiguriert, aber kein Agent ist verbunden und
+  authentifiziert (Agent läuft nicht, startet neu oder wurde abgelehnt).
+`up`::
+  Ein Agent ist verbunden und authentifiziert.
+das Statuswort des Agents::
+  Ein verbundener Agent kann statt `up` seinen eigenen Zustand melden, zum
+  Beispiel `ok`. Der Wert ist immer ein kurzes Token aus Buchstaben, Ziffern
+  und `. _ : + -`, höchstens 32 Zeichen lang.
+
+<<cmd.wg_status>> gibt den Schlüssel zusammen mit <<cvar.wg_proof>> als
+`Serverinfo: wg_agent=... wg_proof=...` aus.
+
+Wie <<cvar.wg_integrity>> ist der Schlüssel eine Selbstauskunft des Servers:
+Ein veränderter Build kann alles Mögliche veröffentlichen. Er ist keine
+Behauptung „{wg-name}-geschützt“.
+
+[[_see_also_51]]
+==== Siehe auch
+
+* <<cvar.wg_proof>>
+* <<wolfguard-serverinfo>>

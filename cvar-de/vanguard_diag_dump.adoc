@@ -1,0 +1,30 @@
+[[cvar.vanguard_diag_dump]]
+=== vanguard_diag_dump
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `0`
+| Typ           | bool (`0` oder `1`, setzt sich automatisch auf `0` zurück)
+| Flags         | keine
+| Seit          | v0.4.3
+| Bereich       | Server
+|===
+
+Löst beim nächsten geeigneten Schuss einen einmaligen vollständigen
+Diagnose-Dump aus, einschließlich der Kapsel-Diagnose, der Knochenauflösung
+und der Zeilen zur Weltprojektion der Knochenachsen, jeweils mit dem Präfix
+`VG_DIAG_DUMP:`.
+
+`vanguard_diag_dump 1`::
+  Schaltet einen einmaligen Dump scharf. Nachdem der nächste geeignete Schuss
+  den Dump ausgelöst hat, setzt sich die Cvar automatisch auf `0` zurück.
+  Unabhängig von dieser Cvar wird derselbe Dump auch einmal ausgelöst, nachdem
+  <<cvar.vanguard_hitbox_debug>> von `0` auf `1` wechselt.
+  Das Ausgabeformat ist in <<multiregion-diagnostics>> gezeigt.
+
+[[_see_also_6]]
+==== Siehe auch
+
+* <<cvar.vanguard_hitbox_debug>>
+* <<cvar.vanguard_hitbox_strict>>
+* <<multiregion-hitbox>>

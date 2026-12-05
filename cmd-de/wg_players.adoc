@@ -1,0 +1,138 @@
+// Source: vanguard v0.9.0, src/game/wolfguard/wg_players.c (wg_PlTable,
+// WG_Pl_ClientCmdPlayers: referees only, G_Printf only -- never
+// G_LogPrintf, so no name reaches games.log) and docs/WOLFGUARD.md
+// "Per-player status: wg_players". The example table is the one from
+// WOLFGUARD.md; names and hashes are made up.
+[[cmd.wg_players]]
+=== wg_players
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Berechtigung  | rcon-Passwort oder Serverkonsole; im Spiel: eingeloggte Referees
+| Aufruf        | Serverkonsole, `/rcon`, Client-Konsole (`/wg_players`, nur Referees)
+| Seit          | v0.9.0
+| Bereich       | Server
+|===
+
+Gibt pro belegtem Spieler-Slot eine Zeile mit dem aus, was {wg-name} in dieser
+Sitzung über den Spieler weiß: das GUID-Pseudonym, die höchste {wg-name}-Stufe,
+woher sie stammt und wie oft jede Plausibilitätsprüfung und die Prüfung der
+Cvar-Regeln angeschlagen haben. Unter der Tabelle listet er die
+{wg-name}-Aktionen (Kicks, Banns, Ablehnungen durch den Deny-Cache) der
+aktuellen Map auf.
+
+[source]
+----
+wg_players [anon]
+----
+
+`anon` (beliebige Schreibweise) lässt die Namensspalte weg -- nutze das für
+Screenshots, Stream-Overlays und auf einer lokalen Konsole, die eine
+Log-Datei schreibt.
+
+[[_output_2]]
+==== Ausgabe
+
+[source]
+----
+WolfGuard players (agent: -, judge: -, cvarrules: cup 30/633B)
+slot guid_hash        tier     src            ca cd ms tr fp cv  name
+   0 3f9a0c1d22b7e410 -        -               0  0  0  0  0  0  Alice
+   4 b81e6d0f99a2c357 OBSERVED mod             0  0  0  2  0  1  Bob
+  11 -                -        -               -  -  -  -  -  -  [BOT]Dan
+recent actions this map: none
+----
+
+Die Kopfzeile nennt den Zustand von Agent und Judge (`-` ohne Agent) und den
+aktiven Satz Client-Cvar-Regeln mit Anzahl der Regeln und Größe.
+
+[cols="1,4",options="header",frame=all]
+|===
+| Spalte | Inhalt
+
+| `slot`
+| Client-Nummer
+
+| `guid_hash`
+| das gesalzene 16-stellige Hex-GUID-Pseudonym der `check=`-Zeilen
+  (<<wolfguard-checks>>); `-` ohne GUID
+
+| `tier`
+| höchste Stufe dieser Sitzung: `-`, `OBSERVED` oder `FLAGGED`. Kicks und
+  Banns entfernen den Spieler und werden stattdessen unter *recent actions
+  this map* aufgeführt
+
+| `src`
+| woher die Stufe stammt: `mod` (eine lokale Prüfung oder ein Cvar-Befund,
+  der die Anzeige immer nur auf `OBSERVED` anhebt), `agent`, `agent:local`,
+  `agent:backend`, `agent:banlist`, `rcon` oder `denycache`
+
+| `ca cd ms tr fp`
+| Befunde dieser Sitzung zu `clock_ahead`, `clock_drift`, `msec_spikes`,
+  `turn_rate` und `fire_periodic`, wie im Spiel-Log gemeldet (jede
+  `check=`-Zeile zählt `1 + suppressed`)
+
+| `cv`
+| Client-Cvar-Verstöße dieser Sitzung, wie im Spiel-Log gemeldet
+  (derzeit `rate` und `snaps`, siehe <<cup-cvar-rules-violations>>)
+
+| `name`
+| der aktuelle Spielername, nur zur Anzeige; entfällt mit `anon`
+|===
+
+Bots zeigen in jeder Spalte `-`: Sie werden nie geprüft. Ohne Agent
+erscheinen nur `mod`-Stufen; alles andere funktioniert genauso.
+
+Jeder Eintrag unter *recent actions this map* zeigt Slot (`-` bei einem
+abgelehnten Verbindungsversuch), GUID-Pseudonym, Stufe, Bann-ID, Quelle und
+die Uhrzeit in UTC, zum Beispiel `  - e64517ce20ff9494 TEMP_BAN WG-7K2M-Q9XE denycache 22:05 UTC`.
+Für Aktionen werden nie Namen gespeichert.
+
+Der Zustand pro Slot übersteht Mapwechsel und `map_restart` (er liegt in
+versteckten, schreibgeschützten Cvars `wg_pl<slot>`, die weder Namen noch
+GUID enthalten), beginnt neu, wenn ein neuer Spieler sich mit dem Slot
+verbindet, und wird beim Disconnect gelöscht. Die Aktionsliste gilt pro Map
+und wird nur im Speicher gehalten.
+
+[[_privacy]]
+==== Datenschutz
+
+Der Befehl gibt auf der Konsole dessen aus, der ihn aufgerufen hat, und
+schreibt nie ins Spiel-Log, sodass kein Name in `games.log` landet. Unter
+rcon geht die Ausgabe nur an den Anfragenden zurück. Auf einer lokalen
+Serverkonsole eingegeben, während das `logfile` der Engine aktiv ist, landet
+sie allerdings in `etconsole.log`: Nutze dort `wg_players anon`.
+
+Im Spiel dürfen nur eingeloggte Referees (`/ref <password>`)
+`/wg_players` verwenden. Alle anderen erhalten
+
+[source]
+----
+wg_players: not allowed (referees only) - try /wg_status
+----
+
+Die öffentliche Ansicht ohne Spielerdaten ist `/wg_status` (siehe <<cmd.wg_status>>).
+
+[[_examples_49]]
+==== Beispiele
+
+.Von einem verbundenen Client aus, als Admin
+[source,console]
+----
+] /rconPassword YOUR-RCON-PASSWORD
+] /rcon wg_players anon
+----
+
+.Als eingeloggter Referee
+[source,console]
+----
+] /ref YOUR-REFEREE-PASSWORD
+] /wg_players
+----
+
+[[_see_also_106]]
+==== Siehe auch
+
+* <<cmd.wg_status>> -- Zustand auf Serverebene, auch für Spieler.
+* <<wolfguard-ban-tiers>> -- was die Stufen bedeuten.
+* <<wolfguard-checks>> -- die fünf Plausibilitätsprüfungen.

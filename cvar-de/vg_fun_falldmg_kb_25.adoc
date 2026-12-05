@@ -1,0 +1,21 @@
+[[cvar.vg_fun_falldmg_kb_25]]
+=== vg_fun_falldmg_kb_25
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `250`
+| Typ           | int (ms)
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name}
+| Im Cup-Mode   | ignoriert; der Engine-Wert `250` gilt, solange <<cvar.vg_fun>> `0` ist
+| Wertebereich  | `0` – `5000`
+| Seit          | v0.7.4 (als v0.7.3 gebaut; v0.7.3 wurde nie veröffentlicht)
+| Bereich       | Server
+|===
+
+Wie lange der Spieler nach einer Landung im Bereich `EV_FALL_DMG_25` betäubt ist (`PMF_TIME_KNOCKBACK`). Der Upstream-Wert für diesen Bereich ist kürzer als der seiner Nachbarn; das ist kein Tippfehler.
+
+[[_see_also_40]]
+==== Siehe auch
+
+* <<cvar.vg_fun>>

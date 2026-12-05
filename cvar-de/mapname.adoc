@@ -1,0 +1,39 @@
+[[cvar.mapname]]
+=== mapname
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `"nomap"`
+| Typ           | string (Map-Kurzname)
+| Flags         | `CVAR_SERVERINFO` `CVAR_ROM`
+| Herkunft      | Engine ({et-name} / {etl-name})
+| Im Cup-Mode   | schreibgeschützt (CVAR_ROM)
+| Bereich       | Server
+|===
+
+Die aktuell geladene Map; die Engine setzt sie bei jedem `map`-Befehl.
+Schreibgeschützt — um die Map zu wechseln, gib `map MAPNAME` über `rcon` oder
+die Serverkonsole ein, nicht `set mapname`.
+
+[[_examples_43]]
+==== Beispiele
+
+.Aktuelle Map auslesen
+[source,console]
+----
+] /rcon serverinfo
+----
++
+Achte auf das Feld `mapname`.
+
+.Map per rcon wechseln
+[source,console]
+----
+] /rcon map oasis
+----
+
+[[_see_also_96]]
+==== Siehe auch
+
+* <<cvar.nextmap>>
+* <<map-rotation>>

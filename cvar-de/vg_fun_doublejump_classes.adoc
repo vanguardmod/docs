@@ -1,0 +1,28 @@
+[[cvar.vg_fun_doublejump_classes]]
+=== vg_fun_doublejump_classes
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `0`
+| Typ           | int (Bitmaske)
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name}
+| Im Cup-Mode   | ignoriert; der Engine-Wert `0` gilt, solange <<cvar.vg_fun>> `0` ist
+| Wertebereich  | `0` – `31`
+| Seit          | v0.7.2
+| Bereich       | Server
+|===
+
+Welche Klassen den Doppelsprung nutzen dürfen. `0` bedeutet alle Klassen; ansonsten addierst du die Bits: `1` Soldier, `2` Medic, `4` Engineer, `8` Field Ops, `16` Covert Ops.
+
+.Beispiel
+[source,console]
+----
+set vg_fun 1
+set vg_fun_doublejump_classes 5   // soldier + engineer only
+----
+
+[[_see_also_24]]
+==== Siehe auch
+
+* <<cvar.vg_fun>>
