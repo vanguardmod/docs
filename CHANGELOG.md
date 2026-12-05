@@ -15,6 +15,7 @@ the release workflow uses it as the GitHub Release description.
 
 ### Changed
 
+- Moving hitbox comparison GIF (+ PDF still) re-cut to 16:9 (media#9).
 - Hitbox images (chapter 4, both editions) re-shot with the v0.12.0 overlay:
   standing front, prone side and the moving comparison GIF (+ PDF still);
   a sentence says so. Chapter 3: screenshot of the ESC menu with the ADMIN
