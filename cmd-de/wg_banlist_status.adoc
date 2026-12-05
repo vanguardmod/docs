@@ -1,0 +1,53 @@
+// Source: vanguard (release after v0.9.0), src/game/wolfguard/
+// wg_banlist_game.c (WG_BlG_PrintStatus) and src/game/g_svcmds.c. A
+// command named wg_banlist cannot exist next to the cvar wg_banlist:
+// the engine resolves cvars before game commands.
+[[cmd.wg_banlist_status]]
+=== wg_banlist_status
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Berechtigung  | rcon-Passwort oder Serverkonsole
+| Aufruf        | Serverkonsole, `/rcon`
+| Seit          | dem Release nach v0.9.0 (unveröffentlicht)
+| Bereich       | Server
+|===
+
+Gibt den Zustand der globalen {wg-name}-Bannliste aus
+(<<wolfguard-banlist>>): welche Liste durchgesetzt wird, wie viele
+Einträge sie hat, wann sie zuletzt bestätigt wurde und wann sie abläuft,
+woher sie kommt, wann die nächste Prüfung fällig ist und den letzten
+Fehler, falls es einen gab.
+
+[source]
+----
+wg_banlist_status
+----
+
+Der Befehl heißt `wg_banlist_status` und nicht `wg_banlist`, weil
+`wg_banlist` der Name der Ein/Aus-Cvar <<cvar.wg_banlist>> ist und die
+Server-Engine immer zuerst nach einer Cvar sucht. `wg_banlist` allein
+zeigt deshalb nur den Wert der Cvar.
+
+[[wg_banlist_status-output]]
+==== Ausgabe
+
+[source]
+----
+  Global ban list: serial 1042, 311 entries, updated 3 min ago (expires 2026-12-12 07:10 UTC)
+  Ban list source: http://vanguardmod.com/api/v1/wolfguard/banlist (every 300 s; next check in 117 s)
+----
+
+Die erste Zeile gibt auch <<cmd.wg_status>> aus. Statt der Seriennummer
+kann dort `not loaded` (noch keine gültige Liste), `expired (serial N) -
+not enforced until a fresh list arrives` oder `off (wg_banlist 0)`
+stehen. Eine dritte Zeile, `Ban list error:`, zeigt den letzten Fehler --
+zum Beispiel `download failed: timeout after 15 s` --, bis ein Download
+wieder klappt. Die Werte oben sind ausgedacht.
+
+[[wg_banlist_status-see-also]]
+==== Siehe auch
+
+* <<cmd.wg_banlist_refresh>> -- die Liste jetzt laden.
+* <<cvar.wg_banlist>> -- die Liste ein- oder ausschalten.
+* <<cvar.wg_bl>> -- die Seriennummer in der Serverinfo.

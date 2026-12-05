@@ -1,0 +1,50 @@
+// Source: vanguard (release after v0.9.0), src/game/wolfguard/
+// wg_banlist_game.c (CVAR_INIT, default URL) and wg_banlist_io.c
+// (http:// only, no redirects, 15 s timeout, 4 MiB cap). CVAR_INIT for
+// the same reason as wg_bridge and wg_appeal_url.
+[[cvar.wg_banlist_url]]
+=== wg_banlist_url
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `\http://vanguardmod.com/api/v1/wolfguard/banlist`
+| Type          | string (`http://` URL)
+| Flags         | `CVAR_INIT`
+| Origin        | {vg-name} ({wg-name} global ban list)
+| In cup mode   | works the same in Cup and Fun Mode
+| Since         | the release after v0.9.0 (unreleased)
+| Scope         | server
+|===
+
+Where the server downloads the global {wg-name} ban list from
+(<<wolfguard-banlist>>). There is normally no reason to change it.
+
+Only plain `http://` addresses work. **https is not supported, and
+redirects are not followed**: the mod has no TLS library, and it does
+not need one, because every list is signed -- the server checks the
+Ed25519 signature against the root key built into the mod, so a list
+that was changed on the way is refused, whatever the transport. If the
+address answers with a redirect (HTTP 301, 302, ...), the server logs
+it once, with the target, for example:
+
+[source]
+----
+WolfGuard: [warn] global ban list: download failed: HTTP 301 redirect not followed (https unsupported; the list is signed) -> https://vanguardmod.com/api/v1/wolfguard/banlist - keeping serial 1042, retry in 300 s
+----
+
+and keeps the list it already has. A download has 15 seconds; a list
+larger than 4 MiB is refused.
+
+`CVAR_INIT` means the value can only be set when the server starts: on
+its command line (`+set wg_banlist_url ...`) or in a config file that
+the command line executes before the first map loads. Nobody with the
+rcon password can point the server at another source later. (A foreign
+list would be refused anyway, because it is not signed with the
+{vg-name} keys.)
+
+[[wg_banlist_url-see-also]]
+==== See also
+
+* <<cvar.wg_banlist>> -- switch the global ban list on or off.
+* <<cvar.wg_banlist_interval>> -- how often the server checks.
+* <<wolfguard-banlist>> -- the whole mechanism.

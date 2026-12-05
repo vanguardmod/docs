@@ -903,13 +903,100 @@ homepath is the install directory, keep `vanguard/wolfguard/` when you
 replace the mod files.
 
 The cache is only used while <<cvar.wg_bridge>> is set. With the bridge
-off it is neither read nor written, and nobody is refused.
+off it is neither read nor written. (The global ban list,
+<<wolfguard-banlist>>, is enforced with or without the bridge.)
 
 Admins list and lift entries with <<cmd.wg_denycache>>. Lifting a ban
 there is local and lasts only until the agent's next full sync brings it
 back; a global ban is lifted on the website. <<cmd.wg_status>> shows a
 `Deny cache:` line with the number of entries, the connects refused on
 this map and the file state.
+
+// Source: vanguard (release after v0.9.0), src/game/wolfguard/
+// wg_banlist*.c, wg_rootkeys.h and docs/WOLFGUARD.md "Global ban list".
+// The contract VGBANLIST 1 is shared with the website; only the
+// operator-visible behaviour is described here.
+[[wolfguard-banlist]]
+=== Global ban list
+
+From the release after v0.9.0, every {vg-name} server enforces the
+*global {wg-name} ban list* -- the global bans of the website's
+<<public-ban-list>> -- on its own. There is nothing to set up: no agent,
+no <<cvar.wg_bridge>>, no key. The server downloads the list from
+{vg-website} every five minutes (<<cvar.wg_banlist_interval>>), in the
+background, so the game never waits for it.
+
+A listed player who connects is refused on the connect screen with the
+usual message:
+
+[source]
+----
+Banned from all VanguardMod servers by WolfGuard. Ban ID WG-7K3D-QX9M. Appeal: https://vanguardmod.com/bans/WG-7K3D-QX9M
+----
+
+The log line reads `WolfGuard: act ... src=banlist result=rejected at
+connect`. When a newer list arrives, players already on the server who
+are now listed are removed with the same message (and, with
+<<cvar.wg_announce>>, the chat line). Bots are never checked. The
+website publishes global bans only; temporary bans stay with the server
+that issued them.
+
+[[wolfguard-banlist-trust]]
+==== Why the list can be trusted
+
+Every list is *signed*. The mod contains the public half of a {vg-name}
+root key; the matching private key is kept offline and never touches
+the website. The website signs each list with its own key, which the
+root key has certified for a limited time. Before the server uses a
+list it checks, in this order: the exact format, the certificate of the
+website's key, that key's end date, the list's signature, that the list
+is not dated in the future (more than five minutes) and not expired,
+and that its *serial* is higher than that of every list it accepted
+before. An older list -- for example one replayed by somebody between
+the server and the website -- is refused, so a lifted ban cannot be
+brought back and a new one cannot be hidden that way. If any check
+fails, the server keeps the list it has and logs one line.
+
+That is why the download uses plain `http://`: the signature protects
+the content, not the connection. https and redirects are not supported
+(<<cvar.wg_banlist_url>>). A list is valid for seven days; the website
+renews it every day. If the server cannot reach the website for longer,
+the list expires and is no longer enforced (one warning in the log)
+until a fresh one arrives -- stale bans must not keep players out
+forever.
+
+[[wolfguard-banlist-files]]
+==== Files, status and log
+
+The last good list is kept in
+
+[source]
+----
+<homepath>/vanguard/wolfguard/banlist.txt
+<homepath>/vanguard/wolfguard/banlist.serial
+----
+
+next to the deny cache. Both are replaced in one step, never half
+written. The list is checked again in full at every map start, so an
+edited or damaged file is simply ignored. Keep `vanguard/wolfguard/`
+when you replace the mod files; if it is lost, the server downloads the
+list again.
+
+The start-up banner and <<cmd.wg_status>> show a `Ban list` line, for
+example `serial 1042 (311 entries)`; <<cmd.wg_banlist_status>> prints the
+details and <<cmd.wg_banlist_refresh>> downloads at once. The serverinfo
+key <<cvar.wg_bl>> holds the serial for server browsers and the website.
+In `games.log` you find
+`WolfGuard: global ban list serial N installed (M entries, ...)` for
+every new list, and a `[warn]` line for a refused list, a refused older
+serial (`rollback`), a download problem (DNS, timeout, HTTP status,
+redirect) or an expired list -- each logged once until it changes.
+
+The list and the agent's deny cache (<<wolfguard-denycache>>) are two
+sources for the same connect check: the server asks the global list
+first and the deny cache second, and both refuse with the same message.
+<<cvar.wg_banlist>> `0` switches the global list off on a server; the
+deny cache is not affected.
 
 [[wolfguard-serverinfo]]
 === Serverinfo keys `wg_agent` and `wg_proof`
@@ -980,6 +1067,14 @@ visible to the operator and to the player.
 | Only when <<cvar.wg_bridge>> is set: slot numbers, session ids,
   `guid_sha256`, gameplay events and check findings, sent over a local
   socket or pipe to the agent on the same machine.
+
+| Global ban list
+| Downloaded from {vg-website} by every server (unless
+  <<cvar.wg_banlist>> is `0`) and kept in
+  `<homepath>/vanguard/wolfguard/banlist.txt`. It contains only
+  `guid_sha256` hashes and public ban-ids -- no names, no IP addresses,
+  no reasons. The download request carries no data about the server's
+  players.
 
 | Deny cache (v0.9.0)
 | Only when <<cvar.wg_bridge>> is set: the file

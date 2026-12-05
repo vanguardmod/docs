@@ -193,6 +193,14 @@ include::../cvar/wg_announce.adoc[]
 
 include::../cvar/wg_appeal_url.adoc[]
 
+include::../cvar/wg_banlist.adoc[]
+
+include::../cvar/wg_banlist_interval.adoc[]
+
+include::../cvar/wg_banlist_url.adoc[]
+
+include::../cvar/wg_bl.adoc[]
+
 include::../cvar/wg_bridge.adoc[]
 
 include::../cvar/wg_bridge_secret.adoc[]

@@ -603,6 +603,12 @@ vom Backend verifizierten Provider und die Formulierungen älterer Versionen
 in v0.8.0)
 stehen auf der Seite <<cmd.wg_status>>.
 +
+Ab dem Release nach v0.9.0 endet das Banner mit einer weiteren Zeile,
+`Ban list:`, zum Beispiel `Ban list:     serial 1042 (311 entries)`: die
+signierte globale {wg-name}-Bannliste, die jeder Server durchsetzt, mit
+oder ohne Agent (<<wolfguard-banlist>>). Beim allerersten Start steht dort
+`not loaded`, bis kurz darauf der erste Download fertig ist.
++
 Die Version nach `VANGUARDMOD` ist die Build-Version aus dem Git-Tag
 (`v0.9.0` oben ist ein Beispiel). `Mode:` zeigt `cup-orthodox`, wenn
 <<cvar.vg_fun>> `0` ist, und `fun-public`, wenn sie `1` ist. Das Banner wird

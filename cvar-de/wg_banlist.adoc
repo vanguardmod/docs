@@ -1,0 +1,61 @@
+// Source: vanguard (release after v0.9.0), src/game/wolfguard/
+// wg_banlist_game.c (registration CVAR_ARCHIVE, checked once a second,
+// "refresh" value caught and restored to 1) and docs/WOLFGUARD.md
+// "Global ban list". The list is enforced by the host in every build,
+// with or without the bridge.
+[[cvar.wg_banlist]]
+=== wg_banlist
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `1`
+| Typ           | integer (0 oder 1)
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name} (globale {wg-name}-Bannliste)
+| Im Cup-Mode   | funktioniert im Cup- und im Fun-Mode gleich
+| Seit          | dem Release nach v0.9.0 (unveröffentlicht)
+| Bereich       | Server
+|===
+
+Schaltet die signierte *globale {wg-name}-Bannliste* ein oder aus. Mit
+dem Standardwert lädt jeder {vg-name}-Server die Liste von
+{vg-website} und weist die Spieler darauf beim Verbinden ab -- ohne
+Agent, ohne <<cvar.wg_bridge>> und ohne jede weitere Einstellung. Wie die
+Liste funktioniert, steht in <<wolfguard-banlist>>.
+
+`1` *(Standard)*::
+  Die Liste alle <<cvar.wg_banlist_interval>> Sekunden laden und
+  durchsetzen. Gelistete Spieler sehen auf dem Verbindungsbildschirm die
+  übliche {wg-name}-Bannmeldung; Spieler, die schon auf dem Server sind,
+  werden entfernt, sobald eine neue Liste sie aufführt.
+`0`::
+  Die Liste weder laden noch durchsetzen. Der Serverinfo-Schlüssel
+  <<cvar.wg_bl>> zeigt `off`. Banns aus dem Deny-Cache des Agents
+  (<<wolfguard-denycache>>) sind davon nicht betroffen.
+
+Der Wert wirkt innerhalb einer Sekunde, auch über rcon. Schaltest du
+zurück auf `1`, werden gelistete Spieler entfernt, die beigetreten sind,
+während die Liste aus war.
+
+`wg_banlist refresh` -- wie ein Befehl eingegeben -- lädt die Liste
+sofort: Die Server-Engine versteht das als „setze die Cvar auf
+`refresh`", die Mod erkennt diesen Wert, setzt die Cvar zurück auf `1`
+und startet einen Download. Dasselbe gibt es als
+<<cmd.wg_banlist_refresh>>.
+
+[[wg_banlist-examples]]
+==== Beispiele
+
+.Die globale Bannliste über rcon prüfen und sofort laden
+[source,console]
+----
+/rcon wg_banlist_status
+/rcon wg_banlist refresh
+----
+
+[[wg_banlist-see-also]]
+==== Siehe auch
+
+* <<wolfguard-banlist>> -- wie die globale Bannliste geprüft und durchgesetzt wird.
+* <<cvar.wg_bl>> -- die Seriennummer der durchgesetzten Liste in der Serverinfo.
+* <<cmd.wg_banlist_status>> -- der Zustand der Liste.

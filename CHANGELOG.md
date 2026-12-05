@@ -15,6 +15,16 @@ the release workflow uses it as the GitHub Release description.
 
 ### Added
 
+- Global WolfGuard ban list (mod release after v0.9.0): new section
+  *Global ban list* (`#wolfguard-banlist`, with `#wolfguard-banlist-trust`
+  and `#wolfguard-banlist-files`) in the WolfGuard chapter, cvar pages
+  `wg_banlist`, `wg_banlist_url`, `wg_banlist_interval` and the
+  serverinfo key `wg_bl`, command pages `wg_banlist_status` and
+  `wg_banlist_refresh`, a privacy-table row, the `Ban list` banner line
+  (installation chapter, `wg_status`) and the note on `wg_bridge` that
+  the list is enforced without the bridge; German pages in `cvar-de/`
+  and `cmd-de/` and the German chapter texts.
+
 - `images/README.md`: screenshots come from the new
   [vanguardmod/media](https://github.com/vanguardmod/media) repository and,
   like the logo, are Copyright (c) VanguardMod, all rights reserved — not

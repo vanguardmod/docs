@@ -156,6 +156,11 @@ Telemetrie und einer fehlenden Sicherheitseinstellung:
   <<cvar.wg_announce>> und die verwendete <<cvar.wg_appeal_url>>.
 * `Serverinfo:` -- die schreibgeschützten Keys <<cvar.wg_agent>> und
   <<cvar.wg_proof>>, so wie Serverbrowser sie sehen (`-` = nicht vorhanden).
+* `Global ban list:` und `Ban list source:` (ab dem Release nach v0.9.0,
+  direkt nach `Serverinfo:`) -- der Zustand der signierten globalen
+  Bannliste, dieselben Zeilen wie bei <<cmd.wg_banlist_status>>; siehe
+  <<wolfguard-banlist>>. Das Banner selbst endet mit einer Zeile
+  `Ban list:`, zum Beispiel `serial 1042 (311 entries)` oder `not loaded`.
 * `Telemetry:`, `File:` und `GUID hashing:` -- die Stufe von
   <<cvar.wg_telemetry>>, die in die aktuelle Datei geschriebenen Zeilen, die
   wegen vollem Puffer verworfenen Datensätze, die gerade geschriebene Datei
@@ -205,7 +210,9 @@ WolfGuard status (server)
   actions this map: 0
 ----
 
-`provider` verwendet dieselben Worte wie das Banner. `actions this map`
+`provider` verwendet dieselben Worte wie das Banner. Ab dem Release nach
+v0.9.0 folgt auf `cvar rules` eine Zeile `ban list:`, zum Beispiel
+`serial 1042 (311 entries)` (<<wolfguard-banlist>>). `actions this map`
 zählt die durchgesetzten {wg-name}-Aktionen der aktuellen Map: Kicks,
 Banns und vom Deny-Cache abgewiesene Verbindungen. Beobachtete und
 markierte Spieler werden nicht gezählt, weil das einen ungeprüften
