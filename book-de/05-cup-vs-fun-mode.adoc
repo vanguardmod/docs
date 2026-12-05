@@ -219,7 +219,7 @@ Doppelsprung v0.7.4 oder neuer.
 
 | <<cvar.vg_fun_goomba_damage,`vg_fun_goomba_damage`>> | `1.0` | Faktor für den Goomba-Schaden, `0.1`–`10` (seit v0.10.0)
 
-| <<cvar.vg_fun_gravity,`vg_fun_gravity`>> | `0` | Schwerkraft der Spieler in Einheiten/s², `100`–`1600`, `0` = aus (unveröffentlicht)
+| <<cvar.vg_fun_gravity,`vg_fun_gravity`>> | `0` | Schwerkraft der Spieler in Einheiten/s², `100`–`1600`, `0` = aus (seit v0.11.0)
 
 | <<cvar.vg_fun_headshotonly,`vg_fun_headshotonly`>> | `0` | `1` = nur Kopftreffer verletzen Spieler (seit v0.10.0)
 
@@ -243,7 +243,7 @@ Doppelsprung v0.7.4 oder neuer.
 
 | <<cvar.vg_fun_shove_strength,`vg_fun_shove_strength`>> | `300` | Schubs-Geschwindigkeit in Units/s (seit v0.10.0)
 
-| <<cvar.vg_fun_weaponwar,`vg_fun_weaponwar`>> | empty | `panzer`, `sniper`, `rifle` oder `knife` = Waffenkrieg (seit v0.10.0); `off` = keiner (unveröffentlicht)
+| <<cvar.vg_fun_weaponwar,`vg_fun_weaponwar`>> | empty | `panzer`, `sniper`, `rifle` oder `knife` = Waffenkrieg (seit v0.10.0); `off` = keiner (seit v0.11.0)
 
 | <<cvar.vg_fun_weaponwar_ammo_regen,`vg_fun_weaponwar_ammo_regen`>> | `0` | Sekunden zwischen Gratis-Magazinen der Kriegswaffe (seit v0.10.0)
 
@@ -383,7 +383,7 @@ Beispiel `(map: weapon war sniper; details: /vg_funinfo)`.
 .`/vg_funinfo` auf einem Fun-Server
 image::fun-modes-vg-funinfo.png[vg_funinfo,pdfwidth=85%]
 
-// Source: vanguard PR #58 (unreleased, after v0.10.0):
+// Source: vanguard PR #58 (released in v0.11.0):
 // src/game/g_vg_funmap.c (game glue: worldspawn, sidecar, overrides, log),
 // src/game/g_vg_funmap_core.c (whitelist, value check, parser) and
 // docs/VG_FUN_MODE.md "For mappers". Checked with tests/funmap/smoke.sh.

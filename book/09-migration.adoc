@@ -27,8 +27,8 @@ Corrections and additional rows are welcome as a pull request against
 == What {vg-name} offers on the target side
 
 Whatever mod you come from, its settings can only map onto what
-{vg-name} actually has. Checked against the mod source (v0.10.0, plus the
-admin phase 2 of the next release), that is:
+{vg-name} actually has. Checked against the mod source (v0.10.0 and
+v0.11.0 with admin phase 2), that is:
 
 [cols="2,3",options="header",frame=all]
 |===
@@ -37,7 +37,7 @@ admin phase 2 of the next release), that is:
 | Admin system (shrubbot, levels, `!` commands)
 | Own admin system (since v0.10.0): levels, permissions,
   `!` commands and local bans; admin chat, player reports and an in-game
-  admin menu since the release after v0.10.0 — see <<server-admin>>.
+  admin menu since v0.11.0 — see <<server-admin>>.
   Admin files of other mods cannot be imported; levels and admins are
   set up anew.
 

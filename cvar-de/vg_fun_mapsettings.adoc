@@ -1,4 +1,4 @@
-// Source: vanguard PR #58 (unreleased, after v0.10.0):
+// Source: vanguard PR #58 (released in v0.11.0):
 // src/game/g_cvars.c (gameCvarTable row, default 1, CVAR_ARCHIVE, not
 // latched) and src/game/g_vg_funmap.c (vg_FunMap_Lookup checks it on
 // every read; not on the map whitelist in g_vg_funmap_core.c).
@@ -13,7 +13,7 @@
 | Flags         | `CVAR_ARCHIVE`
 | Herkunft      | {vg-name}
 | Im Cup-Mode   | ohne Wirkung; solange <<cvar.vg_fun>> `0` ist, werden Map-Einstellungen immer ignoriert
-| Seit          | das Release nach v0.10.0 (unveröffentlicht)
+| Seit          | v0.11.0
 | Bereich       | Server
 |===
 

@@ -1,6 +1,6 @@
 // Source: vanguard v0.10.0: src/game/g_vg_admin.c,
 // g_vg_admin_cmds.c, g_vg_admin_core.{c,h}, docs/ADMIN.md. Phase 2
-// (vanguard PR #54, release after v0.10.0): bg_vg_admin_proto.{c,h},
+// (vanguard PR #54, v0.11.0): bg_vg_admin_proto.{c,h},
 // src/cgame/cg_vg_admin.c, src/ui/ui_vg_admin.c, etmain/ui/vg_admin.menu. Owner
 // decision 2026-12-05: own implementation in the game module, no Lua
 // suite (release builds have FEATURE_LUA=OFF).
@@ -37,7 +37,7 @@ What you get:
 * Everything lives in two plain text files in the mod's home
   directory -- the **levels file** and the **admin database** -- plus the
   admin log.
-* Since the release after v0.10.0 (phase 2): an **in-game admin menu**
+* Since v0.11.0 (phase 2): an **in-game admin menu**
   (<<admin-menu>>), a **name history** with `!finger` and `!seen`
   (<<admin-name-history>>), **admin chat**, `!report` for players,
   **offline bans** by id and tab completion for `/!` commands.
@@ -456,7 +456,7 @@ Notes:
 [[admin-menu]]
 == In-game admin menu
 
-Since the release after v0.10.0 admins have a menu in the game. Open it
+Since v0.11.0 admins have a menu in the game. Open it
 with <<cmd.vg_adminmenu>>; bind it to a key:
 
 [source,console]
@@ -565,7 +565,7 @@ Commands from the console or rcon show `actor="console"` and
 [[admin-name-history]]
 === Name history
 
-Since the release after v0.10.0 the server remembers, for every player
+Since v0.11.0 the server remembers, for every player
 with an identity, the names used on this server and when the player was
 first and last here. `!seen`, `!finger` and the offline `!ban #id` use
 it.
@@ -612,7 +612,7 @@ short as your moderation needs.
 [[admin-gui-plan]]
 == Planned: phase 3
 
-Done in phase 2 (release after v0.10.0): the in-game admin menu, tab
+Done in phase 2 (v0.11.0): the in-game admin menu, tab
 completion, `!finger`, the name history with `!seen`, admin chat,
 `!report` and offline bans. Planned:
 

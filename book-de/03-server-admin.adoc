@@ -1,6 +1,6 @@
 // Source: vanguard v0.10.0: src/game/g_vg_admin.c,
 // g_vg_admin_cmds.c, g_vg_admin_core.{c,h}, docs/ADMIN.md. Phase 2
-// (vanguard PR #54, release after v0.10.0): bg_vg_admin_proto.{c,h},
+// (vanguard PR #54, v0.11.0): bg_vg_admin_proto.{c,h},
 // src/cgame/cg_vg_admin.c, src/ui/ui_vg_admin.c, etmain/ui/vg_admin.menu. Owner
 // decision 2026-12-05: own implementation in the game module, no Lua
 // suite (release builds have FEATURE_LUA=OFF).
@@ -37,7 +37,7 @@ Was du bekommst:
 * Alles liegt in zwei einfachen Textdateien im Mod-Ordner des
   Home-Verzeichnisses -- der **Level-Datei** und der **Admin-Datenbank** --
   dazu das Admin-Log.
-* Seit dem Release nach v0.10.0 (Phase 2): ein **Admin-Menü im Spiel**
+* Seit v0.11.0 (Phase 2): ein **Admin-Menü im Spiel**
   (<<admin-menu>>), ein **Namensverlauf** mit `!finger` und `!seen`
   (<<admin-name-history>>), **Admin-Chat**, `!report` für Spieler,
   **Offline-Bans** per ID und Tab-Vervollständigung für `/!`-Befehle.
@@ -467,7 +467,7 @@ Hinweise:
 [[admin-menu]]
 == Admin-Menü im Spiel
 
-Seit dem Release nach v0.10.0 haben Admins ein Menü im Spiel. Du öffnest
+Seit v0.11.0 haben Admins ein Menü im Spiel. Du öffnest
 es mit <<cmd.vg_adminmenu>>; leg es auf eine Taste:
 
 [source,console]
@@ -585,7 +585,7 @@ Admin-Aktionen sehen.
 [[admin-name-history]]
 === Namensverlauf
 
-Seit dem Release nach v0.10.0 merkt sich der Server für jeden Spieler mit
+Seit v0.11.0 merkt sich der Server für jeden Spieler mit
 Identität die Namen, die er auf diesem Server benutzt hat, und wann er
 zum ersten und zum letzten Mal da war. `!seen`, `!finger` und der
 Offline-`!ban #id` nutzen das.
@@ -639,7 +639,7 @@ die Aufbewahrung so kurz, wie deine Moderation es braucht.
 [[admin-gui-plan]]
 == Geplant: Phase 3
 
-Erledigt in Phase 2 (Release nach v0.10.0): das Admin-Menü im Spiel,
+Erledigt in Phase 2 (v0.11.0): das Admin-Menü im Spiel,
 Tab-Vervollständigung, `!finger`, der Namensverlauf mit `!seen`,
 Admin-Chat, `!report` und Offline-Bans. Geplant:
 

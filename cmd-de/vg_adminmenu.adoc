@@ -1,4 +1,4 @@
-// Source: vanguard PR #54 (admin phase 2, release after v0.10.0):
+// Source: vanguard PR #54 (admin phase 2, v0.11.0):
 // src/ui/ui_vg_admin.c (UI_VgAdmin_OpenMenu_f, registered in ui_atoms.c),
 // etmain/ui/vg_admin.menu, src/cgame/cg_vg_admin.c (level from the
 // server's vgadm_perms); design in docs/ADMIN.md "In-game admin menu".
@@ -9,7 +9,7 @@
 |===
 | Berechtigung  | Spieler mit einem Admin-Level über 0 auf dem Server
 | Aufruf        | Client-Konsole, Tastenbelegung
-| Seit          | das Release nach v0.10.0 (unveröffentlicht)
+| Seit          | v0.11.0
 | Bereich       | Client
 |===
 
