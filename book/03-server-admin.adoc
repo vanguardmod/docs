@@ -1,5 +1,7 @@
 // Source: vanguard (release after v0.9.0): src/game/g_vg_admin.c,
-// g_vg_admin_cmds.c, g_vg_admin_core.{c,h}, docs/ADMIN.md. Owner
+// g_vg_admin_cmds.c, g_vg_admin_core.{c,h}, docs/ADMIN.md. Phase 2
+// (vanguard PR #54, release after v0.10.0): bg_vg_admin_proto.{c,h},
+// src/cgame/cg_vg_admin.c, src/ui/ui_vg_admin.c, etmain/ui/vg_admin.menu. Owner
 // decision 2026-12-05: own implementation in the game module, no Lua
 // suite (release builds have FEATURE_LUA=OFF).
 [[server-admin]]
@@ -35,6 +37,10 @@ What you get:
 * Everything lives in two plain text files in the mod's home
   directory -- the **levels file** and the **admin database** -- plus the
   admin log.
+* Since the release after v0.10.0 (phase 2): an **in-game admin menu**
+  (<<admin-menu>>), a **name history** with `!finger` and `!seen`
+  (<<admin-name-history>>), **admin chat**, `!report` for players,
+  **offline bans** by id and tab completion for `/!` commands.
 
 [[admin-identity]]
 == Identity
@@ -63,6 +69,8 @@ is never written to a file or a log by the admin system.
 | Chat (global, team, fireteam) | `!kick 3 spamming` | your level
 | Say binding | `bind X "say !spec999"` | your level
 | Client console | `/!kick 3 spamming` | your level
+| Client console, admin chat | `/ac text` (same as `/!ac text`) | your level
+| In-game admin menu (<<admin-menu>>) | buttons send `/!kick 3 ...` | your level
 | Server console, rcon | `!kick 3 spamming` or `vg_adm kick 3 spamming` (<<cmd.vg_adm>>) | unlimited
 | Server console, rcon | `vg_admin_setlevel 3 5` (<<cmd.vg_admin_setlevel>>) | unlimited
 |===
@@ -102,6 +110,15 @@ matching players with slot and short id, and you repeat it with the slot.
 A player who copies someone's name can therefore never redirect a
 command to the wrong person.
 
+**Players who are not connected** (phase 2): `!ban`, `!finger` and
+`!seen` also accept the short id of a player who has left. A `#id` that
+matches nobody on the server is looked up in the admin database (name
+history, admins, bans, mutes, warnings). Offline it needs at least the
+8 hex characters of the short id and must name exactly one stored
+player; a full 64-character id is accepted for `!ban` even if the
+server never saw that player (for example from another server's log).
+A connected player always wins over a stored one.
+
 [[admin-durations]]
 === Durations
 
@@ -114,7 +131,7 @@ years; for longer, use `perm`.
 [[_operation]]
 == Operation
 
-The admin system is controlled by six cvars (all archived):
+The admin system is controlled by seven cvars (all archived):
 
 [cols="1h,1,3",options="header",frame=all]
 |===
@@ -125,6 +142,7 @@ The admin system is controlled by six cvars (all archived):
 | <<cvar.vg_adminlog>> | `vg_admin.log` | The admin log; empty = off.
 | <<cvar.vg_admin_warnexpire>> | `1d` | How long a warning counts.
 | <<cvar.vg_admin_warnlimit>> | `0` | Warnings until an automatic kick; `0` = never.
+| <<cvar.vg_admin_historyexpire>> | `90d` | How long the name history of a player is kept after the last visit (<<admin-name-history>>).
 |===
 
 The files live in the mod folder of the server's home path, for example
@@ -134,7 +152,7 @@ runs `!readconfig`, and prints a short report to the console:
 
 [source]
 ----
-vg_admin: 6 levels, 3 admins, 2 bans, 0 mutes, 1 warnings (vg_adminlevels.cfg, vg_admin.db)
+vg_admin: 6 levels, 3 admins, 2 bans, 0 mutes, 1 warnings, 120 known players (vg_adminlevels.cfg, vg_admin.db)
 ----
 
 [[admin-files]]
@@ -160,8 +178,9 @@ name. The greeting is shown in the chat when a player of that level
 connects (not after map changes). The permission keys `letters` and
 `flags` are explained in <<privileges>>.
 
-**Admin database** (<<cvar.vg_admindb>>) -- admins, local bans, mutes and
-warnings. The server rewrites it on every change. Edit it by hand only
+**Admin database** (<<cvar.vg_admindb>>) -- admins, local bans, mutes,
+warnings and the name history. The server rewrites it on every change
+(the name history at most once a minute, see <<admin-name-history>>). Edit it by hand only
 while the server is stopped, or run `!readconfig` right after saving.
 
 [source,ini]
@@ -182,6 +201,13 @@ reason  = wallhack
 by      = SomeAdmin
 created = 1764933000
 expires = 1765537800
+
+[player]
+id      = 9f8e7d6c...
+first   = 1764930000
+last    = 1764933000
+alias   = Cheater
+alias   = OldName
 ----
 
 Times are Unix seconds (UTC); `expires = 0` means permanent. `[mute]`
@@ -190,7 +216,8 @@ without `expires`). Expired bans, mutes and warnings are removed
 automatically.
 
 Why text files: they are easy to back up (copy one file), to compare
-(`diff`) and to generate (the config builder, <<config-builder>>);
+(`diff`) and to generate (the config builder edits the levels file
+since v0.7.0, <<config-builder-admin-levels>>);
 a damaged line only loses that record, the rest loads. Unknown keys and
 sections are skipped, so newer versions can add fields without breaking
 older files.
@@ -292,6 +319,10 @@ one-letter alias.
 | `cancelvote` | `c` | `!cancelvote`
 | `passvote` | `V` | `!passvote`
 | `rename` | `R` | `!rename`
+| `finger` | `F` | `!finger`
+| `seen` | `E` | `!seen`
+| `adminchat` | `A` | `!ac` and `/ac`; also **receives** admin chat and player reports
+| `report` | `T` | `!report` (meant for everybody)
 | `immune` | `!` | cannot be targeted by anyone except the console
 |===
 
@@ -312,9 +343,9 @@ one-letter alias.
 [cols="1,2,4",options="header",frame=all]
 |===
 | Level | Name | Permissions
-| 0 | Guest | `help admintest time`
-| 1 | Regular | as 0, plus `listplayers`
-| 2 | Moderator | as 1, plus `kick mute warn put spec999 showbans`
+| 0 | Guest | `help admintest time report`
+| 1 | Regular | as 0, plus `listplayers seen`
+| 2 | Moderator | as 1, plus `kick mute warn put spec999 showbans finger adminchat`
 | 3 | Admin | as 2, plus `ban unban lock shuffle swap restart map nextmap cancelvote passvote rename levlist`
 | 4 | Senior Admin | `*` (everything except `immune`)
 | 5 | Server Owner | `* immune`
@@ -322,6 +353,17 @@ one-letter alias.
 
 Level 3 can ban for a limited time only; permanent bans need `permban`
 (levels 4 and 5).
+
+[IMPORTANT]
+.Upgrading to phase 2
+====
+The server writes the default levels only when the levels file does not
+exist, so an existing `vg_adminlevels.cfg` keeps its permissions. Levels
+with `*` get the new permissions `finger`, `seen`, `adminchat` and
+`report` automatically. For the other levels add them yourself and run
+`!readconfig` -- at least `report` for level 0, so that players can call
+an admin.
+====
 
 [[managing-acls]]
 == Editing levels and permissions
@@ -373,7 +415,7 @@ Rules worth knowing:
 | `!time` | | Server time, local and UTC.
 | `!listplayers` | | Slot, level, short id, team (`R`/`B`/`S`, `C` = connecting), marks (`M` muted, `W2` two warnings, `B` bot) and name of every player.
 | `!kick` | `<player> [reason]` | Removes the player. No ban: the player can reconnect at once.
-| `!ban` | `<player> [duration] [reason]` | Local ban (<<admin-local-bans>>). Without a duration the ban is permanent and needs `permban`. The player is removed.
+| `!ban` | `<player\|#id> [duration] [reason]` | Local ban (<<admin-local-bans>>). Without a duration the ban is permanent and needs `permban`. The player is removed. With `#id` also for a player who is not connected (<<admin-targeting>>); the ban applies at the next connect and is only confirmed to you.
 | `!unban` | `<ban number>` | Removes a local ban (numbers in `!showbans`).
 | `!showbans` | `[page]` | Lists the local bans: number, short id, time left, name, who, reason; 10 per page.
 | `!mute` | `<player> [duration] [reason]` | Mutes chat and voice chat. Without a duration until `!unmute`. Stays when the player reconnects.
@@ -393,6 +435,10 @@ Rules worth knowing:
 | `!nextmap` | | Next map of the rotation (`vstr nextmap`).
 | `!cancelvote`, `!passvote` | | Cancels / passes the running vote.
 | `!rename` | `<player> <new name>` | Changes a player's name (until the player changes it again).
+| `!finger` | `<player\|#id>` | Level, short id, online slot or "offline", first and last visit, names (<<admin-name-history>>), active warnings, mute and local ban. Works on every level, also on yourself.
+| `!seen` | `<name\|#id>` | When a player was last here: searches all stored names (old ones too), newest visit first, at most 5 results.
+| `!ac` | `<message>` | Admin chat: goes to every player whose level has `adminchat`, and to the server console. Also `/ac <message>`.
+| `!report` | `<player> <reason>` | Reports a player to the online admins (everybody with `adminchat`) and the admin log. Works on admins too; not on yourself; one report per 30 seconds.
 |===
 
 Notes:
@@ -404,6 +450,56 @@ Notes:
   Players without an identity (bots) get a counter for the current
   connection only.
 * There are no joke commands (`!slap`, `!gib`, ...) on purpose.
+* `!report` tells the player how many admins received it, or that no
+  admin is online and the report was logged for later.
+
+[[admin-menu]]
+== In-game admin menu
+
+Since the release after v0.10.0 admins have a menu in the game. Open it
+with <<cmd.vg_adminmenu>>; bind it to a key:
+
+[source,console]
+----
+] /bind F9 vg_adminmenu
+----
+
+It opens only for players the server reports with a level above 0;
+everybody else gets "You have no admin level on this server".
+
+* **Player list:** slot, name, team, admin level and marks (`M` muted,
+  `W2` two warnings, `B` bot). It is refreshed when the menu opens, after
+  every action and with REFRESH; the level column needs the
+  `listplayers` permission.
+* **Fields:** reason (for kick, ban, mute and warn), duration (10
+  minutes, 30 minutes, 1 hour, 1 day, 1 week, permanent) and a new name
+  for RENAME.
+* **Player buttons:** FINGER, KICK, BAN, MUTE, UN-MUTE, WARN, PUT AXIS,
+  PUT ALLIES, PUT SPEC, RENAME, LIST PLAYERS, SHOW BANS.
+* **Match buttons:** RESTART MAP, NEXT MAP, LOCK TEAMS, UNLOCK TEAMS,
+  SHUFFLE TEAMS, SWAP TEAMS, CANCEL VOTE, PASS VOTE, SPEC 999, and a list
+  of the installed maps with CHANGE MAP.
+
+Every button sends the same command you could type, always with the
+**slot number** of the selected player (`!kick 3 reason`,
+`!ban 3 1d reason`, `!put 3 r`). The server therefore checks permission,
+protection and rate limit exactly as for typed commands and logs the
+action; a button for a command your level does not have answers "you do
+not have permission" in the console. The menu never sends a player's
+name.
+
+The menu labels follow the game language (`cl_lang`), like the rest of
+the {vg-name} menus.
+
+[[admin-tab-completion]]
+=== Tab completion
+
+When you join (and when your level changes) the server tells your game
+which admin commands you may use. Type `/!` and press kbd:[Tab] to see
+them; `/!ki` kbd:[Tab] completes to `/!kick`. After the command,
+kbd:[Tab] offers the names of the connected players. Names with a blank
+or with `;`, `"` or `\` are left out (a crafted name must not be able to
+run a command in your console); use the slot number for them.
 
 [[admin-local-bans]]
 == Local bans and {wg-name} bans
@@ -458,10 +554,39 @@ Commands from the console or rcon show `actor="console"` and
   database. No raw GUIDs, no IP addresses.
 * Names and arguments are cleaned before they are written, so a crafted
   name cannot fake log lines.
+* `!ac` messages and `!report` reasons are logged in `args`. A player
+  who is not connected (offline `!ban`) is logged with name and short id
+  like a connected one.
 * The database removes expired records by itself. The log only grows:
   rotate it with your system's tools (for example `logrotate`) and keep
   it as long as you need it for disputes -- 30 to 90 days is a sensible
   range. It is personal data of your players.
+
+[[admin-name-history]]
+=== Name history
+
+Since the release after v0.10.0 the server remembers, for every player
+with an identity, the names used on this server and when the player was
+first and last here. `!seen`, `!finger` and the offline `!ban #id` use
+it.
+
+* **Stored:** the `guid_sha256`, the first and the last visit, and up to
+  6 names (newest first). No IP addresses, no raw GUIDs. Bots and
+  players without a valid `cl_guid` are not recorded.
+* **Updated** when a player connects or a map starts, when the player
+  changes the name during the map, and when the player leaves (so "last
+  seen" is the time the player left). A name that only differs in color
+  codes or upper/lower case does not count as a new name.
+* **Saved** at most once a minute while there are changes, at the end of
+  every map, and together with every other change of the database.
+* **Kept** for <<cvar.vg_admin_historyexpire>> after the last visit
+  (default 90 days); older entries are removed at the next map start.
+  `perm` keeps them forever, `off` records nothing and deletes the stored
+  history at the next map start. At most 2048 players are kept; when the
+  list is full, the player not seen for the longest time makes room.
+
+The name history is personal data of your players: keep the retention as
+short as your moderation needs.
 
 [[admin-security]]
 == Security
@@ -477,21 +602,24 @@ Commands from the console or rcon show `actor="console"` and
 * **First admin only from the console.** <<cmd.vg_admin_setlevel>> works
   only from the server console and rcon; there is no claim password.
   Protect your rcon password: it is above every admin level.
-* **Rate limit** of 5 commands per 10 seconds per player.
+* **Rate limit** of 5 commands per 10 seconds per player; one `!report`
+  per 30 seconds.
+* **The menu trusts the server, never the other way round.** Your level
+  in the game only decides whether the menu opens; the server checks
+  every command again. The data the server sends for the menu is checked
+  strictly by the game before it is used.
 
 [[admin-gui-plan]]
-== Planned: GUI and phase 2
+== Planned: phase 3
 
-Planned, not part of the first version:
+Done in phase 2 (release after v0.10.0): the in-game admin menu, tab
+completion, `!finger`, the name history with `!seen`, admin chat,
+`!report` and offline bans. Planned:
 
-* an **in-game admin menu** (player list with buttons for kick, ban,
-  mute, put, warn) that sends the same `!` commands, so permissions and
-  logging stay the same; with it, tab completion for `/!`,
-* level editing in the **config builder** (<<config-builder>>),
 * **remote admin on {vg-website}** (admins and bans by linked account),
-* player details (`!finger`-like), name history and `!seen`, admin chat,
-  `!report`, bans of players who already left (by id), a database shared
-  by several servers through the website.
+* a database shared by several servers through the website,
+* setting levels and mutes of players who are not connected (by id), and
+  menu buttons that show only what your level allows.
 
 [[_examples]]
 == Examples
@@ -524,6 +652,21 @@ say !mute 7 10m insults
 say !ban #9f8e7d6c 3d wallhack, demo on the forum
 say !showbans
 say !unban 12
+----
+
+.Phase 2: finding a player who left, and banning him
+[source,console]
+----
+say !seen cheat
+say !finger #9f8e7d6c
+say !ban #9f8e7d6c 7d wallhack, reported by two players
+----
+
+.Phase 2: admin chat and a player report
+[source,console]
+----
+] /ac anyone watching slot 7?
+say !report 7 wallhack, look at his aim
 ----
 
 .From rcon (unlimited rights)

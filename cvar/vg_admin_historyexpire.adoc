@@ -1,0 +1,38 @@
+// Source: vanguard PR #54 (admin phase 2, release after v0.10.0):
+// src/game/g_cvars.c (gameCvarTable, CVAR_ARCHIVE), src/game/g_vg_admin.c
+// (vg_Admin_HistoryOn, retention in vg_admin_loadAll) and
+// src/game/g_vg_admin_core.c (vg_AdminDB_PruneHistory); design in
+// docs/ADMIN.md "Name history".
+[[cvar.vg_admin_historyexpire]]
+=== vg_admin_historyexpire
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `90d`
+| Type          | duration (`30d`, `12w`, ...), `perm` or `off`
+| Flags         | `CVAR_ARCHIVE`
+| Origin        | {vg-name} (admin system)
+| In cup mode   | works the same in Cup and Fun Mode
+| Since         | the release after v0.10.0 (unreleased)
+| Scope         | server
+|===
+
+How long the name history of a player (<<admin-name-history>>) is kept
+after the last visit: the hashed id, up to 6 names and the first and last
+visit, used by `!seen`, `!finger` and offline bans. Players not seen for
+longer are removed at the next map start.
+
+The value uses the duration syntax of the admin commands
+(<<admin-durations>>). `perm` (or `0`, or an invalid value) keeps the
+history forever. `off` records nothing and deletes the stored history at
+the next map start; `!seen` then answers that the history is switched
+off. Bans, mutes, warnings and admin records are not affected.
+
+The history is personal data of your players: keep it only as long as
+your moderation needs it.
+
+[[vg_admin_historyexpire-see-also]]
+==== See also
+
+* <<admin-name-history>>
+* <<cvar.vg_admindb>>
