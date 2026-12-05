@@ -15,6 +15,10 @@ the release workflow uses it as the GitHub Release description.
 
 ### Added
 
+- `images/README.md`: screenshots come from the new
+  [vanguardmod/media](https://github.com/vanguardmod/media) repository and,
+  like the logo, are Copyright (c) VanguardMod, all rights reserved — not
+  covered by this repository's GPL.
 - German edition, phase 2: every cvar and command page is translated
   (`cvar-de/`, 103 pages; `cmd-de/`, 7 pages; same file names and ids as
   `cvar/` and `cmd/`). German chapters 6 and 7 include them; the
