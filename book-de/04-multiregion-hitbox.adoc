@@ -120,6 +120,38 @@ image::hitboxes-prone-side.png[Hitbox prone,pdfwidth=85%]
 .`cg_debugBullets`-Spuren enden in Kopf-, Brust- und Beinregion eines Bots
 image::hitboxes-bullet-traces.png[Bullet traces,pdfwidth=85%]
 
+// Animation from https://github.com/vanguardmod/media (gifs/hitboxes-helmet-pop.gif); how it was
+// recorded is in gifs/INDEX.md. The PDF cannot animate, so it shows a still frame
+// of the GIF (hitboxes-helmet-pop-still.png) with a note pointing to the HTML/online version.
+ifdef::backend-pdf[]
+.Der erste Kopftreffer schießt den Helm weg; der nächste Schuss trifft ein Ziel ohne Helm Animation in der HTML-/Online-Version.
+image::hitboxes-helmet-pop-still.png[Helm fliegt,pdfwidth=100%]
+endif::[]
+ifndef::backend-pdf[]
+.Der erste Kopftreffer schießt den Helm weg; der nächste Schuss trifft ein Ziel ohne Helm
+image::hitboxes-helmet-pop.gif[Helm fliegt]
+endif::[]
+
+// Screenshot from https://github.com/vanguardmod/media (hitboxes/); see its INDEX.md for how it was taken.
+.HUD-Kopf des Getroffenen vor dem ersten Kopftreffer
+image::hitboxes-hud-head-helmet.png[HUD-Kopf mit Helm,pdfwidth=60%]
+
+// Screenshot from https://github.com/vanguardmod/media (hitboxes/); see its INDEX.md for how it was taken.
+.Dasselbe Symbol nach dem ersten Kopftreffer: ohne Helm gezeichnet
+image::hitboxes-hud-head-no-helmet.png[HUD-Kopf ohne Helm,pdfwidth=60%]
+
+// Animation from https://github.com/vanguardmod/media (gifs/hitboxes-moving-compare.gif); how it was
+// recorded is in gifs/INDEX.md. The PDF cannot animate, so it shows a still frame
+// of the GIF (hitboxes-moving-compare-still.png) with a note pointing to the HTML/online version.
+ifdef::backend-pdf[]
+.Ein laufender Bot mit beiden Overlays: die Standard-Boxen (gelb, rot) bleiben starr, die Multi-Region-Kapseln folgen den Gliedern Animation in der HTML-/Online-Version.
+image::hitboxes-moving-compare-still.png[Hitbox-Vergleich,pdfwidth=100%]
+endif::[]
+ifndef::backend-pdf[]
+.Ein laufender Bot mit beiden Overlays: die Standard-Boxen (gelb, rot) bleiben starr, die Multi-Region-Kapseln folgen den Gliedern
+image::hitboxes-moving-compare.gif[Hitbox-Vergleich]
+endif::[]
+
 [[_strict_vs_legacy_mode]]
 == Strict- vs. Legacy-Modus
 
