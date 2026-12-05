@@ -13,6 +13,13 @@ the release workflow uses it as the GitHub Release description.
 
 ## [Unreleased]
 
+### Added
+
+- Installation chapter (EN + DE): new section "Language (English /
+  German)" (`client-language`) — the mod's own texts follow the client's
+  `cl_lang`; how to switch and what stays English (mod: first release
+  after v0.10.0).
+
 ## [0.6.1] — 2026-12-05
 
 ### Fixed
