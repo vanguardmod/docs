@@ -15,6 +15,14 @@ the release workflow uses it as the GitHub Release description.
 
 ### Added
 
+- Chapter 9, both editions: ETPub → VanguardMod mapping tables in
+  `[[migration-etpub]]` (43 cvar rows, 35 command rows; ETPub's shrubbot
+  commands differ too much from Jaymod's to reuse that table), checked
+  against ETPub 1.0.0 and the VanguardMod source. Only cvar/command
+  names and documented behaviour from the public ETPub source tree are
+  used (ET SDK licence, not GPL; sources cited above each table). No new
+  headings.
+
 - `tools/gen_reference.py` derives which ETLegacy cvars VanguardMod
   release builds lack or ignore, from the `#ifdef`s of the mod's
   `g_cvars.c` and the CMake flags of its release workflows (no hand list
