@@ -15,6 +15,10 @@ the release workflow uses it as the GitHub Release description.
 
 ### Added
 
+- `images/README.md`: screenshots come from the new
+  [vanguardmod/media](https://github.com/vanguardmod/media) repository and,
+  like the logo, are Copyright (c) VanguardMod, all rights reserved — not
+  covered by this repository's GPL.
 - Fun Mode feature pack (mod release after v0.9.0): cvar pages for the
   18 new cvars (`vg_fun_shove*`, `vg_fun_goomba*`, `vg_fun_weaponwar*`,
   `vg_fun_headshotonly`, `vg_fun_instagib`, `vg_fun_infinitesprint`,
