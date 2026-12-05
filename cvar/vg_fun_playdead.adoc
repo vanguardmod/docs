@@ -1,0 +1,34 @@
+// Source: vanguard fun group D (v0.13.0): src/game/g_vg_fun_d.c
+// (vg_FunD_RegisterCvars defaults, vg_FunD_Refresh clamps) and
+// src/game/g_vg_fun_{playdead,poison,dogtags,hurtspeed}.c (behaviour).
+[[cvar.vg_fun_playdead]]
+=== vg_fun_playdead
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `0`
+| Type          | int (0/1)
+| Flags         | `CVAR_ARCHIVE`
+| Origin        | {vg-name}
+| In cup mode   | ignored; the feature is off while <<cvar.vg_fun>> is `0`
+| Range         | `0` – `1`
+| Since         | v0.13.0
+| Scope         | server
+|===
+
+Lets players play dead with <<cmd.vg_playdead,`/vg_playdead`>>: the player drops into a stock death animation and lies still, with the corpse box and view height. Jump, fire or `/vg_playdead` again stand him up (after <<cvar.vg_fun_playdead_mintime>>). He can still be shot and killed. Switching the cvar off stands every play-dead player up at once.
+
+[[vg_fun_playdead-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun 1
+set vg_fun_playdead 1
+----
+
+[[vg_fun_playdead-see-also]]
+==== See also
+
+* <<cvar.vg_fun>>
+* <<fun-mode-pack-playdead>>

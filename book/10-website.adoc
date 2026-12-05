@@ -18,7 +18,9 @@ English (`/en/...`) and German (`/de/...`).
 [[website-account]]
 == Your account
 
-Sign up at {vg-website}/register. After signing in, your account page is
+Sign up at {vg-website}/register. The sign-in and sign-up pages appear in
+the language you last used the website in and have an EN/DE switch at the
+top right. After signing in, your account page is
 {vg-website}/en/account. It has these sections:
 
 Profile::
@@ -158,7 +160,9 @@ You become the clan's leader.
 === Managing a clan: /clan-admin
 
 Leaders and officers manage their clan at {vg-website}/clan-admin (the
-account page links it as *Open clan admin*):
+account page links it as *Open clan admin*). The panel appears in your
+language; the user menu at the top right switches between English and
+German.
 
 My clan::
   Name, tag, description, website and Discord invite (both must be
@@ -179,7 +183,7 @@ Invite links::
 
 // Screenshot from https://github.com/vanguardmod/media (website/website-clan-admin-members.png); local copy of the
 // site with demo data only, see website/INDEX.md there for how it was taken.
-.The members page in /clan-admin (the panel is in English only)
+.The members page in /clan-admin
 image::website-clan-admin-members.png[Clan admin,pdfwidth=90%]
 
 .A new invite link, shown once

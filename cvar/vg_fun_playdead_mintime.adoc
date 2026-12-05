@@ -1,0 +1,36 @@
+// Source: vanguard fun group D (v0.13.0): src/game/g_vg_fun_d.c
+// (vg_FunD_RegisterCvars defaults, vg_FunD_Refresh clamps) and
+// src/game/g_vg_fun_{playdead,poison,dogtags,hurtspeed}.c (behaviour).
+[[cvar.vg_fun_playdead_mintime]]
+=== vg_fun_playdead_mintime
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `1000`
+| Type          | int
+| Flags         | `CVAR_ARCHIVE`
+| Origin        | {vg-name}
+| In cup mode   | ignored; only read while <<cvar.vg_fun>> and <<cvar.vg_fun_playdead>> are `1`
+| Range         | `0` – `10000`
+| Since         | v0.13.0
+| Scope         | server
+|===
+
+Milliseconds a player must lie before jump, fire or `/vg_playdead` stand him up again. Stops tapping in and out of the pose. A map can set it (<<fun-mode-map-settings>>).
+
+[[vg_fun_playdead_mintime-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun 1
+set vg_fun_playdead 1
+set vg_fun_playdead_mintime 2000
+----
+
+[[vg_fun_playdead_mintime-see-also]]
+==== See also
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_playdead>>
+* <<fun-mode-pack-playdead>>

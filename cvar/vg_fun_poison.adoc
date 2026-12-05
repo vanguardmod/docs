@@ -1,0 +1,34 @@
+// Source: vanguard fun group D (v0.13.0): src/game/g_vg_fun_d.c
+// (vg_FunD_RegisterCvars defaults, vg_FunD_Refresh clamps) and
+// src/game/g_vg_fun_{playdead,poison,dogtags,hurtspeed}.c (behaviour).
+[[cvar.vg_fun_poison]]
+=== vg_fun_poison
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `0`
+| Type          | int (0/1)
+| Flags         | `CVAR_ARCHIVE`
+| Origin        | {vg-name}
+| In cup mode   | ignored; the feature is off while <<cvar.vg_fun>> is `0`
+| Range         | `0` – `1`
+| Since         | v0.13.0
+| Scope         | server
+|===
+
+A medic's syringe on a living enemy poisons him: damage every <<cvar.vg_fun_poison_interval>> ms until cured, dead or <<cvar.vg_fun_poison_duration>> is over. Team mates and bodies keep the stock revive behaviour. Not on spawn-shielded players. The kill counts for the medic (`MOD_SYRINGE`).
+
+[[vg_fun_poison-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun 1
+set vg_fun_poison 1
+----
+
+[[vg_fun_poison-see-also]]
+==== See also
+
+* <<cvar.vg_fun>>
+* <<fun-mode-pack-poison>>

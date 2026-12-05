@@ -1,0 +1,36 @@
+// Source: vanguard fun group D (v0.13.0): src/game/g_vg_fun_d.c
+// (vg_FunD_RegisterCvars defaults, vg_FunD_Refresh clamps) and
+// src/game/g_vg_fun_{playdead,poison,dogtags,hurtspeed}.c (behaviour).
+[[cvar.vg_fun_poison_range]]
+=== vg_fun_poison_range
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `64`
+| Type          | int
+| Flags         | `CVAR_ARCHIVE`
+| Origin        | {vg-name}
+| In cup mode   | ignored; only read while <<cvar.vg_fun>> and <<cvar.vg_fun_poison>> are `1`
+| Range         | `32` – `128`
+| Since         | v0.13.0
+| Scope         | server
+|===
+
+Reach of the poison syringe in units. The stock syringe reaches 64. A map can set it (<<fun-mode-map-settings>>).
+
+[[vg_fun_poison_range-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun 1
+set vg_fun_poison 1
+set vg_fun_poison_range 96
+----
+
+[[vg_fun_poison_range-see-also]]
+==== See also
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_poison>>
+* <<fun-mode-pack-poison>>

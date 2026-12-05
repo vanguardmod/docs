@@ -1,0 +1,37 @@
+// Source: vanguard fun group D (v0.13.0): src/game/g_vg_fun_playdead.c
+// (vg_PlayDead_Cmd, vg_PD_Refusal, vg_FunPD_PreMove) and
+// src/game/g_cmds_ext.c (command table row).
+// German counterpart of cmd/vg_playdead.adoc; keep the ids equal.
+[[cmd.vg_playdead]]
+=== vg_playdead
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Berechtigung  | jeder Spieler
+| Aufruf        | Client-Konsole (wird an den Server gesendet)
+| Seit          | v0.13.0
+| Bereich       | Client an Server
+|===
+
+Stellt dich tot oder lässt dich wieder aufstehen. Funktioniert nur auf
+einem Fun-Server mit eingeschaltetem <<cvar.vg_fun_playdead>>. Der
+Befehl hat keine Argumente; leg ihn auf eine Taste:
+
+[source,console]
+----
+bind x vg_playdead
+----
+
+Du fällst in eine Standard-Todesanimation und bleibst still liegen.
+Springen, Feuern oder erneut `/vg_playdead` lassen dich aufstehen,
+sobald <<cvar.vg_fun_playdead_mintime>> vorbei ist; nach
+<<cvar.vg_fun_playdead_maxtime>> stehst du von selbst auf. Wird es
+verweigert, bekommst du den Grund, zum Beispiel
+`Du kannst dich in 4 s wieder tot stellen.` oder
+`Nimm zuerst die Waffe runter (kein Nachladen, kein Zielfernrohr, keine Granate in der Hand).`
+
+[[vg_playdead-see-also]]
+==== Siehe auch
+
+* <<fun-mode-pack-playdead>>
+* <<cvar.vg_fun_playdead>>

@@ -27,6 +27,15 @@ the release workflow uses it as the GitHub Release description.
   `vg_fun_damagexp`, `vg_fun_classmod_carry`), included in chapter 6.
 - Chapter 5: kill-announcement GIF (still in the PDF), killer-info and
   crazy-gravity stills with links to the GIFs (media repo).
+- Fun Mode group D (chapter 5, EN + DE; describes mod v0.13.0): new
+  sections "Playing dead", "Poison syringes", "Dog tags" and "Wounded
+  players are slower" (ids `fun-mode-pack-playdead`,
+  `fun-mode-pack-poison`, `fun-mode-pack-dogtags`,
+  `fun-mode-pack-hurtspeed`) with a cvar table each, plus an example
+  config (`fun-mode-pack-group-d-example`). 31 new cvar pages
+  (`vg_fun_playdead*`, `vg_fun_poison*`, `vg_fun_dogtags*`,
+  `vg_fun_hurtspeed*`, EN + DE, chapter 6) and the player commands
+  `vg_playdead` and `vg_dogtags` (EN + DE, chapter 7).
 
 ## [0.8.0] — 2026-12-05
 
@@ -42,6 +51,15 @@ overlay). Bundled in the v0.12.0 server download.
   screenshots per edition.
 
 ### Changed
+
+- The website (chapter 10, EN + DE): the German edition names every
+  button and section with the German UI text of the site (*Verknüpfungscode
+  anfordern*, *Clan gründen*, *Clan-Admin öffnen*, *Leitung übergeben*,
+  roles *Anführer*/*Offizier*/*Mitglied*, …) instead of the English labels.
+  Both editions note that the sign-in pages and the clan admin panel follow
+  the user's language (EN/DE switch); the German edition shows the German
+  /clan-admin screenshots; the account, clan and clan-admin screenshots in
+  `images/` are refreshed from the media repo (current site UI).
 
 - The website (chapter 10, EN + DE): screenshots of the account page, a
   clan page, the /clan-admin members page and the show-once invite link,

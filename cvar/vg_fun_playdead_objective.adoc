@@ -1,0 +1,36 @@
+// Source: vanguard fun group D (v0.13.0): src/game/g_vg_fun_d.c
+// (vg_FunD_RegisterCvars defaults, vg_FunD_Refresh clamps) and
+// src/game/g_vg_fun_{playdead,poison,dogtags,hurtspeed}.c (behaviour).
+[[cvar.vg_fun_playdead_objective]]
+=== vg_fun_playdead_objective
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `0`
+| Type          | int (0/1)
+| Flags         | `CVAR_ARCHIVE`
+| Origin        | {vg-name}
+| In cup mode   | ignored; only read while <<cvar.vg_fun>> and <<cvar.vg_fun_playdead>> are `1`
+| Range         | `0` – `1`
+| Since         | v0.13.0
+| Scope         | server
+|===
+
+`1` lets objective carriers play dead too. With `0` they are refused, and picking up an objective while lying stands the player up. A map can set it (<<fun-mode-map-settings>>).
+
+[[vg_fun_playdead_objective-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun 1
+set vg_fun_playdead 1
+set vg_fun_playdead_objective 1
+----
+
+[[vg_fun_playdead_objective-see-also]]
+==== See also
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_playdead>>
+* <<fun-mode-pack-playdead>>

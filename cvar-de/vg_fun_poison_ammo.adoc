@@ -1,0 +1,37 @@
+// Source: vanguard fun group D (v0.13.0): src/game/g_vg_fun_d.c
+// (vg_FunD_RegisterCvars defaults, vg_FunD_Refresh clamps) and
+// src/game/g_vg_fun_{playdead,poison,dogtags,hurtspeed}.c (behaviour).
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_poison_ammo]]
+=== vg_fun_poison_ammo
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `1`
+| Typ           | int (0/1)
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name}
+| Im Cup-Mode   | ignoriert; wird nur gelesen, solange <<cvar.vg_fun>> und <<cvar.vg_fun_poison>> `1` sind
+| Wertebereich  | `0` – `1`
+| Seit          | v0.13.0
+| Bereich       | Server
+|===
+
+`1`: Eine Injektion verbraucht eine Spritze (eine verweigerte gibt sie zurück). `0`: Vergiften kostet nichts. Von einer Map setzbar (<<fun-mode-map-settings>>).
+
+[[vg_fun_poison_ammo-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun 1
+set vg_fun_poison 1
+set vg_fun_poison_ammo 0
+----
+
+[[vg_fun_poison_ammo-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_poison>>
+* <<fun-mode-pack-poison>>

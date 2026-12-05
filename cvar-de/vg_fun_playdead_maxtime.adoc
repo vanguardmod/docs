@@ -1,0 +1,37 @@
+// Source: vanguard fun group D (v0.13.0): src/game/g_vg_fun_d.c
+// (vg_FunD_RegisterCvars defaults, vg_FunD_Refresh clamps) and
+// src/game/g_vg_fun_{playdead,poison,dogtags,hurtspeed}.c (behaviour).
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_playdead_maxtime]]
+=== vg_fun_playdead_maxtime
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `30`
+| Typ           | int
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name}
+| Im Cup-Mode   | ignoriert; wird nur gelesen, solange <<cvar.vg_fun>> und <<cvar.vg_fun_playdead>> `1` sind
+| Wertebereich  | `0` – `300`
+| Seit          | v0.13.0
+| Bereich       | Server
+|===
+
+Sekunden, bis ein sich tot stellender Spieler von selbst aufsteht. `0` = er bleibt liegen, bis er selbst aufsteht oder stirbt. Von einer Map setzbar (<<fun-mode-map-settings>>).
+
+[[vg_fun_playdead_maxtime-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun 1
+set vg_fun_playdead 1
+set vg_fun_playdead_maxtime 15
+----
+
+[[vg_fun_playdead_maxtime-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_playdead>>
+* <<fun-mode-pack-playdead>>

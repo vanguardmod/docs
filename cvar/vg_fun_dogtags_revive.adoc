@@ -1,0 +1,36 @@
+// Source: vanguard fun group D (v0.13.0): src/game/g_vg_fun_d.c
+// (vg_FunD_RegisterCvars defaults, vg_FunD_Refresh clamps) and
+// src/game/g_vg_fun_{playdead,poison,dogtags,hurtspeed}.c (behaviour).
+[[cvar.vg_fun_dogtags_revive]]
+=== vg_fun_dogtags_revive
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `1`
+| Type          | int (0/1)
+| Flags         | `CVAR_ARCHIVE`
+| Origin        | {vg-name}
+| In cup mode   | ignored; only read while <<cvar.vg_fun>> and <<cvar.vg_fun_dogtags>> are `1`
+| Range         | `0` – `1`
+| Since         | v0.13.0
+| Scope         | server
+|===
+
+`1`: reviving a player removes his newest dog tag. A map can set it (<<fun-mode-map-settings>>).
+
+[[vg_fun_dogtags_revive-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun 1
+set vg_fun_dogtags 1
+set vg_fun_dogtags_revive 0
+----
+
+[[vg_fun_dogtags_revive-see-also]]
+==== See also
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_dogtags>>
+* <<fun-mode-pack-dogtags>>

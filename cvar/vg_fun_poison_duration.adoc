@@ -1,0 +1,36 @@
+// Source: vanguard fun group D (v0.13.0): src/game/g_vg_fun_d.c
+// (vg_FunD_RegisterCvars defaults, vg_FunD_Refresh clamps) and
+// src/game/g_vg_fun_{playdead,poison,dogtags,hurtspeed}.c (behaviour).
+[[cvar.vg_fun_poison_duration]]
+=== vg_fun_poison_duration
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `10`
+| Type          | int
+| Flags         | `CVAR_ARCHIVE`
+| Origin        | {vg-name}
+| In cup mode   | ignored; only read while <<cvar.vg_fun>> and <<cvar.vg_fun_poison>> are `1`
+| Range         | `0` – `120`
+| Since         | v0.13.0
+| Scope         | server
+|===
+
+Seconds the poison lasts. `0` = until the victim is cured or dies. A map can set it (<<fun-mode-map-settings>>).
+
+[[vg_fun_poison_duration-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun 1
+set vg_fun_poison 1
+set vg_fun_poison_duration 0   // until cured or dead
+----
+
+[[vg_fun_poison_duration-see-also]]
+==== See also
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_poison>>
+* <<fun-mode-pack-poison>>
