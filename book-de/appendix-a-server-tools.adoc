@@ -89,8 +89,8 @@ image::config-builder-identity-de.png[Config Builder,pdfwidth=100%]
 
 Seit `config-builder-v0.6.0` deckt der Editor jede
 serverseitige Cvar von {etl-name} 2.83.2 ab, nicht nur die, die dieses Handbuch
-in <<cvars>> dokumentiert: 331 Cvars in 18 Tabs (seit
-`config-builder-v0.7.0`), als Liste auf der
+in <<cvars>> dokumentiert: 334 Cvars in 18 Tabs (seit
+`config-builder-v0.8.0`), als Liste auf der
 linken Seite des Fensters angezeigt; der ausgewählte Tab ist hervorgehoben. Die Tabs heißen _Server Identity_, _Network & Netcode_,
 _Security & Moderation_, _Server Admin_ (darunter der Editor _Admin levels file_,
 siehe <<config-builder-admin-levels>>), _Warmup & Match_, _Gameplay_, _Teams & Limits_,
@@ -102,13 +102,18 @@ denselben Gruppen.
 // See the English edition (fields without effect on release builds).
 [NOTE]
 ====
-Der Builder bietet auch Felder an, die auf einem Release-Build von
-{vg-name} nichts bewirken: `lua_modules` und `lua_allowedModules`
-(_Engine, Lua & Debug_), `g_skillRating`, `g_prestige`, `g_xpSaver`,
-`g_xpSaverMaxAge`, `db_mode` und `db_uri` (_XP, Skills & Ratings_) sowie
-`g_allowBotSwap` (_Bots (Omni-bot)_); die Omni-bot-Felder bewirken auf linux-armv7
-nichts. Lass sie auf ihren Standardwerten.
-<<etl-server-cvars-release-builds>> erklärt, warum.
+Manche Felder bewirken auf einem Release-Build von {vg-name} nichts:
+`lua_modules` und `lua_allowedModules` (_Engine, Lua & Debug_),
+`g_skillRating`, `g_prestige`, `g_xpSaver`, `g_xpSaverMaxAge`, `db_mode`
+und `db_uri` (_XP, Skills & Ratings_) sowie `g_allowBotSwap` (_Bots
+(Omni-bot)_); die Omni-bot-Felder bewirken auf linux-armv7 nichts. Seit
+`config-builder-v0.8.0` zeigt der Builder ihre Namen grau mit einem
+orangen Hinweis (_In {vg-name}-Release-Builds nicht verfügbar_, _In
+{vg-name}-Release-Builds ohne Wirkung_ oder _Im {vg-name}-Release-Build
+für linux-armv7 nicht verfügbar_), lässt sie mit ihrem Standardwert aus
+der Datei weg (auch mit *Write all cvars*), und die Prüfung warnt, wenn
+eine davon gesetzt ist. <<etl-server-cvars-release-builds>> erklärt,
+warum.
 ====
 
 * Jedes Feld zeigt unter seiner Eingabe eine kurze Erklärung. Wenn du mit der Maus
@@ -140,8 +145,8 @@ nichts. Lass sie auf ihren Standardwerten.
 // the 18 cvars of the mod's fun-mode feature pack (vanguard#44).
 [NOTE]
 ====
-Der Tab _Fun Mode (vg_fun)_ enthält auch die Cvars des Fun-Mode-Feature-Packs,
-das im main-Branch von {vg-name} liegt, aber noch in keinem Mod-Release ist:
+Der Tab _Fun Mode (vg_fun)_ enthält auch die Cvars des Fun-Mode-Feature-Packs
+von {vg-name} v0.10.0:
 Schubsen, Goomba-Stomp, Waffenkriege, Nur-Kopftreffer, Instagib, unendlicher
 Sprint, niedrige Schwerkraft, Regeneration, Rückstoß und Körper-Ziehen (die
 Liste steht in <<etl-server-cvars-fun>>). Wie jede `vg_fun_*`-Cvar wirken sie
@@ -151,6 +156,14 @@ dann ignoriert. Ein falsch geschriebener Modus in <<cvar.vg_fun_weaponwar>> ist
 ein Fehler, weil der Server den Waffenkrieg sonst stillschweigend abschaltet.
 Ein Server mit einem Mod-Release ohne das Pack kennt diese Cvars nicht; lass sie
 dort auf ihren Standardwerten.
+
+Seit `config-builder-v0.8.0` enthält der Tab außerdem den Schalter für
+Map-Einstellungen <<cvar.vg_fun_mapsettings,`vg_fun_mapsettings`>> (Standard `1`: Fun-Einstellungen,
+die eine Map mitbringt, gelten) und die freie Spieler-Schwerkraft
+<<cvar.vg_fun_gravity,`vg_fun_gravity`>> (`0` = aus, sonst 100–1600; Werte dazwischen meldet die
+Prüfung, weil der Server sie stillschweigend ändern würde).
+`vg_fun_weaponwar` akzeptiert zusätzlich `off` und `none`. Beide Cvars
+sind neu nach {vg-name} v0.10.0; siehe <<etl-server-cvars-fun>>.
 ====
 
 // Facts from server-tools PR #25 (2026-12-05, config-builder-v0.7.0):
@@ -164,8 +177,11 @@ Der Tab _Server Admin_ (seit `config-builder-v0.7.0`, für {vg-name}
 v0.10.0) enthält die Cvars des Adminsystems aus <<server-admin>>:
 <<cvar.vg_admin>>, <<cvar.vg_adminlevels>>, <<cvar.vg_admindb>>,
 <<cvar.vg_adminlog>>, <<cvar.vg_admin_warnexpire>> und
-<<cvar.vg_admin_warnlimit>>. Die Prüfung meldet eine Verfallszeit ohne
-Einheit (`7` statt `7d`) und Dateinamen, die der Server durch seinen
+<<cvar.vg_admin_warnlimit>>, seit `config-builder-v0.8.0` auch die
+Aufbewahrung des Namensverlaufs <<cvar.vg_admin_historyexpire>>
+(Admin-Phase 2). Die Prüfung meldet eine Verfallszeit ohne
+Einheit (`7` statt `7d`), eine Aufbewahrung, die weder eine Dauer noch
+`perm` oder `off` ist, und Dateinamen, die der Server durch seinen
 Standardnamen ersetzen würde (absolute Pfade, `..`, `.pk3`), als Fehler.
 
 Der Eintrag *Admin levels file* unter dem Tab bearbeitet die Level-Datei
@@ -174,8 +190,12 @@ rechts Nummer, Name und Begrüßung des gewählten Levels, mit einer Vorschau
 der Begrüßung (`[n]` wird zum Spielernamen, `[l]` zum Level-Namen);
 darunter ein Haken pro Recht, beschriftet mit Name und Buchstabe
 (`kick (k)`, `ban (b)`, ... `immune (!)`); der Tooltip sagt, was es
-erlaubt. Der Editor startet mit den sechs Standard-Leveln aus
-<<admin-default-levels>>; *Default levels* stellt sie wieder her. Er
+erlaubt. Seit `config-builder-v0.8.0` gehören die Rechte der Phase 2
+dazu: `finger (F)`, `seen (E)`, `adminchat (A)` und `report (T)`. Der
+Editor startet mit den sechs Standard-Leveln aus
+<<admin-default-levels>> (seit `config-builder-v0.8.0` die Vorlage der
+Phase 2: Guest hat zusätzlich `report`, Regular `seen`, Moderator
+`finger` und `adminchat`); *Default levels* stellt sie wieder her. Er
 prüft die Level schon beim Bearbeiten: doppelte Level-Nummern, unbekannte
 Rechte, mehr als 32 Level und Texte, die länger sind, als der Server
 annimmt, sind Fehler.
