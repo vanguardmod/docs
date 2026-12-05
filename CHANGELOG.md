@@ -15,6 +15,36 @@ the release workflow uses it as the GitHub Release description.
 
 ### Added
 
+- Chapter 9, both editions: ETPub → VanguardMod mapping tables in
+  `[[migration-etpub]]` (43 cvar rows, 35 command rows; ETPub's shrubbot
+  commands differ too much from Jaymod's to reuse that table), checked
+  against ETPub 1.0.0 and the VanguardMod source. Only cvar/command
+  names and documented behaviour from the public ETPub source tree are
+  used (ET SDK licence, not GPL; sources cited above each table). No new
+  headings.
+
+- `tools/gen_reference.py` derives which ETLegacy cvars VanguardMod
+  release builds lack or ignore, from the `#ifdef`s of the mod's
+  `g_cvars.c` and the CMake flags of its release workflows (no hand list
+  of names; two commented "no effect" rules for the XP saver stub and the
+  `db_*` cvars). `make reference` warns when an Appendix C row of such a
+  cvar lacks the release-build note (or carries a stale one), in both
+  editions, and Appendix B marks them in its ETLegacy table. Unit tests
+  in `tools/test_gen_reference.py`, run by `make check` and CI.
+
+- Installation chapter (EN + DE): new section "Language (English /
+  German)" (`client-language`) — the mod's own texts follow the client's
+  `cl_lang`; how to switch and what stays English (mod: first release
+  after v0.10.0).
+- Animated GIFs of the config builder v0.7.0 in Appendix A, both
+  editions (from the media repository's `gifs/`; the German edition
+  shows the German UI): switching the language, choosing a profile with
+  a validation warning and the live preview, the admin levels editor
+  with a duplicate level number, and the export of `server.cfg` plus
+  `vg_adminlevels.cfg`. The PDF shows a still frame of each with the
+  note "Animation in the HTML/online version"; about 0.5 MB of GIFs per
+  edition. No new headings.
+
 - Admin system phase 2 (mod release after v0.10.0), both editions:
   in-game admin menu (`[[admin-menu]]`) and tab completion
   (`[[admin-tab-completion]]`), name history (`[[admin-name-history]]`),
@@ -30,14 +60,58 @@ the release workflow uses it as the GitHub Release description.
   logged, why there is no mapscript command. New cvar pages
   `vg_fun_gravity` and `vg_fun_mapsettings`.
 
+- Contributor guide for the manual: `CONTRIBUTING.md` and
+  `CONTRIBUTING.de.md` (build and check, English + German rule, section
+  ids, changelog rule), linked from the README. No change to the book.
+
+- Chapter 9 (Migration), both editions: new section "From the ETLegacy
+  `legacy` mod" (`[[migration-legacy]]`) with a cvar table (what changes:
+  `fs_game`, no Lua / rating / prestige in release builds, no-op XP
+  saver, netcode profile, hit model) and a WolfAdmin → VanguardMod
+  command table; filled Jaymod cvar and command tables and an N!tmod cvar
+  table. All rows come from public sources (cited in comments above each
+  table) and were checked against the mod source; tables now have a
+  Status column (same / renamed / different / not available /
+  VanguardMod-only).
+
 ### Changed
 
+- Chapter 9: the "what VanguardMod offers" table is updated to v0.10.0
+  (full `vg_fun_*` list, admin phase 2). The placeholder rows for
+  NoQuarter, silEnT, ETPub and ETPro are replaced by short notes, and the
+  unverified ETPro `g_realBody` row is removed (no public ETPro source
+  confirmed it; `g_realBody` now appears in the N!tmod table).
 - Chapter 5 "Infinite sprint and gravity" (id `fun-mode-pack-movement`
   unchanged) and "Which features are on?" describe `vg_fun_gravity` and
   the map-settings info; `vg_fun_weaponwar` accepts `off` / `none`;
   `vg_fun_lowgrav` explains how it combines with `vg_fun_gravity`.
 - Chapter 3: "Planned: GUI and phase 2" is now "Planned: phase 3" (same
   id `admin-gui-plan`); the done items moved to their own sections.
+- "The release after v0.9.0" placeholders now say v0.10.0, both editions:
+  the "Since" rows of the cvar and command pages, the prose in chapters
+  2, 3, 4, 5, 7, 8, 9 and 10 and on the `wg_bridge`, `vg_status` and
+  `wg_status` pages, and the source comments. References to the release
+  after v0.10.0 (admin phase 2) are unchanged. Chapter 5's fun-mode cvar
+  table marks the 18 fun-pack rows "since v0.10.0" instead of
+  "unreleased"; the chapter 9 admin row is merged with the phase-2 items
+  (admin chat, reports, menu: release after v0.10.0).
+- Multi-region hitbox diagnostics (EN + DE): the `VG_DIAG: mdx_hit_test`
+  line now shows `attacker=`/`target=`, and the new `VG_DIAG: hit` line
+  (region, damage, health before the hit, helmet state) is documented
+  (mod v0.10.0).
+
+### Fixed
+
+- Appendix C (both editions) no longer says every ETLegacy cvar works on
+  VanguardMod: a new note (`[[etl-server-cvars-release-builds]]`) and
+  the rows themselves mark `lua_modules`, `lua_allowedModules`,
+  `g_luaModuleList`, `g_skillRating`, `g_prestige`, `g_allowBotSwap`
+  (debug builds only) and `g_synchronousClients` as not available in
+  release builds, `g_xpSaver`, `g_xpSaverMaxAge`, `db_mode` and `db_uri`
+  as without effect, and `omnibot_path`, `omnibot_flags` and
+  `omnibot_playing` as not available on linux-armv7. Appendix A notes
+  the config builder fields concerned, chapter 7's `bot` row mentions
+  linux-armv7 and chapter 9 links the note.
 
 ## [0.6.1] — 2026-12-05
 

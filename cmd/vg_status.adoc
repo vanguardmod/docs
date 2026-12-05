@@ -61,7 +61,7 @@ game module; the list grows with each release that adds a Fun Mode
 feature (v0.7.0 shipped the command with an empty registry and printed
 a `(none ...)` placeholder line instead of the list).
 
-Since the fun-mode feature pack (the release after v0.9.0) the output
+Since the fun-mode feature pack (v0.10.0) the output
 ends with one more block that lists the features that are actually
 switched on, in the same words players get from <<cmd.vg_funinfo>>:
 

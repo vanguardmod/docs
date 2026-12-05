@@ -61,7 +61,7 @@ Spielmodul kennt; die Liste wächst mit jedem Release, das eine Fun-Mode-Funktio
 hinzufügt (v0.7.0 lieferte den Befehl mit leerer Registry aus und gab
 statt der Liste eine Platzhalterzeile `(none ...)` aus).
 
-Seit dem Fun-Mode-Featurepaket (dem Release nach v0.9.0) endet die Ausgabe
+Seit dem Fun-Mode-Featurepaket (v0.10.0) endet die Ausgabe
 mit einem weiteren Block, der die tatsächlich eingeschalteten Features
 auflistet, mit denselben Worten, die Spieler von <<cmd.vg_funinfo>>
 bekommen:

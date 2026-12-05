@@ -1,4 +1,4 @@
-// Source: vanguard fun-mode feature pack (unreleased, after v0.9.0):
+// Source: vanguard fun-mode feature pack (v0.10.0):
 // src/game/g_vanguard.c (vg_Fun_Init registration, cup default) and
 // src/game/g_vg_funmods.c (vg_FunMods_Refresh clamps, behaviour).
 // German counterpart of cvar/<same name>; keep the ids equal.
@@ -13,7 +13,7 @@
 | Herkunft      | {vg-name}
 | Im Cup-Mode   | ignoriert; die Funktion ist aus, solange <<cvar.vg_fun>> `0` ist
 | Wertebereich  | `100` – `5000` (begrenzt)
-| Seit          | das Release nach v0.9.0 (unveröffentlicht)
+| Seit          | v0.10.0
 | Bereich       | Server
 |===
 

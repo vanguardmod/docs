@@ -174,6 +174,31 @@ A first-time download is faster from a HTTP redirect (`sv_wwwDownload`,
 these — UDP-only auto-download is slow.
 ====
 
+[[client-language]]
+=== Language (English / German)
+
+// Mod side: docs/I18N.md in vanguardmod/vanguard (vg_Tr segments,
+// assets/locale/de.po). Keep this section in sync with book-de.
+{vg-name}'s own texts are available in English and German: server replies
+such as `/vg_link` and `/vg_funinfo`, fun-mode and admin messages, the
+`!help` texts, `/wg_status`, and the {vg-name} menus. The mod follows the
+language of the {etl-name} client, so there is nothing to set on the server.
+
+To switch, use *Options → System → Language* in the {etl-name} client, or
+the console:
+
+----
+/cl_lang de     // German
+/cl_lang en     // English
+----
+
+Server messages change at once; menus show the new language after
+`/vid_restart` (or a client restart). Every text without a translation
+stays English. Some texts always stay English: kick and ban reasons in the
+"Server Disconnected" dialog (the engine shows them, not the mod),
+WolfGuard ban messages, and texts that a server admin writes (greetings,
+reasons).
+
 [[_quick_install]]
 == Quick install
 
@@ -616,7 +641,7 @@ backend-verified provider, and the wordings of older versions
 in v0.8.0)
 are listed on the <<cmd.wg_status>> page.
 +
-From the release after v0.9.0 the banner ends with one more line,
+Since v0.10.0 the banner ends with one more line,
 `Ban list:`, for example `Ban list:     serial 1042 (311 entries)`: the
 signed global {wg-name} ban list that every server enforces, with or
 without an agent (<<wolfguard-banlist>>). On the very first start it

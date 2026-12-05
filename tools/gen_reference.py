@@ -138,6 +138,17 @@ TEXT: dict[str, dict[str, str]] = {
                           "engine's default is shown, because the engine registers first and its default "
                           "wins. The explanations are in <<etl-server-cvars>>."),
         "etl_head": "| Cvar | Default | Flags | Registered in | Manual",
+        # Release-build notes (see release_status()); shown under the file
+        # link in the "Registered in" column of the ETLegacy table.
+        "etl_release_note": ("Entries marked _not in release builds_ sit inside an `#ifdef` of an "
+                             "optional feature that the {{vg-name}} release builds switch off (or "
+                             "that only debug builds define), so a {{vg-name}} server does not have "
+                             "them; _no effect in release builds_ means the cvar exists but the "
+                             "feature behind it is not built. This is derived from the CMake flags "
+                             "of the mod's release workflows at `{ref}`."),
+        "rel_unavailable": "_not in release builds_",
+        "rel_partial_fmt": "_not in the release build for {platforms}_",
+        "rel_no_effect": "_no effect in release builds_",
         "expression": "(expression)",
         "notes": "Source notes",
         "notes_intro": ("The developer comments next to each registration, as written in the code. "
@@ -177,6 +188,15 @@ TEXT: dict[str, dict[str, str]] = {
                           "Cvar, steht hier der Standardwert der Engine, weil sie zuerst registriert und ihr "
                           "Wert gewinnt. Die Erklärungen stehen in <<etl-server-cvars>>."),
         "etl_head": "| Cvar | Standard | Flags | Registriert in | Handbuch",
+        "etl_release_note": ("Einträge mit _nicht in Release-Builds_ stehen in einem `#ifdef` eines "
+                             "optionalen Features, das die Release-Builds von {{vg-name}} abschalten "
+                             "(oder das nur Debug-Builds definieren); ein {{vg-name}}-Server hat sie "
+                             "also nicht. _In Release-Builds ohne Wirkung_ heißt: Die Cvar gibt es, "
+                             "aber das Feature dahinter ist nicht eingebaut. Abgeleitet aus den "
+                             "CMake-Flags der Release-Workflows des Mods in `{ref}`."),
+        "rel_unavailable": "_nicht in Release-Builds_",
+        "rel_partial_fmt": "_nicht im Release-Build für {platforms}_",
+        "rel_no_effect": "_in Release-Builds ohne Wirkung_",
         "expression": "(Ausdruck)",
         "notes": "Anmerkungen im Quellcode",
         "notes_intro": ("Die Entwicklerkommentare an jeder Registrierung, so wie sie im Code stehen. "
@@ -264,7 +284,8 @@ def latest_release_tag(repo: str) -> str:
 
 
 def fetch_tarball(repo: str, ref: str) -> tuple[dict[str, str], str]:
-    """Stream the source tarball of `ref` and keep only C sources.
+    """Stream the source tarball of `ref` and keep only C sources
+    (and the build files is_build_file() selects).
 
     Returns ({path: text}, commit_sha). GitHub writes the commit id into the
     tarball's pax global header ("comment"), so we get the exact commit
@@ -305,13 +326,24 @@ def read_checkout(src: Path) -> dict[str, str]:
             rel = p.relative_to(src).as_posix()
             if p.is_file() and _wanted(rel):
                 files[rel] = p.read_text(encoding="utf-8", errors="replace")
+    # Release workflows and CMake files (see RE_BUILD_FILE): the
+    # release-build check needs them; a tree without them just skips it.
+    for pattern in (".github/workflows/*.yml", ".github/workflows/*.yaml",
+                    "CMakeLists.txt", "cmake/*.cmake"):
+        for p in sorted(src.glob(pattern)):
+            rel = p.relative_to(src).as_posix()
+            if p.is_file() and is_build_file(rel):
+                files[rel] = p.read_text(encoding="utf-8", errors="replace")
     return files
 
 
 def _wanted(rel: str) -> bool:
-    return (rel.split("/", 1)[0] in SOURCE_ROOTS
-            and rel.endswith(SOURCE_SUFFIXES)
-            and not rel.startswith(SKIP_PREFIXES))
+    # C sources of the mod, plus the few build files the release-build
+    # check reads (is_build_file(); main() splits them off again).
+    return ((rel.split("/", 1)[0] in SOURCE_ROOTS
+             and rel.endswith(SOURCE_SUFFIXES)
+             and not rel.startswith(SKIP_PREFIXES))
+            or is_build_file(rel))
 
 
 # --------------------------------------------------------------------------
@@ -419,6 +451,11 @@ class EtlCvar:
     resolved: bool      # False when `default` is an unresolved expression
     flags: list[str]
     location: Location  # the registration that set the default
+    # Preprocessor conditions around the registration in the game cvar
+    # table, outermost first: ("FEATURE_LUA", True) for #ifdef FEATURE_LUA,
+    # (..., False) for #ifndef / the #else branch. Empty for engine cvars
+    # (see release_status(): the engine is not built by VanguardMod).
+    guards: list[tuple[str, bool]] = dataclasses.field(default_factory=list)
 
 
 def split_args(text: str, pos: int) -> list[str]:
@@ -481,6 +518,10 @@ def extract_etl(files: dict[str, str]) -> dict[str, EtlCvar]:
     for path in engine + game:
         text = files[path]
         spans = comment_spans(text)
+        # #ifdef nesting per line, only for the game table: the game module
+        # is what VanguardMod compiles, with its own feature flags (see
+        # release_status()). Engine files keep an empty guard list.
+        guards = preprocessor_guards(text) if path in ETL_GAME_FILES else None
         rx = RE_TABLE_START if path in ETL_GAME_FILES else RE_CVAR_GET
         for m in rx.finditer(text):
             name = m.group(1)
@@ -496,8 +537,10 @@ def extract_etl(files: dict[str, str]) -> dict[str, EtlCvar]:
                 # never change the default.
                 found[name].flags = sorted(set(found[name].flags) | set(flags))
                 continue
+            line = line_of(text, m.start())
             found[name] = EtlCvar(name, default, ok, flags,
-                                  Location(path, line_of(text, m.start()) + 1, ""))
+                                  Location(path, line + 1, ""),
+                                  list(guards[line]) if guards else [])
     return found
 
 
@@ -505,6 +548,333 @@ def etl_in_scope(c: EtlCvar) -> bool:
     """Should Appendix C have a row for this cvar?"""
     return (c.location.path.startswith(ETL_COVERAGE_PREFIXES)
             and not c.name.lower().startswith(CLIENT_PREFIXES))
+
+
+# --------------------------------------------------------------------------
+# What VanguardMod release builds actually contain
+# --------------------------------------------------------------------------
+# The ETLegacy game cvar table that VanguardMod inherits registers some
+# cvars only inside #ifdef FEATURE_* blocks (Lua, skill rating, prestige,
+# Omni-bot, ...). Upstream ETLegacy builds have those features on;
+# VanguardMod's release workflows configure the game module with several of
+# them OFF, so those cvars simply do not exist on a VanguardMod server. A
+# plain text scan of g_cvars.c cannot see that, and Appendix C used to
+# describe e.g. lua_modules as working. The code below derives, for every
+# ETLegacy cvar, whether the released game module has it, from two inputs
+# of the mod repo at the same ref:
+#   * the #ifdef nesting around the row in src/game/g_cvars.c
+#     (preprocessor_guards());
+#   * the CMake flags of every release build leg, read from the release
+#     workflows (release_legs()) plus the option() defaults in CMake
+#     (cmake_options()).
+# Nothing here is a hand-kept list of cvar names, except the two small
+# "no effect" rules (STUB_FILES, DB_ENGINE_PREFIX) whose reason cannot be
+# seen in a flag; both are commented where they are defined.
+
+# Build files fetched next to the C sources (fetch_tarball/read_checkout).
+# They are kept apart from the C sources in main() so that the cvar parsers
+# and the "mentioned in the source" check never look at YAML or CMake.
+RE_BUILD_FILE = re.compile(r"^(?:\.github/workflows/[^/]+\.ya?ml|CMakeLists\.txt|cmake/[^/]+\.cmake)$")
+
+# The workflows that produce the released game modules, with the platform
+# label of their cmake invocations that do not use a build matrix: in
+# build-all.yml that is the packaging job (it builds linux-x86_64 itself
+# and the pk3), build-macos.yml builds the universal macOS module. Matrix
+# legs are labelled with their `platform:` value (linux-i386, ...). These
+# labels are what the "partial" Appendix C note names (e.g. linux-armv7).
+# ci.yml is deliberately not listed: it tests, it does not release.
+RELEASE_WORKFLOWS = {
+    ".github/workflows/build-all.yml": "linux-x86_64",
+    ".github/workflows/build-macos.yml": "macos",
+}
+
+# Macros that cmake/ETLCommon.cmake defines only for CMAKE_BUILD_TYPE=Debug.
+# Release legs do not pass a build type, and ETLCommon.cmake then defaults
+# to Release, so these are off unless a leg sets -DCMAKE_BUILD_TYPE=Debug
+# (g_allowBotSwap is behind ETLEGACY_DEBUG).
+DEBUG_ONLY_MACROS = ("ETLEGACY_DEBUG",)
+
+# "No effect" rule 1: a feature replaced by no-op stubs. VanguardMod ships
+# src/game/g_xp_saver_stub.c instead of ETLegacy's g_xp_saver.c (renamed
+# to .disabled; it needs the SQLite layer the release build drops). The
+# cvars stay registered (unconditional rows in g_cvars.c), so a config
+# that sets them loads without error, but every G_XPSaver_* call is empty.
+# Keyed by the stub file: the rule switches itself off once the stub is
+# removed again (the real saver restored).
+STUB_FILES = {
+    "src/game/g_xp_saver_stub.c": ("g_xpSaver", "g_xpSaverMaxAge"),
+}
+
+# "No effect" rule 2: the engine's SQLite settings (db_mode, db_uri) come
+# from the stock ETLegacy server binary, which VanguardMod does not build
+# (BUILD_SERVER=OFF), so they always exist. On a dedicated server that
+# database is only used by the game module's rating, prestige and XP saver
+# (the engine itself only uses it for client-side server favourites), and
+# those need FEATURE_DBMS in the game module. When every release leg builds
+# the mod with FEATURE_DBMS OFF, the db_* cvars therefore change nothing.
+DB_ENGINE_PREFIX = "src/db/"
+DB_FEATURE = "FEATURE_DBMS"
+
+RE_CMAKE_OPTION = re.compile(r'\boption\(\s*(\w+)\s+"[^"]*"\s+(\w+)\s*\)')
+RE_CMAKE_DEP_OPTION = re.compile(
+    r'\bcmake_dependent_option\(\s*(\w+)\s+"[^"]*"\s+(\w+)\s+"([^"]*)"\s+(\w+)\s*\)')
+RE_CMAKE_DEFS = re.compile(
+    r"\b(?:add_definitions|add_compile_definitions|target_compile_definitions)\(([^)]*)\)")
+RE_C_DEFINE = re.compile(r"^\s*#\s*define\s+([A-Za-z_]\w*)", re.M)
+RE_D_FLAG = re.compile(r"""-D([A-Za-z_]\w*)=([^\s'"]*)""")
+
+
+def is_build_file(rel: str) -> bool:
+    return bool(RE_BUILD_FILE.match(rel))
+
+
+def preprocessor_guards(text: str) -> list[tuple[tuple[str, bool], ...]]:
+    """For each line (0-based) the stack of #if conditions it sits in.
+
+    Handles #ifdef/#ifndef/#if defined(X)/#if !defined(X)/#else/#endif,
+    which is all g_cvars.c uses. Any other #if/#elif expression is recorded
+    as ("?", True): unknown, and release_status() treats unknown as "built"
+    so a parser gap can never hide a cvar that really exists.
+    """
+    out: list[tuple[tuple[str, bool], ...]] = []
+    stack: list[tuple[str, bool]] = []
+    for line in text.split("\n"):
+        d = line.strip()
+        if d.startswith("#"):
+            d = "#" + d[1:].lstrip()
+            m = re.match(r"#(ifdef|ifndef)\s+(\w+)", d)
+            m2 = re.match(r"#if\s+(!?)\s*defined\s*\(?\s*(\w+)\s*\)?\s*(?://.*|/\*.*)?$", d)
+            if m:
+                stack.append((m.group(2), m.group(1) == "ifdef"))
+            elif m2:
+                stack.append((m2.group(2), m2.group(1) != "!"))
+            elif re.match(r"#if\b", d):
+                stack.append(("?", True))
+            elif re.match(r"#elif\b", d) and stack:
+                stack[-1] = ("?", True)
+            elif re.match(r"#else\b", d) and stack:
+                name, pos = stack[-1]
+                stack[-1] = (name, not pos) if name != "?" else ("?", True)
+            elif re.match(r"#endif\b", d) and stack:
+                stack.pop()
+        out.append(tuple(stack))
+    return out
+
+
+def _truthy(v: str) -> bool:
+    return v.strip().strip("'\"").upper() in ("ON", "TRUE", "YES", "Y", "1")
+
+
+@dataclasses.dataclass
+class BuildContext:
+    """Everything release_status() needs about how the mod is built."""
+    legs: list[tuple[str, dict[str, str]]]        # (platform, -D flags)
+    options: dict[str, tuple[bool, str | None, bool]]  # name: (default, condition, forced)
+    defined: set[str]                             # macros some file defines unconditionally
+    src_files: set[str]                           # C source paths (for STUB_FILES)
+
+
+def cmake_options(build: dict[str, str]) -> dict[str, tuple[bool, str | None, bool]]:
+    """option()/cmake_dependent_option() defaults from CMakeLists/cmake/*.
+
+    cmake_dependent_option(NAME doc DEFAULT "COND" FORCE): NAME is DEFAULT
+    while COND holds, otherwise FORCE. The condition is kept as text and
+    evaluated per leg in option_value().
+    """
+    opts: dict[str, tuple[bool, str | None, bool]] = {}
+    for path, text in build.items():
+        if path.endswith(".yml") or path.endswith(".yaml"):
+            continue
+        for m in RE_CMAKE_OPTION.finditer(text):
+            opts.setdefault(m.group(1), (_truthy(m.group(2)), None, False))
+        for m in RE_CMAKE_DEP_OPTION.finditer(text):
+            opts[m.group(1)] = (_truthy(m.group(2)), m.group(3), _truthy(m.group(4)))
+    return opts
+
+
+def release_legs(build: dict[str, str]) -> list[tuple[str, dict[str, str]]]:
+    """One (platform, {VAR: value}) per cmake configure of a release build.
+
+    Reads the `cmake -B ...` commands of RELEASE_WORKFLOWS (shell line
+    continuations joined first). A command that splices in
+    `${{ matrix.cmake_args }}` becomes one leg per matrix entry, each with
+    that entry's `cmake_args:` added; YAML is not parsed in full (stdlib
+    only), the `- platform:` / `cmake_args:` pairs are enough for this.
+    """
+    legs: list[tuple[str, dict[str, str]]] = []
+    for path, label in RELEASE_WORKFLOWS.items():
+        text = build.get(path)
+        if text is None:
+            continue
+        matrix: list[tuple[str, str]] = []
+        for line in text.split("\n"):
+            mp = re.match(r"\s*-\s*platform:\s*(\S+)", line)
+            ma = re.match(r"\s*cmake_args:\s*(.*)$", line)
+            if mp:
+                matrix.append((mp.group(1), ""))
+            elif ma and matrix:
+                matrix[-1] = (matrix[-1][0], ma.group(1))
+        for line in text.replace("\\\n", " ").split("\n"):
+            if not re.search(r"\bcmake\s+-B\b", line):
+                continue
+            base = dict(RE_D_FLAG.findall(line))
+            if "matrix.cmake_args" in line:
+                for platform, args in matrix:
+                    legs.append((platform, {**base, **dict(RE_D_FLAG.findall(args))}))
+            else:
+                legs.append((label, base))
+    return legs
+
+
+def build_context(build: dict[str, str], src: dict[str, str]) -> BuildContext:
+    defined: set[str] = set()
+    for text in src.values():
+        defined.update(RE_C_DEFINE.findall(text))
+    for path, text in build.items():
+        if not path.endswith((".yml", ".yaml")):
+            for m in RE_CMAKE_DEFS.finditer(text):
+                defined.update(re.findall(r"-D([A-Za-z_]\w*)", m.group(1)))
+    return BuildContext(release_legs(build), cmake_options(build), defined, set(src))
+
+
+def option_value(name: str, flags: dict[str, str], ctx: BuildContext, depth: int = 0) -> bool:
+    """Value of a CMake variable in one leg: -D flag, else option default."""
+    if name in flags:
+        return _truthy(flags[name])
+    if name not in ctx.options or depth > 8:
+        return False
+    default, cond, forced = ctx.options[name]
+    if cond is None:
+        return default
+    # Only a bare variable name is evaluated (FEATURE_RATING depends on
+    # "FEATURE_DBMS"). A compound condition (FEATURE_OMNIBOT's platform
+    # test) keeps the default; the release workflows set those explicitly.
+    if re.fullmatch(r"\w+", cond.strip()):
+        return default if option_value(cond.strip(), flags, ctx, depth + 1) else forced
+    return default
+
+
+def macro_defined(macro: str, flags: dict[str, str], ctx: BuildContext) -> bool:
+    """Is `macro` defined when compiling the game module in this leg?
+
+    FEATURE_* CMake options become a compile definition of the same name
+    when ON (cmake/ETLSetupFeatures.cmake: if(FEATURE_X) ...
+    target_compile_definitions(... FEATURE_X)).
+    """
+    if macro == "?":
+        return True
+    if macro in flags or macro in ctx.options:
+        return option_value(macro, flags, ctx)
+    if macro in DEBUG_ONLY_MACROS:
+        return flags.get("CMAKE_BUILD_TYPE", "Release").lower() == "debug"
+    # Not an option (e.g. ALLOW_GSYNC): defined only if some source or
+    # CMake file defines it; nothing does for ALLOW_GSYNC, so
+    # g_synchronousClients is never compiled in.
+    return macro in ctx.defined
+
+
+@dataclasses.dataclass
+class Release:
+    """Whether the released game module has a cvar, see release_status()."""
+    status: str             # "yes", "unavailable", "partial", "no_effect"
+    missing_on: list[str]   # platform labels without the cvar ("partial")
+    reason: str             # flag, macro or file behind the status ("" for yes)
+
+
+def release_status(c: EtlCvar, ctx: BuildContext | None) -> Release:
+    """Availability of an ETLegacy cvar on VanguardMod release builds.
+
+    Game-table cvars: registered on a leg when every #if guard holds there.
+    Missing on all legs -> "unavailable", on some -> "partial". Engine
+    cvars are never "unavailable": admins run the stock ETLegacy server
+    binary, VanguardMod builds only the game module. Then the two "no
+    effect" rules above. Without release workflows (very old tags, or a
+    --src tree without .github/) everything is "yes", i.e. no claim.
+    """
+    if ctx is None or not ctx.legs:
+        return Release("yes", [], "")
+    if c.guards:
+        missing = [label for label, flags in ctx.legs
+                   if not all(macro_defined(m, flags, ctx) == pos for m, pos in c.guards)]
+        failing = sorted({m for label, flags in ctx.legs for m, pos in c.guards
+                          if macro_defined(m, flags, ctx) != pos})
+        if missing:
+            status = "unavailable" if len(missing) == len(ctx.legs) else "partial"
+            return Release(status, [] if status == "unavailable" else missing,
+                           ", ".join(failing))
+    for stub, names in STUB_FILES.items():
+        if stub in ctx.src_files and c.name in names:
+            return Release("no_effect", [], stub.rsplit("/", 1)[-1])
+    if (c.location.path.startswith(DB_ENGINE_PREFIX)
+            and not any(option_value(DB_FEATURE, flags, ctx) for _, flags in ctx.legs)):
+        return Release("no_effect", [], f"{DB_FEATURE}=OFF")
+    return Release("yes", [], "")
+
+
+# The exact phrase an Appendix C row must contain for each status, per
+# edition. Rows are hand-written (book/ and book-de/), the generator only
+# checks them (release_marks()), so this is the contract between the two:
+# change a phrase here and in every marked row together. {vg-name} is the
+# AsciiDoc attribute as written in the row. For "partial" the platform
+# labels are filled in, comma-separated, in release_legs() order.
+RELEASE_MARK = {
+    "en": {
+        "unavailable": "Not available in {vg-name} release builds",
+        "partial": "Not available in the {vg-name} release build for {platforms}",
+        "no_effect": "No effect in {vg-name} release builds",
+        # Any row containing this but needing no mark is reported as stale.
+        "stem": "{vg-name} release build",
+    },
+    "de": {
+        "unavailable": "In {vg-name}-Release-Builds nicht verfügbar",
+        "partial": "Im {vg-name}-Release-Build für {platforms} nicht verfügbar",
+        "no_effect": "In {vg-name}-Release-Builds ohne Wirkung",
+        "stem": "{vg-name}-Release-Build",
+    },
+}
+# Appendix C of each edition (the German file mirrors the English rows).
+APPENDIX_C_EDITIONS = {"en": APPENDIX_C, "de": "book-de/appendix-c-etl-server-cvars.adoc"}
+
+
+def release_mark(r: Release, lang: str) -> str | None:
+    """The phrase a row must contain for `r`, or None when it needs none."""
+    if r.status == "yes":
+        return None
+    return RELEASE_MARK[lang][r.status].replace("{platforms}", ", ".join(r.missing_on))
+
+
+def appendix_c_row_lines(f: Path) -> dict[str, str]:
+    """{lower-case name: full row line} of one Appendix C file."""
+    if not f.is_file():
+        return {}
+    return {m.group(1).lower(): m.group(0) for m in
+            re.finditer(r"^\|[ \t]*\[\[etl-cvar\.([^\]]+)\]\][^\n]*", f.read_text(encoding="utf-8"), re.M)}
+
+
+def release_marks(etl: dict[str, EtlCvar], rel: dict[str, Release],
+                  docs: Path) -> tuple[list[str], list[str]]:
+    """Check the Appendix C rows of both editions against release_status().
+
+    Returns (unmarked, stale): rows of cvars that are unavailable / partial
+    / without effect but lack the expected phrase, and rows that carry a
+    release-build note although the cvar is fully available. Like all
+    coverage results these are warnings, never a failure.
+    """
+    unmarked: list[str] = []
+    stale: list[str] = []
+    etl_lc = {n.lower(): c for n, c in etl.items()}  # cvar names ignore case
+    for lang, path in APPENDIX_C_EDITIONS.items():
+        rows = appendix_c_row_lines(docs / path)
+        for lc, line in sorted(rows.items()):
+            c = etl_lc.get(lc)
+            if c is None:
+                continue
+            want = release_mark(rel[c.name], lang)
+            if want is not None and want not in line:
+                unmarked.append(f"{c.name} ({path}): needs \"{want}\" ({rel[c.name].reason})")
+            elif want is None and RELEASE_MARK[lang]["stem"] in line:
+                stale.append(f"{c.name} ({path}): has a release-build note but is available")
+    return unmarked, stale
 
 
 def appendix_c_rows(docs: Path) -> dict[str, str | None] | None:
@@ -799,13 +1169,20 @@ def included_pages(docs: Path) -> set[str]:
 
 def coverage(cvars: list[Cvar], cmds: list[Command], docs: Path,
              etl: dict[str, EtlCvar] | None = None,
-             files: dict[str, str] | None = None) -> dict:
+             files: dict[str, str] | None = None,
+             rel: dict[str, Release] | None = None) -> dict:
     pages = doc_pages(docs)
     etl = etl or {}
     rows = appendix_c_rows(docs)
     etl_cov: dict = {"etl_cvars_without_entry": [], "etl_entries_without_code": [],
-                     "etl_default_mismatch": [], "appendix_c": rows is not None,
+                     "etl_default_mismatch": [], "etl_release_unmarked": [],
+                     "etl_release_stale": [], "appendix_c": rows is not None,
                      "etl_rows": sorted(rows) if rows else []}
+    if rows is not None and rel:
+        # Rows of cvars the release builds lack (or ignore) must say so,
+        # in both editions; see release_status() / RELEASE_MARK.
+        etl_cov["etl_release_unmarked"], etl_cov["etl_release_stale"] = \
+            release_marks(etl, rel, docs)
     if rows is not None:
         rows_lc = {n.lower(): n for n in rows}
         etl_lc = {n.lower(): c for n, c in etl.items()}
@@ -839,7 +1216,7 @@ def coverage(cvars: list[Cvar], cmds: list[Command], docs: Path,
     code_cmds = {c.name for c in cmds}
     doc_cvars = {n for n in pages["cvar"] if is_vanguard_name(n)}
     doc_cmds = {n for n in pages["cmd"] if is_vanguard_name(n)}
-    rel = lambda p: p.relative_to(docs).as_posix()  # noqa: E731
+    relp = lambda p: p.relative_to(docs).as_posix()  # noqa: E731
     return {
         "cvars_without_page": sorted(code_cvars - doc_cvars, key=str.lower),
         "cvar_pages_without_code": sorted(doc_cvars - code_cvars, key=str.lower),
@@ -847,9 +1224,9 @@ def coverage(cvars: list[Cvar], cmds: list[Command], docs: Path,
         "cmd_pages_without_code": sorted(doc_cmds - code_cmds, key=str.lower),
         # A page that exists but no chapter includes never reaches readers.
         "pages_not_included": sorted(
-            rel(f) for kind in ("cvar", "cmd") for f in set(pages[kind].values())
-            if rel(f) not in inc),
-        "page_files": {k: {n: rel(f) for n, f in v.items()} for k, v in pages.items()},
+            relp(f) for kind in ("cvar", "cmd") for f in set(pages[kind].values())
+            if relp(f) not in inc),
+        "page_files": {k: {n: relp(f) for n, f in v.items()} for k, v in pages.items()},
         **etl_cov,
     }
 
@@ -883,6 +1260,10 @@ def annotate(cov: dict, cvars: list[Cvar], cmds: list[Command], ref: str) -> Non
         w(f"{APPENDIX_C} lists {n}, which the mod source at {ref} does not register", APPENDIX_C)
     for d in cov.get("etl_default_mismatch", []):
         w(f"default differs from the mod source at {ref}: {d}", APPENDIX_C)
+    for d in cov.get("etl_release_unmarked", []):
+        w(f"release builds of mod {ref} lack or ignore this cvar: {d}", APPENDIX_C)
+    for d in cov.get("etl_release_stale", []):
+        w(f"mod {ref}: {d}", APPENDIX_C)
 
 
 # --------------------------------------------------------------------------
@@ -903,7 +1284,7 @@ def mono(value: str) -> str:
 
 def write_adoc(cvars: list[Cvar], cmds: list[Command], cov: dict, repo: str,
                ref: str, sha: str, etl: dict[str, EtlCvar] | None = None,
-               lang: str = "en") -> str:
+               lang: str = "en", rel: dict[str, Release] | None = None) -> str:
     """The appendix as AsciiDoc; lang selects the prose (see TEXT)."""
     t = TEXT[lang]
     # Translate a computed English cell label for non-English editions.
@@ -973,6 +1354,10 @@ def write_adoc(cvars: list[Cvar], cmds: list[Command], cov: dict, repo: str,
         a("")
         a(t["etl_intro_fmt"].format(n=len(scope), ref=ref))
         a("")
+        rel = rel or {}
+        if any(rel.get(c.name, Release("yes", [], "")).status != "yes" for c in scope):
+            a(t["etl_release_note"].format(ref=ref))
+            a("")
         a('[cols="5,3,4,4,3",options="header",frame=all,grid=all]')
         a("|===")
         a(t["etl_head"])
@@ -984,8 +1369,13 @@ def write_adoc(cvars: list[Cvar], cmds: list[Command], cov: dict, repo: str,
             default = mono(c.default) if c.resolved else f"`{raw}` {t['expression']}"
             doc = rows.get(c.name.lower())
             man = f"<<etl-cvar.{doc}>>" if doc else t["undocumented"]
+            r = rel.get(c.name, Release("yes", [], ""))
+            note = {"unavailable": t["rel_unavailable"], "no_effect": t["rel_no_effect"],
+                    "partial": t["rel_partial_fmt"].format(platforms=", ".join(r.missing_on)),
+                    }.get(r.status, "")
+            note = f" +\n{note}" if note else ""
             a(f"| `{c.name}` | {default} | {flags} | "
-              f"link:{blob}/{c.location.path}#L{c.location.line}[`{c.location.path.rsplit('/', 1)[-1]}`] | {man}")
+              f"link:{blob}/{c.location.path}#L{c.location.line}[`{c.location.path.rsplit('/', 1)[-1]}`]{note} | {man}")
         a("|===")
         a("")
     a("[[generated-reference-source-notes]]")
@@ -1048,6 +1438,10 @@ def main(argv: list[str] | None = None) -> int:
         print(f"error: could not get the mod source: {exc}", file=sys.stderr)
         return 2
 
+    # Build files (workflows, CMake) only feed the release-build check;
+    # every parser below sees C sources only.
+    build = {p: t for p, t in files.items() if is_build_file(p)}
+    files = {p: t for p, t in files.items() if p not in build}
     cvars, cmds = extract(files)
     # A parser that silently finds nothing would publish an empty appendix
     # and report every page as stale; fail loudly instead.
@@ -1057,13 +1451,18 @@ def main(argv: list[str] | None = None) -> int:
         return 3
 
     etl = extract_etl(files)
-    cov = coverage(cvars, cmds, args.docs, etl, files)
+    # Which ETLegacy cvars the released game module really has, from the
+    # #ifdefs and the release workflows' CMake flags (see release_status()).
+    ctx = build_context(build, files)
+    rel = {n: release_status(c, ctx) for n, c in etl.items()}
+    cov = coverage(cvars, cmds, args.docs, etl, files, rel)
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(write_adoc(cvars, cmds, cov, args.repo, ref, sha, etl), encoding="utf-8")
+    args.out.write_text(write_adoc(cvars, cmds, cov, args.repo, ref, sha, etl, rel=rel),
+                        encoding="utf-8")
     if args.out_de:
         args.out_de.parent.mkdir(parents=True, exist_ok=True)
-        args.out_de.write_text(write_adoc(cvars, cmds, cov, args.repo, ref, sha, etl, lang="de"),
-                               encoding="utf-8")
+        args.out_de.write_text(write_adoc(cvars, cmds, cov, args.repo, ref, sha, etl, lang="de",
+                                          rel=rel), encoding="utf-8")
     if args.json:
         # Same data as the appendix, for tools (the website bundle ships it
         # as reference.json so the site can use it without parsing HTML).
@@ -1080,6 +1479,7 @@ def main(argv: list[str] | None = None) -> int:
                           "sources": [dataclasses.asdict(l) for l in c.locations]} for c in cmds],
             "etl_cvars": [{"name": c.name, "default": c.default, "resolved": c.resolved,
                            "flags": c.flags, "in_appendix_c_scope": etl_in_scope(c),
+                           "release": dataclasses.asdict(rel[c.name]),
                            "source": dataclasses.asdict(c.location)}
                           for c in sorted(etl.values(), key=lambda c: c.name.lower())],
             "coverage": {k: v for k, v in cov.items() if k not in ("page_files", "etl_rows")},
@@ -1088,6 +1488,10 @@ def main(argv: list[str] | None = None) -> int:
     # Human-readable summary on stderr so stdout stays clean for annotations.
     say = lambda s: print(s, file=sys.stderr)  # noqa: E731
     say(f"mod {args.repo}@{ref} {sha[:7]}: {len(cvars)} cvars, {len(cmds)} commands -> {args.out}")
+    say(f"  release build legs: {', '.join(l for l, _ in ctx.legs) or 'none found (check skipped)'}")
+    for status in ("unavailable", "partial", "no_effect"):
+        names = sorted((n for n, r in rel.items() if r.status == status), key=str.lower)
+        say(f"  ETLegacy cvars {status.replace('_', ' ')} in release builds: {', '.join(names) or 'none'}")
     for key, title in [("cvars_without_page", "cvars without a cvar/ page"),
                        ("cvar_pages_without_code", "cvar/ pages without code"),
                        ("cmds_without_page", "commands without a cmd/ page"),
@@ -1095,7 +1499,9 @@ def main(argv: list[str] | None = None) -> int:
                        ("pages_not_included", "pages not included in the book"),
                        ("etl_cvars_without_entry", "ETLegacy server cvars without an Appendix C row"),
                        ("etl_entries_without_code", "Appendix C rows without code"),
-                       ("etl_default_mismatch", "Appendix C defaults that differ from the source")]:
+                       ("etl_default_mismatch", "Appendix C defaults that differ from the source"),
+                       ("etl_release_unmarked", "Appendix C rows missing a release-build note"),
+                       ("etl_release_stale", "Appendix C rows with a stale release-build note")]:
         say(f"  {title}: {', '.join(cov[key]) or 'none'}")
     if args.github_annotations:
         annotate(cov, cvars, cmds, ref)

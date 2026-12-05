@@ -5,41 +5,58 @@ Dieses Kapitel richtet sich an Serveradmins, die von einer anderen {et-name-abbr
 ordnet die Cvars, Befehle und Konzepte, die du bereits kennst, ihren Entsprechungen
 in {vg-name} zu.
 
+// The tables were started on 2026-12-05 from public sources only (official
+// manuals, public source trees of open mods, public documentation sites);
+// each table cites its sources in a comment right above it (see the English
+// edition for the full source notes). Nothing was disassembled or
+// decompiled. Every VanguardMod name was checked against the vanguard
+// source (v0.10.0 plus admin phase 2, vanguardmod/vanguard#54) and the
+// cvar/command pages of this manual. Rows must match book/09-migration.adoc.
 [NOTE]
 ====
-Die Zuordnungstabellen unten enthalten bewusst nur eine Handvoll
-repräsentativer Zeilen. Beiträge aus der Community sind willkommen — stell
-einen Pull Request gegen {vg-docs-repo} mit zusätzlichen Zeilen und einer kurzen
-Notiz zu jedem nicht offensichtlichen Verhaltensunterschied.
+Jede Tabelle listet nur, was du beim Portieren einer Config **ändern**
+musst: abweichende Namen, Einstellungen mit anderem Verhalten,
+Einstellungen, die es in {vg-name} nicht gibt, und den Ersatz in
+{vg-name}. Alles, was nicht aufgeführt ist, funktioniert wie in
+{etl-name}. Die Spalte *Status* verwendet fünf Begriffe: _gleich_,
+_umbenannt_, _anders_, _nicht vorhanden_ und _nur {vg-name}_.
+Korrekturen und weitere Zeilen sind als Pull Request gegen
+{vg-docs-repo} willkommen.
 ====
 
 [[migration-targets]]
 == Was {vg-name} auf der Zielseite bietet
 
 Egal, von welcher Mod du kommst: Ihre Einstellungen lassen sich nur auf das abbilden,
-was {vg-name} tatsächlich hat. Geprüft am Quellcode der Mod (v0.7.4) ist das:
+was {vg-name} tatsächlich hat. Geprüft am Quellcode der Mod (v0.10.0 plus Phase 2
+des Admin-Systems aus dem nächsten Release) ist das:
 
 [cols="2,3",options="header",frame=all]
 |===
 | Bereich | Entsprechung in {vg-name}
 
 | Admin-System (shrubbot, Levels, `!`-Befehle)
-| Eigenes Admin-System (seit dem Release nach v0.9.0): Levels, Rechte,
-  `!`-Befehle und lokale Bans — siehe <<server-admin>>. Admin-Dateien
+| Eigenes Admin-System (seit v0.10.0): Levels, Rechte,
+  `!`-Befehle und lokale Bans; Admin-Chat, Spielermeldungen und ein
+  Admin-Menü im Spiel seit dem Release nach v0.10.0 — siehe
+  <<server-admin>>. Admin-Dateien
   anderer Mods lassen sich nicht importieren; Levels und Admins legst du neu an.
 
 | Treffererkennung, Anpassungen für Headshots und Körperzonen
-| Multi-Region-Kapseln: `vanguard_hitbox_mode`,
+| Multi-Region-Kapseln: <<cvar.vanguard_hitbox_mode>>,
   <<cvar.vanguard_hitbox_strict>> und die Multiplikatoren `vanguard_dmg_*`
   pro Trefferzone (siehe <<multiregion-hitbox>>).
 
 | Antilag, Server-Framerate
 | `g_antilag` / `g_antiwarp` von {etl-name} und <<cvar.sv_fps>>, optional
-  gesetzt durch `vanguard_netcode_profile` (siehe <<multiregion-hitbox>>).
+  gesetzt durch <<cvar.vanguard_netcode_profile>> (siehe <<multiregion-hitbox>>).
 
 | Schalter für Fun und Public-Server
 | Die Familie `vg_fun_*` unter <<cvar.vg_fun>> `1`: Fallschaden,
-  Doppelsprung, schnelles Nachladen. Sonst noch nichts.
+  Doppelsprung, schnelles Nachladen, endloser Sprint, niedrige
+  Schwerkraft, Rückstoß, Schubsen, Goomba-Stomp, Nur-Headshots, Instagib,
+  Regeneration, Wurfmesser, Waffenkrieg und das Ziehen verwundeter
+  Teamkameraden (siehe <<fun-mode-pack>>).
 
 | Alles andere
 | Cvars und Befehle von {etl-name}, unverändert.
@@ -47,6 +64,167 @@ was {vg-name} tatsächlich hat. Geprüft am Quellcode der Mod (v0.7.4) ist das:
 
 Einstellungen einer anderen Mod, die nicht in diese Tabelle fallen, haben keine
 Entsprechung in {vg-name} und sollten aus der portierten Config entfernt werden.
+
+[[migration-legacy]]
+== Von der {etl-name}-Mod `legacy`
+
+{vg-name} baut auf der {etl-name}-Mod auf, deshalb ist das die kürzeste
+Migration. Jede Game-Cvar der {etl-name}-Mod `legacy` 2.83.2 gibt es in
+{vg-name} mit **gleichem Namen, Standardwert und gleichen Flags** — ein
+Vergleich der beiden Cvar-Tabellen im Quellcode findet keine entfernte
+und keine geänderte. Deine `server.cfg`, Map-Rotation, Vote- und
+Match-Einstellungen funktionieren also weiter. Was sich ändert:
+
+* Starte den Server mit `+set fs_game vanguard` statt `legacy`
+  (<<cvar.fs_game>>); Dateien, die du im Ordner `legacy/` des Home-Pfads
+  hattest (Configs, Map-Configs, Rotation), ziehen nach `vanguard/` um.
+* Release-Builds von {vg-name} sind **ohne Lua, ohne Datenbank,
+  Skill-Rating und Prestige** gebaut, und der XP-Saver ist abgeschaltet;
+  die betroffenen Cvars sind in <<etl-server-cvars>> markiert (siehe
+  <<etl-server-cvars-release-builds>>). Lua-Skripte — auch WolfAdmin, die Admin-Suite, die {etl-name} neben der
+  Mod installieren kann — laden nicht. Nimm stattdessen das eingebaute
+  Admin-System (<<server-admin>>); die Befehlstabelle unten ordnet die
+  Befehle von WolfAdmin zu.
+* Referee- (`ref`), Vote- (`callvote`) und rcon-Befehle sind die von
+  {etl-name}, unverändert.
+
+// Sources: see the English edition (ETLegacy 2.83.2 g_cvars.c,
+// etlegacy.readthedocs.io cvars, vanguard g_cvars.c / g_xp_saver_stub.c /
+// build-all.yml / g_vanguard.c).
+//   https://github.com/etlegacy/etlegacy/blob/v2.83.2/src/game/g_cvars.c
+//   https://etlegacy.readthedocs.io/en/latest/cvars.html
+[cols="2,2,1,3",options="header",frame=all]
+|===
+| Cvar in {etl-name} | Cvar in {vg-name} | Status | Hinweise
+
+| alle anderen Game-Cvars (`g_*`, `match_*`, `team_*`, `vote_*`, `skill_*`, ...)
+| gleicher Name
+| gleich
+| Gleicher Standardwert und gleiche Flags wie in {etl-name} 2.83.2 (<<etl-server-cvars>>).
+
+| `fs_game legacy`
+| <<cvar.fs_game>> `vanguard`
+| anders
+| Muss auf der Kommandozeile gesetzt werden; wählt das Spielmodul von {vg-name}.
+
+| <<etl-cvar.lua_modules>>, <<etl-cvar.lua_allowedModules>>
+| —
+| nicht vorhanden
+| Release-Builds haben kein Lua; die Cvars werden nicht registriert und
+  kein Lua-Modul (WolfAdmin, Statistik- oder Anti-Spam-Skripte) lädt.
+  Admin: <<server-admin>>.
+
+| <<etl-cvar.g_xpSaver>>, <<etl-cvar.g_xpSaverMaxAge>>
+| gleicher Name
+| anders
+| Wird angenommen, wirkt aber nicht: Der XP-Saver ist in {vg-name}
+  abgeschaltet, XP bleiben über einen Reconnect nicht erhalten.
+
+| <<etl-cvar.g_skillRating>>, <<etl-cvar.g_prestige>>
+| —
+| nicht vorhanden
+| Release-Builds haben kein Skill-Rating und kein Prestige; die Cvars
+  werden nicht registriert.
+
+| <<etl-cvar.db_mode>>, <<etl-cvar.db_uri>>
+| gleicher Name
+| anders
+| Keine Spielfunktion von {vg-name} nutzt diese Datenbank (sie diente nur
+  Rating, Prestige und XP-Save). Das Admin-System hat eigene Dateien
+  (<<cvar.vg_admindb>>).
+
+| <<etl-cvar.g_antilag>>, <<etl-cvar.g_antiwarp>>, <<cvar.sv_fps>>
+| gleicher Name
+| anders
+| Mit <<cvar.vanguard_netcode_profile>> `cup` setzt die Mod bei jedem
+  Mapstart `sv_fps 40` und `g_antilag 1` / `g_antiwarp 1`; mit `public`
+  (Standard) bleiben deine Werte.
+
+| <<etl-cvar.g_realHead>>
+| gleicher Name
+| anders
+| Solange <<cvar.vanguard_hitbox_mode>> `1` ist (Standard), werden
+  Kugeltreffer auf Spieler gegen die Multi-Region-Kapseln aufgelöst
+  (<<multiregion-hitbox>>); die Standard-Kopfbox zählt nur mit
+  `vanguard_hitbox_mode 0` oder im Fallback von
+  <<cvar.vanguard_hitbox_strict>> `0`.
+
+| —
+| <<cvar.vg_admin>>, <<cvar.vg_adminlevels>>, <<cvar.vg_admindb>>, <<cvar.vg_adminlog>>
+| nur {vg-name}
+| Eingebautes Admin-System (<<server-admin>>).
+
+| —
+| <<cvar.vg_fun>> und `vg_fun_*`
+| nur {vg-name}
+| Schalter für Cup-/Fun-Mode und die Fun-Schalter (<<cup-vs-fun-mode>>).
+
+| —
+| <<cvar.vanguard_hitbox_mode>>, <<cvar.vanguard_netcode_profile>>, <<cvar.vanguard_cup_cvarrules>>
+| nur {vg-name}
+| Treffermodell, Netcode-Voreinstellung und die Client-Cvar-Regeln für Cups (<<cup-cvar-rules>>).
+
+| —
+| `wg_*`
+| nur {vg-name}
+| Anti-Cheat {wg-name} und Banliste (<<wolfguard>>).
+|===
+
+Falls du Client-Cvars mit eigenen `sv_cvar`-Zeilen eingeschränkt hast:
+Mit dem Netcode-Profil `cup` wendet {vg-name} bei jedem Mapstart seinen
+eigenen Regelsatz an. Leg deine Regeln als eigenen Satz an
+(<<cup-cvar-rules-custom>>).
+
+// Sources: WolfAdmin public GPL-3.0 source and docs, see the English
+// edition.
+//   https://github.com/timosmit/wolfadmin/tree/master/luascripts/wolfadmin/commands
+//   https://dev.timosmit.com/wolfadmin/features.html#commands
+[cols="2,2,1,3",options="header",frame=all]
+|===
+| Befehl in WolfAdmin | Befehl in {vg-name} | Status | Hinweise
+
+| `!admintest` | `!admintest` | gleich |
+| `!help` | `!help` | gleich |
+| `!time` | `!time` | gleich |
+| `!listplayers` | `!listplayers` | gleich | Zeigt auch Kurz-ID und Markierungen (<<admin-commands>>).
+| `!kick` | `!kick` | gleich | Kein Ban: Der Spieler kann sofort wieder verbinden.
+| `!ban` | `!ban` | anders | Die Dauer braucht eine Einheit (`30m`, `7d`, `perm`, <<admin-durations>>); ohne Dauer ist der Ban permanent und braucht `permban`. An den `guid_sha256` des Spielers gebunden; mit `#id` auch offline.
+| `!unban` | `!unban` | gleich | Nimmt die Ban-Nummer aus `!showbans`.
+| `!showbans` | `!showbans` | anders | 10 pro Seite; keine Suche nach Bannendem oder Grund.
+| `!mute`, `!unmute` | `!mute`, `!unmute` | gleich | Text- und Voice-Chat; der Mute übersteht einen Reconnect.
+| `!vmute`, `!vunmute` | — | nicht vorhanden | `!mute` schaltet immer beides stumm.
+| `!warn` | `!warn` | anders | Zählt Verwarnungen; kickt bei <<cvar.vg_admin_warnlimit>>.
+| `!put` | `!put` | gleich | `r`, `b` oder `s`.
+| `!putbots`, `!needbots`, `!kickbots` | — | nicht vorhanden |
+| `!spec999` | `!spec999` | gleich |
+| `!setlevel` | `!setlevel` | gleich | Nur verbundene Spieler; die Levels stehen in <<cvar.vg_adminlevels>>.
+| `!readconfig` | `!readconfig` | gleich | Lädt die Level-Datei und die Admin-Datenbank neu.
+| `!finger` | `!finger` | gleich | Mit Namensverlauf, Verwarnungen, Mute und Ban; mit `#id` auch offline.
+| `!listaliases`, `!showhistory` | `!finger` | anders | `!finger` zeigt bis zu 6 gespeicherte Namen und die aktiven Verwarnungen (<<admin-name-history>>).
+| `!lock`, `!unlock` | `!lock`, `!unlock` | anders | Immer beide Teams; kein Argument `r`/`b`/`s`/`all`.
+| `!plock`, `!punlock` | — | nicht vorhanden |
+| `!shuffle` | `!shuffle` | anders | Immer nach XP, startet die Map neu.
+| `!balance` | — | nicht vorhanden | Nimm `!shuffle` oder <<etl-cvar.g_teamForceBalance>>.
+| `!swap` | `!swap` | gleich |
+| `!restart` | `!restart` | gleich |
+| `!reset` | — | nicht vorhanden | Vote `matchreset` von {etl-name} (<<etl-cvar.vote_allow_matchreset>>).
+| `!nextmap` | `!nextmap` | gleich |
+| `!listmaps` | — | nicht vorhanden | Das Admin-Menü listet die installierten Maps (<<admin-menu>>).
+| `!pause`, `!unpause` | — | nicht vorhanden | Referee-Befehle `ref pause` / `ref unpause` von {etl-name}.
+| `!cointoss` | — | nicht vorhanden | Vote `cointoss` von {etl-name} (<<etl-cvar.vote_allow_cointoss>>).
+| `!enablevote` | — | nicht vorhanden |
+| `!rename` | `!rename` | gleich |
+| `!ac`, `/ac`, `!adminchat` | `!ac`, `/ac` | gleich | Geht an jedes Level mit `adminchat` und an die Konsole.
+| `!greeting` | — | nicht vorhanden | Begrüßungen stehen pro Level in der Level-Datei.
+| `!incognito` | — | nicht vorhanden |
+| `!gib`, `!slap` | — | nicht vorhanden | Absichtlich keine Spaßbefehle.
+| `!news`, `!rules`, `!sprees`, `!resetsprees`, `!stats` | — | nicht vorhanden |
+| — | `!passvote`, `!cancelvote` | nur {vg-name} |
+| — | `!map` | nur {vg-name} |
+| — | `!levlist`, `!levinfo` | nur {vg-name} |
+| — | `!seen` | nur {vg-name} | Letzter Besuch nach Name oder `#id`.
+| — | `!report` | nur {vg-name} | Spieler rufen die Admins, die online sind.
+|===
 
 [[migration-jaymod]]
 == Von {mod-jaymod}
@@ -60,28 +238,103 @@ befördere deine Admins mit `!setlevel`; ACLs pro Benutzer gibt es nicht. Die an
 Unterschiede sind das Multi-Region-Treffermodell (siehe <<multiregion-hitbox>>)
 und die Trennung in Cup- und Fun-Mode (siehe <<cup-vs-fun-mode>>).
 
-[cols="2,2,3",options="header",frame=all]
-|===
-| Cvar in {mod-jaymod}   | Cvar in {vg-name}       | Hinweise
+Bei Cvar-Namen spielt Groß- und Kleinschreibung keine Rolle, deshalb sind
+Schreibweisen von {mod-jaymod} wie `g_fixedPhysics` oder
+`team_maxCovertOps` in {vg-name} dieselbe Cvar und nicht aufgeführt.
+Eine Cvar von {mod-jaymod}, die weder in der Tabelle noch in
+<<etl-server-cvars>> steht, gibt es in {vg-name} nicht.
 
-| _Beispielzeile_        | _Beispielzeile_         | Zuordnungstabelle — Beiträge aus der Community per PR willkommen.
+// Sources: Jaymod 2.2.x documentation in the public source tree
+// (Apache-2.0), see the English edition.
+//   https://github.com/budjb/jaymod/tree/master/doc/cvar
+[cols="2,2,1,3",options="header",frame=all]
+|===
+| Cvar in {mod-jaymod} | Cvar in {vg-name} | Status | Hinweise
+
+| `g_admin` | <<cvar.vg_admin>> | umbenannt | Hauptschalter des Admin-Systems.
+| `g_adminLog` | <<cvar.vg_adminlog>> | umbenannt | Eigenes Zeilenformat (<<admin-logging>>).
+| `g_hitmode` und `g_hitmode*` | <<cvar.vanguard_hitbox_mode>> | anders | Keine wählbaren Box-Modelle: Multi-Region-Kapseln an oder aus, dazu <<cvar.vanguard_hitbox_strict>> und die Multiplikatoren `vanguard_dmg_*` (<<multiregion-hitbox>>).
+| `g_bulletmode*` | — | nicht vorhanden |
+| `g_xpSave`, `g_xpSaveTimeout` | — | nicht vorhanden | <<etl-cvar.g_xpSaver>> von {etl-name} gibt es, es wirkt in {vg-name} aber nicht.
+| `g_levels_battlesense`, `g_levels_covertops`, `g_levels_engineer`, `g_levels_fieldops`, `g_levels_lightweapons`, `g_levels_medic`, `g_levels_soldier` | `skill_battlesense`, `skill_covertops`, `skill_engineer`, `skill_fieldops`, `skill_lightweapons`, `skill_medic`, <<etl-cvar.skill_soldier>> | umbenannt | XP-Schwellen für die Skill-Stufen 1–4.
+| `g_sk5_*` | — | nicht vorhanden | Keine fünfte Skill-Stufe.
+| `g_LTChargeTime` | <<etl-cvar.g_fieldopsChargeTime>> | umbenannt |
+| `g_shoutcastpassword` | <<etl-cvar.shoutcastPassword>> | umbenannt |
+| `team_maxPanzers` | <<etl-cvar.team_maxRockets>> | umbenannt |
+| `team_maxMG42s` | <<etl-cvar.team_maxMachineguns>> | umbenannt |
+| `team_maxGrenLaunchers` | <<etl-cvar.team_maxRiflegrenades>> | umbenannt |
+| `team_maxM97s` | — | nicht vorhanden | Es gibt keine M97.
+| `team_maxArtillery` | <<etl-cvar.team_maxArtillery>>, <<etl-cvar.team_maxAirstrikes>> | anders | {etl-name} begrenzt Artillerie und Luftschläge getrennt.
+| `vote_allow_shuffleteamsxp` | <<etl-cvar.vote_allow_shuffleteams>> | umbenannt |
+| `vote_allow_comp`, `vote_allow_pub`, `vote_allow_generic`, `vote_allow_matchrestart` | — | nicht vorhanden | Votes von {etl-name}: <<etl-server-cvars-voting>>.
+| `g_misc` | <<etl-cvar.g_misc>>, <<cvar.vg_fun_doublejump>> | anders | Gleicher Name, andere Flag-Bits: In {etl-name} ist Flag `1` der Schubs-Boost. Flag `1` von {mod-jaymod} (Doppelsprung) ist im Fun-Mode <<cvar.vg_fun_doublejump>>; die anderen Flags haben keine Entsprechung.
+| `g_goomba` | <<cvar.vg_fun_goomba>> | anders | Nur im Fun-Mode (<<cvar.vg_fun>> `1`); Schadensfaktor in <<cvar.vg_fun_goomba_damage>>.
+| `g_dragCorpse` | <<cvar.vg_fun_dragbodies>> | anders | Nur im Fun-Mode; Medics ziehen verwundete Teamkameraden.
+| `g_headshot` | <<cvar.vg_fun_headshotonly>>, <<cvar.vg_fun_instagib>> | anders | Nur im Fun-Mode. Flag `1` = `vg_fun_headshotonly 1`; Flags `3` = beide Cvars `1`. Flag `2` allein (Headshots töten, Körpertreffer normal) hat keine Entsprechung.
+| `g_panzerWar` | <<cvar.vg_fun_weaponwar>> `panzer` | anders | Nur im Fun-Mode.
+| `g_sniperWar` | <<cvar.vg_fun_weaponwar>> `sniper` | anders | Nur im Fun-Mode.
+| `g_knifeonly` | <<cvar.vg_fun_weaponwar>> `knife` | anders | Nur im Fun-Mode.
+| `g_muteTime` | — | nicht vorhanden | Die Dauer ist ein Argument von `!mute`.
+| `g_kickTime` | — | nicht vorhanden | `!kick` bannt nie; nimm `!ban` mit Dauer.
+| `g_censor`, `g_censorPenalty` | — | nicht vorhanden |
+| `g_banners`, `g_bannerTime`, `g_bannerLocation` | — | nicht vorhanden |
+| `g_killingSpree`, `g_killSpreeLevels`, `g_loseSpreeLevels` | — | nicht vorhanden |
+| `g_playDead`, `g_poisonSyringes`, `g_fear`, `g_glow`, `g_wolfrof` | — | nicht vorhanden |
+| `g_reflectFriendlyFire`, `g_teamDamageRestriction`, `g_teamDamageMinHits` | — | nicht vorhanden |
+| `g_watermark`, `g_watermarkFadeAfter`, `g_watermarkFadeTime` | — | nicht vorhanden |
+| `g_medics`, `g_engineers`, `g_soldiers`, `g_covertops`, `g_weapons`, `g_skills` | — | nicht vorhanden | Die Klassen- und Waffen-Bitflags von {mod-jaymod} haben kein Gegenstück.
 |===
 
-[cols="2,2,3",options="header",frame=all]
+// Sources: Jaymod public source (Apache-2.0), see the English edition.
+//   https://github.com/budjb/jaymod/tree/master/src/game/cmd
+//   https://github.com/budjb/jaymod/blob/master/doc/book/admin.xml
+[cols="2,2,1,3",options="header",frame=all]
 |===
-| Befehl in {mod-jaymod} | Befehl in {vg-name}     | Hinweise
+| Befehl in {mod-jaymod} | Befehl in {vg-name} | Status | Hinweise
 
-| _Beispielzeile_        | _Beispielzeile_         | Zuordnungstabelle — Beiträge aus der Community per PR willkommen.
+| `!admintest` | `!admintest` | gleich |
+| `!help` | `!help` | gleich |
+| `!time` | `!time` | gleich |
+| `!listplayers`, `!lsplayers` | `!listplayers` | gleich |
+| `!kick` | `!kick` | anders | Kein vorübergehender Ban nach dem Kick (es gibt kein `g_kickTime`).
+| `!ban` | `!ban` | anders | Dauer mit Einheit (`2h`, `7d`, `perm`), nicht in Sekunden (<<admin-durations>>).
+| `!banuser` | `!ban #id` | anders | Offline-Ban per Kurz-ID (<<admin-targeting>>).
+| `!banlist` | `!showbans` | umbenannt |
+| `!baninfo` | `!showbans` | anders | Die Liste zeigt schon, wer, wann und warum.
+| `!unban` | `!unban` | anders | Nimmt die Ban-Nummer aus `!showbans`, keine Benutzer-ID.
+| `!mute`, `!unmute` | `!mute`, `!unmute` | anders | `!mute` nimmt eine optionale Dauer.
+| `!putteam` | `!put` | umbenannt | `r`, `b` oder `s`.
+| `!spec999` | `!spec999` | gleich |
+| `!spec` | — | nicht vorhanden | Client-Befehl `/follow` von {etl-name}.
+| `!setlevel` | `!setlevel` | gleich | Nur verbundene Spieler; die Levels stehen in <<cvar.vg_adminlevels>>.
+| `!levadd`, `!levedit`, `!levdelete` | — | nicht vorhanden | Bearbeite <<cvar.vg_adminlevels>> und führe `!readconfig` aus (<<managing-acls>>).
+| `!levinfo`, `!levlist` | `!levinfo`, `!levlist` | gleich |
+| `!useredit`, `!userdelete` | — | nicht vorhanden | Keine ACLs pro Benutzer; `!setlevel <player> 0` entfernt einen Admin.
+| `!userinfo` | `!finger` | anders | Mit `#id` auch offline.
+| `!userlist` | `!seen` | anders | Suche nach Name oder `#id`, höchstens 5 Treffer.
+| `!finger` | `!finger` | gleich |
+| `!seen` | `!seen` | anders | Durchsucht alle gespeicherten Spieler, nicht nur Admins.
+| `!dbload` | `!readconfig` | umbenannt | Lädt die Level-Datei und die Admin-Datenbank neu.
+| `!dbsave` | — | nicht vorhanden | Die Datenbank wird automatisch geschrieben.
+| `!lock`, `!unlock` | `!lock`, `!unlock` | anders | Immer beide Teams; kein Team-Argument.
+| `!shuffle` | `!shuffle` | anders | Mischt nach XP (nicht nach XP-Rate) und startet die Map neu.
+| `!swap` | `!swap` | gleich |
+| `!restart` | `!restart` | gleich |
+| `!reset` | — | nicht vorhanden |
+| `!nextmap` | `!nextmap` | gleich |
+| `!cancelvote` | `!cancelvote` | gleich |
+| `!pause`, `!unpause` | — | nicht vorhanden | Referee-Befehle `ref pause` / `ref unpause` von {etl-name}.
+| `!rename` | `!rename` | gleich |
+| `!resetxp`, `!resetmyxp` | — | nicht vorhanden |
+| `!panzerwar`, `!sniperwar` | — | nicht vorhanden | Setz stattdessen <<cvar.vg_fun_weaponwar>>.
+| `!about`, `!status`, `!uptime`, `!news`, `!page`, `!revive` | — | nicht vorhanden |
+| `!slap`, `!smite`, `!fling`, `!launch`, `!throw`, `!splat` und die anderen Spaßbefehle (`!chicken`, `!crybaby`, `!pants`, `!pip`, `!pop`, `!lol`, `!glow`, `!shake`, `!orient`, `!disorient`, `!crazygravity`, `!ftime`, `!flinga`, `!launcha`, `!throwa`, `!splata`) | — | nicht vorhanden | Absichtlich keine Spaßbefehle.
+| — | `!warn` | nur {vg-name} | Zählt Verwarnungen; Kick bei <<cvar.vg_admin_warnlimit>>.
+| — | `!passvote` | nur {vg-name} |
+| — | `!map` | nur {vg-name} |
+| — | `!ac`, `/ac` | nur {vg-name} | Admin-Chat.
+| — | `!report` | nur {vg-name} | Spieler rufen die Admins, die online sind.
 |===
-
-[NOTE]
-====
-**TODO** — die Tabellen anhand einer geprüften Cvar- und Befehlsliste von {mod-jaymod} füllen.
-Was fehlt, ist die Quellseite: die Cvar- und Befehlsnamen eines
-benannten Releases von {mod-jaymod}, entnommen aus der Dokumentation oder den
-Standard-Configs genau dieses Releases, nicht aus dem Gedächtnis. Jede Zeile sollte auf einen Eintrag in
-<<migration-targets>> verweisen oder „keine Entsprechung“ angeben.
-====
 
 [[migration-noquarter]]
 == Von {mod-noquarter}
@@ -94,27 +347,17 @@ Server-Config von {mod-noquarter} portierst, rechne damit, die Cvars für Klasse
 im Cup-Mode-Profil komplett zu streichen und sie im Fun-Mode-Profil
 neu zu bewerten.
 
-[cols="2,2,3",options="header",frame=all]
-|===
-| Cvar in {mod-noquarter} | Cvar in {vg-name}      | Hinweise
-
-| _Beispielzeile_        | _Beispielzeile_         | Zuordnungstabelle — Beiträge aus der Community per PR willkommen.
-|===
-
-[cols="2,2,3",options="header",frame=all]
-|===
-| Befehl in {mod-noquarter} | Befehl in {vg-name}  | Hinweise
-
-| _Beispielzeile_        | _Beispielzeile_         | Zuordnungstabelle — Beiträge aus der Community per PR willkommen.
-|===
-
+// No table yet, see the English edition.
 [NOTE]
 ====
-**TODO** — die Tabellen anhand einer geprüften Cvar- und Befehlsliste von {mod-noquarter} füllen.
-Was fehlt, ist die Quellseite: die Cvar- und Befehlsnamen eines
-benannten Releases von {mod-noquarter}, entnommen aus der Dokumentation oder den
-Standard-Configs genau dieses Releases, nicht aus dem Gedächtnis. Jede Zeile sollte auf einen Eintrag in
-<<migration-targets>> verweisen oder „keine Entsprechung“ angeben.
+Für {mod-noquarter} gibt es noch keine Zuordnungstabelle: Wir haben keine
+vollständige öffentliche Cvar- und Befehlsliste eines benannten
+Releases von {mod-noquarter} gefunden, an der sich Zeilen prüfen ließen.
+Seine Admin-Befehle stammen aus derselben shrubbot-Familie wie die von
+{mod-jaymod}, deshalb ist die Befehlstabelle von {mod-jaymod}
+(<<migration-jaymod>>) ein guter Ausgangspunkt — prüf jeden Befehl mit
+`!help` auf {vg-name}. Beiträge aus einem dokumentierten Release von
+{mod-noquarter} sind willkommen.
 ====
 
 [[migration-silent]]
@@ -130,70 +373,148 @@ Multi-Region-Kapselmodell von {vg-name} und der Trennung in Cup- und Fun-Mode au
 eigenen Schalter pro Funktion für die Treffererkennung, weil jede Zone standardmäßig
 „echt“ ist (siehe <<multiregion-hitbox>>).
 
-[cols="2,2,3",options="header",frame=all]
-|===
-| Cvar in {mod-silent}   | Cvar in {vg-name}       | Hinweise
-
-| _Beispielzeile_        | _Beispielzeile_         | Zuordnungstabelle — Beiträge aus der Community per PR willkommen.
-|===
-
-[cols="2,2,3",options="header",frame=all]
-|===
-| Befehl in {mod-silent} | Befehl in {vg-name}     | Hinweise
-
-| _Beispielzeile_        | _Beispielzeile_         | Zuordnungstabelle — Beiträge aus der Community per PR willkommen.
-|===
-
+// No table yet, see the English edition.
 [NOTE]
 ====
-**TODO** — die Tabellen anhand einer geprüften Cvar- und Befehlsliste von {mod-silent} füllen.
-Was fehlt, ist die Quellseite: die Cvar- und Befehlsnamen eines
-benannten Releases von {mod-silent}, entnommen aus der Dokumentation oder den
-Standard-Configs genau dieses Releases, nicht aus dem Gedächtnis. Jede Zeile sollte auf einen Eintrag in
-<<migration-targets>> verweisen oder „keine Entsprechung“ angeben.
+Für {mod-silent} gibt es noch keine Zuordnungstabelle. Für Admin-Befehle
+geh von der Befehlstabelle von {mod-jaymod} aus (<<migration-jaymod>>),
+die die meisten shrubbot-Namen teilt, und prüf jeden Befehl mit `!help`
+auf {vg-name}. Zeilen aus einem dokumentierten Release von {mod-silent}
+sind willkommen.
 ====
 
 [[migration-etpub]]
 == Von {mod-etpub}
 
-{mod-etpub} deckt für Admins von Public-Servern ein ähnliches Feld ab wie {mod-silent}.
-Sein von shrubbot abgeleitetes Admin-Modell lässt sich nur von Hand auf
-das eigene Admin-System von {vg-name} übertragen (siehe <<server-admin>>); seine Gameplay-Cvars musst du gegen die Cup-Standardwerte
-neu bewerten, die <<cvar.vg_fun>> festschreibt.
+{mod-etpub} deckt für Admins von Public-Servern ein ähnliches Feld ab wie
+{mod-silent}. Sein shrubbot-Admin-System lässt sich nicht 1:1 übernehmen:
+{vg-name} hat ein eigenes Admin-System mit größtenteils gleichen
+Befehlsnamen, aber eigenen Dateien, Rechte-Namen und Buchstaben (siehe
+<<server-admin>>). Die Datei `shrubbot.cfg` (Levels, Admins, Bans,
+Verwarnungen und eigene `[command]`-Einträge) lässt sich nicht
+importieren: Leg die Levels in `vg_adminlevels.cfg` neu an und befördere
+deine Admins mit `!setlevel`; für eigene Befehle gibt es keine
+Entsprechung. Seine Gameplay-Cvars musst du gegen die Cup-Standardwerte
+neu bewerten, die <<cvar.vg_fun>> festschreibt: Die meisten Spaß-Schalter
+von {mod-etpub} gibt es in {vg-name} nur im Fun-Mode (siehe
+<<cup-vs-fun-mode>>).
 
-[cols="2,2,3",options="header",frame=all]
+Die Tabellen sind an {mod-etpub} 1.0.0 geprüft. Bei Cvar-Namen spielt
+Groß- und Kleinschreibung keine Rolle, deshalb sind Schreibweisen von
+{mod-etpub} wie `g_countryFlags` oder `team_maxCovertOps` in {vg-name}
+dieselbe Cvar, und Cvars von {mod-etpub}, die {etl-name} mit gleicher
+Bedeutung übernommen hat (zum Beispiel `g_antiwarp`, `g_fixedphysics`,
+`g_mapConfigs`, `g_realHead`, `shoutcastPassword`), sind nicht
+aufgeführt. Eine Cvar von {mod-etpub}, die weder in der Tabelle noch in
+<<etl-server-cvars>> steht, gibt es in {vg-name} nicht.
+
+// Sources: etpub 1.0.0 public source tree (ET SDK licence, not GPL),
+// see the English edition.
+//   https://github.com/rorgoroth/ETPub/blob/master/docs/index.html
+//   https://github.com/rorgoroth/ETPub/blob/master/src/game/g_main.c
+[cols="2,2,1,3",options="header",frame=all]
 |===
-| Cvar in {mod-etpub}    | Cvar in {vg-name}       | Hinweise
+| Cvar in {mod-etpub} | Cvar in {vg-name} | Status | Hinweise
 
-| _Beispielzeile_        | _Beispielzeile_         | Zuordnungstabelle — Beiträge aus der Community per PR willkommen.
+| `g_shrubbot` | <<cvar.vg_admin>>, <<cvar.vg_adminlevels>>, <<cvar.vg_admindb>> | anders | {mod-etpub} schaltet shrubbot ein, indem du eine Datei angibst; {vg-name} hat einen Hauptschalter, eine Level-Datei und eine Admin-Datenbank (<<server-admin>>).
+| `g_logAdmin` | <<cvar.vg_adminlog>> | umbenannt | Eigenes Zeilenformat (<<admin-logging>>).
+| `g_maxWarnings`, `g_warningOptions` | <<cvar.vg_admin_warnlimit>> | anders | Verwarnungen werden immer pro Spieler gespeichert. {mod-etpub} kickt bei der Verwarnung nach `g_maxWarnings` (nur mit Flag `8`); {vg-name} kickt, sobald die Zahl die Grenze erreicht, setz also `g_maxWarnings` + 1. Einfacher Kick, kein vorübergehender Ban.
+| `g_warningDecay` | <<cvar.vg_admin_warnexpire>> | anders | In {mod-etpub} Stunden, in {vg-name} eine Dauer mit Einheit (`24` → `1d`).
+| `g_minConnectLevel`, `g_tyranny` | — | nicht vorhanden | {vg-name} hat keine Spaßbefehle, die `g_tyranny` freischalten könnte.
+| `g_XPSave`, `g_XPSaveFile`, `g_XPSaveMaxAge`, `g_XPSaveMaxAge_xp`, `g_XPDecay`, `g_XPDecayRate`, `g_XPDecayFloor`, `g_maxXP`, `g_maxXPResetWarn` | — | nicht vorhanden | <<etl-cvar.g_xpSaver>> von {etl-name} gibt es, es wirkt in {vg-name} aber nicht.
+| `g_killRating`, `g_playerRating`, `g_shuffle_rating`, `g_ATB`, `g_ATB_diff`, `g_ATB_swap`, `g_ATB_offtime`, `g_ATB_rating` | — | nicht vorhanden | Kein Rating und kein aktiver Teamausgleich; Release-Builds haben auch <<etl-cvar.g_skillRating>> von {etl-name} nicht.
+| `lua_modules`, `lua_allowedModules` | — | nicht vorhanden | Release-Builds haben kein Lua (<<migration-legacy>>).
+| `g_floodprotect` | <<cvar.g_floodProtection>> | umbenannt |
+| `g_floodthreshold` | <<cvar.g_floodLimit>> | anders | {mod-etpub}: Nachrichten pro Sekunde; {etl-name}: Befehle in einem Schwall, bevor der Schutz greift.
+| `g_maxConnsPerIP` | <<etl-cvar.sv_ipMaxClients>> | umbenannt | Engine-Cvar; Standard `0` (keine Grenze) statt `4`.
+| `g_LTChargeTime` | <<etl-cvar.g_fieldopsChargeTime>> | umbenannt |
+| `g_maxTeamLandmines` | <<etl-cvar.team_maxLandmines>> | umbenannt |
+| `team_maxPanzers` | <<etl-cvar.team_maxRockets>> | umbenannt |
+| `team_maxMG42s` | <<etl-cvar.team_maxMachineguns>> | umbenannt |
+| `team_maxGrenLaunchers` | <<etl-cvar.team_maxRiflegrenades>> | umbenannt |
+| `g_minAirstrikeTime`, `g_minArtyTime` | <<etl-cvar.team_maxAirstrikes>>, <<etl-cvar.team_maxArtillery>> | anders | {mod-etpub}: Sekunden zwischen zwei Schlägen eines Teams; {etl-name}: Schläge pro Team und Minute.
+| `vote_allow_shuffleteamsxp` | <<etl-cvar.vote_allow_shuffleteams>> | umbenannt |
+| `vote_allow_shufflenorestart` | <<etl-cvar.vote_allow_shuffleteams_norestart>> | umbenannt |
+| `vote_allow_comp`, `vote_allow_pub`, `vote_allow_putspec` | — | nicht vorhanden | Votes von {etl-name}: <<etl-server-cvars-voting>>.
+| `g_voting` | <<etl-cvar.g_voting>> | anders | Die Flags `1`, `2` und `4` sind gleich; Flag `8` (Stimmenzahl anzeigen) gibt es nicht.
+| `g_mapVoteFlags` | <<etl-cvar.g_mapVoteFlags>> | anders | Die Flags `2` und `8` gibt es in {etl-name} nicht.
+| `g_misc` | <<etl-cvar.g_misc>>, <<cvar.vg_fun_doublejump>> | anders | Gleicher Name, andere Flag-Bits: In {etl-name} ist Flag `1` der Schubs-Boost. Flag `1` von {mod-etpub} (Doppelsprung) ist im Fun-Mode <<cvar.vg_fun_doublejump>>; die anderen Flags haben keine Entsprechung.
+| `g_doubleJumpHeight` | <<cvar.vg_fun_doublejump_height>> | anders | {mod-etpub}: Vielfaches des normalen Sprungs; {vg-name}: Sprunggeschwindigkeit. Mit `270` malnehmen (`1.4` → `378`).
+| `g_goomba` | <<cvar.vg_fun_goomba>> | anders | Nur im Fun-Mode (<<cvar.vg_fun>> `1`); {mod-etpub}: Schadensmultiplikator, {vg-name}: an/aus, Schadensfaktor in <<cvar.vg_fun_goomba_damage>> (eigene Formel).
+| `g_goombaFlags` | — | nicht vorhanden | {vg-name} trifft beim Draufspringen nur Gegner.
+| `g_dragCorpse` | <<cvar.vg_fun_dragbodies>> | anders | Nur im Fun-Mode; nur Medics ziehen, und nur verwundete Teamkameraden.
+| `g_throwableKnives` | <<cvar.vg_fun_throwknives>>, <<cvar.vg_fun_throwknives_count>> | anders | Nur im Fun-Mode. Ein Wert `N` = `vg_fun_throwknives 1` und `vg_fun_throwknives_count N` (Messer pro Leben). Geworfen wird mit `weapalt` oder `vg_throwknife`, nicht mit `/throwknife`.
+| `g_knifeDamage` | <<cvar.vg_fun_throwknives_damage>> | anders | {mod-etpub}: zufälliger Schaden bis zum Wert; {vg-name}: fester Schaden vor den Multiplikatoren der Trefferzonen.
+| `g_maxKnives`, `g_throwKnifeWait` | — | nicht vorhanden |
+| `g_headshot`, `g_instagibDamage` | <<cvar.vg_fun_headshotonly>>, <<cvar.vg_fun_instagib>> | anders | Nur im Fun-Mode. Flag `1` = `vg_fun_headshotonly 1`; Flag `2` = `vg_fun_instagib 1`; `3` = beide. Instagib tötet immer, es gibt keinen Schadenswert.
+| `g_panzerwar` | <<cvar.vg_fun_weaponwar>> `panzer` | anders | Nur im Fun-Mode.
+| `g_sniperwar` | <<cvar.vg_fun_weaponwar>> `sniper` | anders | Nur im Fun-Mode.
+| `g_riflewar` | <<cvar.vg_fun_weaponwar>> `rifle` | anders | Nur im Fun-Mode.
+| `g_dmg`, `g_dmgHeadShotMin`, `g_dmgHeadShotRatio` | <<cvar.vanguard_hitbox_mode>>, <<cvar.vanguard_dmg_head>> | anders | Flag `1` von `g_dmg` (Schaden nach Kopf, Körper, Arm und Bein) ist das Standard-Multi-Region-Modell mit den Multiplikatoren `vanguard_dmg_*` (<<multiregion-hitbox>>); der Kopf-Multiplikator ersetzt die Ratio. Kein Mindestschaden für Headshots; die anderen Flags von `g_dmg` haben keine Entsprechung.
+| `g_dmgKnife`, `g_dmgPistol`, `g_dmgSMG` und die anderen `g_dmg*`-Cvars pro Waffe | — | nicht vorhanden | Keine Schadenswerte pro Waffe.
+| `g_hitboxes` | — | nicht vorhanden | Ersetzt durch die Multi-Region-Kapseln (<<multiregion-hitbox>>).
+| `g_censor`, `g_censorNames`, `g_censorPenalty`, `g_censorMuteTime`, `g_censorXP`, `g_censorNeil`, `g_censorNeilNames` | — | nicht vorhanden |
+| `g_settings`, `g_spreeOptions`, `g_multikillTime`, `g_firstBloodMsg`, `g_firstBloodMsgPos` | — | nicht vorhanden | Keine Killing Sprees, Multikill-Meldungen oder Banner.
+| `g_teamDamageRestriction`, `g_minHits`, `g_autoTempBan`, `g_autoTempBanTime` | — | nicht vorhanden |
+| `g_reflectFriendlyFire`, `g_reflectFFWeapons`, `g_friendlyFireOpts` | — | nicht vorhanden |
+| `g_playDead`, `g_poison`, `g_poisonFlags`, `g_fear`, `g_classChange`, `g_spawnInvul`, `g_alliedSpawnInvul`, `g_axisSpawnInvul`, `g_privateMessages`, `g_shortcuts` | — | nicht vorhanden |
+| `g_weapons`, `g_skills`, `g_medics`, `g_coverts`, `g_unlockWeapons`, `g_noSkillUpgrades`, `g_panzerLevelUp` | — | nicht vorhanden | Die Klassen-, Waffen- und Skill-Bitflags von {mod-etpub} haben kein Gegenstück.
 |===
 
-[cols="2,2,3",options="header",frame=all]
+// Sources: etpub 1.0.0 public source, see the English edition.
+//   https://github.com/rorgoroth/ETPub/blob/master/src/game/g_shrubbot.c
+//   https://github.com/rorgoroth/ETPub/blob/master/docs/index.html
+[cols="2,2,1,3",options="header",frame=all]
 |===
-| Befehl in {mod-etpub}  | Befehl in {vg-name}     | Hinweise
+| Befehl in {mod-etpub} | Befehl in {vg-name} | Status | Hinweise
 
-| _Beispielzeile_        | _Beispielzeile_         | Zuordnungstabelle — Beiträge aus der Community per PR willkommen.
+| `!admintest` | `!admintest` | gleich |
+| `!help` | `!help` | gleich |
+| `!time` | `!time` | gleich |
+| `!listplayers` | `!listplayers` | gleich |
+| `!kick` | `!kick` | anders | Kein vorübergehender Ban nach dem Kick ({mod-etpub}: 120 Sekunden).
+| `!ban` | `!ban` | anders | Die Dauer braucht eine Einheit (`2h`, `7d`, `perm`); eine bloße Zahl ({mod-etpub}: Sekunden) wird abgelehnt (<<admin-durations>>). Mit `#id` auch offline (<<admin-targeting>>).
+| `!showbans` | `!showbans` | anders | Das Argument ist eine Seite, nicht die Ban-Nummer, ab der gelistet wird.
+| `!unban` | `!unban` | gleich | Nimmt die Ban-Nummer aus `!showbans`.
+| `!mute`, `!unmute` | `!mute`, `!unmute` | anders | Die Dauer braucht eine Einheit.
+| `!warn` | `!warn` | anders | Zählt Verwarnungen für <<cvar.vg_admin_warnexpire>>; Kick bei <<cvar.vg_admin_warnlimit>>.
+| `!dewarn` | — | nicht vorhanden | Verwarnungen laufen nach <<cvar.vg_admin_warnexpire>> ab.
+| `!putteam` | `!put` | umbenannt | `r`, `b` oder `s`.
+| `!spec999` | `!spec999` | gleich |
+| `!setlevel` | `!setlevel` | gleich | Die Levels stehen in <<cvar.vg_adminlevels>>.
+| `!readconfig` | `!readconfig` | gleich | Lädt die Level-Datei und die Admin-Datenbank neu.
+| `!userinfo` | `!finger` | anders | Mit `#id` auch offline.
+| `!lock`, `!unlock` | `!lock`, `!unlock` | anders | Immer beide Teams; kein Team-Argument.
+| `!shuffle` | `!shuffle` | anders | Immer nach XP (kein `g_shuffle_rating`) und startet die Map neu.
+| `!balance`, `!howfair`, `!listteams` | — | nicht vorhanden | Kein aktiver Teamausgleich und kein Rating.
+| `!swap` | `!swap` | gleich |
+| `!restart` | `!restart` | gleich |
+| `!reset` | — | nicht vorhanden |
+| `!nextmap` | `!nextmap` | gleich |
+| `!cancelvote`, `!passvote` | `!cancelvote`, `!passvote` | gleich |
+| `!pause`, `!unpause` | — | nicht vorhanden | Referee-Befehle `ref pause` / `ref unpause` von {etl-name}.
+| `!rename` | `!rename` | gleich | Braucht kein `g_tyranny`.
+| `!resetxp`, `!resetmyxp` | — | nicht vorhanden |
+| `!panzerwar`, `!sniperwar`, `!riflewar` | — | nicht vorhanden | Setz stattdessen <<cvar.vg_fun_weaponwar>>.
+| `!spree`, `!spreerecord`, `!tspree`, `!stats`, `!news`, `!uptime` | — | nicht vorhanden |
+| `!slap`, `!gib`, `!giba`, `!burn`, `!fling`, `!flinga`, `!launch`, `!launcha`, `!throw`, `!throwa`, `!freeze`, `!unfreeze`, `!orient`, `!disorient`, `!lol`, `!pip`, `!pop` | — | nicht vorhanden | Absichtlich keine Spaßbefehle.
+| — | `!levlist`, `!levinfo` | nur {vg-name} |
+| — | `!seen` | nur {vg-name} | Suche nach Name oder `#id`, höchstens 5 Treffer.
+| — | `!map` | nur {vg-name} |
+| — | `!ac`, `/ac` | nur {vg-name} | Admin-Chat.
+| — | `!report` | nur {vg-name} | Spieler rufen die Admins, die online sind.
 |===
-
-[NOTE]
-====
-**TODO** — die Tabellen anhand einer geprüften Cvar- und Befehlsliste von {mod-etpub} füllen.
-Was fehlt, ist die Quellseite: die Cvar- und Befehlsnamen eines
-benannten Releases von {mod-etpub}, entnommen aus der Dokumentation oder den
-Standard-Configs genau dieses Releases, nicht aus dem Gedächtnis. Jede Zeile sollte auf einen Eintrag in
-<<migration-targets>> verweisen oder „keine Entsprechung“ angeben.
-====
 
 [[migration-etpro]]
 == Von {mod-etpro}
 
-Das Bitflag `g_realBody` von {mod-etpro} legt fest, welche Körperteile zusätzlich zur alten
-AABB eine realistische Treffererkennung bekommen. Die Multi-Region-Kapseln von {vg-name}
-lösen das ab: Jede Zone ist standardmäßig echt und einzeln
+{mod-etpro} hat animationsgebundene („realistische“) Trefferboxen für
+Kopf und Körper eingeführt. Die Multi-Region-Kapseln von {vg-name} lösen
+solche Optionen ab: Jede Zone ist standardmäßig echt und einzeln
 ansprechbar, und die einzige relevante Stellschraube ist <<cvar.vanguard_hitbox_strict>>
-(standardmäßig strikt, ohne AABB-Fallback im Cup-Spiel). Es gibt keine
-Entsprechung zu `g_realBody` in {vg-name} — die Frage „Welche Teile sind
-echt?“ lautet immer: „alle“.
+(standardmäßig strikt, ohne AABB-Fallback im Cup-Spiel). Es gibt in
+{vg-name} keinen Schalter, der auswählt, welche Körperteile realistisch
+sind — die Frage „Welche Teile sind echt?“ lautet immer: „alle“.
 
 [NOTE]
 ====
@@ -203,30 +524,15 @@ Kein Code von {mod-etpro}, weder dekompiliert noch anderweitig, ist in
 {vg-name} eingeflossen.
 ====
 
-[cols="2,2,3",options="header",frame=all]
-|===
-| Cvar in {mod-etpro}    | Cvar in {vg-name}       | Hinweise
-
-| `g_realBody`           | _keine Entsprechung_    | Multi-Region-Kapseln lösen das Bitflag ab — jede Zone ist standardmäßig echt.
-| _Beispielzeile_        | _Beispielzeile_         | Zuordnungstabelle — Beiträge aus der Community per PR willkommen.
-|===
-
-[cols="2,2,3",options="header",frame=all]
-|===
-| Befehl in {mod-etpro}  | Befehl in {vg-name}     | Hinweise
-
-| _Beispielzeile_        | _Beispielzeile_         | Zuordnungstabelle — Beiträge aus der Community per PR willkommen.
-|===
-
+// No table yet, see the English edition (only client cvars are publicly
+// mapped; the unverified g_realBody row was removed).
 [NOTE]
 ====
-**TODO** — die Tabellen anhand einer geprüften Cvar- und Befehlsliste von {mod-etpro} füllen.
-Was fehlt, ist die Quellseite: die Cvar- und Befehlsnamen eines
-benannten Releases von {mod-etpro}, entnommen aus der Dokumentation oder den
-Standard-Configs genau dieses Releases, nicht aus dem Gedächtnis. Jede Zeile sollte auf einen Eintrag in
-<<migration-targets>> verweisen oder „keine Entsprechung“ angeben.
-Prüfe außerdem die Zeile zu `g_realBody` oben: Cvar-Name und Bedeutung
-sind nicht anhand der Dokumentation von {mod-etpro} bestätigt.
+Für die Server-Einstellungen von {mod-etpro} gibt es noch keine
+Zuordnungstabelle: Die öffentliche Dokumentation, die wir gefunden
+haben, behandelt nur Client-Cvars. Wettkampf-Configs sind meist längst
+zu {etl-name} gewandert; wenn du eine portierst, vergleiche sie mit
+<<etl-server-cvars>> und den Cvar-Regeln für Cups (<<cup-cvar-rules>>).
 ====
 
 [[migration-nitmod]]
@@ -238,27 +544,30 @@ Funktionsschaltern, die sich natürlich auf die Familie `vg_fun_*` von {vg-name}
 setz zuerst <<cvar.vg_fun>> auf `1` und portiere die Schalter dann
 einzeln, statt zu versuchen, sie in einem Cup-Mode-Profil aufzuzählen.
 
-[cols="2,2,3",options="header",frame=all]
+// Sources: public N!tmod documentation site, see the English edition.
+//   https://sebdanielsson.github.io/nitmod/docs/cvar-reference
+[cols="2,2,1,3",options="header",frame=all]
 |===
-| Cvar in {mod-nitmod}   | Cvar in {vg-name}       | Hinweise
+| Cvar in {mod-nitmod} | Cvar in {vg-name} | Status | Hinweise
 
-| _Beispielzeile_        | _Beispielzeile_         | Zuordnungstabelle — Beiträge aus der Community per PR willkommen.
-|===
-
-[cols="2,2,3",options="header",frame=all]
-|===
-| Befehl in {mod-nitmod} | Befehl in {vg-name}     | Hinweise
-
-| _Beispielzeile_        | _Beispielzeile_         | Zuordnungstabelle — Beiträge aus der Community per PR willkommen.
+| `g_goomba` | <<cvar.vg_fun_goomba>> | anders | {mod-nitmod}: Schadenswert; {vg-name}: an/aus, Schadensfaktor in <<cvar.vg_fun_goomba_damage>>. Nur im Fun-Mode.
+| `g_goombaFlags` | — | nicht vorhanden |
+| `g_doubleJump` | <<cvar.vg_fun_doublejump>> | anders | Ein Verhalten, keine Stil-Modi. Nur im Fun-Mode.
+| `g_DJHeight` | <<cvar.vg_fun_doublejump_height>> | anders | {mod-nitmod}: Multiplikator; {vg-name}: Sprunggeschwindigkeit (`270` = normaler Sprung).
+| `g_war` | <<cvar.vg_fun_weaponwar>> | anders | `1` → `panzer`, `2` → `sniper`, `4` → `knife`. Nur im Fun-Mode.
+| `g_headshot` | <<cvar.vg_fun_headshotonly>>, <<cvar.vg_fun_instagib>> | anders | `1` = `vg_fun_headshotonly 1`; `3` = beide `1`. Nur im Fun-Mode.
+| `g_dragCorpse` | <<cvar.vg_fun_dragbodies>> | anders | Nur im Fun-Mode; Medics ziehen verwundete Teamkameraden.
+| `g_logAdmin` | <<cvar.vg_adminlog>> | umbenannt |
+| `n_SQLiteDBPath` | <<cvar.vg_admindb>> | anders | Die Admin-Daten sind eine einfache Textdatei, kein SQLite.
+| `g_secureShrubPassword` | — | nicht vorhanden |
+| `g_XPSave`, `g_XPSaveMaxAge` | — | nicht vorhanden | <<etl-cvar.g_xpSaver>> von {etl-name} gibt es, es wirkt in {vg-name} aber nicht.
+| `g_realHead` | <<etl-cvar.g_realHead>> | gleich | Kugeltreffer nutzen die Multi-Region-Kapseln, solange <<cvar.vanguard_hitbox_mode>> `1` ist.
+| `g_realBody`, `g_hitboxes` | — | nicht vorhanden | Durch die Multi-Region-Kapseln abgelöst (<<multiregion-hitbox>>).
 |===
 
 [NOTE]
 ====
-**TODO** — die Tabellen anhand einer geprüften Cvar- und Befehlsliste von {mod-nitmod} füllen.
-Was fehlt, ist die Quellseite: die Cvar- und Befehlsnamen eines
-benannten Releases von {mod-nitmod}, entnommen aus der Dokumentation oder den
-Standard-Configs genau dieses Releases, nicht aus dem Gedächtnis. Jede Zeile sollte auf einen Eintrag in
-<<migration-targets>> verweisen oder „keine Entsprechung“ angeben.
-Unter `vg_fun 1` gibt es heute nur Fallschaden, Doppelsprung und schnelles Nachladen;
-jeder andere Schalter von {mod-nitmod} bedeutet „keine Entsprechung“.
+Für {mod-nitmod} gibt es noch keine Befehlstabelle. Für Admin-Befehle
+geh von der Befehlstabelle von {mod-jaymod} aus (<<migration-jaymod>>)
+und prüf jeden Befehl mit `!help` auf {vg-name}.
 ====

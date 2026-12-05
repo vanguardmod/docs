@@ -64,6 +64,18 @@ starts in the language of the operating system's locale; the menu
 selects the language of the messages. The generated `server.cfg` and the
 cvar names always stay English, whatever the language.
 
+// Animation from https://github.com/vanguardmod/media (gifs/config-builder-language-switch.gif); how it was
+// recorded is in gifs/INDEX.md. The PDF cannot animate, so it shows a still frame
+// of the GIF (config-builder-language-switch-still.png) with a note pointing to the HTML/online version.
+ifdef::backend-pdf[]
+.Switching the language at runtime: _Language / Sprache_ -> _Deutsch_ (config builder v0.7.0). Animation in the HTML/online version.
+image::config-builder-language-switch-still.png[Config builder language switch,pdfwidth=100%]
+endif::[]
+ifndef::backend-pdf[]
+.Switching the language at runtime: _Language / Sprache_ -> _Deutsch_ (config builder v0.7.0).
+image::config-builder-language-switch.gif[Config builder language switch]
+endif::[]
+
 // Screenshot from https://github.com/vanguardmod/media (config-builder/); see its INDEX.md for how it was taken.
 .The config builder (v0.5.0), Server Identity page
 image::config-builder-identity.png[Config Builder,pdfwidth=100%]
@@ -86,6 +98,19 @@ _Voting_, _Maps & Campaign_, _XP, Skills & Ratings_, _Logging, Demos &
 IRC_, _Downloads_, _Bots (Omni-bot)_, _Engine, Lua & Debug_, _Hitbox /
 Combat_, _Anti-Cheat & Dev_, _Fun Mode (vg_fun)_ and _WolfGuard_. <<etl-server-cvars>> explains every {etl-name} field, in the
 same groups.
+
+// The config builder (config-builder-v0.7.0) still offers these fields
+// without a hint; reported to the server-tools side. Appendix C marks
+// them, checked by tools/gen_reference.py against the mod's build flags.
+[NOTE]
+====
+The builder also offers fields that do nothing on a {vg-name} release
+build: `lua_modules` and `lua_allowedModules` (_Engine, Lua & Debug_),
+`g_skillRating`, `g_prestige`, `g_xpSaver`, `g_xpSaverMaxAge`, `db_mode`
+and `db_uri` (_XP, Skills & Ratings_) and `g_allowBotSwap` (_Bots (Omni-bot)_);
+the Omni-bot fields do nothing on linux-armv7. Leave them at their
+defaults. <<etl-server-cvars-release-builds>> explains why.
+====
 
 * Every field shows a short explanation under its input. Hovering over
   it shows the full text with the default and the allowed range or
@@ -155,6 +180,18 @@ shows what it grants. The editor starts with the six default levels of
 levels while you edit: duplicate level numbers, unknown permissions,
 more than 32 levels and texts longer than the server accepts are errors.
 
+// Animation from https://github.com/vanguardmod/media (gifs/config-builder-admin-levels.gif); how it was
+// recorded is in gifs/INDEX.md. The PDF cannot animate, so it shows a still frame
+// of the GIF (config-builder-admin-levels-still.png) with a note pointing to the HTML/online version.
+ifdef::backend-pdf[]
+.Admin levels file: ticking permissions for level 1; a second level 3 is reported as an error (v0.7.0). Animation in the HTML/online version.
+image::config-builder-admin-levels-still.png[Config builder admin levels editor,pdfwidth=100%]
+endif::[]
+ifndef::backend-pdf[]
+.Admin levels file: ticking permissions for level 1; a second level 3 is reported as an error (v0.7.0).
+image::config-builder-admin-levels.gif[Config builder admin levels editor]
+endif::[]
+
 *Export levels file...* saves the file anywhere; *Import levels
 file...* loads an existing one. When you export `server.cfg`, the
 builder also writes the levels file into the same folder, under the
@@ -163,6 +200,18 @@ export* to stop that; it is also skipped with `vg_admin 0`). If a
 different file of that name is already there, it asks before replacing
 it. The admin database (`vg_admin.db`: admins, bans, mutes, warnings) is
 written by the server only; the builder never touches it.
+
+// Animation from https://github.com/vanguardmod/media (gifs/config-builder-export.gif); how it was
+// recorded is in gifs/INDEX.md. The PDF cannot animate, so it shows a still frame
+// of the GIF (config-builder-export-still.png) with a note pointing to the HTML/online version.
+ifdef::backend-pdf[]
+._Export..._ writes `server.cfg` and `vg_adminlevels.cfg` into the same folder (v0.7.0). Animation in the HTML/online version.
+image::config-builder-export-still.png[Config builder export,pdfwidth=100%]
+endif::[]
+ifndef::backend-pdf[]
+._Export..._ writes `server.cfg` and `vg_adminlevels.cfg` into the same folder (v0.7.0).
+image::config-builder-export.gif[Config builder export]
+endif::[]
 
 On the command line:
 
@@ -292,6 +341,18 @@ server's name. Secrets -- <<cvar.rconPassword,`rconPassword`>>,
 passwords -- and the map rotation still have to be filled in by you,
 in the editor or afterwards in the file. Compare the result with the annotated templates in
 <<config-walkthrough>>.
+
+// Animation from https://github.com/vanguardmod/media (gifs/config-builder-profile-validation.gif); how it was
+// recorded is in gifs/INDEX.md. The PDF cannot animate, so it shows a still frame
+// of the GIF (config-builder-profile-validation-still.png) with a note pointing to the HTML/online version.
+ifdef::backend-pdf[]
+.Choosing the cup profile, then unticking `g_antilag`: validation warns and the preview updates (v0.7.0). Animation in the HTML/online version.
+image::config-builder-profile-validation-still.png[Config builder profile and validation,pdfwidth=100%]
+endif::[]
+ifndef::backend-pdf[]
+.Choosing the cup profile, then unticking `g_antilag`: validation warns and the preview updates (v0.7.0).
+image::config-builder-profile-validation.gif[Config builder profile and validation]
+endif::[]
 
 [[config-builder-cli]]
 === Command line: generate and validate

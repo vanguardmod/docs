@@ -13,11 +13,29 @@
 [[etl-server-cvars]]
 = ETLegacy server cvars
 
-{vg-name} runs on {etl-name} 2.83.2, and every server-side cvar of the {etl-name} engine and game module works on a {vg-name} server too. This appendix lists them with their defaults and a short explanation. It uses the same groups, in the same order, as the tabs of the <<config-builder>>, so you can look up a field from the builder here.
+{vg-name} runs on {etl-name} 2.83.2, and almost every server-side cvar of the {etl-name} engine and game module works on a {vg-name} server too. This appendix lists them with their defaults and a short explanation. It uses the same groups, in the same order, as the tabs of the <<config-builder>>, so you can look up a field from the builder here.
 
 Defaults are the values the server uses when your `server.cfg` does not mention the cvar, taken from the source code. When the engine and the game module register the same cvar with different defaults, the engine registers first and its value wins (`g_complaintlimit` is `6`, not the `0` in the game's table). Client-only cvars (`cg_*`, `ui_*`, `r_*`, `s_*`, `in_*`, `cl_*`) are left out: each player sets them in their own config.
 
 {vg-name}'s own cvars (`vanguard_*`, `vg_*`, `wg_*`) are described in full in <<cvars>>. The pages there for the most important {etl-name} cvars (<<cvars-inherited>>) go into more depth than the short entries here; the entries link to them.
+
+// The release-build notes below are checked by tools/gen_reference.py on
+// every `make reference`: it derives from the mod's #ifdefs and the CMake
+// flags of its release workflows which cvars a release build lacks or
+// ignores, and reports rows whose note is missing or stale. The exact
+// phrases are RELEASE_MARK in the generator; keep them byte-identical.
+[[etl-server-cvars-release-builds]]
+[NOTE]
+====
+{vg-name} release builds are compiled without Lua, without the database
+features (skill rating, prestige) and with an empty XP saver, and the
+linux-armv7 build has no Omni-bot. The rows concerned say so first:
+*Not available in {vg-name} release builds* means the cvar does not
+exist on a {vg-name} server (setting it only creates an unused cvar);
+*No effect in {vg-name} release builds* means the cvar exists but the
+feature behind it is not built. The text after it describes the
+{etl-name} behaviour, for self-compiled builds.
+====
 
 [TIP]
 ====
@@ -313,13 +331,13 @@ XP needed per skill level, skill rating, prestige, saving XP across reconnects, 
 | [[etl-cvar.skill_battlesense]]`skill_battlesense` | `+20 50 90 140+` | XP needed for battle sense levels 1-4.
 | [[etl-cvar.skill_lightweapons]]`skill_lightweapons` | `+20 50 90 140+` | XP needed for light weapons levels 1-4.
 | [[etl-cvar.g_resetXPMapCount]]`g_resetXPMapCount` | `+0+` | Reset XP after this many maps (with `g_mapConfigs`); 0 = never. Range 0–100.
-| [[etl-cvar.g_skillRating]]`g_skillRating` | `+2+` | Skill rating system (latched, needs the database). Values: `0` Off; `1` On; `2` On, map side bias taken into account.
-| [[etl-cvar.g_prestige]]`g_prestige` | `+1+` | Prestige system (latched, needs the database). `0`/`1`.
-| [[etl-cvar.g_xpSaver]]`g_xpSaver` | `+0+` | Keep players' XP across reconnects (needs the database). Flags (add up): `1` Save XP on disconnect; `2` Do not reset on map restart; `4` Never reset; `8` Disconnect a duplicate GUID; `16` Not in stopwatch; `32` Import old .xp files.
-| [[etl-cvar.g_xpSaverMaxAge]]`g_xpSaverMaxAge` | `+86400+` | Seconds saved XP is kept. Range 0–31536000.
+| [[etl-cvar.g_skillRating]]`g_skillRating` | `+2+` | *Not available in {vg-name} release builds* (built without skill rating). {etl-name}: Skill rating system (latched, needs the database). Values: `0` Off; `1` On; `2` On, map side bias taken into account.
+| [[etl-cvar.g_prestige]]`g_prestige` | `+1+` | *Not available in {vg-name} release builds* (built without prestige). {etl-name}: Prestige system (latched, needs the database). `0`/`1`.
+| [[etl-cvar.g_xpSaver]]`g_xpSaver` | `+0+` | *No effect in {vg-name} release builds*: accepted, but the XP saver is an empty stub, so XP is not kept across reconnects. {etl-name}: Keep players' XP across reconnects (needs the database). Flags (add up): `1` Save XP on disconnect; `2` Do not reset on map restart; `4` Never reset; `8` Disconnect a duplicate GUID; `16` Not in stopwatch; `32` Import old .xp files.
+| [[etl-cvar.g_xpSaverMaxAge]]`g_xpSaverMaxAge` | `+86400+` | *No effect in {vg-name} release builds* (the XP saver is an empty stub). {etl-name}: Seconds saved XP is kept. Range 0–31536000.
 | [[etl-cvar.g_countryflags]]`g_countryflags` | `+1+` | GeoIP country flags (latched). Flags (add up): `1` Show country flags (GeoIP); `2` Name the country in the connect message.
-| [[etl-cvar.db_mode]]`db_mode` | `+2+` | SQLite database for rating, prestige and XP save (latched). Values: `0` Off; `1` In memory; `2` File.
-| [[etl-cvar.db_uri]]`db_uri` | `+etl.db+` | Database file name below `fs_homepath`; must end in `.db` (latched).
+| [[etl-cvar.db_mode]]`db_mode` | `+2+` | *No effect in {vg-name} release builds*: the server still opens the database, but no {vg-name} feature uses it (rating, prestige and XP save are not built). {etl-name}: SQLite database for rating, prestige and XP save (latched). Values: `0` Off; `1` In memory; `2` File.
+| [[etl-cvar.db_uri]]`db_uri` | `+etl.db+` | *No effect in {vg-name} release builds* (see `db_mode`). {etl-name}: Database file name below `fs_homepath`; must end in `.db` (latched).
 |===
 
 [[etl-server-cvars-logging]]
@@ -381,10 +399,10 @@ Omni-bot, the bot framework ETLegacy ships with.
 [cols="3,2,7",options="header",frame=all,grid=rows]
 |===
 | Cvar | Default | Explanation
-| [[etl-cvar.omnibot_enable]]`omnibot_enable` | `+0+` | Load Omni-bot (bots are then added with the bot commands). `0`/`1`.
-| [[etl-cvar.omnibot_path]]`omnibot_path` | `+legacy/omni-bot+` | Folder of the Omni-bot library and data.
-| [[etl-cvar.omnibot_flags]]`omnibot_flags` | `+0+` | Omni-bot behaviour. Flags (add up): `1` No XP save for bots; `2` Bots do not mount tanks; `4` Bots do not mount emplaced guns; `8` Do not count bots in the server browser; `16` Bots gib wounded enemies; `32` Bots trigger team and spotted mines; `64` Bots may shove.
-| [[etl-cvar.g_allowBotSwap]]`g_allowBotSwap` | `+0+` | Players may take over a bot they spectate on their team. `0`/`1`.
+| [[etl-cvar.omnibot_enable]]`omnibot_enable` | `+0+` | Load Omni-bot (bots are then added with the bot commands). `0`/`1`. Does nothing on linux-armv7, which has no Omni-bot.
+| [[etl-cvar.omnibot_path]]`omnibot_path` | `+legacy/omni-bot+` | *Not available in the {vg-name} release build for linux-armv7* (no Omni-bot there). Folder of the Omni-bot library and data.
+| [[etl-cvar.omnibot_flags]]`omnibot_flags` | `+0+` | *Not available in the {vg-name} release build for linux-armv7* (no Omni-bot there). Omni-bot behaviour. Flags (add up): `1` No XP save for bots; `2` Bots do not mount tanks; `4` Bots do not mount emplaced guns; `8` Do not count bots in the server browser; `16` Bots gib wounded enemies; `32` Bots trigger team and spotted mines; `64` Bots may shove.
+| [[etl-cvar.g_allowBotSwap]]`g_allowBotSwap` | `+0+` | *Not available in {vg-name} release builds* (only debug builds have it). {etl-name}: Players may take over a bot they spectate on their team. `0`/`1`.
 |===
 
 [[etl-server-cvars-system]]
@@ -400,8 +418,8 @@ Memory, the watchdog, Lua modules and the debug switches of the game module. `co
 | [[etl-cvar.com_watchdog]]`com_watchdog` | `+60+` | Seconds an idle dedicated server may run without a map before the watchdog runs `com_watchdog_cmd`; 0 = off. Range 0–3600.
 | [[etl-cvar.com_watchdog_cmd]]`com_watchdog_cmd` | _(empty)_ | Command the watchdog runs; empty = quit (let your service manager restart the server).
 | [[etl-cvar.com_ansiColor]]`com_ansiColor` | `+1+` | Colour codes as ANSI colours in the server console/terminal. `0`/`1`.
-| [[etl-cvar.lua_modules]]`lua_modules` | _(empty)_ | Lua modules to load, space-separated (paths relative to `fs_game`).
-| [[etl-cvar.lua_allowedModules]]`lua_allowedModules` | _(empty)_ | SHA-1 checksums of the Lua modules allowed to load; empty = all.
+| [[etl-cvar.lua_modules]]`lua_modules` | _(empty)_ | *Not available in {vg-name} release builds* (built without Lua). {etl-name}: Lua modules to load, space-separated (paths relative to `fs_game`).
+| [[etl-cvar.lua_allowedModules]]`lua_allowedModules` | _(empty)_ | *Not available in {vg-name} release builds* (built without Lua). {etl-name}: SHA-1 checksums of the Lua modules allowed to load; empty = all.
 | [[etl-cvar.sv_serverTimeReset]]`sv_serverTimeReset` | `+0+` | Reset the server time on every map change. `0`/`1`.
 | [[etl-cvar.developer]]`developer` | `+0+` | Developer messages in the console (very verbose). `0`/`1`.
 | [[etl-cvar.g_debugMove]]`g_debugMove` | `+0+` | Debug: log player movement. Values: `0` Off; `1` Movement details; `2` Extra details.
@@ -468,7 +486,7 @@ These cvars exist, but a `set` line in `server.cfg` does nothing. Some are read-
 | [[etl-cvar.g_balancedteams]]`g_balancedteams` | read-only status cvar (CVAR_ROM), set by the server itself
 | [[etl-cvar.voteFlags]]`voteFlags` | read-only status cvar (CVAR_ROM), set by the server itself
 | [[etl-cvar.g_voteFlags]]`g_voteFlags` | read-only status cvar (CVAR_ROM), set by the server itself
-| [[etl-cvar.omnibot_playing]]`omnibot_playing` | read-only status cvar (CVAR_ROM), set by the server itself
+| [[etl-cvar.omnibot_playing]]`omnibot_playing` | *Not available in the {vg-name} release build for linux-armv7*; elsewhere read-only status cvar (CVAR_ROM), set by the server itself
 | [[etl-cvar.g_lms_currentMatch]]`g_lms_currentMatch` | read-only status cvar (CVAR_ROM), set by the server itself
 | [[etl-cvar.g_axiswins]]`g_axiswins` | read-only status cvar (CVAR_ROM), set by the server itself
 | [[etl-cvar.g_alliedwins]]`g_alliedwins` | read-only status cvar (CVAR_ROM), set by the server itself
@@ -505,7 +523,7 @@ These cvars exist, but a `set` line in `server.cfg` does nothing. Some are read-
 | [[etl-cvar.com_motdServer]]`com_motdServer` | CVAR_INIT: only settable on the server command line (`+set` ...)
 | [[etl-cvar.com_updateServer]]`com_updateServer` | CVAR_INIT: only settable on the server command line (`+set` ...)
 | [[etl-cvar.com_downloadURL]]`com_downloadURL` | CVAR_INIT: only settable on the server command line (`+set` ...)
-| [[etl-cvar.g_synchronousClients]]`g_synchronousClients` | cheat-protected (CVAR_CHEAT): only works with `sv_cheats` 1 (devmap)
+| [[etl-cvar.g_synchronousClients]]`g_synchronousClients` | *Not available in {vg-name} release builds* (never compiled in); in builds that have it cheat-protected (CVAR_CHEAT): only works with `sv_cheats` 1 (devmap)
 | [[etl-cvar.g_debugDamage]]`g_debugDamage` | cheat-protected (CVAR_CHEAT): only works with `sv_cheats` 1 (devmap)
 | [[etl-cvar.g_userAim]]`g_userAim` | cheat-protected (CVAR_CHEAT): only works with `sv_cheats` 1 (devmap)
 | [[etl-cvar.g_scriptName]]`g_scriptName` | cheat-protected (CVAR_CHEAT): only works with `sv_cheats` 1 (devmap)
@@ -524,7 +542,7 @@ These cvars exist, but a `set` line in `server.cfg` does nothing. Some are read-
 | [[etl-cvar.g_userTimeLimit]]`g_userTimeLimit` | runtime override set by referee/vote commands; use timelimit instead
 | [[etl-cvar.g_userAlliedRespawnTime]]`g_userAlliedRespawnTime` | runtime override set by referee/vote commands; use `g_bluelimbotime` instead
 | [[etl-cvar.g_userAxisRespawnTime]]`g_userAxisRespawnTime` | runtime override set by referee/vote commands; use `g_redlimbotime` instead
-| [[etl-cvar.g_luaModuleList]]`g_luaModuleList` | internal: list of loaded Lua modules, written by the game (use `lua_modules`)
+| [[etl-cvar.g_luaModuleList]]`g_luaModuleList` | *Not available in {vg-name} release builds* (built without Lua); elsewhere internal: list of loaded Lua modules, written by the game (use `lua_modules`)
 | [[etl-cvar.nextcampaign]]`nextcampaign` | internal: written by the campaign code
 | [[etl-cvar.sv_killserver]]`sv_killserver` | internal engine flag; use the killserver/quit commands
 | [[etl-cvar.P]]`P` | internal: player/team list in the serverinfo, written by the game

@@ -916,14 +916,14 @@ back; a global ban is lifted on the website. <<cmd.wg_status>> shows a
 `Deny cache:` line with the number of entries, the connects refused on
 this map and the file state.
 
-// Source: vanguard (release after v0.9.0), src/game/wolfguard/
+// Source: vanguard v0.10.0, src/game/wolfguard/
 // wg_banlist*.c, wg_rootkeys.h and docs/WOLFGUARD.md "Global ban list".
 // The contract VGBANLIST 1 is shared with the website; only the
 // operator-visible behaviour is described here.
 [[wolfguard-banlist]]
 === Global ban list
 
-From the release after v0.9.0, every {vg-name} server enforces the
+Since v0.10.0, every {vg-name} server enforces the
 *global {wg-name} ban list* -- the global bans of the website's
 <<public-ban-list>> -- on its own. There is nothing to set up: no agent,
 no <<cvar.wg_bridge>>, no key. The server downloads the list from

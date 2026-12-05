@@ -1,4 +1,4 @@
-// Source: vanguard PR #42 (unreleased, after v0.9.0):
+// Source: vanguard PR #42 (v0.10.0):
 // src/game/g_cvars.c (gameCvarTable row, CVAR_ARCHIVE, deliberately not
 // serverinfo) and src/game/g_vg_link.c (vg_Link_Cmd refusal,
 // vg_Link_Frame withdraws pending requests).
@@ -11,7 +11,7 @@
 | Typ           | bool (`0` oder `1`)
 | Flags         | `CVAR_ARCHIVE`
 | Herkunft      | {vg-name}
-| Seit          | das Release nach v0.9.0 (unveröffentlicht)
+| Seit          | v0.10.0
 | Bereich       | Server
 |===
 

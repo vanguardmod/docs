@@ -1,4 +1,4 @@
-// Source: vanguard PR #42 (unreleased, after v0.9.0):
+// Source: vanguard PR #42 (v0.10.0):
 // src/game/g_vg_link.c (vg_Link_Cmd: checks, messages, log line),
 // src/game/g_vg_link_core.h (serverinfo contract with the website),
 // src/game/g_cmds_ext.c (command table row, flood protected) and
@@ -11,7 +11,7 @@
 |===
 | Privilege     | every player
 | Source        | client console (sent to the server)
-| Since         | the release after v0.9.0 (unreleased)
+| Since         | v0.10.0
 | Scope         | client to server
 |===
 
