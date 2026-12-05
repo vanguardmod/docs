@@ -58,6 +58,7 @@ The agent never receives a player name, an IP address or a raw GUID --
 only slot numbers, session ids and `guid_sha256`, the SHA-256 hash of
 the player's `cl_guid`.
 
+[[_examples_7]]
 ==== Examples
 
 .Linux server with an agent that listens on `/run/wolfguard/wg.sock`
@@ -73,6 +74,7 @@ tools/wg_test_agent.py --socket /tmp/wg/wg.sock
 ./etlded +set fs_game vanguard +set wg_bridge /tmp/wg/wg.sock +map oasis
 ----
 
+[[_see_also_54]]
 ==== See also
 
 * <<wolfguard-bridge>> -- what the bridge does and guarantees.

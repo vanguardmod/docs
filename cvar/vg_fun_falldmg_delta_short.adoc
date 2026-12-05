@@ -19,6 +19,7 @@ The thresholds are checked from `die` downwards and the first match wins, so kee
 
 Only the server evaluates landings, so no client sync is involved.
 
+[[_see_also_32]]
 ==== See also
 
 * <<cvar.vg_fun>>

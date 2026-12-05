@@ -21,6 +21,7 @@ chosen window. On a high-tickrate cup server the floor stops a client
 from accidentally throttling themselves to a value below what
 <<cvar.sv_fps,40 Hz snapshots>> need.
 
+[[_examples_20]]
 ==== Examples
 
 .Public server with a modest floor
@@ -35,6 +36,7 @@ set sv_minRate 5000
 set sv_minRate 15000
 ----
 
+[[_see_also_73]]
 ==== See also
 
 * <<cvar.sv_maxRate>>

@@ -20,6 +20,7 @@ Useful on public servers where players self-pick teams; cup servers
 turn this off because team rosters are fixed and refs handle balance
 manually.
 
+[[_examples_37]]
 ==== Examples
 
 .Public server
@@ -34,6 +35,7 @@ set g_teamForceBalance 1
 set g_teamForceBalance 0
 ----
 
+[[_see_also_89]]
 ==== See also
 
 * <<cvar.g_balancedteams>>

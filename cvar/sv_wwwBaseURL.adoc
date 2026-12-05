@@ -21,6 +21,7 @@ for `vanguard/vanguard-vX.Y.Z.pk3` resolves to a real file. Plain
 static-file hosting (Apache, nginx, S3) is sufficient — no special
 {etl-name}-aware backend is required.
 
+[[_examples_24]]
 ==== Examples
 
 .Set in `server.cfg`
@@ -30,6 +31,7 @@ set sv_wwwDownload 1
 set sv_wwwBaseURL  "http://example.org/etpaks"
 ----
 
+[[_see_also_77]]
 ==== See also
 
 * <<cvar.sv_wwwDownload>>

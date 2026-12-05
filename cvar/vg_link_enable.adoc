@@ -30,6 +30,7 @@ Switches the player command <<cmd.vg_link>> on or off.
 The cvar is not part of the serverinfo: the website only needs the
 <<cvar.vg_link>> key.
 
+[[_see_also_50]]
 ==== See also
 
 * <<cmd.vg_link>>

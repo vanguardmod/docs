@@ -67,6 +67,7 @@ reads it at map load, so a change takes effect on the next map. To drop
 the rules on the current map right away, run `rcon sv_cvarempty`
 (this removes *all* client cvar rules, including those of a `.config`).
 
+[[_examples_2]]
 ==== Examples
 
 .Cup server with the shipped rules (the default)
@@ -83,6 +84,7 @@ set vanguard_netcode_profile "cup"
 set vanguard_cup_cvarrules   0
 ----
 
+[[_see_also_4]]
 ==== See also
 
 * <<cup-cvar-rules>> -- the rule table, what players see, pitfalls.

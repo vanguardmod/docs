@@ -20,6 +20,7 @@ A custom map rotation chains `nextmap` definitions together (each map's
 end-of-round writes the next entry into `nextmap`), driven from a
 `map_rotation.cfg` — see <<map-rotation>>.
 
+[[_examples_44]]
 ==== Examples
 
 .Move to a specific map after the current one
@@ -34,6 +35,7 @@ set nextmap "map radar"
 set nextmap "vstr m2"
 ----
 
+[[_see_also_97]]
 ==== See also
 
 * <<cvar.mapname>>

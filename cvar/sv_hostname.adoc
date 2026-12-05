@@ -20,6 +20,7 @@ The default `ETLHost` is the bare-engine fallback; every real server
 should set its own. Long names are truncated by some browsers — keep
 the visible portion under roughly 60 characters.
 
+[[_examples_10]]
 ==== Examples
 
 .Set in `server.cfg`
@@ -28,6 +29,7 @@ the visible portion under roughly 60 characters.
 set sv_hostname "{vg-name-colored} ^7Public Server"
 ----
 
+[[_see_also_62]]
 ==== See also
 
 * <<cvar.g_motd>>

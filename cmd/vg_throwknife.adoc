@@ -43,6 +43,7 @@ What happens:
 
 Bots never throw: they do not send client commands.
 
+[[_see_also_103]]
 ==== See also
 
 * <<cvar.vg_fun_throwknives>> and its sub-cvars -- the tunables.

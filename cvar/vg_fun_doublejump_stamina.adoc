@@ -15,6 +15,7 @@
 
 Sprint-bar cost of each second jump, in units of 100 on the 0–20000 sprint scale. `0` makes the double-jump free; `50` drains a quarter of a full bar.
 
+[[_see_also_26]]
 ==== See also
 
 * <<cvar.vg_fun>>

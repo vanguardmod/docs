@@ -32,6 +32,7 @@ or map change, never in the middle of a running match.
 {wg-name} is **active in both modes**. There is no "fun" without anti-cheat.
 ====
 
+[[_how_the_mode_is_visible]]
 ==== How the mode is visible
 
 * The server console banner at startup shows `Mode: cup-orthodox` or
@@ -42,6 +43,7 @@ or map change, never in the middle of a running match.
 * The server console command `vg_status` prints the mode and every
   registered sub-cvar with its cup default.
 
+[[_examples_6]]
 ==== Examples
 
 .Cup-only server
@@ -66,6 +68,7 @@ rcon vg_fun 1
 rcon map_restart
 ----
 
+[[_see_also_22]]
 ==== See also
 
 * <<cup-vs-fun-mode>> — the full list of sub-cvars

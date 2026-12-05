@@ -41,6 +41,7 @@ Like <<cvar.wg_integrity>> the key is a self-report of the server: a
 modified build can publish anything. It is not a "{wg-name} protected"
 claim.
 
+[[_see_also_51]]
 ==== See also
 
 * <<cvar.wg_proof>>

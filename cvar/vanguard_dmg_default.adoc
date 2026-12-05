@@ -19,6 +19,7 @@ box but miss every capsule. Not latched.
 
 Only used while `vanguard_hitbox_mode` is `1`.
 
+[[_see_also_8]]
 ==== See also
 
 * <<cvar.vanguard_hitbox_strict>>

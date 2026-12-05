@@ -25,6 +25,7 @@ loads. Whichever runs first wins on a fresh server. In practice, recent
 explicitly in `server.cfg` to remove the ambiguity.
 ====
 
+[[_examples_38]]
 ==== Examples
 
 .Cup server
@@ -39,6 +40,7 @@ set g_complaintlimit 6
 set g_complaintlimit 0
 ----
 
+[[_see_also_91]]
 ==== See also
 
 * <<cvar.g_friendlyFire>>

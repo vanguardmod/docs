@@ -19,6 +19,7 @@ not benefit from it.
 `0` disables the floor. Setting a non-zero value rejects connecting
 clients whose ping is *lower* than the floor.
 
+[[_examples_26]]
 ==== Examples
 
 .Default — no minimum
@@ -27,6 +28,7 @@ clients whose ping is *lower* than the floor.
 set sv_minPing 0
 ----
 
+[[_see_also_79]]
 ==== See also
 
 * <<cvar.sv_maxPing>>

@@ -21,6 +21,7 @@ gameplay-visible commands. The engine-side
 reliable-command stream, and the {etl-name} game module disables it
 automatically when this cvar is `1` to avoid double-throttling.
 
+[[_examples_29]]
 ==== Examples
 
 .Default
@@ -31,6 +32,7 @@ set g_floodLimit      5
 set g_floodWait       1000
 ----
 
+[[_see_also_82]]
 ==== See also
 
 * <<cvar.g_floodLimit>>

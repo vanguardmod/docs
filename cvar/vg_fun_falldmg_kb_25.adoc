@@ -15,6 +15,7 @@
 
 How long the player is stunned (`PMF_TIME_KNOCKBACK`) after a landing in the `EV_FALL_DMG_25` band. The upstream value for this band is shorter than its neighbours; that is not a typo.
 
+[[_see_also_40]]
 ==== See also
 
 * <<cvar.vg_fun>>

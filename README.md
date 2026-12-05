@@ -102,7 +102,8 @@ parallel edition. Rules:
   explicit ids when the German edition was added, so no URL changed.
 - `tools/check_editions.py` (`make check`, first step of CI and the
   release) fails when a file exists in only one tree, when the explicit
-  ids of a file pair differ, or when a heading has no explicit id.
+  ids of a file pair differ, or when a heading in `book/`, `book-de/`,
+  `cvar/` or `cmd/` has no explicit id.
 - German style: du-form; cvar/command names, code, console output, file
   names and URLs unchanged; ET terms like Map, Spawn, Warmup, Cup,
   Fun-Mode stay. `.adoc` comments stay English.
@@ -132,9 +133,16 @@ with German headings (`gen_reference.py --out-de`, written by
 **Phase 2 (planned):** `cvar-de/` and `cmd-de/` with the same file names
 and ids as `cvar/` and `cmd/` (the check requires a folder to be complete
 once it exists); German chapters 6 and 7 include them instead of the
-English pages; Appendix C tables translated in `book-de/`. Before that,
-the auto ids inside the cvar/cmd pages (`_synopsis_3` style) should get
-explicit ids, like the chapters did.
+English pages; Appendix C tables translated in `book-de/`. Done as the
+first step: every heading inside the cvar/cmd pages has an explicit id
+with exactly the value Asciidoctor generated before (`[[_see_also_7]]`),
+so no URL changed and a translated title cannot change it.
+
+**Ids in new cvar/cmd pages:** every heading needs an explicit id (the
+check fails otherwise). Copying the old auto style would collide, so
+name sub-section ids after the page: `[[vg_fun_goomba-examples]]`,
+`[[vg_fun_goomba-see-also]]`. Do not start them with `cvar.`/`cmd.`:
+`tools/gen_reference.py` reads every `[[cvar.NAME` as a page anchor.
 
 ## Generated reference (Appendix B)
 

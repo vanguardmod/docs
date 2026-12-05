@@ -20,6 +20,7 @@ This is **not** a tunable: the `CVAR_ROM` flag means it cannot be set
 from `server.cfg` or `rcon`. The user-facing balance control is
 <<cvar.g_teamForceBalance>>.
 
+[[_see_also_90]]
 ==== See also
 
 * <<cvar.g_teamForceBalance>>

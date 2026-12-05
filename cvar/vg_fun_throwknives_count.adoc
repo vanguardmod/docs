@@ -21,6 +21,7 @@ Knives per life. The counter refills on every spawn and revive; picking up a lyi
 set vg_fun_throwknives_count 5
 ----
 
+[[_see_also_44]]
 ==== See also
 
 * <<cvar.vg_fun>>

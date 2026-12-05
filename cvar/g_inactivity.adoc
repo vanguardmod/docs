@@ -19,6 +19,7 @@ Useful on busy public servers to free slots from idlers; should be
 disabled on cup servers, where a player legitimately holding position
 without input must not be removed mid-match.
 
+[[_examples_32]]
 ==== Examples
 
 .Public server: kick AFK after three minutes

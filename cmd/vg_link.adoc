@@ -60,6 +60,7 @@ A new `/vg_link` by the same player replaces the previous request. The
 code is never shown to other players and never written to the server
 log; the log only gets `vg_link: client N requested a link (c=<hash>)`.
 
+[[_see_also_101]]
 ==== See also
 
 * <<website-player-link>>

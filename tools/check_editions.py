@@ -12,7 +12,8 @@ for both languages from the same ids. So the editions must:
 2. define the same explicit ids per file pair ([[id]], [[id,label]],
    [#id], anchor:id[]). Ids are public URLs and xref targets; a translator
    must copy them unchanged;
-3. give every section heading in book/ and book-de/ an explicit id.
+3. give every section heading in book/, book-de/, cvar/, cmd/ (and
+   cvar-de/, cmd-de/ once they exist) an explicit id.
    Without one, Asciidoctor derives the id from the title ("_about_this_
    manual"), and a translated title would silently produce a different
    URL in German. The English auto ids were frozen as explicit ids when
@@ -180,7 +181,16 @@ def main(argv: list[str] | None = None) -> int:
             for i in sorted(dids - sids):
                 err(ddir / n, f"id [[{i}]] is not in {src}/{n}")
 
-    for folder in ("book", "book-de"):
+    # Every heading needs an explicit id, in the chapters and in the
+    # cvar/cmd reference pages alike: the pages are included into both
+    # books, and an auto id ("_see_also_7") depends on the title and on
+    # how many same-titled headings came before it in the whole book, so
+    # a translated title or a new page earlier in the alphabet would
+    # silently change a public URL. The auto ids of the pages were frozen
+    # as explicit ids with exactly their rendered values for phase 2.
+    for folder in ("book", "book-de", "cvar", "cvar-de", "cmd", "cmd-de"):
+        if not (docs / folder).is_dir():
+            continue
         for f in sorted((docs / folder).glob("*.adoc")):
             for no, line in headings_without_id(f):
                 err(f, f"line {no}: heading without explicit id: {line.strip()}")

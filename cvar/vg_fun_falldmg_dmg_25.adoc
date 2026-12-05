@@ -22,6 +22,7 @@ set vg_fun 1
 set vg_fun_falldmg_dmg_25 20    // public profile: -20%
 ----
 
+[[_see_also_35]]
 ==== See also
 
 * <<cvar.vg_fun>>

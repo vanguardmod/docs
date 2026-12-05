@@ -19,6 +19,7 @@ is just a route-rehearsal pause.
 Cup play conventionally allows warmup damage so that players can
 calibrate their crosshair and routes before the match clock starts.
 
+[[_examples_42]]
 ==== Examples
 
 .Cup or competitive practice
@@ -33,6 +34,7 @@ set match_warmupDamage 1
 set match_warmupDamage 0
 ----
 
+[[_see_also_95]]
 ==== See also
 
 * <<cvar.g_warmup>>

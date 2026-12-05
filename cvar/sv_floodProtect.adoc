@@ -29,6 +29,7 @@ In other words: if you want layered protection, run `g_floodProtection
 1` and let the mod manage the engine layer for you.
 ====
 
+[[_examples_28]]
 ==== Examples
 
 .Default
@@ -37,6 +38,7 @@ In other words: if you want layered protection, run `g_floodProtection
 set sv_floodProtect 1
 ----
 
+[[_see_also_81]]
 ==== See also
 
 * <<cvar.g_floodProtection>>

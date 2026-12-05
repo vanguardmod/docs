@@ -33,6 +33,7 @@ match with strict mode disabled invalidates the match for the cup
 leaderboard and may trigger an admin warning in {wg-name} logs.
 ====
 
+[[_examples_4]]
 ==== Examples
 
 .Setting via rcon at runtime
@@ -47,6 +48,7 @@ leaderboard and may trigger an admin warning in {wg-name} logs.
 set vanguard_hitbox_strict 1
 ----
 
+[[_see_also_19]]
 ==== See also
 
 * <<cvar.vanguard_hitbox_debug>> — emit `VG_DIAG:` log lines for every shot,

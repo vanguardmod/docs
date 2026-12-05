@@ -20,6 +20,7 @@ This requires <<cvar.sv_allowDownload>> = `1` and a working
 <<cvar.sv_wwwBaseURL>>. If the HTTP fetch fails, the engine falls back
 to UDP unless <<cvar.sv_wwwDlDisconnected>> is set.
 
+[[_examples_23]]
 ==== Examples
 
 .Public server with HTTP mirror
@@ -30,6 +31,7 @@ set sv_wwwDownload    1
 set sv_wwwBaseURL     "http://example.org/etpaks"
 ----
 
+[[_see_also_76]]
 ==== See also
 
 * <<cvar.sv_wwwBaseURL>>

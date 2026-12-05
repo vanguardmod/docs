@@ -22,6 +22,7 @@ set vg_fun 1
 set vg_fun_doublejump_classes 5   // soldier + engineer only
 ----
 
+[[_see_also_24]]
 ==== See also
 
 * <<cvar.vg_fun>>

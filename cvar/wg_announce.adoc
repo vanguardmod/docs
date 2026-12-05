@@ -50,6 +50,7 @@ not final and may change in a later release.
 
 The cvar can be changed at any time.
 
+[[_see_also_52]]
 ==== See also
 
 * <<wolfguard-enforcement>> -- what each tier does and what the player sees.

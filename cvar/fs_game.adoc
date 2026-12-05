@@ -20,6 +20,7 @@ The `_INIT` flag means it is read once at engine startup and cannot be
 changed at runtime; you must pass it on the command line, not from a
 later `set` in `server.cfg`.
 
+[[_examples_17]]
 ==== Examples
 
 .{vg-name} server start command (Linux)
@@ -40,6 +41,7 @@ $ etlded \
 +
 The `gamename` field in the output should be `vanguard`.
 
+[[_see_also_70]]
 ==== See also
 
 * <<installation>>

@@ -38,6 +38,13 @@ the release workflow uses it as the GitHub Release description.
   the ones Asciidoctor generated before (e.g. `_about_this_manual`), so
   no URL changed; they are frozen so a translated title cannot change
   them.
+- The same for every sub-section heading inside the `cvar/` and `cmd/`
+  pages (`[[_see_also_7]]`, `[[_examples_6]]`, ...): explicit ids with
+  exactly the previously rendered values (the full id list of the
+  rendered English and German books is unchanged, with and without
+  `make reference`). `tools/check_editions.py` now also fails on a heading
+  without explicit id in `cvar/` and `cmd/`; new pages use page-named ids
+  (`[[vg_fun_goomba-see-also]]`, see README "Editions").
 
 - Appendix A, config builder: explanation under every field, the
   section list, empty password fields for the `none` default, and the

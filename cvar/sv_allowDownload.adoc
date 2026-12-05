@@ -23,6 +23,7 @@ Two transport options are available; both gated by this cvar:
 * **HTTP redirect** via <<cvar.sv_wwwDownload>> + <<cvar.sv_wwwBaseURL>>
   — much faster, off-loads the bandwidth.
 
+[[_examples_22]]
 ==== Examples
 
 .Public server (downloads on, HTTP preferred)
@@ -39,6 +40,7 @@ set sv_wwwBaseURL     "http://example.org/etpaks"
 set sv_allowDownload 0
 ----
 
+[[_see_also_75]]
 ==== See also
 
 * <<cvar.sv_wwwDownload>>

@@ -31,6 +31,7 @@ letters, digits and `. _ : + -`, at most 32 characters.
 <<cmd.wg_status>> prints it as `Serverinfo: wg_agent=... wg_proof=...`
 (`-` when absent).
 
+[[_see_also_59]]
 ==== See also
 
 * <<cvar.wg_agent>>

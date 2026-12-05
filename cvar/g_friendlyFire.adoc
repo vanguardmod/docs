@@ -26,6 +26,7 @@ Cup play conventionally requires `g_friendlyFire 1`. Whether
 implementation choice — see <<cup-vs-fun-mode>>.
 ====
 
+[[_examples_36]]
 ==== Examples
 
 .Public newbie server
@@ -40,6 +41,7 @@ set g_friendlyFire 0
 set g_friendlyFire 1
 ----
 
+[[_see_also_88]]
 ==== See also
 
 * <<cvar.g_complaintlimit>>

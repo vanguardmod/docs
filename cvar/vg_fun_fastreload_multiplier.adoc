@@ -24,6 +24,7 @@ set vg_fun 1
 set vg_fun_fastreload_multiplier 0.75   // 25% faster
 ----
 
+[[_see_also_42]]
 ==== See also
 
 * <<cvar.vg_fun>>

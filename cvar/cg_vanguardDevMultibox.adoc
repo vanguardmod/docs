@@ -19,6 +19,7 @@ the server has <<cvar.vanguard_dev>> set to `1`.
 `0` hides the capsules. It works independently of
 <<cvar.cg_vanguardDevHitboxes>>. Any value other than `0` counts as on.
 
+[[_see_also_3]]
 ==== See also
 
 * <<cvar.vanguard_dev>>

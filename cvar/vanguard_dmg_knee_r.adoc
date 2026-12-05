@@ -16,6 +16,7 @@ this value. Not latched: a change applies to the next hit.
 
 Only used while `vanguard_hitbox_mode` is `1`.
 
+[[_see_also_13]]
 ==== See also
 
 * <<cvar.vanguard_dmg_default>>

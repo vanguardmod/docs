@@ -33,6 +33,7 @@ The diagnostic output is verbose and is not appropriate for long-running
 production servers — use it during testing and disable it again afterwards.
 ====
 
+[[_see_also_17]]
 ==== See also
 
 * <<cvar.vanguard_hitbox_strict>>

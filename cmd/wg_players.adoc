@@ -28,6 +28,7 @@ wg_players [anon]
 `anon` (any case) leaves out the name column -- use it for screenshots,
 stream overlays and on a local console that writes a log file.
 
+[[_output_2]]
 ==== Output
 
 [source]
@@ -90,6 +91,7 @@ hidden read-only cvars `wg_pl<slot>` that hold no name and no GUID),
 starts fresh when a new player connects to the slot and is cleared on
 disconnect. The action list is per map and kept in memory only.
 
+[[_privacy]]
 ==== Privacy
 
 The command prints to the console of whoever ran it and never writes to
@@ -108,6 +110,7 @@ wg_players: not allowed (referees only) - try /wg_status
 
 The public, player-free view is `/wg_status` (see <<cmd.wg_status>>).
 
+[[_examples_49]]
 ==== Examples
 
 .From a connected client, as admin
@@ -124,6 +127,7 @@ The public, player-free view is `/wg_status` (see <<cmd.wg_status>>).
 ] /wg_players
 ----
 
+[[_see_also_106]]
 ==== See also
 
 * <<cmd.wg_status>> -- server-level state, also for players.

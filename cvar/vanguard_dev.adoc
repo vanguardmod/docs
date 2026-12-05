@@ -34,6 +34,7 @@ Setting it back to `0` restores the saved `sv_cheats` value and prints
 `VanguardMod: dev mode disabled (sv_cheats restored)`. The cvar is not
 latched; it takes effect within one server frame.
 
+[[_examples_3]]
 ==== Examples
 
 .Switch dev mode off on a match server
@@ -45,6 +46,7 @@ latched; it takes effect within one server frame.
 The shipped `configs/vanguard_competitive.cfg` sets `vanguard_dev 0`
 together with the other debug switches.
 
+[[_see_also_5]]
 ==== See also
 
 * <<cvar.vanguard_hitbox_debug>>

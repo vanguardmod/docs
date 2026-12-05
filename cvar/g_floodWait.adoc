@@ -21,6 +21,7 @@ five chat lines per second per client. Higher values widen the window
 and tolerate brief bursts followed by quiet; lower values penalise even
 short bursts.
 
+[[_examples_31]]
 ==== Examples
 
 .Default
@@ -29,6 +30,7 @@ short bursts.
 set g_floodWait 1000
 ----
 
+[[_see_also_84]]
 ==== See also
 
 * <<cvar.g_floodProtection>>
