@@ -193,8 +193,8 @@ auch ohne `expires`). Abgelaufene Bans, Mutes und Verwarnungen werden
 automatisch entfernt.
 
 Warum Textdateien: Sie sind leicht zu sichern (eine Datei kopieren), zu
-vergleichen (`diff`) und zu erzeugen (der Config-Builder,
-<<config-builder>>); eine beschädigte Zeile kostet nur diesen Eintrag,
+vergleichen (`diff`) und zu erzeugen (der Config-Builder bearbeitet die
+Level-Datei seit v0.7.0, <<config-builder-admin-levels>>); eine beschädigte Zeile kostet nur diesen Eintrag,
 der Rest wird geladen. Unbekannte Schlüssel und Abschnitte werden
 übersprungen, neuere Versionen können also Felder ergänzen, ohne ältere
 Dateien zu brechen.
@@ -502,7 +502,6 @@ Geplant, nicht Teil der ersten Version:
 * ein **Admin-Menü im Spiel** (Spielerliste mit Knöpfen für Kick, Ban,
   Mute, Put, Warn), das dieselben `!`-Befehle sendet, sodass Rechte und
   Logging gleich bleiben; damit auch Tab-Vervollständigung für `/!`,
-* Level-Bearbeitung im **Config-Builder** (<<config-builder>>),
 * **Fernverwaltung auf {vg-website}** (Admins und Bans über verknüpfte
   Konten),
 * Spielerdetails (wie `!finger`), Namensverlauf und `!seen`, Admin-Chat,
