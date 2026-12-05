@@ -50,8 +50,10 @@ Server operator::
 Delete account::
   See <<website-account-delete>>.
 
+// The anchor website-player-link is a public URL; the heading was
+// renamed when the in-game command (vanguard PR #42) landed.
 [[website-player-link]]
-=== Linking your player
+=== Linking your player to your website account
 
 Your stats are kept under an in-game player, identified by the game, not
 by your website account. To connect the two:
@@ -59,22 +61,32 @@ by your website account. To connect the two:
 . On the account page, choose *Get a link code* under *Linked player*
   (verified e-mail address required). The code is valid for 30 minutes and
   works once.
-. Join a {vg-name} server with the player you want to link and type the
-  code in the console:
+. Join a {vg-name} server that the website lists as verified, with the
+  player you want to link, and type the code in the console (dashes and
+  case do not matter):
 +
 [source,console]
 ----
-] /vg_link CODE
+] /vg_link ABCD-1234
 ----
-. Reload the account page once the server has confirmed the link.
++
+The server answers `Link request sent. Reload your account page on
+vanguardmod.com in about a minute.` You can leave the server right away.
+. After about a minute, reload the account page: it shows the linked
+  player.
 
-[IMPORTANT]
+How it works: the server does not contact the website. For two minutes
+it shows a hashed form of the code and of your GUID in its public server
+info (the key <<cvar.vg_link>>), and the website, which checks every
+verified server once a minute, picks it up. Other players never see the
+code. Details, error messages and the 10-second limit between two tries
+are on the command page <<cmd.vg_link>>.
+
+[NOTE]
 ====
-The in-game half does not work yet. The `/vg_link` command and the
-confirmation are carried out by a {wg-name}-enabled server, which needs a
-future {wg-name} release; no released {vg-name} version has the command.
-The website part (code, *Withdraw code*, *Unlink player*) is already in
-place.
+`/vg_link` needs a {vg-name} server with the release after v0.9.0 and
+<<cvar.vg_link_enable>> left at `1`, and a game client with a valid
+`cl_guid` (the {etl-name} client).
 ====
 
 The player's stats stay public on the player profile; who linked it is

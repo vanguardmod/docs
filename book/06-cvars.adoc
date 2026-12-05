@@ -135,6 +135,10 @@ include::../cvar/vg_fun_throwknives_classes.adoc[]
 
 include::../cvar/vg_fun_throwknives_lifetime.adoc[]
 
+include::../cvar/vg_link.adoc[]
+
+include::../cvar/vg_link_enable.adoc[]
+
 == W (wg_*)
 
 // The wg_* cvars belong to WolfGuard's open parts: the host-side

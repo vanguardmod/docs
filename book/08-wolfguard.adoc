@@ -959,6 +959,9 @@ visible to the operator and to the player.
   on: the bridge gives the {wg-name} agent only `guid_sha256`, the
   SHA-256 hash of `cl_guid`, which is also the key of the global ban
   list, so a ban can recognise the player on other protected servers.
+  When a player uses <<cmd.vg_link>>, the server also shows that
+  player's `guid_sha256` for two minutes in its public serverinfo key
+  <<cvar.vg_link>>, so the website can link it to the account.
 
 | Player IP address
 | Used by the server engine to route packets. Logged by the server

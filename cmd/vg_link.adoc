@@ -1,0 +1,66 @@
+// Source: vanguard PR #42 (unreleased, after v0.9.0):
+// src/game/g_vg_link.c (vg_Link_Cmd: checks, messages, log line),
+// src/game/g_vg_link_core.h (serverinfo contract with the website),
+// src/game/g_cmds_ext.c (command table row, flood protected) and
+// src/cgame/cg_consolecmds.c (tab completion). The website side is the
+// getstatus poller, which only trusts verified servers.
+[[cmd.vg_link]]
+=== vg_link
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Privilege     | every player
+| Source        | client console (sent to the server)
+| Since         | the release after v0.9.0 (unreleased)
+| Scope         | client to server
+|===
+
+Links the player's game identity to an account on {vg-website}. The
+code comes from the account page (see <<website-player-link>>):
+
+[source,console]
+----
+] /vg_link ABCD-1234
+----
+
+Case, dashes and blanks do not matter, and the look-alike letters `I`,
+`L` and `O` count as `1`, `1` and `0`. After those rules the code must
+be exactly 8 characters of `0-9` and `A-Z` without `I L O U`.
+
+The mod does not contact the website. It publishes the request for
+120 seconds in the server's public serverinfo key <<cvar.vg_link>>,
+as a hash of the code plus the player's `guid_sha256`; the website polls
+every verified server once a minute and links the player when the hash
+matches an open code of the account. So the command only works on a
+server the website lists as verified, and the link appears on the
+account page within about a minute. The request survives a disconnect
+and a map change, so the player may leave right after typing it.
+
+What the player sees:
+
+* **Accepted:** `Link request sent. Reload your account page on vanguardmod.com in about a minute.`
+* **No code given:** a usage line.
+* **Malformed code:** `That is not a valid link code. ...` -- nothing is
+  published. Checking whether the code is *correct* is up to the
+  website; a wrong but well-formed code is published and simply never
+  matches.
+* **Again within 10 seconds:** `Please wait N seconds before using /vg_link again.`
+  Every attempt counts, also a malformed one.
+* **No valid `cl_guid`** (bots, empty GUID, the placeholders `unknown` or
+  `NO_GUID` of old 2.60b clients): `Your game client has no valid cl_guid (etkey), ...`
+  -- there is no stable identity to link.
+* **Serverinfo nearly full:** `This server cannot take a link request right now (server info is full). ...`
+  The serverinfo is limited to 1024 characters and one request takes 90
+  of them, so on a server with many serverinfo keys only one request
+  fits at a time; try again once it has expired (at most 120 s) or on
+  another server.
+* **Disabled** with <<cvar.vg_link_enable>> `0`: `Account linking is disabled on this server.`
+
+A new `/vg_link` by the same player replaces the previous request. The
+code is never shown to other players and never written to the server
+log; the log only gets `vg_link: client N requested a link (c=<hash>)`.
+
+==== See also
+
+* <<website-player-link>>
+* <<cvar.vg_link>>, <<cvar.vg_link_enable>>
