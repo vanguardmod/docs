@@ -1,0 +1,38 @@
+// Source: vanguard fun-mode feature pack (unreleased, after v0.9.0):
+// src/game/g_vg_funmods.c (vg_FunInfo_Cmd, vg_FunMods_ClientBegin,
+// vg_FM_BuildActiveList) and src/game/g_cmds_ext.c (command table row).
+// German counterpart of cmd/vg_funinfo.adoc; keep the ids equal.
+[[cmd.vg_funinfo]]
+=== vg_funinfo
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Berechtigung  | jeder Spieler
+| Aufruf        | Client-Konsole (wird an den Server gesendet)
+| Seit          | das Release nach v0.9.0 (unveröffentlicht)
+| Bereich       | Client an Server
+|===
+
+Zeigt, welche Fun-Mode-Features der Server eingeschaltet hat, mit ihren
+wichtigsten Werten. Der Befehl hat keine Argumente und funktioniert
+jederzeit, auch als Zuschauer.
+
+[source,console]
+----
+] /vg_funinfo
+Fun mode is on. Active features: double jump, weapon war: panzer, low gravity x0.50, health regen 5/s
+----
+
+Auf einem Cup-Server (<<cvar.vg_fun>> `0`) lautet die Antwort
+`Fun mode is off on this server (cup rules, vg_fun 0).`
+
+Spieler müssen nicht fragen: Auf einem Fun-Server bekommt jeder beim
+Betreten einmal dieselbe Liste, als
+`Fun mode: ... (details: /vg_funinfo)`. Admins sehen sie am Ende von
+<<cmd.vg_status>> als `Active features: ...`.
+
+[[vg_funinfo-see-also]]
+==== Siehe auch
+
+* <<cmd.vg_status>>
+* <<fun-mode-pack>>

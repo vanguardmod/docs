@@ -1,0 +1,34 @@
+// Source: vanguard fun-mode feature pack (unreleased, after v0.9.0):
+// src/game/g_vanguard.c (vg_Fun_Init registration, cup default) and
+// src/game/g_vg_funmods.c (vg_FunMods_Refresh clamps, behaviour).
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_goomba_damage]]
+=== vg_fun_goomba_damage
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `1.0`
+| Typ           | float
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name}
+| Im Cup-Mode   | ignoriert; die Funktion ist aus, solange <<cvar.vg_fun>> `0` ist
+| Wertebereich  | `0.1` – `10` (begrenzt)
+| Seit          | das Release nach v0.9.0 (unveröffentlicht)
+| Bereich       | Server
+|===
+
+Faktor für den Goomba-Schaden. Mit `2.0` macht ein Fall aus 100 Units etwa 80 Schaden.
+
+[[vg_fun_goomba_damage-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun_goomba_damage 2.0
+----
+
+[[vg_fun_goomba_damage-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_goomba>>

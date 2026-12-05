@@ -1,0 +1,46 @@
+[[cvar.g_complaintlimit]]
+=== g_complaintlimit
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `0` (Spielmodul), `6` (Engine-Fallback)
+| Typ           | int (Vorfälle)
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | Spielmodul ({etl-name})
+| Im Cup-Mode   | einstellbar; Cup-Konvention ist `6`
+| Bereich       | Server
+|===
+
+Anzahl der Friendly-Fire-Beschwerden, die ein Spieler sammeln darf, bevor
+er gekickt wird. Dient dazu, notorische Teamkiller abzuschrecken, ohne dass
+ein Admin eingreifen muss.
+
+[NOTE]
+====
+Der Standardwert ist im {etl-name}-Quellcode nicht eindeutig: Die
+Cvar-Tabelle des Spielmoduls deklariert `0` (deaktiviert), aber die
+`sv_init.c` der Engine registriert die Cvar mit dem Standardwert `6`, *bevor*
+das Spielmodul geladen wird. Auf einem frischen Server gewinnt, wer zuerst
+läuft. In der Praxis starten aktuelle dedizierte {etl-name}-Server mit `6`.
+Setz den Wert explizit in der `server.cfg`, um die Mehrdeutigkeit zu beseitigen.
+====
+
+[[_examples_38]]
+==== Beispiele
+
+.Cup-Server
+[source]
+----
+set g_complaintlimit 6
+----
+
+.Beschwerden deaktivieren (z. B. privater Trainingsserver)
+[source]
+----
+set g_complaintlimit 0
+----
+
+[[_see_also_91]]
+==== Siehe auch
+
+* <<cvar.g_friendlyFire>>

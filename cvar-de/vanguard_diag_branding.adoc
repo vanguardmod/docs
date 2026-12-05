@@ -1,0 +1,29 @@
+[[cvar.vanguard_diag_branding]]
+=== vanguard_diag_branding
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `0`
+| Typ           | bool (`0` oder `1`)
+| Flags         | `CVAR_TEMP` (nicht gespeichert)
+| Herkunft      | {vg-name} (Benutzeroberflächen-Modul)
+| Seit          | v0.7.0.1
+| Bereich       | Client
+|===
+
+Diagnoseschalter für die Mod-Liste im Hauptmenü des Spiels. {vg-name}
+zeigt bekannte Mods mit einem farbigen Anzeigenamen aus einer eingebauten
+Tabelle an, greift ersatzweise auf die `description.txt` der Mod zurück
+und zuletzt auf den Ordnernamen. Mit `1` gibt die Client-Konsole aus,
+welche der drei Quellen für jeden Eintrag verwendet wurde:
+
+[source]
+----
+VG_Brand: <folder>     -> <display name> (table)
+VG_Brand: <folder>     -> <display name> (description.txt)
+VG_Brand: <folder>     -> (no table, no description; raw dir name)
+----
+
+Nur nützlich, wenn eine Mod mit dem falschen Namen angezeigt wird. Wird
+nicht in der Konfiguration gespeichert und ist daher nach einem Neustart
+wieder `0`.

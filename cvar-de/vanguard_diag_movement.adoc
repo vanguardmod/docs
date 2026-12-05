@@ -1,0 +1,24 @@
+[[cvar.vanguard_diag_movement]]
+=== vanguard_diag_movement
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `0`
+| Typ           | bool (`0` oder `1`)
+| Flags         | `CVAR_TEMP` (nicht gespeichert)
+| Herkunft      | {vg-name}
+| Seit          | v0.6.1
+| Bereich       | Server
+|===
+
+Für Bewegungsdiagnosen reserviert. In v0.7.4 bestätigt sie nur, dass sie
+erkannt wurde: Ist sie beim Map-Start `1`, gibt der Server aus
+
+[source]
+----
+VG_Diag: movement diagnostics ENABLED (re-arm per session)
+----
+
+Eine Bewegungsausgabe pro Frame gibt es noch nicht; ein späteres Release
+soll diesen Schalter dafür verwenden. Als `CVAR_TEMP` wird sie nicht
+gespeichert und muss nach einem Serverneustart erneut gesetzt werden.

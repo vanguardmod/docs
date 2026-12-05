@@ -1,0 +1,26 @@
+[[cvar.vanguard_dmg_default]]
+=== vanguard_dmg_default
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `1.0`
+| Typ           | float (Multiplikator)
+| Flags         | `CVAR_ARCHIVE`
+| Seit          | v0.3.3
+| Bereich       | Server
+|===
+
+Schadensmultiplikator für Treffer an einem Spieler, die keine Kapsel
+treffen (Impactpoint `0`). Er gilt meist für Splash-Schaden (Granaten,
+Panzerfaust, Mörser, …), dessen Einschlagpunkt der Ursprung der Explosion
+ist und kein Punkt am Körper, und, solange
+<<cvar.vanguard_hitbox_strict>> `0` ist, für Kugeln, die die Bounding
+Box treffen, aber jede Kapsel verfehlen. Nicht latched.
+
+Wird nur verwendet, solange `vanguard_hitbox_mode` `1` ist.
+
+[[_see_also_8]]
+==== Siehe auch
+
+* <<cvar.vanguard_hitbox_strict>>
+* <<multiregion-hitbox>>

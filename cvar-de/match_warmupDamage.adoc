@@ -1,0 +1,41 @@
+[[cvar.match_warmupDamage]]
+=== match_warmupDamage
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `1` (aktiviert)
+| Typ           | bool (`0` oder `1`)
+| Flags         | keine
+| Herkunft      | Spielmodul ({etl-name})
+| Im Cup-Mode   | einstellbar
+| Bereich       | Server
+|===
+
+Ob Waffen während des Warmups Schaden verursachen. Mit `1` können Spieler
+im Warmup Gefechte und Waffen-Timings üben; mit `0` ist das Warmup eine
+Probe ohne Schaden — nützlich auf Trainingsservern, auf denen das Warmup
+nur eine Pause zum Ablaufen der Routen ist.
+
+Im Cup-Spiel ist Warmup-Schaden üblicherweise erlaubt, damit Spieler ihr
+Fadenkreuz und ihre Routen kalibrieren können, bevor die Match-Uhr startet.
+
+[[_examples_42]]
+==== Beispiele
+
+.Cup- oder Wettkampftraining
+[source]
+----
+set match_warmupDamage 1
+----
+
+.Trainingsserver nur zum Proben
+[source]
+----
+set match_warmupDamage 0
+----
+
+[[_see_also_95]]
+==== Siehe auch
+
+* <<cvar.g_warmup>>
+* <<cvar.g_doWarmup>>

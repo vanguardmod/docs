@@ -1,0 +1,58 @@
+[[cvar.vanguard_hitbox_strict]]
+=== vanguard_hitbox_strict
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `1`
+| Typ           | bool (`0` oder `1`)
+| Flags         | `CVAR_ARCHIVE`
+| Seit          | v0.4.3
+| Bereich       | Server
+|===
+
+Legt fest, ob Kugeltreffer, die keine
+<<multiregion-hitbox,Multi-Region-Kapsel>> schneiden, auf die alte
+achsenparallele Bounding Box (AABB) zurückfallen.
+
+`vanguard_hitbox_strict 1` *(Standard, cup-orthodox)*::
+  Eine Kugel, die jede Kapsel verfehlt, verursacht **keinen Schaden**. Es gibt
+  keinen AABB-Fallback. Das ist die einzig richtige Einstellung für
+  kompetitives Cup-Spiel. Sie wird **nicht** durch <<cvar.vg_fun>> festgelegt:
+  Der Admin muss sie selbst auf `1` halten.
+
+`vanguard_hitbox_strict 0`::
+  Eine Kugel, die die Bounding Box des Spielers trifft, aber jede Kapsel
+  verfehlt, verursacht trotzdem Schaden, skaliert mit `vanguard_dmg_default`.
+  Der gemeldete Impactpoint ist in diesem Fall `0` (`IMPACTPOINT_UNUSED`):
+  Es wurde keine bestimmte Zone getroffen. Diese Einstellung gibt es
+  nur für Tests der Kompatibilität mit dem alten Verhalten.
+
+[WARNING]
+====
+Cup-Matches **müssen** mit `vanguard_hitbox_strict 1` laufen. Ein Cup-Match
+mit deaktiviertem Strict-Modus ist für das Cup-Leaderboard ungültig und kann
+eine Admin-Warnung in den {wg-name}-Logs auslösen.
+====
+
+[[_examples_4]]
+==== Beispiele
+
+.Setzen per rcon zur Laufzeit
+[source,console]
+----
+] /rcon vanguard_hitbox_strict 1
+----
+
+.Setzen in der `server.cfg`
+[source,console]
+----
+set vanguard_hitbox_strict 1
+----
+
+[[_see_also_19]]
+==== Siehe auch
+
+* <<cvar.vanguard_hitbox_debug>> — gibt für jeden Schuss `VG_DIAG:`-Logzeilen aus,
+  einschließlich Ergebnissen des Kapseltests und Gründen für Strict-Verwerfungen.
+* <<cvar.vanguard_diag_dump>> — einmaliger vollständiger Diagnose-Dump der Knochenachsen.
+* <<multiregion-hitbox>> — das Multi-Region-Kapselmodell im Detail.

@@ -1,0 +1,48 @@
+[[cvar.g_friendlyFire]]
+=== g_friendlyFire
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `1` (aktiviert)
+| Typ           | bool (`0` oder `1`)
+| Flags         | `CVAR_SERVERINFO` `CVAR_ARCHIVE`
+| Herkunft      | Spielmodul ({etl-name})
+| Im Cup-Mode   | einstellbar; im Cup üblich ist `1` (orthodox)
+| Bereich       | Server
+|===
+
+Ob Spieler Schaden durch Teamkameraden nehmen. Der Engine-Standardwert von
+{et-name} ist `1` (Friendly Fire an), was auch die cup-orthodoxe Einstellung
+ist — Teamkills unter FF sind ein taktischer Faktor (Panzer-Splash,
+schlecht getimte Artillerie), den das Cup-Spiel bewusst beibehält.
+
+Public-Server für Einsteiger schalten das häufig ab (`0`), um Griefing die
+Angriffsfläche zu nehmen, verlieren dadurch aber sinnvolle FF-Taktiken.
+
+[NOTE]
+====
+Im Cup-Spiel ist `g_friendlyFire 1` üblicherweise Pflicht. Ob
+<<cvar.vg_fun,vg_fun 0>> das aktiv erzwingt, ist eine
+Implementierungsentscheidung von {vg-name} — siehe <<cup-vs-fun-mode>>.
+====
+
+[[_examples_36]]
+==== Beispiele
+
+.Public-Server für Einsteiger
+[source]
+----
+set g_friendlyFire 0
+----
+
+.Cup-Server
+[source]
+----
+set g_friendlyFire 1
+----
+
+[[_see_also_88]]
+==== Siehe auch
+
+* <<cvar.g_complaintlimit>>
+* <<cvar.g_teamForceBalance>>

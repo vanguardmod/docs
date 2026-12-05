@@ -1,0 +1,28 @@
+[[cvar.vg_fun_throwknives_count]]
+=== vg_fun_throwknives_count
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `3`
+| Typ           | int
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name}
+| Im Cup-Mode   | ignoriert; das Feature ist aus, solange <<cvar.vg_fun>> `0` ist
+| Wertebereich  | `0` – `20` (begrenzt)
+| Seit          | v0.9.0
+| Bereich       | Server
+|===
+
+Messer pro Leben. Der Zähler wird bei jedem Spawn und jeder Wiederbelebung aufgefüllt; das Aufheben eines herumliegenden Messers gibt eines zurück.
+
+.Beispiel
+[source,console]
+----
+set vg_fun_throwknives_count 5
+----
+
+[[_see_also_44]]
+==== Siehe auch
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_throwknives>>

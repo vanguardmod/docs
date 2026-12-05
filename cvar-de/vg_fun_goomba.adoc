@@ -1,0 +1,38 @@
+// Source: vanguard fun-mode feature pack (unreleased, after v0.9.0):
+// src/game/g_vanguard.c (vg_Fun_Init registration, cup default) and
+// src/game/g_vg_funmods.c (vg_FunMods_Refresh clamps, behaviour).
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_goomba]]
+=== vg_fun_goomba
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `0`
+| Typ           | int (0/1)
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name}
+| Im Cup-Mode   | ignoriert; die Funktion ist aus, solange <<cvar.vg_fun>> `0` ist
+| Wertebereich  | `0` – `1`
+| Seit          | das Release nach v0.9.0 (unveröffentlicht)
+| Bereich       | Server
+|===
+
+Schaltet den Goomba-Stomp ein: Wer mit mindestens 300 Units/s Fallgeschwindigkeit (ein Fall aus etwa 56 Units bei `g_gravity 800`) auf dem Kopf eines lebenden Gegners landet, verletzt ihn. Schaden = Fallgeschwindigkeit / 10 × <<cvar.vg_fun_goomba_damage>>, also etwa 40 bei 100 Units Fallhöhe und 80 bei 400 Units. Der Springer prallt ab wie bei einem normalen Sprung; dieser Abpraller ist zu langsam für einen weiteren Stomp, daher gibt es keine Kette, wenn man auf einem Kopf stehen bleibt.
+
+Auf Teamkameraden steht man einfach. Der Kill zählt als `MOD_CRUSH` („was crushed“), daher brauchen Obituaries, Stats und Bots nichts Neues; Spawnschutz, Friendly Fire und Warmup-Regeln gelten wie bei jedem Schaden.
+
+[[vg_fun_goomba-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun 1
+set vg_fun_goomba 1
+----
+
+[[vg_fun_goomba-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_goomba_damage>>
+* <<fun-mode-pack-goomba>>

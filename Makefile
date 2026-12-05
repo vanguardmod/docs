@@ -31,10 +31,12 @@ THEME    := theme/vanguardmod-theme.yml
 # stays identical in both editions, the per-file pairing is a plain name
 # match, and the web-bundle workflow can export it like book/. The English
 # targets and file names are unchanged; German outputs carry "-de".
-# The German book still includes the English cvar/ and cmd/ pages (phase 1)
-# and parts of book/ (Appendix C tables), so it depends on those too.
+# The German book includes the German reference pages cvar-de/ and cmd-de/
+# (phase 2; same file names and ids as cvar/ and cmd/). It still depends on
+# $(SOURCES) as well: book-de/ pulls shared parts from book/ where needed,
+# and a rebuild after an English change is cheap.
 MASTER_DE  := book-de/master.adoc
-SOURCES_DE := $(shell find book-de -name '*.adoc' 2>/dev/null) $(SOURCES)
+SOURCES_DE := $(shell find book-de cvar-de cmd-de -name '*.adoc' 2>/dev/null) $(SOURCES)
 
 ASCIIDOCTOR     ?= bundle exec asciidoctor
 ASCIIDOCTOR_PDF ?= bundle exec asciidoctor-pdf
@@ -179,7 +181,7 @@ check:
 
 watch:
 	@command -v entr >/dev/null || { echo "entr not installed"; exit 1; }
-	@find book book-de cvar cmd theme -name '*.adoc' -o -name '*.yml' | entr -c make pdf pdf-de
+	@find book book-de cvar cmd cvar-de cmd-de theme -name '*.adoc' -o -name '*.yml' | entr -c make pdf pdf-de
 
 clean:
 	rm -rf $(OUT)

@@ -1,0 +1,28 @@
+[[cvar.vg_fun_throwknives]]
+=== vg_fun_throwknives
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `0`
+| Typ           | int (0/1)
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name}
+| Im Cup-Mode   | ignoriert; solange <<cvar.vg_fun>> auf `0` steht, sind Wurfmesser immer aus
+| Wertebereich  | `0` – `1`
+| Seit          | v0.9.0
+| Bereich       | Server
+|===
+
+Schaltet Wurfmesser ein. Spieler werfen das gehaltene Messer dann mit `weapalt` (standardmäßig MOUSE2) oder über ein Bind auf den Client-Befehl `vg_throwknife`. Das Messer fliegt auf einer Wurfparabel, verursacht <<cvar.vg_fun_throwknives_damage>>, zählt als Messer-Kill und bleibt danach auf dem Boden liegen; wer darüberläuft, bekommt ein Messer zurück. Bots werfen nicht.
+
+.Beispiel
+[source,console]
+----
+set vg_fun 1
+set vg_fun_throwknives 1
+----
+
+[[_see_also_43]]
+==== Siehe auch
+
+* <<cvar.vg_fun>>

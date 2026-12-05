@@ -1,0 +1,28 @@
+[[cvar.vg_fun_falldmg_gib_health]]
+=== vg_fun_falldmg_gib_health
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `-175`
+| Typ           | int
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name}
+| Im Cup-Mode   | ignoriert; der Engine-Wert `-175` gilt, solange <<cvar.vg_fun>> `0` ist
+| Wertebereich  | `-1000` – `0`
+| Seit          | v0.7.1
+| Bereich       | Server
+|===
+
+Gesundheitsschwelle für die Gib-Entscheidung bei einem tödlichen Sturz (`EV_FALL_NDIE`). Mit dem Engine-Wert `-175` gibbt ein tödlicher Sturz immer; mit `-300` praktisch nie, sodass der Körper noch wiederbelebt werden kann.
+
+.Beispiel
+[source,console]
+----
+set vg_fun 1
+set vg_fun_falldmg_gib_health -300   // no gib on fall
+----
+
+[[_see_also_37]]
+==== Siehe auch
+
+* <<cvar.vg_fun>>

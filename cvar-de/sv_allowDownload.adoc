@@ -1,0 +1,50 @@
+[[cvar.sv_allowDownload]]
+=== sv_allowDownload
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `1` (aktiviert)
+| Typ           | bool (`0` oder `1`)
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | Engine ({et-name} / {etl-name})
+| Im Cup-Mode   | einstellbar; üblicherweise `0` (Clients bringen die Paks selbst mit)
+| Bereich       | Server
+|===
+
+Hauptschalter für das Auto-Download-System. Ist er aktiviert, wird einem
+Client, dem eines der benötigten Paks des Servers fehlt (z. B. das
+{vg-name}-Mod-PK3 oder eine eigene Map), die Datei über den Download-Kanal
+der Engine angeboten.
+
+Zwei Übertragungswege stehen zur Verfügung; beide werden über diese Cvar
+freigeschaltet:
+
+* **UDP**-Download im Protokoll — langsam, ein einzelner Stream, belastet den
+  Upload des Servers. Wird verwendet, wenn keine HTTP-Umleitung konfiguriert ist.
+* **HTTP-Umleitung** über <<cvar.sv_wwwDownload>> + <<cvar.sv_wwwBaseURL>>
+  — viel schneller, lagert die Bandbreite aus.
+
+[[_examples_22]]
+==== Beispiele
+
+.Public-Server (Downloads an, HTTP bevorzugt)
+[source]
+----
+set sv_allowDownload  1
+set sv_wwwDownload    1
+set sv_wwwBaseURL     "http://example.org/etpaks"
+----
+
+.Cup-Server (von Clients wird erwartet, dass sie die Paks selbst mitbringen)
+[source]
+----
+set sv_allowDownload 0
+----
+
+[[_see_also_75]]
+==== Siehe auch
+
+* <<cvar.sv_wwwDownload>>
+* <<cvar.sv_wwwBaseURL>>
+* <<cvar.sv_wwwDlDisconnected>>
+* <<cvar.sv_pure>>

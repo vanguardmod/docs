@@ -1,0 +1,26 @@
+[[cvar.g_balancedteams]]
+=== g_balancedteams
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `0`
+| Typ           | bool (`0` oder `1`)
+| Flags         | `CVAR_SERVERINFO` `CVAR_ROM`
+| Herkunft      | Spielmodul ({etl-name})
+| Im Cup-Mode   | schreibgeschützt (CVAR_ROM)
+| Bereich       | Server
+|===
+
+Schreibgeschütztes Flag, das in der Serverinfo veröffentlicht wird. Der Gamecode setzt es intern,
+wenn die beiden Teams gerade ausgeglichen sind (gemessen am
+Balance-Kriterium des Gamecodes); es wird vom Serverbrowser und von der
+Callvote-Balance-Logik verwendet.
+
+Dies ist **kein** einstellbarer Wert: Das Flag `CVAR_ROM` bedeutet, dass es sich weder
+aus der `server.cfg` noch per `rcon` setzen lässt. Die Balance-Steuerung für Admins ist
+<<cvar.g_teamForceBalance>>.
+
+[[_see_also_90]]
+==== Siehe auch
+
+* <<cvar.g_teamForceBalance>>

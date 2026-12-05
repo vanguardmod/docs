@@ -1,0 +1,36 @@
+// Source: vanguard fun-mode feature pack (unreleased, after v0.9.0):
+// src/game/g_vanguard.c (vg_Fun_Init registration, cup default) and
+// src/game/g_vg_funmods.c (vg_FunMods_Refresh clamps, behaviour).
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_lowgrav]]
+=== vg_fun_lowgrav
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `1.0`
+| Typ           | float
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name}
+| Im Cup-Mode   | ignoriert; solange <<cvar.vg_fun>> `0` ist, gilt der Standardwert
+| Wertebereich  | `0.1` – `1.0` (begrenzt)
+| Seit          | das Release nach v0.9.0 (unveröffentlicht)
+| Bereich       | Server
+|===
+
+Faktor für die Schwerkraft der Spieler: `0.5` = halbe Schwerkraft, höhere und längere Sprünge. Er wird jeden Frame auf die eigene Schwerkraft jedes Spielers angewendet; <<etl-cvar.g_gravity>> selbst wird nie geändert, daher muss nichts zurückgesetzt werden, wenn die Funktion oder der Fun-Mode ausgeschaltet wird, und Granaten und Items behalten die normale Schwerkraft. Der Client sagt das voraus.
+
+[[vg_fun_lowgrav-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun 1
+set vg_fun_lowgrav 0.5
+----
+
+[[vg_fun_lowgrav-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun>>
+* <<etl-cvar.g_gravity>>
+* <<fun-mode-pack-movement>>

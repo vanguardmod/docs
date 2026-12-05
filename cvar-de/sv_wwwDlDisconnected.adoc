@@ -1,0 +1,37 @@
+[[cvar.sv_wwwDlDisconnected]]
+=== sv_wwwDlDisconnected
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `0` (deaktiviert)
+| Typ           | bool (`0` oder `1`)
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | Engine ({et-name} / {etl-name})
+| Im Cup-Mode   | einstellbar
+| Bereich       | Server
+|===
+
+Wenn aktiviert, weist der Server einen herunterladenden Client an, die Verbindung
+zum Spiel zu **trennen**, solange die Übertragung per HTTP-Weiterleitung läuft, und sich wieder zu verbinden,
+sobald die Datei angekommen ist. Das gibt den Spielerplatz des Servers für die
+Dauer des Downloads frei — nützlich auf einem vollen Public-Server, auf dem ein
+langsamer Client sonst minutenlang einen Platz belegt.
+
+Wirkt nur, wenn <<cvar.sv_wwwDownload>> = `1` ist.
+
+[[_examples_25]]
+==== Beispiele
+
+.Public-Server: Platz während Downloads freigeben
+[source]
+----
+set sv_wwwDownload       1
+set sv_wwwDlDisconnected 1
+----
+
+[[_see_also_78]]
+==== Siehe auch
+
+* <<cvar.sv_wwwDownload>>
+* <<cvar.sv_wwwBaseURL>>
+* <<cvar.sv_allowDownload>>

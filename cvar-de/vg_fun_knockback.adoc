@@ -1,0 +1,36 @@
+// Source: vanguard fun-mode feature pack (unreleased, after v0.9.0):
+// src/game/g_vanguard.c (vg_Fun_Init registration, cup default) and
+// src/game/g_vg_funmods.c (vg_FunMods_Refresh clamps, behaviour).
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_knockback]]
+=== vg_fun_knockback
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `1.0`
+| Typ           | float
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name}
+| Im Cup-Mode   | ignoriert; solange <<cvar.vg_fun>> `0` ist, gilt der Standardwert
+| Wertebereich  | `0` – `10` (begrenzt)
+| Seit          | das Release nach v0.9.0 (unveröffentlicht)
+| Bereich       | Server
+|===
+
+Faktor für den Rückstoß, den ein Spieler bekommt, wenn er Schaden nimmt. `0` = kein Rückstoß, `3` = dreifacher normaler Rückstoß; über `1` wächst auch die normale Obergrenze für Explosions-Rückstoß um denselben Faktor.
+
+[[vg_fun_knockback-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun 1
+set vg_fun_knockback 3
+----
+
+[[vg_fun_knockback-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun>>
+* <<etl-cvar.g_knockback>>
+* <<fun-mode-pack-knockback>>

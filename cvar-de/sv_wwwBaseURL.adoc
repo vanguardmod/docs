@@ -1,0 +1,39 @@
+[[cvar.sv_wwwBaseURL]]
+=== sv_wwwBaseURL
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `""` (leer)
+| Typ           | string (URL-Präfix, ohne abschließenden Schrägstrich)
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | Engine ({et-name} / {etl-name})
+| Im Cup-Mode   | einstellbar
+| Bereich       | Server
+|===
+
+Basis-URL für den Download per HTTP-Weiterleitung. Die Engine hängt den
+relativen Pak-Pfad an dieses Präfix an und weist den Client, dem das Pak fehlt, an,
+es von dort zu holen. Damit das wirkt, muss <<cvar.sv_wwwDownload>> = `1` sein.
+
+Der HTTP-Server, auf den du hier verweist, sollte dasselbe `vanguard/`-Layout
+spiegeln (und alle eigenen `etmain/`-Inhalte, die du anbietest), damit eine Anfrage
+nach `vanguard/vanguard-vX.Y.Z.pk3` auf eine echte Datei zeigt. Einfaches
+Hosting statischer Dateien (Apache, nginx, S3) genügt — ein spezielles,
+{etl-name}-fähiges Backend ist nicht nötig.
+
+[[_examples_24]]
+==== Beispiele
+
+.In der `server.cfg` setzen
+[source]
+----
+set sv_wwwDownload 1
+set sv_wwwBaseURL  "http://example.org/etpaks"
+----
+
+[[_see_also_77]]
+==== Siehe auch
+
+* <<cvar.sv_wwwDownload>>
+* <<cvar.sv_wwwDlDisconnected>>
+* <<cvar.sv_allowDownload>>

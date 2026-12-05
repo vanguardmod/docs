@@ -1,0 +1,40 @@
+[[cvar.g_floodProtection]]
+=== g_floodProtection
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `1` (aktiviert)
+| Typ           | bool (`0` oder `1`)
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | Spielmodul ({etl-name})
+| Im Cup-Mode   | einstellbar; üblicherweise `1`
+| Bereich       | Server
+|===
+
+Hauptschalter für den Chat-Flood-Schutz auf Mod-Seite. Bei `1` werden
+Clients gedrosselt, die innerhalb des Zeitfensters <<cvar.g_floodWait>> mehr
+als <<cvar.g_floodLimit>> Befehle der Chat-Klasse senden.
+
+Der Schutz auf Mod-Seite behandelt Chat, Voice-Makros, Vote-Aufrufe und
+andere im Spiel sichtbare Befehle. Das Engine-seitige
+<<cvar.sv_floodProtect,sv_floodProtect>> behandelt den tiefer liegenden
+Strom zuverlässiger Befehle, und das {etl-name}-Spielmodul deaktiviert es
+automatisch, wenn diese Cvar `1` ist, um doppeltes Drosseln zu vermeiden.
+
+[[_examples_29]]
+==== Beispiele
+
+.Standard
+[source]
+----
+set g_floodProtection 1
+set g_floodLimit      5
+set g_floodWait       1000
+----
+
+[[_see_also_82]]
+==== Siehe auch
+
+* <<cvar.g_floodLimit>>
+* <<cvar.g_floodWait>>
+* <<cvar.sv_floodProtect>>

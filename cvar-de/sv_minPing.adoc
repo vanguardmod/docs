@@ -1,0 +1,34 @@
+[[cvar.sv_minPing]]
+=== sv_minPing
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `0` (kein Minimum)
+| Typ           | int (Millisekunden)
+| Flags         | `CVAR_ARCHIVE_ND` `CVAR_SERVERINFO`
+| Herkunft      | Engine ({et-name} / {etl-name})
+| Im Cup-Mode   | einstellbar; Cup-Konvention ist `0` (nicht nach Mindest-Ping ausschließen)
+| Bereich       | Server
+|===
+
+Minimaler Ping, den ein Client zum Spielen haben muss. Ursprünglich
+gedacht, um Clients mit LAN-Latenz von Public-Servern fernzuhalten (damit
+sie eine Latenz nahe null nicht ausnutzen können), ist das heute
+größtenteils historisch — modernes faires Spiel profitiert nicht davon.
+
+`0` schaltet die Untergrenze ab. Ein Wert ungleich null weist verbindende
+Clients ab, deren Ping *niedriger* als die Untergrenze ist.
+
+[[_examples_26]]
+==== Beispiele
+
+.Standard — kein Minimum
+[source]
+----
+set sv_minPing 0
+----
+
+[[_see_also_79]]
+==== Siehe auch
+
+* <<cvar.sv_maxPing>>

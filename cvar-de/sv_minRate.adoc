@@ -1,0 +1,43 @@
+[[cvar.sv_minRate]]
+=== sv_minRate
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `0` (keine Untergrenze pro Client)
+| Typ           | int (Bytes pro Sekunde)
+| Flags         | `CVAR_ARCHIVE_ND` `CVAR_SERVERINFO`
+| Herkunft      | Engine ({et-name} / {etl-name})
+| Im Cup-Mode   | einstellbar; Cup-Konvention ist `15000` oder höher
+| Bereich       | Server
+|===
+
+Untergrenze der Uplink-Rate pro Client, in Bytes pro Sekunde. Der Server
+hebt die Cvar `rate` jedes Clients beim Verbinden auf diesen Wert **an**.
+`0` schaltet die Untergrenze ab.
+
+Das Zusammenspiel mit <<cvar.sv_maxRate>> ist asymmetrisch:
+`sv_minRate`/`sv_maxRate` zwingen die `rate` pro Client gemeinsam in ein
+gewähltes Fenster. Auf einem Cup-Server mit hoher Tickrate verhindert die
+Untergrenze, dass sich ein Client versehentlich auf einen Wert unter dem
+drosselt, was <<cvar.sv_fps,Snapshots mit 40 Hz>> brauchen.
+
+[[_examples_20]]
+==== Beispiele
+
+.Public-Server mit moderater Untergrenze
+[source]
+----
+set sv_minRate 5000
+----
+
+.Cup-Server mit hoher Untergrenze
+[source]
+----
+set sv_minRate 15000
+----
+
+[[_see_also_73]]
+==== Siehe auch
+
+* <<cvar.sv_maxRate>>
+* <<cvar.sv_fps>>

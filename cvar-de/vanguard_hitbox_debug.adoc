@@ -1,0 +1,42 @@
+[[cvar.vanguard_hitbox_debug]]
+=== vanguard_hitbox_debug
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `0`
+| Typ           | bool (`0` oder `1`)
+| Flags         | keine
+| Seit          | v0.4.3
+| Bereich       | Server
+|===
+
+Schaltet die `VG_DIAG:`-Konsolenausgabe des Multi-Region-Hitbox-Subsystems
+ein und aus. Wenn aktiviert, gibt jeder Kugeltreffer auf einen Spieler eine
+Zeile mit dem Ergebnis des Kapseltests aus (Impactpoint, Treffertyp,
+Trace-Fraction, Todesart) und, wenn keine Kapsel getroffen wurde, eine zweite
+Zeile, ob der Strict-Modus den Treffer verworfen oder als Splash-Schaden
+durchgelassen hat. Die Zeilenformate stehen in <<multiregion-diagnostics>>.
+
+`vanguard_hitbox_debug 0` *(Standard)*::
+  Keine Diagnoseausgabe.
+
+`vanguard_hitbox_debug 1`::
+  `VG_DIAG:`-Zeilen pro Treffer werden auf der Serverkonsole ausgegeben (nicht
+  in <<cvar.g_log>>; nutze die Engine-Cvar `logfile`, um sie in
+  `etconsole.log` mitzuschreiben). Ein Wechsel `0 → 1` schaltet außerdem den
+  einmaligen `VG_DIAG_DUMP:`-Block (siehe <<cvar.vanguard_diag_dump>>) für den
+  nächsten Kugeltreffer erneut scharf.
+
+[NOTE]
+====
+Die Diagnoseausgabe ist sehr umfangreich und nicht für dauerhaft laufende
+Produktionsserver geeignet — nutze sie beim Testen und deaktiviere sie danach
+wieder.
+====
+
+[[_see_also_17]]
+==== Siehe auch
+
+* <<cvar.vanguard_hitbox_strict>>
+* <<cvar.vanguard_diag_dump>>
+* <<multiregion-hitbox>>

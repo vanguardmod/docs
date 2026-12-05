@@ -1,0 +1,36 @@
+[[cvar.sv_maxPing]]
+=== sv_maxPing
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `0` (kein Maximum)
+| Typ           | int (Millisekunden)
+| Flags         | `CVAR_ARCHIVE_ND` `CVAR_SERVERINFO`
+| Herkunft      | Engine ({et-name} / {etl-name})
+| Im Cup-Mode   | einstellbar; Cup-Konvention ist eine regionale Obergrenze (z. B. `150`)
+| Bereich       | Server
+|===
+
+Maximaler Ping, den ein Client haben darf. Verbindende Clients über diesem
+Wert werden abgewiesen; bereits verbundene Clients, deren Ping während des
+Spiels darüber steigt, werden verwarnt und schließlich gekickt.
+
+`0` schaltet die Obergrenze ab. Typischerweise hält man damit Clients aus
+weit entfernten Regionen von einem regionalen Server fern, auf dem ihre
+Latenz das Lag-Compensation-Fenster für die Multi-Region-Kapseln
+unfair belasten würde (<<multiregion-hitbox>>).
+
+[[_examples_27]]
+==== Beispiele
+
+.Europäischer Cup-Server: Obergrenze 150 ms
+[source]
+----
+set sv_maxPing 150
+----
+
+[[_see_also_80]]
+==== Siehe auch
+
+* <<cvar.sv_minPing>>
+* <<multiregion-hitbox>>

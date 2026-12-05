@@ -1,0 +1,65 @@
+[[cvar.g_debugHitboxes]]
+=== g_debugHitboxes
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `0`
+| Typ           | int oder ein Entity-Klassenname
+| Flags         | `CVAR_CHEAT`
+| Herkunft      | Spielmodul ({etl-name})
+| Im Cup-Mode   | auf einem normalen Server nicht verfügbar: `CVAR_CHEAT` erfordert `sv_cheats 1` (eine mit `devmap` geladene Map)
+| Bereich       | Server
+|===
+
+Zeichnet die achsenparallele Bounding Box (AABB) der Engine für
+ausgewählte Entities als Railtrail-Umrisse, damit ein Entwickler die Box
+sieht, gegen die der Server tracet. Die Umrisse sind echte temporäre
+Entities, die an jeden Client gesendet werden, was Bandbreite kostet; die
+Mod hört auf zu zeichnen, wenn weniger als 64 freie Entity-Slots übrig
+sind.
+
+Das ist die Box der *Engine*, nicht die Multi-Region-Kapseln von
+{vg-name}. Für den Kapsel-Treffertest verwende <<cvar.vanguard_hitbox_debug>>
+und die in <<multiregion-diagnostics>> beschriebene Ausgabe `VG_DIAG:`.
+Bei einem Spieler ist die AABB weiterhin das, was Splash-Schaden und der
+erste, grobe Trace treffen; die Kapseln entscheiden die Körperzone erst,
+nachdem diese Box getroffen wurde.
+
+Eine Zahl wählt einen Entity-Typ aus (immer nur einen):
+
+[cols="1,3",options="header",frame=all]
+|===
+| Wert | Umrissene Entities
+
+| `0`  | keine (Standardwert)
+| `3`  | Spieler und Leichen (oben auf die echte Hitbox-Höhe beschnitten)
+| `4`  | Geschosse (Granaten, Raketen, ...)
+| `5`  | explosive Map-Objekte
+| `6`  | Items (Waffen, Munitions- und Medipacks am Boden)
+| `7`  | Mover (Türen, Aufzüge)
+| `8`  | MG42-Läufe
+| `9`  | Baubare Objekte und ihre Markierungen
+| `10` | Trigger (Teleporter, Ziel- und Flaggen-Trigger)
+| `11` | Gesundheits- und Munitionsschränke, Heiler, Versorger
+| `12` | Alarmkästen, Requisiten, Fallen
+| `13` | Spielmodelle
+| `14` | allgemeine Entities
+| `15` | Luftangriffsflugzeuge
+|===
+
+Jede andere Zahl zeichnet nichts. Ein Wert, der mit einem Buchstaben
+beginnt, wird stattdessen als Klassenname gelesen: Nur Entities dieser
+Klasse werden umrissen, zum Beispiel `g_debugHitboxes func_explosive`.
+
+.Beispiel (nur lokaler Testserver)
+[source,console]
+----
+devmap goldrush
+set g_debugHitboxes 3
+----
+
+[[_see_also_100]]
+==== Siehe auch
+
+* <<cvar.vanguard_hitbox_debug>>
+* <<multiregion-hitbox>>

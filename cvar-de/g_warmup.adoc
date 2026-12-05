@@ -1,0 +1,43 @@
+[[cvar.g_warmup]]
+=== g_warmup
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `60` (Sekunden)
+| Typ           | int (Sekunden)
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | Spielmodul ({etl-name})
+| Im Cup-Mode   | einstellbar; im Cup üblich ist ein kurzer Wert (5–10 s)
+| Bereich       | Server
+|===
+
+Länge der Warmup-Phase vor dem Start eines Matches. Nur aktiv, wenn
+<<cvar.g_doWarmup>> = `1` ist.
+
+Public-Server fahren ein langes Warmup, damit Neuankömmlinge sich einfinden
+können; Cup-Server fahren ein kurzes Warmup, weil beide Teams feststehen und
+bereit sind.
+
+[[_examples_34]]
+==== Beispiele
+
+.Public-Server für Einsteiger
+[source]
+----
+set g_doWarmup 1
+set g_warmup   30
+----
+
+.Cup-Server
+[source]
+----
+set g_doWarmup 1
+set g_warmup   10
+----
+
+[[_see_also_86]]
+==== Siehe auch
+
+* <<cvar.g_doWarmup>>
+* <<cvar.match_warmupDamage>>
+* <<cvar.match_readypercent>>

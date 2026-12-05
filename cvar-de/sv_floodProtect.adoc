@@ -1,0 +1,46 @@
+[[cvar.sv_floodProtect]]
+=== sv_floodProtect
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `1` (aktiviert)
+| Typ           | bool (`0` oder `1`)
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | Engine ({et-name} / {etl-name})
+| Im Cup-Mode   | einstellbar; üblicherweise `1`
+| Bereich       | Server
+|===
+
+Flood-Schutz auf Engine-Seite. Drosselt bestimmte zuverlässige Client-Befehle,
+damit ein einzelner Client den Server nicht durch Spam zum Stillstand bringen kann.
+Arbeitet eine Ebene unterhalb des modseitigen
+<<cvar.g_floodProtection,Chat-Flood-Schutzes>>: Dieser schützt die Engine,
+jener schützt den Spiel-Chat.
+
+[NOTE]
+====
+Das Spielmodul von {etl-name} deaktiviert `sv_floodProtect` beim Start, wenn sein eigener
+modseitiger Flood-Schutz (<<cvar.g_floodProtection>>) aktiviert ist,
+weil die beiden Ebenen unterschiedliche Befehlsgruppen drosseln und die Engine-Ebene
+Mod-Befehle verdecken kann. Beim Start der Mod erscheint eine Info-Zeile:
+`mod-sided flood protection enabled, disabling server-side protection.`
+
+Mit anderen Worten: Wenn du mehrstufigen Schutz willst, setze `g_floodProtection
+1` und lass die Mod die Engine-Ebene für dich verwalten.
+====
+
+[[_examples_28]]
+==== Beispiele
+
+.Standard
+[source]
+----
+set sv_floodProtect 1
+----
+
+[[_see_also_81]]
+==== Siehe auch
+
+* <<cvar.g_floodProtection>>
+* <<cvar.g_floodLimit>>
+* <<cvar.g_floodWait>>

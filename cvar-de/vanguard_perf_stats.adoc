@@ -1,0 +1,37 @@
+[[cvar.vanguard_perf_stats]]
+=== vanguard_perf_stats
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `0`
+| Typ           | bool (`0` oder `1`)
+| Flags         | `CVAR_TEMP` (nicht gespeichert)
+| Herkunft      | {vg-name}
+| Seit          | v0.7.1.1
+| Bereich       | Server
+|===
+
+Performance-Diagnose für den Multi-Region-Treffertest. Mit `1` schreibt der
+Server einmal pro Sekunde eine Zeile in seine Konsole, sofern in dieser
+Sekunde mindestens ein Treffertest lief:
+
+[source]
+----
+VG_Perf: <n> traces in 1s, bone-cache hits/miss <h>/<m>, tag-cache hit-rate <p>% (<hits>/<lookups>)
+----
+
+* `traces` -- Multi-Region-Treffertests in der letzten Sekunde;
+* `bone-cache` -- wie oft die Skelett-Pose eines Spielers wiederverwendet
+  statt neu berechnet wurde;
+* `tag-cache` -- dasselbe für die Befestigungspunkte, an denen die Kapseln
+  hängen, als Prozentwert.
+
+Hohe Trefferquoten bedeuten, dass die Caches Arbeit sparen. Die Zeile ist
+für Lasttests gedacht (zum Beispiel viele Bots auf einem Testserver), nicht
+für Match-Server. Nicht gespeichert, daher nach einem Neustart wieder `0`.
+
+[[_see_also_21]]
+==== Siehe auch
+
+* <<multiregion-hitbox>>
+* <<cvar.vanguard_hitbox_debug>>

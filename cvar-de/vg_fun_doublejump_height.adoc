@@ -1,0 +1,21 @@
+[[cvar.vg_fun_doublejump_height]]
+=== vg_fun_doublejump_height
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `270`
+| Typ           | int (ups)
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name}
+| Im Cup-Mode   | ignoriert; der Engine-Wert `270` gilt, solange <<cvar.vg_fun>> `0` ist
+| Wertebereich  | `0` – `1000`
+| Seit          | v0.7.2
+| Bereich       | Server
+|===
+
+Vertikale Geschwindigkeit des zweiten Sprungs. Der normale Sprung der Engine ist `270`; `200` ergibt einen spürbar niedrigeren zweiten Sprung.
+
+[[_see_also_25]]
+==== Siehe auch
+
+* <<cvar.vg_fun>>

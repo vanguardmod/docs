@@ -22,8 +22,16 @@ the release workflow uses it as the GitHub Release description.
   `vg_fun_dragbodies`), the command page `vg_funinfo`, a new section
   *Fun Mode features* (`#fun-mode-pack`) in the Cup vs Fun chapter (EN
   and DE), the new rows in the locked sub-cvar table and the
-  `Active features` line of `vg_status`. The "no announcement on
+  `Active features` line of `vg_status`; German pages in `cvar-de/` and
+  `cmd-de/`. The "no announcement on
   connect" note is replaced by the join line.
+- German edition, phase 2: every cvar and command page is translated
+  (`cvar-de/`, 103 pages; `cmd-de/`, 7 pages; same file names and ids as
+  `cvar/` and `cmd/`). German chapters 6 and 7 include them; the
+  "noch englisch" notes are gone. `tools/check_editions.py` requires a
+  German counterpart with the same ids for every English page. The
+  web-bundle workflow exports `cvar-de/` and `cmd-de/` when a docs tag
+  contains them.
 - Appendix A, config builder: the user interface is bilingual
   (English/German; OS locale, menu *Language / Sprache*, `--lang en|de`,
   `VGM_LANG`); generated `server.cfg` and cvar names stay English

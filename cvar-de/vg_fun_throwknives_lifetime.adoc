@@ -1,0 +1,28 @@
+[[cvar.vg_fun_throwknives_lifetime]]
+=== vg_fun_throwknives_lifetime
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `30`
+| Typ           | int (Sekunden)
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name}
+| Im Cup-Mode   | ignoriert; die Funktion ist aus, solange <<cvar.vg_fun>> `0` ist
+| Wertebereich  | `5` – `300` (begrenzt)
+| Seit          | v0.9.0
+| Bereich       | Server
+|===
+
+Sekunden nach dem Wurf, bis das Messer verschwindet, auch wenn es unbeansprucht am Boden liegt.
+
+.Beispiel
+[source,console]
+----
+set vg_fun_throwknives_lifetime 60
+----
+
+[[_see_also_48]]
+==== Siehe auch
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_throwknives>>

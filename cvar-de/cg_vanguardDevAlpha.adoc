@@ -1,0 +1,23 @@
+[[cvar.cg_vanguardDevAlpha]]
+=== cg_vanguardDevAlpha
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `0.4`
+| Typ           | float, `0.0` – `1.0`
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name} (Client-Spielmodul)
+| Seit          | v0.4.3
+| Bereich       | Client
+|===
+
+Deckkraft des Entwickler-Hitbox-Overlays, das unter
+<<cvar.vanguard_dev>> gezeichnet wird: `0.0` ist unsichtbar, `1.0` voll
+deckend. Werte außerhalb des Bereichs werden begrenzt. Niedrigere Werte
+lassen die Spielermodelle hinter den Drahtgittern sichtbar.
+
+[[_see_also]]
+==== Siehe auch
+
+* <<cvar.cg_vanguardDevHitboxes>>
+* <<cvar.cg_vanguardDevMultibox>>

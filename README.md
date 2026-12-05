@@ -76,6 +76,8 @@ override it with `make pdf VERSION=0.5.0`.
     book-de/     German edition: same file names and section ids as book/
     cvar/        one page per cvar, included from book/06-cvars.adoc
     cmd/         one page per console command, included from book/07-commands.adoc
+    cvar-de/ cmd-de/
+                 German pages (same names and ids), included from book-de/
     images/      figures (book sets :imagesdir: to this folder)
     theme/       asciidoctor-pdf theme (VanguardMod branding)
     bin/setup    one-time Bundler setup
@@ -123,20 +125,23 @@ like `book/`.
 | Release assets | `vanguardmod-manual-vX.Y.Z.{pdf,html}`, `-web.zip` | `vanguardmod-manual-vX.Y.Z-de.{pdf,html}`, `-de-web.zip` |
 | Bundle manifest | `"lang": "en"` | `"lang": "de"`, labels "Kapitel n" / "Anhang X" |
 
-**Phase 1 (now):** all chapter prose, the preface and Appendix A are
-German. The German book includes the English `cvar/` and `cmd/` pages and
-the English Appendix C tables (`include::../book/appendix-c-etl-server-cvars.adoc[tag=tables]`)
-with a note that they are not translated yet. Appendix B is generated
-with German headings (`gen_reference.py --out-de`, written by
-`make reference` next to the English file).
+**Phase 1 (done):** all chapter prose, the preface and Appendix A are
+German. Appendix B is generated with German headings
+(`gen_reference.py --out-de`, written by `make reference` next to the
+English file).
 
-**Phase 2 (planned):** `cvar-de/` and `cmd-de/` with the same file names
-and ids as `cvar/` and `cmd/` (the check requires a folder to be complete
-once it exists); German chapters 6 and 7 include them instead of the
-English pages; Appendix C tables translated in `book-de/`. Done as the
-first step: every heading inside the cvar/cmd pages has an explicit id
-with exactly the value Asciidoctor generated before (`[[_see_also_7]]`),
-so no URL changed and a translated title cannot change it.
+**Phase 2 (reference pages done):** `cvar-de/` and `cmd-de/` hold the
+German cvar and command pages, with the same file names and ids as
+`cvar/` and `cmd/`; German chapters 6 and 7 include them. Every heading
+inside the pages has an explicit id with exactly the value Asciidoctor
+generated before (`[[_see_also_7]]`), so no URL changed and a translated
+title cannot change it. The check requires every English page to have a
+German counterpart with the same ids: **a new or changed page in `cvar/`
+or `cmd/` comes with its `cvar-de/` / `cmd-de/` translation in the same
+pull request.** Header labels in the German pages: Standardwert, Typ,
+Flags, Herkunft, Seit, Im Cup-Mode, Wertebereich, Bereich (commands:
+Berechtigung, Aufruf, Seit, Bereich). Still English: the Appendix C
+tables (included from `book/` until they are translated in `book-de/`).
 
 **Ids in new cvar/cmd pages:** every heading needs an explicit id (the
 check fails otherwise). Copying the old auto style would collide, so

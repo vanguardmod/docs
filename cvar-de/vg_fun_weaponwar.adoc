@@ -1,0 +1,47 @@
+// Source: vanguard fun-mode feature pack (unreleased, after v0.9.0):
+// src/game/g_vanguard.c (vg_Fun_Init registration, cup default) and
+// src/game/g_vg_funmods.c (vg_FunMods_Refresh clamps, behaviour).
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_weaponwar]]
+=== vg_fun_weaponwar
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | leer (kein Waffenkrieg)
+| Typ           | String
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name}
+| Im Cup-Mode   | ignoriert; die Funktion ist aus, solange <<cvar.vg_fun>> `0` ist
+| Wertebereich  | leer, `panzer`, `sniper`, `rifle`, `knife`
+| Seit          | das Release nach v0.9.0 (unveröffentlicht)
+| Bereich       | Server
+|===
+
+Startet einen Waffenkrieg: Jeder Spieler spawnt nur mit dieser Waffe plus dem Messer. Leer *(Standard)* = kein Krieg. Groß- und Kleinschreibung spielen keine Rolle; jeder andere Wert schaltet den Krieg aus und schreibt eine Warnung in die Serverkonsole.
+
+`panzer`:: Panzerfaust (Allies: Bazooka), 4 Raketen. Die Panzerfaust bleibt nach dem Schuss in der Hand.
+`sniper`:: K43 (Allies: Garand), mit Zielfernrohr.
+`rifle`:: Kar98 (Allies: M1 Carbine), ohne Gewehrgranaten-Aufsatz.
+`knife`:: nur das Messer.
+
+Die Klassen bleiben wählbar. Die Klasse bestimmt weiterhin Leben, Skills, Ladebalken und die Werkzeuge, mit denen eine Map spielbar bleibt: Zange und Dynamit (Engineer), Spritze, Adrenalin und Medipacks (Sanitäter), Munitionspakete (Field Ops). Alles andere, was tötet (Granaten, Pistolen, Minen, Satchel, Luft- und Artillerieschläge), fällt weg. Die Panzerfaust funktioniert für jede Klasse, nutzt aber den Klassen-Ladebalken: Ein Sanitäter, der eine Rakete abfeuert, wartet darauf, bevor er das nächste Medipack werfen kann.
+
+Bots spielen mit der Waffe mit, die sie bekommen. Kombiniere es mit <<cvar.vg_fun_headshotonly>> und <<cvar.vg_fun_instagib>> für einen Kopfschuss-Krieg mit einem Treffer.
+
+[[vg_fun_weaponwar-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun 1
+set vg_fun_weaponwar sniper
+----
+
+[[vg_fun_weaponwar-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_weaponwar_ammo_regen>>
+* <<cvar.vg_fun_weaponwar_damage>>
+* <<cvar.vg_fun_weaponwar_reload>>
+* <<fun-mode-pack-weapon-wars>>
