@@ -1,0 +1,35 @@
+// Source: vanguard fun-mode feature pack (unreleased, after v0.9.0):
+// src/game/g_vanguard.c (vg_Fun_Init registration, cup default) and
+// src/game/g_vg_funmods.c (vg_FunMods_Refresh clamps, behaviour).
+[[cvar.vg_fun_regen_ammo]]
+=== vg_fun_regen_ammo
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `0`
+| Type          | int (seconds)
+| Flags         | `CVAR_ARCHIVE`
+| Origin        | {vg-name}
+| In cup mode   | ignored; the feature is off while <<cvar.vg_fun>> is `0`
+| Range         | `0` – `300` (clamped)
+| Since         | the release after v0.9.0 (unreleased)
+| Scope         | server
+|===
+
+Ammo regeneration: every this many seconds each player gets one clip for every firearm he carries (each ammo type once), up to the normal maximum. Grenades and rifle grenades are not refilled. `0` *(default)* = off. During a weapon war <<cvar.vg_fun_weaponwar_ammo_regen>> is used instead.
+
+[[vg_fun_regen_ammo-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun 1
+set vg_fun_regen_ammo 15
+----
+
+[[vg_fun_regen_ammo-see-also]]
+==== See also
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_weaponwar_ammo_regen>>
+* <<fun-mode-pack-regeneration>>

@@ -1,0 +1,36 @@
+// Source: vanguard fun-mode feature pack (unreleased, after v0.9.0):
+// src/game/g_vanguard.c (vg_Fun_Init registration, cup default) and
+// src/game/g_vg_funmods.c (vg_FunMods_Refresh clamps, behaviour).
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_headshotonly]]
+=== vg_fun_headshotonly
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `0`
+| Typ           | int (0/1)
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name}
+| Im Cup-Mode   | ignoriert; die Funktion ist aus, solange <<cvar.vg_fun>> `0` ist
+| Wertebereich  | `0` – `1`
+| Seit          | das Release nach v0.9.0 (unveröffentlicht)
+| Bereich       | Server
+|===
+
+Nur Kopftreffer verletzen Spieler: Ein Treffer an jedem anderen Körperteil macht keinen Schaden und keinen Rückstoß. Goomba-Stomps zählen weiterhin. Explosionen treffen nie den Kopf, daher **verletzen Sprengstoffe in diesem Modus keine Spieler**; Fallen, Ertrinken und `/kill` funktionieren wie gewohnt.
+
+[[vg_fun_headshotonly-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun 1
+set vg_fun_headshotonly 1
+----
+
+[[vg_fun_headshotonly-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_instagib>>
+* <<fun-mode-pack-headshot-instagib>>

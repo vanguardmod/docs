@@ -1,0 +1,33 @@
+// Source: vanguard fun-mode feature pack (unreleased, after v0.9.0):
+// src/game/g_vanguard.c (vg_Fun_Init registration, cup default) and
+// src/game/g_vg_funmods.c (vg_FunMods_Refresh clamps, behaviour).
+[[cvar.vg_fun_weaponwar_damage]]
+=== vg_fun_weaponwar_damage
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `1.0`
+| Type          | float
+| Flags         | `CVAR_ARCHIVE`
+| Origin        | {vg-name}
+| In cup mode   | ignored; the feature is off while <<cvar.vg_fun>> is `0`
+| Range         | `0.1` – `10` (clamped)
+| Since         | the release after v0.9.0 (unreleased)
+| Scope         | server
+|===
+
+Damage multiplier for the war weapon, applied to player hits only (knife war: knife and backstab). Other damage is unchanged.
+
+[[vg_fun_weaponwar_damage-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun_weaponwar_damage 2.0
+----
+
+[[vg_fun_weaponwar_damage-see-also]]
+==== See also
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_weaponwar>>

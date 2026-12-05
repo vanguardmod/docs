@@ -1,0 +1,46 @@
+// Source: vanguard fun-mode feature pack (unreleased, after v0.9.0):
+// src/game/g_vanguard.c (vg_Fun_Init registration, cup default) and
+// src/game/g_vg_funmods.c (vg_FunMods_Refresh clamps, behaviour).
+[[cvar.vg_fun_weaponwar]]
+=== vg_fun_weaponwar
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | empty (no war)
+| Type          | string
+| Flags         | `CVAR_ARCHIVE`
+| Origin        | {vg-name}
+| In cup mode   | ignored; the feature is off while <<cvar.vg_fun>> is `0`
+| Range         | empty, `panzer`, `sniper`, `rifle`, `knife`
+| Since         | the release after v0.9.0 (unreleased)
+| Scope         | server
+|===
+
+Starts a weapon war: every player spawns with only this weapon plus the knife. Empty *(default)* = no war. Upper or lower case does not matter; any other value switches the war off and prints one warning on the server console.
+
+`panzer`:: Panzerfaust (Allies: Bazooka), 4 rockets. The player keeps the panzer after a shot.
+`sniper`:: K43 (Allies: Garand), scoped.
+`rifle`:: Kar98 (Allies: M1 Carbine), without the rifle-grenade launcher.
+`knife`:: knife only.
+
+Classes stay selectable. The class still decides health, skills, charge bars and the tools that keep a map playable: pliers and dynamite (engineer), syringe, adrenaline and med packs (medic), ammo packs (field ops). Everything else that kills (grenades, pistols, mines, satchel, airstrike and artillery) is removed. The panzer works for every class but uses the class charge bar, so a medic who fires a rocket waits for it before the next med pack.
+
+Bots take part with the weapon they get. Combine with <<cvar.vg_fun_headshotonly>> and <<cvar.vg_fun_instagib>> for a one-shot headshot war.
+
+[[vg_fun_weaponwar-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun 1
+set vg_fun_weaponwar sniper
+----
+
+[[vg_fun_weaponwar-see-also]]
+==== See also
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_weaponwar_ammo_regen>>
+* <<cvar.vg_fun_weaponwar_damage>>
+* <<cvar.vg_fun_weaponwar_reload>>
+* <<fun-mode-pack-weapon-wars>>

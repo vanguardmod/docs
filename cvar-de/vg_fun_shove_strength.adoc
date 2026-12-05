@@ -1,0 +1,34 @@
+// Source: vanguard fun-mode feature pack (unreleased, after v0.9.0):
+// src/game/g_vanguard.c (vg_Fun_Init registration, cup default) and
+// src/game/g_vg_funmods.c (vg_FunMods_Refresh clamps, behaviour).
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_shove_strength]]
+=== vg_fun_shove_strength
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `300`
+| Typ           | int (Units/s)
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name}
+| Im Cup-Mode   | ignoriert; die Funktion ist aus, solange <<cvar.vg_fun>> `0` ist
+| Wertebereich  | `50` – `2000` (begrenzt)
+| Seit          | das Release nach v0.9.0 (unveröffentlicht)
+| Bereich       | Server
+|===
+
+Schubs-Geschwindigkeit des Fun-Mode-Schubsens in Units pro Sekunde. `300` entspricht dem normalen Schubser (`g_shove 60` × 5); `800` lässt einen Spieler ein paar Meter fliegen.
+
+[[vg_fun_shove_strength-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun_shove_strength 600
+----
+
+[[vg_fun_shove_strength-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_shove>>

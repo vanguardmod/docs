@@ -1,0 +1,34 @@
+// Source: vanguard fun-mode feature pack (unreleased, after v0.9.0):
+// src/game/g_vanguard.c (vg_Fun_Init registration, cup default) and
+// src/game/g_vg_funmods.c (vg_FunMods_Refresh clamps, behaviour).
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_regen_health_delay]]
+=== vg_fun_regen_health_delay
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `5`
+| Typ           | int (Sekunden)
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name}
+| Im Cup-Mode   | ignoriert; die Funktion ist aus, solange <<cvar.vg_fun>> `0` ist
+| Wertebereich  | `0` – `60` (begrenzt)
+| Seit          | das Release nach v0.9.0 (unveröffentlicht)
+| Bereich       | Server
+|===
+
+Sekunden nach dem letzten Schaden, bevor <<cvar.vg_fun_regen_health>> einsetzt.
+
+[[vg_fun_regen_health_delay-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun_regen_health_delay 3
+----
+
+[[vg_fun_regen_health_delay-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_regen_health>>

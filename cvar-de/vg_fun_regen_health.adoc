@@ -1,0 +1,36 @@
+// Source: vanguard fun-mode feature pack (unreleased, after v0.9.0):
+// src/game/g_vanguard.c (vg_Fun_Init registration, cup default) and
+// src/game/g_vg_funmods.c (vg_FunMods_Refresh clamps, behaviour).
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_regen_health]]
+=== vg_fun_regen_health
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `0`
+| Typ           | int (HP pro Sekunde)
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name}
+| Im Cup-Mode   | ignoriert; die Funktion ist aus, solange <<cvar.vg_fun>> `0` ist
+| Wertebereich  | `0` – `100` (begrenzt)
+| Seit          | das Release nach v0.9.0 (unveröffentlicht)
+| Bereich       | Server
+|===
+
+Lebensregeneration: Jeder Spieler bekommt so viele HP pro Sekunde zurück, bis zu seinem Maximum, sobald seit dem letzten erlittenen Schaden <<cvar.vg_fun_regen_health_delay>> Sekunden vergangen sind. `0` *(Standard)* = aus.
+
+[[vg_fun_regen_health-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun 1
+set vg_fun_regen_health 5
+----
+
+[[vg_fun_regen_health-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_regen_health_delay>>
+* <<fun-mode-pack-regeneration>>

@@ -1,0 +1,34 @@
+// Source: vanguard fun-mode feature pack (unreleased, after v0.9.0):
+// src/game/g_vanguard.c (vg_Fun_Init registration, cup default) and
+// src/game/g_vg_funmods.c (vg_FunMods_Refresh clamps, behaviour).
+[[cvar.vg_fun_weaponwar_ammo_regen]]
+=== vg_fun_weaponwar_ammo_regen
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `0`
+| Type          | int (seconds)
+| Flags         | `CVAR_ARCHIVE`
+| Origin        | {vg-name}
+| In cup mode   | ignored; the feature is off while <<cvar.vg_fun>> is `0`
+| Range         | `0` – `300` (clamped)
+| Since         | the release after v0.9.0 (unreleased)
+| Scope         | server
+|===
+
+During a weapon war, every this many seconds each player gets one clip of the war weapon (one rocket in a panzer war), up to the normal maximum. `0` *(default)* = off. While a war runs, this replaces <<cvar.vg_fun_regen_ammo>>.
+
+[[vg_fun_weaponwar_ammo_regen-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun_weaponwar_ammo_regen 10
+----
+
+[[vg_fun_weaponwar_ammo_regen-see-also]]
+==== See also
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_weaponwar>>
+* <<cvar.vg_fun_regen_ammo>>

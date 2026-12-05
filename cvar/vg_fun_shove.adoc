@@ -1,0 +1,39 @@
+// Source: vanguard fun-mode feature pack (unreleased, after v0.9.0):
+// src/game/g_vanguard.c (vg_Fun_Init registration, cup default) and
+// src/game/g_vg_funmods.c (vg_FunMods_Refresh clamps, behaviour).
+[[cvar.vg_fun_shove]]
+=== vg_fun_shove
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `0`
+| Type          | int (0/1)
+| Flags         | `CVAR_ARCHIVE`
+| Origin        | {vg-name}
+| In cup mode   | ignored; only the stock shove (<<etl-cvar.g_shove>>) exists while <<cvar.vg_fun>> is `0`
+| Range         | `0` – `1`
+| Since         | the release after v0.9.0 (unreleased)
+| Scope         | server
+|===
+
+Turns the fun-mode shove on. A player pushes the player in front of him with `+activate` (the use key), with the speed of <<cvar.vg_fun_shove_strength>> and at most once per <<cvar.vg_fun_shove_cooldown>>. It works even when the stock shove is off (`g_shove 0`) and does no damage.
+
+{etl-name} already has a shove (<<etl-cvar.g_shove>>); this toggle builds on the same code, so its rules stay: a player with the spawn shield is never pushed, players on a mounted gun are not pushed, and a fall death after a shove is credited to the shover. One rule is added: a player who still has his own spawn shield can not shove *enemies* (no pushing out of the spawn), only teammates.
+
+[[vg_fun_shove-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun 1
+set vg_fun_shove 1
+----
+
+[[vg_fun_shove-see-also]]
+==== See also
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_shove_strength>>
+* <<cvar.vg_fun_shove_cooldown>>
+* <<etl-cvar.g_shove>>
+* <<fun-mode-pack-shove>>

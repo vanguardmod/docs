@@ -1,0 +1,35 @@
+// Source: vanguard fun-mode feature pack (unreleased, after v0.9.0):
+// src/game/g_vanguard.c (vg_Fun_Init registration, cup default) and
+// src/game/g_vg_funmods.c (vg_FunMods_Refresh clamps, behaviour).
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_dragbodies]]
+=== vg_fun_dragbodies
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `0`
+| Typ           | int (0/1)
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name}
+| Im Cup-Mode   | ignoriert; die Funktion ist aus, solange <<cvar.vg_fun>> `0` ist
+| Wertebereich  | `0` – `1`
+| Seit          | das Release nach v0.9.0 (unveröffentlicht)
+| Bereich       | Server
+|===
+
+Lässt Sanitäter verwundete Teamkameraden in Deckung ziehen. Ziele auf einen verwundeten (noch nicht getappten) Teamkameraden in Benutzen-Reichweite und **halte** `+activate`: Der Körper folgt dir, etwa 48 Units vor dir. Lässt du die Taste los, bleibt er liegen; das Ziehen endet auch, wenn der Körper wiederbelebt wird, tappt oder zerfetzt wird. Solange du ziehst, macht `+activate` nichts anderes. Bot-Sanitäter ziehen nicht; verwundete Bots können gezogen werden.
+
+[[vg_fun_dragbodies-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun 1
+set vg_fun_dragbodies 1
+----
+
+[[vg_fun_dragbodies-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun>>
+* <<fun-mode-pack-dragging>>

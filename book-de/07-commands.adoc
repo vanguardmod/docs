@@ -19,8 +19,8 @@ Wer <<cvar.rconPassword>> kennt, kann jeden Serverbefehl in diesem Kapitel
 ausführen; feiner abgestufte Rechte gibt es nicht. Zwei Befehle von
 {vg-name} können Spieler auch in ihrer eigenen Konsole eingeben:
 `/wg_status` (alle) und `/wg_players` (nur angemeldete Referees).
-`vg_throwknife` ist ein Spielerbefehl für Fun-Server, und `/vg_link`
-verknüpft einen Spieler mit einem Website-Konto.
+`vg_throwknife` und `/vg_funinfo` sind Spielerbefehle für Fun-Server,
+und `/vg_link` verknüpft einen Spieler mit einem Website-Konto.
 
 Client-Befehle (`/ready`, `/callvote`, `/ref`, `/team`, …) und Engine-Befehle
 (`map`, `map_restart`, `status`, `serverinfo`, …) sind unverändert von
@@ -39,6 +39,8 @@ die Cvar-Seiten in <<cvars>>.
 // Alphabetical. wg_denycache only exists while wg_bridge is set (it is
 // handled by the bridge provider); wg_cvarrules_apply is an internal
 // marker, documented because it shows up in the command list.
+include::../cmd-de/vg_funinfo.adoc[]
+
 include::../cmd-de/vg_link.adoc[]
 
 include::../cmd-de/vg_status.adoc[]

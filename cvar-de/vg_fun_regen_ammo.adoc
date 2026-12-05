@@ -1,0 +1,36 @@
+// Source: vanguard fun-mode feature pack (unreleased, after v0.9.0):
+// src/game/g_vanguard.c (vg_Fun_Init registration, cup default) and
+// src/game/g_vg_funmods.c (vg_FunMods_Refresh clamps, behaviour).
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_regen_ammo]]
+=== vg_fun_regen_ammo
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `0`
+| Typ           | int (Sekunden)
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name}
+| Im Cup-Mode   | ignoriert; die Funktion ist aus, solange <<cvar.vg_fun>> `0` ist
+| Wertebereich  | `0` – `300` (begrenzt)
+| Seit          | das Release nach v0.9.0 (unveröffentlicht)
+| Bereich       | Server
+|===
+
+Munitionsregeneration: Alle so viele Sekunden bekommt jeder Spieler ein Magazin für jede Schusswaffe, die er trägt (jede Munitionsart einmal), bis zum normalen Maximum. Granaten und Gewehrgranaten werden nicht aufgefüllt. `0` *(Standard)* = aus. Während eines Waffenkriegs gilt stattdessen <<cvar.vg_fun_weaponwar_ammo_regen>>.
+
+[[vg_fun_regen_ammo-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun 1
+set vg_fun_regen_ammo 15
+----
+
+[[vg_fun_regen_ammo-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_weaponwar_ammo_regen>>
+* <<fun-mode-pack-regeneration>>

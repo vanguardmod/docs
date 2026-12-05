@@ -19,6 +19,16 @@ the release workflow uses it as the GitHub Release description.
   [vanguardmod/media](https://github.com/vanguardmod/media) repository and,
   like the logo, are Copyright (c) VanguardMod, all rights reserved — not
   covered by this repository's GPL.
+- Fun Mode feature pack (mod release after v0.9.0): cvar pages for the
+  18 new cvars (`vg_fun_shove*`, `vg_fun_goomba*`, `vg_fun_weaponwar*`,
+  `vg_fun_headshotonly`, `vg_fun_instagib`, `vg_fun_infinitesprint`,
+  `vg_fun_lowgrav`, `vg_fun_regen_*`, `vg_fun_knockback`,
+  `vg_fun_dragbodies`), the command page `vg_funinfo`, a new section
+  *Fun Mode features* (`#fun-mode-pack`) in the Cup vs Fun chapter (EN
+  and DE), the new rows in the locked sub-cvar table and the
+  `Active features` line of `vg_status`; German pages in `cvar-de/` and
+  `cmd-de/`. The "no announcement on
+  connect" note is replaced by the join line.
 - German edition, phase 2: every cvar and command page is translated
   (`cvar-de/`, 103 pages; `cmd-de/`, 7 pages; same file names and ids as
   `cvar/` and `cmd/`). German chapters 6 and 7 include them; the
