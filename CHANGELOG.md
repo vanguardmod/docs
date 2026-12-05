@@ -13,6 +13,18 @@ the release workflow uses it as the GitHub Release description.
 
 ## [Unreleased]
 
+### Added
+
+- Fun Mode group D (chapter 5, EN + DE; describes mod v0.13.0): new
+  sections "Playing dead", "Poison syringes", "Dog tags" and "Wounded
+  players are slower" (ids `fun-mode-pack-playdead`,
+  `fun-mode-pack-poison`, `fun-mode-pack-dogtags`,
+  `fun-mode-pack-hurtspeed`) with a cvar table each, plus an example
+  config (`fun-mode-pack-group-d-example`). 31 new cvar pages
+  (`vg_fun_playdead*`, `vg_fun_poison*`, `vg_fun_dogtags*`,
+  `vg_fun_hurtspeed*`, EN + DE, chapter 6) and the player commands
+  `vg_playdead` and `vg_dogtags` (EN + DE, chapter 7).
+
 ### Changed
 
 - The website (chapter 10, EN + DE): screenshots of the account page, a

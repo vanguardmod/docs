@@ -1,0 +1,37 @@
+// Source: vanguard fun group D (v0.13.0): src/game/g_vg_fun_d.c
+// (vg_FunD_RegisterCvars defaults, vg_FunD_Refresh clamps) and
+// src/game/g_vg_fun_{playdead,poison,dogtags,hurtspeed}.c (behaviour).
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_dogtags_xp]]
+=== vg_fun_dogtags_xp
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `1`
+| Typ           | int
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name}
+| Im Cup-Mode   | ignoriert; wird nur gelesen, solange <<cvar.vg_fun>> und <<cvar.vg_fun_dogtags>> `1` sind
+| Wertebereich  | `0` – `20`
+| Seit          | v0.13.0
+| Bereich       | Server
+|===
+
+Battle-Sense-XP pro eingesammelter Hundemarke. `0` = keine XP. Von einer Map setzbar (<<fun-mode-map-settings>>).
+
+[[vg_fun_dogtags_xp-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun 1
+set vg_fun_dogtags 1
+set vg_fun_dogtags_xp 3
+----
+
+[[vg_fun_dogtags_xp-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_dogtags>>
+* <<fun-mode-pack-dogtags>>

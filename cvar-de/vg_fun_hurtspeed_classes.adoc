@@ -1,0 +1,37 @@
+// Source: vanguard fun group D (v0.13.0): src/game/g_vg_fun_d.c
+// (vg_FunD_RegisterCvars defaults, vg_FunD_Refresh clamps) and
+// src/game/g_vg_fun_{playdead,poison,dogtags,hurtspeed}.c (behaviour).
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_hurtspeed_classes]]
+=== vg_fun_hurtspeed_classes
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `0`
+| Typ           | int (Bitmaske)
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name}
+| Im Cup-Mode   | ignoriert; wird nur gelesen, solange <<cvar.vg_fun>> und <<cvar.vg_fun_hurtspeed>> `1` sind
+| Wertebereich  | `0` – `31`
+| Seit          | v0.13.0
+| Bereich       | Server
+|===
+
+Welche Klassen verwundet langsamer werden. `0` heißt alle Klassen; sonst die Bits addieren: `1` Soldat, `2` Sanitäter, `4` Pionier, `8` Field Ops, `16` Covert Ops. Von einer Map setzbar (<<fun-mode-map-settings>>).
+
+[[vg_fun_hurtspeed_classes-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun 1
+set vg_fun_hurtspeed 1
+set vg_fun_hurtspeed_classes 1   // soldiers only
+----
+
+[[vg_fun_hurtspeed_classes-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_hurtspeed>>
+* <<fun-mode-pack-hurtspeed>>

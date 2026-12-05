@@ -438,6 +438,130 @@ ifndef::backend-pdf[]
 image::fun-modes-drag-bodies.gif[Ziehen]
 endif::[]
 
+// Source: vanguard fun group D (v0.13.0): src/game/g_vg_fun_d.c (cvars,
+// clamps), g_vg_fun_playdead.c, g_vg_fun_poison.c, g_vg_fun_dogtags.c,
+// g_vg_fun_hurtspeed.c, rules in g_vg_fun_d_core.c; docs/VG_FUN_MODE.md.
+// German counterpart of the English sections; keep the ids equal.
+[[fun-mode-pack-playdead]]
+=== Tot stellen
+
+Mit <<cvar.vg_fun_playdead>> tippen Spieler <<cmd.vg_playdead,`/vg_playdead`>>
+(am besten auf eine Taste gelegt) und fallen in eine
+Standard-Todesanimation, in der sie still liegen bleiben. Die Sicht
+friert ein, Waffe und Fadenkreuz verschwinden, und der Körper hat die
+Größe einer Leiche. Springen, Feuern oder erneut `/vg_playdead` lassen
+den Spieler mit der normalen Wiederbelebungsanimation aufstehen. Wer
+sich tot stellt, kann trotzdem getroffen und getötet werden, und Bots
+laufen an ihm vorbei, als wäre er tot.
+
+Verweigert wird es (mit Grund) in der Luft, im Liegen (prone), an einem
+MG, mit beschäftigter Waffe (Nachladen, Zielfernrohr, Granate in der
+Hand), während der Abklingzeit oder mit einem Missionsziel. Der Client
+sagt die Pose voraus, Hinlegen und Aufstehen ruckeln also nicht.
+
+[cols="3,1,2",options="header"]
+|===
+| Cvar | Standard | Bereich
+| <<cvar.vg_fun_playdead>> | `0` | `0` – `1`
+| <<cvar.vg_fun_playdead_classes>> | `0` | `0` – `31`
+| <<cvar.vg_fun_playdead_mintime>> | `1000` | `0` – `10000`
+| <<cvar.vg_fun_playdead_maxtime>> | `30` | `0` – `300`
+| <<cvar.vg_fun_playdead_cooldown>> | `5` | `0` – `120`
+| <<cvar.vg_fun_playdead_getup>> | `1200` | `0` – `3000`
+| <<cvar.vg_fun_playdead_objective>> | `0` | `0` – `1`
+| <<cvar.vg_fun_playdead_bots>> | `1` | `0` – `1`
+|===
+
+[[fun-mode-pack-poison]]
+=== Giftspritzen
+
+Mit <<cvar.vg_fun_poison>> vergiftet ein Sanitäter, der einen
+**lebenden Gegner** mit der Spritze sticht, diesen: ein paar Punkte
+Schaden pro Sekunde, bis das Opfer ein Medipack, einen
+Gesundheitsschrank oder Adrenalin findet (siehe
+<<cvar.vg_fun_poison_cure>>), das Gift nachlässt oder es stirbt. Das
+Opfer erfährt, wer es vergiftet hat. Teamkameraden und Körper bekommen
+die normale Spritze (Wiederbelebung). Tötet das Gift, bekommt der
+Sanitäter den Kill.
+
+[cols="3,1,2",options="header"]
+|===
+| Cvar | Standard | Bereich
+| <<cvar.vg_fun_poison>> | `0` | `0` – `1`
+| <<cvar.vg_fun_poison_damage>> | `5` | `1` – `50`
+| <<cvar.vg_fun_poison_interval>> | `1000` | `250` – `5000`
+| <<cvar.vg_fun_poison_duration>> | `10` | `0` – `120`
+| <<cvar.vg_fun_poison_lethal>> | `1` | `0` – `1`
+| <<cvar.vg_fun_poison_cure>> | `7` | `0` – `7`
+| <<cvar.vg_fun_poison_cooldown>> | `1000` | `250` – `10000`
+| <<cvar.vg_fun_poison_ammo>> | `1` | `0` – `1`
+| <<cvar.vg_fun_poison_range>> | `64` | `32` – `128`
+| <<cvar.vg_fun_poison_effects>> | `3` | `0` – `7`
+| <<cvar.vg_fun_poison_slow>> | `1.0` | `0.3` – `1.0`
+|===
+
+[[fun-mode-pack-dogtags]]
+=== Hundemarken
+
+Mit <<cvar.vg_fun_dogtags>> verliert ein von einem Gegner getöteter
+Spieler dort, wo er fiel, eine Hundemarke: die normale Minenmarkierung
+seines Teams, die sich am Boden dreht. Ein Gegner, der darüber läuft,
+sammelt sie ein ("Kill bestätigt", ein Punkt in seiner Zählung und etwas
+XP); ein Teamkamerad des Opfers kann sie vorher wegnehmen
+("verhindert"). Marken verschwinden nach
+<<cvar.vg_fun_dogtags_lifetime>> Sekunden und wenn der Spieler
+wiederbelebt wird. <<cmd.vg_dogtags,`/vg_dogtags`>> zeigt die Zählung
+der Map; in der Intermission sieht jeder die besten drei.
+
+[cols="3,1,2",options="header"]
+|===
+| Cvar | Standard | Bereich
+| <<cvar.vg_fun_dogtags>> | `0` | `0` – `1`
+| <<cvar.vg_fun_dogtags_lifetime>> | `30` | `5` – `300`
+| <<cvar.vg_fun_dogtags_max>> | `64` | `1` – `128`
+| <<cvar.vg_fun_dogtags_xp>> | `1` | `0` – `20`
+| <<cvar.vg_fun_dogtags_deny>> | `1` | `0` – `1`
+| <<cvar.vg_fun_dogtags_revive>> | `1` | `0` – `1`
+| <<cvar.vg_fun_dogtags_announce>> | `3` | `0` – `7`
+| <<cvar.vg_fun_dogtags_anydeath>> | `0` | `0` – `1`
+|===
+
+[[fun-mode-pack-hurtspeed]]
+=== Verwundete sind langsamer
+
+Mit <<cvar.vg_fun_hurtspeed>> bewegen sich Spieler unter
+<<cvar.vg_fun_hurtspeed_start>> % Gesundheit langsamer, bis auf
+<<cvar.vg_fun_hurtspeed_floor>> x ihrer Geschwindigkeit bei 0 HP. Mit
+den Standardwerten läuft ein Soldat bis 50 HP normal und mit 25 HP mit
+x0.8. Medipacks bringen die Geschwindigkeit zurück. Der Client sagt die
+langsamere Geschwindigkeit exakt voraus, die Bewegung bleibt also
+flüssig.
+
+[cols="3,1,2",options="header"]
+|===
+| Cvar | Standard | Bereich
+| <<cvar.vg_fun_hurtspeed>> | `0` | `0` – `1`
+| <<cvar.vg_fun_hurtspeed_start>> | `50` | `1` – `100`
+| <<cvar.vg_fun_hurtspeed_floor>> | `0.6` | `0.1` – `1.0`
+| <<cvar.vg_fun_hurtspeed_classes>> | `0` | `0` – `31`
+|===
+
+[[fun-mode-pack-group-d-example]]
+=== Beispiel: alle vier zusammen
+
+[source,console]
+----
+set vg_fun 1                    // danach map_restart (vg_fun ist latched)
+set vg_fun_playdead 1
+set vg_fun_playdead_maxtime 20
+set vg_fun_poison 1
+set vg_fun_poison_damage 4
+set vg_fun_poison_slow 0.8      // Vergiftete sind etwas langsamer
+set vg_fun_dogtags 1
+set vg_fun_dogtags_announce 7   // alle erfahren von jeder Marke
+set vg_fun_hurtspeed 1
+----
+
 [[fun-mode-pack-info]]
 === Welche Features sind an?
 

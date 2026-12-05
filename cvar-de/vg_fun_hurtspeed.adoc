@@ -1,0 +1,35 @@
+// Source: vanguard fun group D (v0.13.0): src/game/g_vg_fun_d.c
+// (vg_FunD_RegisterCvars defaults, vg_FunD_Refresh clamps) and
+// src/game/g_vg_fun_{playdead,poison,dogtags,hurtspeed}.c (behaviour).
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_hurtspeed]]
+=== vg_fun_hurtspeed
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `0`
+| Typ           | int (0/1)
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name}
+| Im Cup-Mode   | ignoriert; die Funktion ist aus, solange <<cvar.vg_fun>> `0` ist
+| Wertebereich  | `0` – `1`
+| Seit          | v0.13.0
+| Bereich       | Server
+|===
+
+Verwundete Spieler bewegen sich langsamer: Unter <<cvar.vg_fun_hurtspeed_start>> % ihrer maximalen Gesundheit sinkt die Geschwindigkeit linear bis auf <<cvar.vg_fun_hurtspeed_floor>> x bei 0 HP. Laufen, Sprinten, Ducken, Liegen, Schwimmen und Leitern folgen alle. Der Client sagt die Geschwindigkeit exakt voraus, es ruckelt also nichts.
+
+[[vg_fun_hurtspeed-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun 1
+set vg_fun_hurtspeed 1
+----
+
+[[vg_fun_hurtspeed-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun>>
+* <<fun-mode-pack-hurtspeed>>

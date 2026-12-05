@@ -1,0 +1,36 @@
+// Source: vanguard fun group D (v0.13.0): src/game/g_vg_fun_playdead.c
+// (vg_PlayDead_Cmd, vg_PD_Refusal, vg_FunPD_PreMove) and
+// src/game/g_cmds_ext.c (command table row: not during the
+// intermission, flood-protected).
+[[cmd.vg_playdead]]
+=== vg_playdead
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Privilege     | every player
+| Source        | client console (sent to the server)
+| Since         | v0.13.0
+| Scope         | client to server
+|===
+
+Plays dead, or gets up again. Only works on a fun server with
+<<cvar.vg_fun_playdead>> on. It takes no arguments; bind it to a key:
+
+[source,console]
+----
+bind x vg_playdead
+----
+
+The player drops into a stock death animation and lies still. Jump,
+fire or `/vg_playdead` again stand him up once
+<<cvar.vg_fun_playdead_mintime>> has passed; after
+<<cvar.vg_fun_playdead_maxtime>> he gets up by himself. When it is
+refused, the player gets the reason, for example
+`You can play dead again in 4 s.` or
+`Lower your weapon first (no reload, scope or grenade in hand).`
+
+[[vg_playdead-see-also]]
+==== See also
+
+* <<fun-mode-pack-playdead>>
+* <<cvar.vg_fun_playdead>>

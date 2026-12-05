@@ -1,0 +1,38 @@
+// Source: vanguard fun group D (v0.13.0): src/game/g_vg_fun_dogtags.c
+// (vg_DogTags_Cmd, vg_DT_PrintRanking) and src/game/g_cmds_ext.c
+// (command table row).
+// German counterpart of cmd/vg_dogtags.adoc; keep the ids equal.
+[[cmd.vg_dogtags]]
+=== vg_dogtags
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Berechtigung  | jeder Spieler
+| Aufruf        | Client-Konsole (wird an den Server gesendet)
+| Seit          | v0.13.0
+| Bereich       | Client an Server
+|===
+
+Zeigt die Hundemarken dieser Map pro Spieler, eingesammelt /
+verhindert, die Besten zuerst. Funktioniert jederzeit, auch als
+Zuschauer. Ohne <<cvar.vg_fun_dogtags>> antwortet er, dass Hundemarken
+ausgeschaltet sind.
+
+[source,console]
+----
+] /vg_dogtags
+Hundemarken auf dieser Map (eingesammelt / verhindert):
+    7 / 1    Fritz
+    3 / 0    Tommy
+----
+
+Die Zählung beginnt auf jeder Map bei null. Zu Beginn der Intermission
+bekommt jeder Spieler zusätzlich eine Zeile mit den besten drei, und das
+Game-Log erhält `VG_DogTag: confirm|deny|ranking ...`-Zeilen für
+Statistik-Tools.
+
+[[vg_dogtags-see-also]]
+==== Siehe auch
+
+* <<fun-mode-pack-dogtags>>
+* <<cvar.vg_fun_dogtags>>
