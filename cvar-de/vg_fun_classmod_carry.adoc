@@ -1,0 +1,35 @@
+// Source: vanguard PR #68 (mod v0.13.0, fun-mode group C):
+// src/game/g_vg_fun_insanity.c (vg_FunC_RegisterCvars, cup default,
+// vg_FunC_Refresh clamps, behaviour)
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_classmod_carry]]
+=== vg_fun_classmod_carry
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `0` (aus)
+| Typ           | Ganzzahl (Bitmaske)
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name}
+| Im Cup-Mode   | ignoriert; solange <<cvar.vg_fun>> `0` ist, ist die Funktion aus
+| Wertebereich  | `0` – `7` (begrenzt)
+| Seit          | v0.13.0
+| Bereich       | Server; eine Map kann ihn setzen (<<fun-mode-map-settings>>)
+|===
+
+Hebt die Klassenprüfung von drei Skill-Belohnungen auf, sodass jede Klasse mit dem Skill-Level sie bekommt: `1` Splitterschutzweste (Explosives Level 4, halber Schaden durch Explosionen), `2` Gegnererkennung mit dem Fernglas (Signals-Level), `4` schnellere MG-Abkühlung (Heavy-Weapons-Level). XP gelten in VanguardMod pro Map, das hier also auch.
+
+[[vg_fun_classmod_carry-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun 1
+set vg_fun_classmod_carry 7
+----
+
+[[vg_fun_classmod_carry-see-also]]
+==== Siehe auch
+
+* <<fun-mode-xp>>
+* <<cvar.vg_fun>>

@@ -1,0 +1,34 @@
+// Source: vanguard PR #68 (mod v0.13.0, fun-mode group C):
+// src/game/g_vg_fun_insanity.c (vg_FunC_RegisterCvars, cup default,
+// vg_FunC_Refresh clamps, behaviour)
+[[cvar.vg_fun_nocharge_reserve]]
+=== vg_fun_nocharge_reserve
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `128`
+| Type          | integer
+| Flags         | `CVAR_ARCHIVE`
+| Origin        | {vg-name}
+| In cup mode   | ignored; the feature is off while <<cvar.vg_fun>> is `0`
+| Range         | `64` – `512` (clamped)
+| Since         | v0.13.0
+| Scope         | server; a map can set it (<<fun-mode-map-settings>>)
+|===
+
+Anti-crash guard: ET has 1024 entities, and the server stops with "G_Spawn: no free entities" when they run out. While fewer than this many slots are free, <<cvar.vg_fun_nocharge>> and infinite grenades pause until packs and grenades have disappeared again.
+
+[[vg_fun_nocharge_reserve-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun 1
+set vg_fun_nocharge_reserve 256
+----
+
+[[vg_fun_nocharge_reserve-see-also]]
+==== See also
+
+* <<fun-mode-no-charge>>
+* <<cvar.vg_fun>>

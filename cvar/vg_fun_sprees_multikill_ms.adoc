@@ -1,0 +1,34 @@
+// Source: vanguard PR #68 (mod v0.13.0, fun-mode group C):
+// src/game/g_vg_fun_insanity.c (vg_FunC_RegisterCvars, cup default),
+// src/game/g_vg_fun_sprees.c (vg_FunC_SpreesRefresh clamps, announcements)
+[[cvar.vg_fun_sprees_multikill_ms]]
+=== vg_fun_sprees_multikill_ms
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `3000`
+| Type          | integer
+| Flags         | `CVAR_ARCHIVE`
+| Origin        | {vg-name}
+| In cup mode   | ignored; the feature is off while <<cvar.vg_fun>> is `0`
+| Range         | `500` – `10000` ms (clamped)
+| Since         | v0.13.0
+| Scope         | server; a map can set it (<<fun-mode-map-settings>>)
+|===
+
+Multikill window in milliseconds: an enemy kill within this time after the previous one continues the chain (double, triple, multi, mega, monster kill). Every kill restarts the window.
+
+[[vg_fun_sprees_multikill_ms-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun 1
+set vg_fun_sprees_multikill_ms 2000
+----
+
+[[vg_fun_sprees_multikill_ms-see-also]]
+==== See also
+
+* <<fun-mode-sprees>>
+* <<cvar.vg_fun>>

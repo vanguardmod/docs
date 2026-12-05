@@ -173,6 +173,24 @@ Doppelsprung v0.7.4 oder neuer.
 |===
 | Cvar               | Cup-Standard | Fun-Mode
 
+| <<cvar.vg_fun_classmod_carry,`vg_fun_classmod_carry`>> | `0` | Splitterschutzweste, Gegnererkennung, MG-Abkühlung für jede Klasse, Bitmaske (v0.13.0)
+
+| <<cvar.vg_fun_crazygravity,`vg_fun_crazygravity`>> | `0` | `1` ändert die Schwerkraft der Spieler in Abständen zufällig (v0.13.0)
+
+| <<cvar.vg_fun_crazygravity_announce,`vg_fun_crazygravity_announce`>> | `1` | Wechsel ansagen (v0.13.0)
+
+| <<cvar.vg_fun_crazygravity_interval,`vg_fun_crazygravity_interval`>> | `30` | Sekunden zwischen Wechseln (v0.13.0)
+
+| <<cvar.vg_fun_crazygravity_max,`vg_fun_crazygravity_max`>> | `1200` | größte verrückte Schwerkraft (v0.13.0)
+
+| <<cvar.vg_fun_crazygravity_min,`vg_fun_crazygravity_min`>> | `200` | kleinste verrückte Schwerkraft (v0.13.0)
+
+| <<cvar.vg_fun_crazygravity_mindelta,`vg_fun_crazygravity_mindelta`>> | `200` | kleinste Änderung (v0.13.0)
+
+| <<cvar.vg_fun_crazygravity_warn,`vg_fun_crazygravity_warn`>> | `3` | Countdown-Sekunden (v0.13.0)
+
+| <<cvar.vg_fun_damagexp,`vg_fun_damagexp`>> | `0` | XP pro 100 Schaden an Gegnern (v0.13.0)
+
 | <<cvar.vg_fun_doublejump,`vg_fun_doublejump`>> | `0` | `1` erlaubt einen zusätzlichen Sprung in der Luft (v0.7.2; zuverlässig ab v0.7.4)
 
 | <<cvar.vg_fun_doublejump_classes,`vg_fun_doublejump_classes`>> | `0` | `0` alle Klassen, sonst Bitmaske: 1 Soldier, 2 Medic, 4 Engineer, 8 Field Ops, 16 Covert Ops
@@ -215,6 +233,12 @@ Doppelsprung v0.7.4 oder neuer.
 
 | <<cvar.vg_fun_fastreload_multiplier,`vg_fun_fastreload_multiplier`>> | `1.0` | Faktor für die Nachladezeit, `0.1`–`1.0` (v0.7.4)
 
+| <<cvar.vg_fun_fear,`vg_fun_fear`>> | `0` | `/kill` innerhalb von N ms nach gegnerischem Schaden ist ein Kill für den Gegner (v0.13.0)
+
+| <<cvar.vg_fun_fear_announce,`vg_fun_fear_announce`>> | `1` | Angst-Kills ansagen (v0.13.0)
+
+| <<cvar.vg_fun_fear_xp,`vg_fun_fear_xp`>> | `1` | Kill-XP für Angst-Kills (v0.13.0)
+
 | <<cvar.vg_fun_goomba,`vg_fun_goomba`>> | `0` | `1`: Landen auf dem Kopf eines Gegners verletzt ihn (seit v0.10.0)
 
 | <<cvar.vg_fun_goomba_damage,`vg_fun_goomba_damage`>> | `1.0` | Faktor für den Goomba-Schaden, `0.1`–`10` (seit v0.10.0)
@@ -223,13 +247,33 @@ Doppelsprung v0.7.4 oder neuer.
 
 | <<cvar.vg_fun_headshotonly,`vg_fun_headshotonly`>> | `0` | `1` = nur Kopftreffer verletzen Spieler (seit v0.10.0)
 
+| <<cvar.vg_fun_infiniteammo,`vg_fun_infiniteammo`>> | `0` | unendliche Reserve (`1`) und/oder Magazin (`2`) (v0.13.0)
+
+| <<cvar.vg_fun_infiniteammo_explosives,`vg_fun_infiniteammo_explosives`>> | `0` | `1` schließt Granaten ein (v0.13.0)
+
 | <<cvar.vg_fun_infinitesprint,`vg_fun_infinitesprint`>> | `0` | `1` = Sprinten verbraucht keine Ausdauer (seit v0.10.0)
 
 | <<cvar.vg_fun_instagib,`vg_fun_instagib`>> | `0` | `1` = jeder Schadenstreffer an einem Gegner tötet (seit v0.10.0)
 
+| <<cvar.vg_fun_instantspawn,`vg_fun_instantspawn`>> | `0` | `1` lässt Spieler aus dem Limbo sofort spawnen (v0.13.0)
+
+| <<cvar.vg_fun_instantspawn_delay,`vg_fun_instantspawn_delay`>> | `0` | ms im Limbo vor dem Sofort-Spawn (v0.13.0)
+
+| <<cvar.vg_fun_instantspawn_teams,`vg_fun_instantspawn_teams`>> | `0` | beide Teams, nur Axis oder nur Allies (v0.13.0)
+
+| <<cvar.vg_fun_killerhp,`vg_fun_killerhp`>> | `0` | Gesundheit und Entfernung des Killers beim Tod, Bitmaske (v0.13.0)
+
+| <<cvar.vg_fun_killerhp_unitspermetre,`vg_fun_killerhp_unitspermetre`>> | `40` | Spieleinheiten pro Meter für die Entfernung (v0.13.0)
+
 | <<cvar.vg_fun_knockback,`vg_fun_knockback`>> | `1.0` | Faktor für den Rückstoß, `0`–`10` (seit v0.10.0)
 
 | <<cvar.vg_fun_lowgrav,`vg_fun_lowgrav`>> | `1.0` | Faktor für die Spieler-Schwerkraft, `0.1`–`1.0` (seit v0.10.0)
+
+| <<cvar.vg_fun_nocharge,`vg_fun_nocharge`>> | `0` | `1` hält den Ladebalken voll (v0.13.0)
+
+| <<cvar.vg_fun_nocharge_classes,`vg_fun_nocharge_classes`>> | `0` | Klassen ohne Ladekosten, Bitmaske (v0.13.0)
+
+| <<cvar.vg_fun_nocharge_reserve,`vg_fun_nocharge_reserve`>> | `128` | freizuhaltende Entity-Plätze (Absturzschutz) (v0.13.0)
 
 | <<cvar.vg_fun_regen_ammo,`vg_fun_regen_ammo`>> | `0` | Sekunden zwischen Gratis-Magazinen, `0` = aus (seit v0.10.0)
 
@@ -243,6 +287,32 @@ Doppelsprung v0.7.4 oder neuer.
 
 | <<cvar.vg_fun_shove_strength,`vg_fun_shove_strength`>> | `300` | Schubs-Geschwindigkeit in Units/s (seit v0.10.0)
 
+| <<cvar.vg_fun_sprees,`vg_fun_sprees`>> | `0` | Kill-Ansagen, Bitmaske: Sprees, Multikills, Erstes Blut, Rache, Spree beendet, Wiederbelebungs-Sprees (v0.13.0)
+
+| <<cvar.vg_fun_sprees_ended_min,`vg_fun_sprees_ended_min`>> | `5` | kürzeste Spree, deren Ende angesagt wird (v0.13.0)
+
+| <<cvar.vg_fun_sprees_maxpersec,`vg_fun_sprees_maxpersec`>> | `4` | Obergrenze der Ansagen pro Sekunde (v0.13.0)
+
+| <<cvar.vg_fun_sprees_multikill_ms,`vg_fun_sprees_multikill_ms`>> | `3000` | Multikill-Fenster in ms (v0.13.0)
+
+| <<cvar.vg_fun_sprees_print,`vg_fun_sprees_print`>> | `0` | wo Ansagen erscheinen: Popup, Mitte, Chat (v0.13.0)
+
+| <<cvar.vg_fun_sprees_revive_step,`vg_fun_sprees_revive_step`>> | `5` | eine Wiederbelebungs-Spree-Meldung alle N Wiederbelebungen (v0.13.0)
+
+| <<cvar.vg_fun_sprees_sound_ended,`vg_fun_sprees_sound_ended`>> | `""` | optionaler Sound für diese Ansage (v0.13.0)
+
+| <<cvar.vg_fun_sprees_sound_firstblood,`vg_fun_sprees_sound_firstblood`>> | `""` | optionaler Sound für diese Ansage (v0.13.0)
+
+| <<cvar.vg_fun_sprees_sound_multikill,`vg_fun_sprees_sound_multikill`>> | `""` | optionaler Sound für diese Ansage (v0.13.0)
+
+| <<cvar.vg_fun_sprees_sound_revenge,`vg_fun_sprees_sound_revenge`>> | `""` | optionaler Sound für diese Ansage (v0.13.0)
+
+| <<cvar.vg_fun_sprees_sound_revive,`vg_fun_sprees_sound_revive`>> | `""` | optionaler Sound für diese Ansage (v0.13.0)
+
+| <<cvar.vg_fun_sprees_sound_spree,`vg_fun_sprees_sound_spree`>> | `""` | optionaler Sound für diese Ansage (v0.13.0)
+
+| <<cvar.vg_fun_sprees_step,`vg_fun_sprees_step`>> | `5` | eine Killing-Spree-Meldung alle N Kills (v0.13.0)
+
 | <<cvar.vg_fun_weaponwar,`vg_fun_weaponwar`>> | empty | `panzer`, `sniper`, `rifle` oder `knife` = Waffenkrieg (seit v0.10.0); `off` = keiner (seit v0.11.0)
 
 | <<cvar.vg_fun_weaponwar_ammo_regen,`vg_fun_weaponwar_ammo_regen`>> | `0` | Sekunden zwischen Gratis-Magazinen der Kriegswaffe (seit v0.10.0)
@@ -250,6 +320,7 @@ Doppelsprung v0.7.4 oder neuer.
 | <<cvar.vg_fun_weaponwar_damage,`vg_fun_weaponwar_damage`>> | `1.0` | Schadensfaktor der Kriegswaffe (seit v0.10.0)
 
 | <<cvar.vg_fun_weaponwar_reload,`vg_fun_weaponwar_reload`>> | `1.0` | Nachladezeit-Faktor der Kriegswaffe, `0.1`–`3.0` (seit v0.10.0)
+
 |===
 
 Neue Zeilen werden alphabetisch nach dem Cvar-Namen einsortiert. Das Profil
@@ -437,6 +508,157 @@ ifndef::backend-pdf[]
 .Ein Sanitäter zieht einen verwundeten Mitspieler rückwärts
 image::fun-modes-drag-bodies.gif[Ziehen]
 endif::[]
+
+// Source: vanguard PR #68 (mod v0.13.0, fun-mode group C):
+// src/game/g_vg_fun_sprees.c, src/game/g_vg_fun_insanity.c and
+// docs/VG_FUN_MODE.md "Sprees, insanity, crazy gravity, fear, XP".
+// Checked with tests/fun_c/smoke.sh (headless, bots).
+[[fun-mode-sprees]]
+=== Kill-Ansagen
+
+<<cvar.vg_fun_sprees>> sagt an, womit Spieler gern angeben. Die Cvar ist
+eine Bitmaske, du wählst also die Arten: `1` Killing-Sprees, `2`
+Multikills, `4` Erstes Blut, `8` Rache, `16` „Spree beendet“, `32`
+Wiederbelebungs-Sprees der Medics; `63` schaltet alles ein.
+
+* *Killing-Spree:* alle <<cvar.vg_fun_sprees_step>> Gegner-Kills in
+  einem Leben (Standard 5): Killing Spree, Rampage (10), Dominating
+  (15), Unstoppable (20), Godlike (25), Legendary (30 und mehr).
+* *Multikill:* Kills innerhalb von <<cvar.vg_fun_sprees_multikill_ms>>
+  nacheinander: Double, Triple, Multi, Mega und Monster Kill.
+* *Erstes Blut:* der erste Gegner-Kill der Runde. Kills im Warmup
+  zählen nie.
+* *Rache:* du tötest den Gegner, der dich zuletzt getötet hat.
+* *Spree beendet:* eine Spree mit mindestens
+  <<cvar.vg_fun_sprees_ended_min>> Kills endet; die Zeile nennt den
+  Gegner, der sie beendet hat.
+* *Wiederbelebungs-Spree:* alle <<cvar.vg_fun_sprees_revive_step>>
+  Wiederbelebungen eines Medics in einem Leben.
+
+Nur Kills an Gegnern zählen; Teamkills und Selbstmorde zählen nie für
+eine Spree. Die Zeilen erscheinen als Popup, in der Bildschirmmitte oder
+im Chat (<<cvar.vg_fun_sprees_print>>), jeder Spieler liest sie in
+seiner Sprache, und <<cvar.vg_fun_sprees_maxpersec>> verhindert, dass
+ein Artillerieschlag den Bildschirm flutet.
+
+{vg-name} liefert keine Ansagerstimme mit: die Zeilen sind Text. Wenn du
+Sound willst, gib jeder Art eine Sounddatei, die die Clients schon
+haben, etwa `vg_fun_sprees_sound_firstblood sound/osp/fight.wav`, oder
+eine eigene Ansage in einem Server-pk3
+(<<cvar.vg_fun_sprees_sound_spree>> und ihre Geschwister).
+
+[source,console]
+----
+set vg_fun 1
+set vg_fun_sprees 63
+set vg_fun_sprees_print 1
+----
+
+// Animation from https://github.com/vanguardmod/media (gifs/fun-modes-kill-announcements.gif); how it was
+// recorded is in gifs/INDEX.md. The PDF cannot animate, so it shows a still frame.
+ifdef::backend-pdf[]
+.Kill-Ansagen in der Bildschirmmitte: Erstes Blut, Killing-Spree, Triple Kill
+image::fun-modes-kill-announcements-still.png[Kill-Ansagen,pdfwidth=80%]
+endif::[]
+ifndef::backend-pdf[]
+.Kill-Ansagen in der Bildschirmmitte: Erstes Blut, Killing-Spree, Triple Kill
+image::fun-modes-kill-announcements.gif[Kill-Ansagen]
+endif::[]
+
+[[fun-mode-killer-info]]
+=== Gesundheit und Entfernung des Killers
+
+Mit <<cvar.vg_fun_killerhp>> `3` wird aus der Meldung „Getötet von X“
+des Opfers „Getötet von X (37 HP, 24 m)“: wie viel Gesundheit der
+Killer noch hatte und aus welcher Entfernung er geschossen hat. Mit Bit
+`4` liest auch der Killer „Du hast Y aus 24 m getötet“.
+<<cvar.vg_fun_killerhp_unitspermetre>> legt fest, wie viele
+Spieleinheiten einen Meter ergeben.
+
+// Still frame of https://github.com/vanguardmod/media (gifs/fun-modes-killer-info.gif); the GIF
+// itself is only linked to keep the embedded GIF weight per edition small.
+.Das Opfer sieht, wer es getötet hat, mit Gesundheit und Entfernung. https://github.com/vanguardmod/media/blob/main/gifs/fun-modes-killer-info.gif[Animation]
+image::fun-modes-killer-info-still.png[Killer-Info,pdfwidth=80%]
+
+[[fun-mode-fear]]
+=== Angst: keine Flucht mit /kill
+
+Wer ein Duell gleich verliert und `/kill` tippt, nimmt seinem Gegner den
+Kill weg. Mit <<cvar.vg_fun_fear>> `2000` zählt ein `/kill` innerhalb
+von 2 Sekunden nach Schaden durch einen Gegner als Kill dieses Gegners,
+mit der Waffe des letzten Treffers: Todesmeldung, Statistik, XP und
+Sprees. Stürze, eigener Schaden und Teamschaden zählen nicht; nach dem
+Fenster ist `/kill` ein normaler Selbstmord.
+<<cvar.vg_fun_fear_announce>> ergänzt das Popup „X wurde von Y zu Tode
+erschreckt“.
+
+[[fun-mode-instant-spawn]]
+=== Sofort-Spawn
+
+<<cvar.vg_fun_instantspawn>> überspringt die Verstärkungswelle: wer
+aufgibt oder gegibbt wird, spawnt sofort (oder nach
+<<cvar.vg_fun_instantspawn_delay>>). Verwundete können weiter
+wiederbelebt werden, Max Lives und Last Man Standing gelten weiter.
+<<cvar.vg_fun_instantspawn_teams>> beschränkt es auf ein Team, etwa um
+der schwächeren Seite zu helfen. Der Verstärkungs-Timer im HUD zeigt
+weiter die normale Welle.
+
+[[fun-mode-infinite-ammo]]
+=== Unendlich Munition
+
+<<cvar.vg_fun_infiniteammo>> `1` hält die Reserve voll (nachgeladen wird
+weiter), `2` hält das Magazin voll (gar kein Nachladen), `3` beides. Das
+gilt für Schusswaffen, Panzerfaust, Mörser und Flammenwerfer; Granaten
+nur mit <<cvar.vg_fun_infiniteammo_explosives>>. Klassenwerkzeuge wie
+Packs, Minen und Dynamit begrenzt stattdessen der Ladebalken.
+
+[[fun-mode-no-charge]]
+=== Keine Ladekosten
+
+<<cvar.vg_fun_nocharge>> hält den Ladebalken voll: endlos Packs, Minen,
+Luftschläge und Panzerfaust-Schüsse. <<cvar.vg_fun_nocharge_classes>>
+beschränkt es auf einige Klassen. Die normalen Team-Limits für Minen,
+Luftschläge und Artillerie gelten weiter.
+
+Das und unendliche Granaten können die Map mit Objekten füllen. ET hat
+1024 Entity-Plätze, und der Server bricht ab, wenn sie ausgehen. Darum
+pausieren beide, solange weniger als <<cvar.vg_fun_nocharge_reserve>>
+Plätze frei sind, und laufen weiter, sobald Packs und Granaten
+verschwunden sind.
+
+[[fun-mode-crazy-gravity]]
+=== Verrückte Schwerkraft
+
+<<cvar.vg_fun_crazygravity>> ändert die Schwerkraft der Spieler alle
+<<cvar.vg_fun_crazygravity_interval>> Sekunden auf einen zufälligen Wert
+zwischen <<cvar.vg_fun_crazygravity_min>> und
+<<cvar.vg_fun_crazygravity_max>>, nach einem kurzen Countdown, und sagt
+den neuen Wert an („Verrückte Schwerkraft: 450“). Granaten und Items
+behalten die normale Schwerkraft. Hohe Werte mit normalem Fallschaden
+tun weh, ein sanfteres Fallschaden-Profil lohnt sich.
+
+[source,console]
+----
+set vg_fun 1
+set vg_fun_crazygravity 1
+set vg_fun_crazygravity_min 300
+set vg_fun_crazygravity_max 1000
+----
+
+// Still frame of https://github.com/vanguardmod/media (gifs/fun-modes-crazy-gravity.gif); the GIF
+// itself is only linked to keep the embedded GIF weight per edition small.
+.Verrückte Schwerkraft: der neue Wert wird angesagt. https://github.com/vanguardmod/media/blob/main/gifs/fun-modes-crazy-gravity.gif[Animation]
+image::fun-modes-crazy-gravity-still.png[Verrückte Schwerkraft,pdfwidth=80%]
+
+[[fun-mode-xp]]
+=== XP für Schaden und Skills für jede Klasse
+
+<<cvar.vg_fun_damagexp>> zahlt XP für Schaden, nicht nur für Kills: `2`
+gibt 2 XP pro 100 Schaden an Gegnern, im Skill der Waffe.
+<<cvar.vg_fun_classmod_carry>> lässt jede Klasse drei Skill-Belohnungen
+nutzen, sobald sie das Skill-Level hat: `1` die Splitterschutzweste,
+`2` die Gegnererkennung mit dem Fernglas, `4` die schnellere
+MG-Abkühlung.
 
 // Source: vanguard fun group D (v0.13.0): src/game/g_vg_fun_d.c (cvars,
 // clamps), g_vg_fun_playdead.c, g_vg_fun_poison.c, g_vg_fun_dogtags.c,
@@ -637,7 +859,9 @@ eigenen Begleitdatei in einem pk3 oder in `<fs_homepath>/vanguard/maps/`.
 
 Nur Gameplay-Einstellungen des Fun-Mode: jede `vg_fun_*`-Cvar aus
 <<_locked_sub_cvars>> (Fallschaden, Doppelsprung, schnelles Nachladen,
-Wurfmesser und alle Features oben, auch <<cvar.vg_fun_gravity>>). Werte
+Wurfmesser und alle Features oben, auch <<cvar.vg_fun_gravity>>;
+nicht die Pfade `vg_fun_sprees_sound_*`, welche Sounds laufen,
+entscheidet der Operator). Werte
 müssen 1 bis 31 Zeichen aus `A-Z a-z 0-9 . + -` sein; Zahlen werden auf
 dieselben Bereiche begrenzt wie bei den Cvars. Um einen Waffenkrieg für
 deine Map auszuschalten, schreib `vg_fun_weaponwar off`; leere Werte

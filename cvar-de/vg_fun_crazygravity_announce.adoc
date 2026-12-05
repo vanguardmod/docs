@@ -1,0 +1,35 @@
+// Source: vanguard PR #68 (mod v0.13.0, fun-mode group C):
+// src/game/g_vg_fun_insanity.c (vg_FunC_RegisterCvars, cup default,
+// vg_FunC_Refresh clamps, behaviour)
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_crazygravity_announce]]
+=== vg_fun_crazygravity_announce
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `1`
+| Typ           | int (0/1)
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name}
+| Im Cup-Mode   | ignoriert; solange <<cvar.vg_fun>> `0` ist, ist die Funktion aus
+| Wertebereich  | `0` – `1`
+| Seit          | v0.13.0
+| Bereich       | Server; eine Map kann ihn setzen (<<fun-mode-map-settings>>)
+|===
+
+`1` *(Standard)*: neuen Wert und Countdown ansagen. `0`: die Schwerkraft ändert sich ohne Meldung.
+
+[[vg_fun_crazygravity_announce-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun 1
+set vg_fun_crazygravity_announce 0
+----
+
+[[vg_fun_crazygravity_announce-see-also]]
+==== Siehe auch
+
+* <<fun-mode-crazy-gravity>>
+* <<cvar.vg_fun>>
