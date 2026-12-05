@@ -174,6 +174,32 @@ Ein erster Download geht über eine HTTP-Weiterleitung (`sv_wwwDownload`,
 du diese setzen – reiner UDP-Auto-Download ist langsam.
 ====
 
+[[client-language]]
+=== Sprache (Englisch / Deutsch)
+
+// Mod side: docs/I18N.md in vanguardmod/vanguard (vg_Tr segments,
+// assets/locale/de.po). Keep this section in sync with book.
+Die eigenen Texte von {vg-name} gibt es auf Englisch und Deutsch:
+Server-Antworten wie `/vg_link` und `/vg_funinfo`, Meldungen des Spaßmodus
+und des Admin-Systems, die `!help`-Texte, `/wg_status` und die
+{vg-name}-Menüs. Die Mod richtet sich nach der Sprache des {etl-name}-Clients;
+auf dem Server ist nichts einzustellen.
+
+Umschalten kannst du im {etl-name}-Client unter *Options → System →
+Language* oder in der Konsole:
+
+----
+/cl_lang de     // Deutsch
+/cl_lang en     // Englisch
+----
+
+Server-Meldungen wechseln sofort; Menüs zeigen die neue Sprache nach
+`/vid_restart` (oder einem Neustart des Clients). Jeder Text ohne
+Übersetzung bleibt Englisch. Einige Texte bleiben immer Englisch: Kick- und
+Bann-Gründe im Dialog „Server Disconnected“ (die Engine zeigt sie an, nicht
+die Mod), WolfGuard-Bann-Meldungen und Texte, die ein Server-Admin selbst
+schreibt (Begrüßungen, Gründe).
+
 [[_quick_install]]
 == Schnellinstallation
 
