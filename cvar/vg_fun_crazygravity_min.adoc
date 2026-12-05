@@ -1,0 +1,34 @@
+// Source: vanguard PR #68 (mod v0.13.0, fun-mode group C):
+// src/game/g_vg_fun_insanity.c (vg_FunC_RegisterCvars, cup default,
+// vg_FunC_Refresh clamps, behaviour)
+[[cvar.vg_fun_crazygravity_min]]
+=== vg_fun_crazygravity_min
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `200`
+| Type          | integer
+| Flags         | `CVAR_ARCHIVE`
+| Origin        | {vg-name}
+| In cup mode   | ignored; the feature is off while <<cvar.vg_fun>> is `0`
+| Range         | `100` – `1600` (clamped)
+| Since         | v0.13.0
+| Scope         | server; a map can set it (<<fun-mode-map-settings>>)
+|===
+
+Lowest gravity of <<cvar.vg_fun_crazygravity>> (stock gravity is `800`). If min is above max, the two are swapped.
+
+[[vg_fun_crazygravity_min-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun 1
+set vg_fun_crazygravity_min 300
+----
+
+[[vg_fun_crazygravity_min-see-also]]
+==== See also
+
+* <<fun-mode-crazy-gravity>>
+* <<cvar.vg_fun>>

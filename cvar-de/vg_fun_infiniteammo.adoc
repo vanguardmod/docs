@@ -1,0 +1,35 @@
+// Source: vanguard PR #68 (mod v0.13.0, fun-mode group C):
+// src/game/g_vg_fun_insanity.c (vg_FunC_RegisterCvars, cup default,
+// vg_FunC_Refresh clamps, behaviour)
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_infiniteammo]]
+=== vg_fun_infiniteammo
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `0` (aus)
+| Typ           | Ganzzahl (Bitmaske)
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name}
+| Im Cup-Mode   | ignoriert; solange <<cvar.vg_fun>> `0` ist, ist die Funktion aus
+| Wertebereich  | `0` – `3` (begrenzt)
+| Seit          | v0.13.0
+| Bereich       | Server; eine Map kann ihn setzen (<<fun-mode-map-settings>>)
+|===
+
+Unendlich Munition für Schusswaffen und Werfer (Panzerfaust, Mörser, Flammenwerfer), Bitmaske: `1` die Reserve bleibt voll (nachgeladen wird weiter), `2` das Magazin wird nie leer (gar kein Nachladen); `3` = beides. Den Magazin-Teil sagt der Client voraus. Granaten nur mit <<cvar.vg_fun_infiniteammo_explosives>>; Klassenwerkzeuge (Spritze, Zange, Dynamit, Minen, Satchel, Rauch, Packs) nie: deren Grenze ist der Ladebalken.
+
+[[vg_fun_infiniteammo-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun 1
+set vg_fun_infiniteammo 3
+----
+
+[[vg_fun_infiniteammo-see-also]]
+==== Siehe auch
+
+* <<fun-mode-infinite-ammo>>
+* <<cvar.vg_fun>>

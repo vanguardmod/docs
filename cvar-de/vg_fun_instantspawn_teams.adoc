@@ -1,0 +1,35 @@
+// Source: vanguard PR #68 (mod v0.13.0, fun-mode group C):
+// src/game/g_vg_fun_insanity.c (vg_FunC_RegisterCvars, cup default,
+// vg_FunC_Refresh clamps, behaviour)
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_instantspawn_teams]]
+=== vg_fun_instantspawn_teams
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `0`
+| Typ           | Ganzzahl
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name}
+| Im Cup-Mode   | ignoriert; solange <<cvar.vg_fun>> `0` ist, ist die Funktion aus
+| Wertebereich  | `0` – `2` (begrenzt)
+| Seit          | v0.13.0
+| Bereich       | Server; eine Map kann ihn setzen (<<fun-mode-map-settings>>)
+|===
+
+Welches Team sofort spawnt: `0` *(Standard)* beide, `1` nur Axis, `2` nur Allies (etwa um dem schwächeren Team zu helfen).
+
+[[vg_fun_instantspawn_teams-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun 1
+set vg_fun_instantspawn_teams 2
+----
+
+[[vg_fun_instantspawn_teams-see-also]]
+==== Siehe auch
+
+* <<fun-mode-instant-spawn>>
+* <<cvar.vg_fun>>

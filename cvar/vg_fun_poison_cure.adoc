@@ -1,0 +1,36 @@
+// Source: vanguard fun group D (v0.13.0): src/game/g_vg_fun_d.c
+// (vg_FunD_RegisterCvars defaults, vg_FunD_Refresh clamps) and
+// src/game/g_vg_fun_{playdead,poison,dogtags,hurtspeed}.c (behaviour).
+[[cvar.vg_fun_poison_cure]]
+=== vg_fun_poison_cure
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `7`
+| Type          | int (bitmask)
+| Flags         | `CVAR_ARCHIVE`
+| Origin        | {vg-name}
+| In cup mode   | ignored; only read while <<cvar.vg_fun>> and <<cvar.vg_fun_poison>> are `1`
+| Range         | `0` – `7`
+| Since         | v0.13.0
+| Scope         | server
+|===
+
+What cures the poison; add up the bits: `1` health packs (medic packs and map health items), `2` health cabinets (also at full health), `4` adrenaline. `0` = nothing cures. Respawn and revive always end it. A map can set it (<<fun-mode-map-settings>>).
+
+[[vg_fun_poison_cure-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun 1
+set vg_fun_poison 1
+set vg_fun_poison_cure 2   // only health cabinets
+----
+
+[[vg_fun_poison_cure-see-also]]
+==== See also
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_poison>>
+* <<fun-mode-pack-poison>>

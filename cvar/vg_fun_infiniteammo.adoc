@@ -1,0 +1,34 @@
+// Source: vanguard PR #68 (mod v0.13.0, fun-mode group C):
+// src/game/g_vg_fun_insanity.c (vg_FunC_RegisterCvars, cup default,
+// vg_FunC_Refresh clamps, behaviour)
+[[cvar.vg_fun_infiniteammo]]
+=== vg_fun_infiniteammo
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `0` (off)
+| Type          | integer (bitmask)
+| Flags         | `CVAR_ARCHIVE`
+| Origin        | {vg-name}
+| In cup mode   | ignored; the feature is off while <<cvar.vg_fun>> is `0`
+| Range         | `0` – `3` (clamped)
+| Since         | v0.13.0
+| Scope         | server; a map can set it (<<fun-mode-map-settings>>)
+|===
+
+Infinite ammo for firearms and launchers (panzer, mortar, flamethrower), bitmask: `1` the reserve stays full (reloads still happen), `2` the clip never empties (no reload at all); `3` = both. The clip part is predicted by the client. Grenades only with <<cvar.vg_fun_infiniteammo_explosives>>; class tools (syringe, pliers, dynamite, mines, satchel, smoke, packs) never: their limit is the charge bar.
+
+[[vg_fun_infiniteammo-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun 1
+set vg_fun_infiniteammo 3
+----
+
+[[vg_fun_infiniteammo-see-also]]
+==== See also
+
+* <<fun-mode-infinite-ammo>>
+* <<cvar.vg_fun>>

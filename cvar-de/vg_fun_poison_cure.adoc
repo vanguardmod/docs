@@ -1,0 +1,37 @@
+// Source: vanguard fun group D (v0.13.0): src/game/g_vg_fun_d.c
+// (vg_FunD_RegisterCvars defaults, vg_FunD_Refresh clamps) and
+// src/game/g_vg_fun_{playdead,poison,dogtags,hurtspeed}.c (behaviour).
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_poison_cure]]
+=== vg_fun_poison_cure
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `7`
+| Typ           | int (Bitmaske)
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name}
+| Im Cup-Mode   | ignoriert; wird nur gelesen, solange <<cvar.vg_fun>> und <<cvar.vg_fun_poison>> `1` sind
+| Wertebereich  | `0` – `7`
+| Seit          | v0.13.0
+| Bereich       | Server
+|===
+
+Was das Gift heilt; die Bits addieren: `1` Medipacks (von Sanitätern und Map-Items), `2` Gesundheitsschränke (auch bei voller Gesundheit), `4` Adrenalin. `0` = nichts heilt. Respawn und Wiederbelebung beenden es immer. Von einer Map setzbar (<<fun-mode-map-settings>>).
+
+[[vg_fun_poison_cure-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun 1
+set vg_fun_poison 1
+set vg_fun_poison_cure 2   // only health cabinets
+----
+
+[[vg_fun_poison_cure-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_poison>>
+* <<fun-mode-pack-poison>>

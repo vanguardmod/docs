@@ -1,0 +1,34 @@
+// Source: vanguard PR #68 (mod v0.13.0, fun-mode group C):
+// src/game/g_vg_fun_insanity.c (vg_FunC_RegisterCvars, cup default,
+// vg_FunC_Refresh clamps, behaviour)
+[[cvar.vg_fun_infiniteammo_explosives]]
+=== vg_fun_infiniteammo_explosives
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `0`
+| Type          | int (0/1)
+| Flags         | `CVAR_ARCHIVE`
+| Origin        | {vg-name}
+| In cup mode   | ignored; the feature is off while <<cvar.vg_fun>> is `0`
+| Range         | `0` – `1`
+| Since         | v0.13.0
+| Scope         | server; a map can set it (<<fun-mode-map-settings>>)
+|===
+
+`1`: <<cvar.vg_fun_infiniteammo>> also covers hand grenades and rifle grenades. Pauses while the server runs low on entity slots (<<cvar.vg_fun_nocharge_reserve>>).
+
+[[vg_fun_infiniteammo_explosives-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun 1
+set vg_fun_infiniteammo_explosives 1
+----
+
+[[vg_fun_infiniteammo_explosives-see-also]]
+==== See also
+
+* <<fun-mode-infinite-ammo>>
+* <<cvar.vg_fun>>

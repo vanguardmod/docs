@@ -26,6 +26,27 @@ the release workflow uses it as the GitHub Release description.
   `vg_fun_vulnerable*` and `vg_fun_dynamite_*`, listed in chapter 6.
 - Four animations (with PDF stills) from the media repository:
   grenade kick, party panzer, guided rocket, dynamite chain.
+- Chapter 5, both editions, for mod v0.13.0 (fun-mode group C): new
+  sections "Kill announcements", "Killer health and distance", "Fear",
+  "Instant spawn", "Infinite ammo", "No charge cost", "Crazy gravity"
+  and "XP for damage and skills for every class"; 35 rows in the
+  locked sub-cvars table; the map-keys section notes that the sound
+  paths are not map-settable.
+- 35 cvar pages in `cvar/` and `cvar-de/` (`vg_fun_sprees*`,
+  `vg_fun_killerhp*`, `vg_fun_fear*`, `vg_fun_instantspawn*`,
+  `vg_fun_infiniteammo*`, `vg_fun_nocharge*`, `vg_fun_crazygravity*`,
+  `vg_fun_damagexp`, `vg_fun_classmod_carry`), included in chapter 6.
+- Chapter 5: kill-announcement GIF (still in the PDF), killer-info and
+  crazy-gravity stills with links to the GIFs (media repo).
+- Fun Mode group D (chapter 5, EN + DE; describes mod v0.13.0): new
+  sections "Playing dead", "Poison syringes", "Dog tags" and "Wounded
+  players are slower" (ids `fun-mode-pack-playdead`,
+  `fun-mode-pack-poison`, `fun-mode-pack-dogtags`,
+  `fun-mode-pack-hurtspeed`) with a cvar table each, plus an example
+  config (`fun-mode-pack-group-d-example`). 31 new cvar pages
+  (`vg_fun_playdead*`, `vg_fun_poison*`, `vg_fun_dogtags*`,
+  `vg_fun_hurtspeed*`, EN + DE, chapter 6) and the player commands
+  `vg_playdead` and `vg_dogtags` (EN + DE, chapter 7).
 
 ## [0.8.0] — 2026-12-05
 

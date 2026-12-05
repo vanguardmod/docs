@@ -1,0 +1,35 @@
+// Source: vanguard PR #68 (mod v0.13.0, fun-mode group C):
+// src/game/g_vg_fun_insanity.c (vg_FunC_RegisterCvars, cup default,
+// vg_FunC_Refresh clamps, behaviour)
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_crazygravity_max]]
+=== vg_fun_crazygravity_max
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `1200`
+| Typ           | Ganzzahl
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name}
+| Im Cup-Mode   | ignoriert; solange <<cvar.vg_fun>> `0` ist, ist die Funktion aus
+| Wertebereich  | `100` – `1600` (begrenzt)
+| Seit          | v0.13.0
+| Bereich       | Server; eine Map kann ihn setzen (<<fun-mode-map-settings>>)
+|===
+
+Größte Schwerkraft von <<cvar.vg_fun_crazygravity>>. Hohe Werte mit normalem Fallschaden tun weh; kombiniere sie mit einem Fallschaden-Profil.
+
+[[vg_fun_crazygravity_max-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun 1
+set vg_fun_crazygravity_max 1000
+----
+
+[[vg_fun_crazygravity_max-see-also]]
+==== Siehe auch
+
+* <<fun-mode-crazy-gravity>>
+* <<cvar.vg_fun>>

@@ -1,0 +1,37 @@
+// Source: vanguard fun group D (v0.13.0): src/game/g_vg_fun_d.c
+// (vg_FunD_RegisterCvars defaults, vg_FunD_Refresh clamps) and
+// src/game/g_vg_fun_{playdead,poison,dogtags,hurtspeed}.c (behaviour).
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_hurtspeed_start]]
+=== vg_fun_hurtspeed_start
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `50`
+| Typ           | int
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name}
+| Im Cup-Mode   | ignoriert; wird nur gelesen, solange <<cvar.vg_fun>> und <<cvar.vg_fun_hurtspeed>> `1` sind
+| Wertebereich  | `1` – `100`
+| Seit          | v0.13.0
+| Bereich       | Server
+|===
+
+Prozent der maximalen Gesundheit, unter dem Spieler langsamer werden. Das Maximum enthält den Sanitäter-Teambonus. Von einer Map setzbar (<<fun-mode-map-settings>>).
+
+[[vg_fun_hurtspeed_start-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun 1
+set vg_fun_hurtspeed 1
+set vg_fun_hurtspeed_start 75
+----
+
+[[vg_fun_hurtspeed_start-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_hurtspeed>>
+* <<fun-mode-pack-hurtspeed>>

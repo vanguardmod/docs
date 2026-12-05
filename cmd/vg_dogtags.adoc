@@ -1,0 +1,35 @@
+// Source: vanguard fun group D (v0.13.0): src/game/g_vg_fun_dogtags.c
+// (vg_DogTags_Cmd, vg_DT_PrintRanking) and src/game/g_cmds_ext.c
+// (command table row, usable at any time: it only prints).
+[[cmd.vg_dogtags]]
+=== vg_dogtags
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Privilege     | every player
+| Source        | client console (sent to the server)
+| Since         | v0.13.0
+| Scope         | client to server
+|===
+
+Prints the dog tags of this map per player, collected / denied, best
+first. Works at any time, also as a spectator. Without
+<<cvar.vg_fun_dogtags>> it answers that dog tags are disabled.
+
+[source,console]
+----
+] /vg_dogtags
+Dog tags this map (collected / denied):
+    7 / 1    Fritz
+    3 / 0    Tommy
+----
+
+The tally starts at zero on every map. At the start of the
+intermission every player also gets a top-3 line, and the game log
+gets `VG_DogTag: confirm|deny|ranking ...` lines for stats tools.
+
+[[vg_dogtags-see-also]]
+==== See also
+
+* <<fun-mode-pack-dogtags>>
+* <<cvar.vg_fun_dogtags>>

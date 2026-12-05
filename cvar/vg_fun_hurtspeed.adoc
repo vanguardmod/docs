@@ -1,0 +1,34 @@
+// Source: vanguard fun group D (v0.13.0): src/game/g_vg_fun_d.c
+// (vg_FunD_RegisterCvars defaults, vg_FunD_Refresh clamps) and
+// src/game/g_vg_fun_{playdead,poison,dogtags,hurtspeed}.c (behaviour).
+[[cvar.vg_fun_hurtspeed]]
+=== vg_fun_hurtspeed
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `0`
+| Type          | int (0/1)
+| Flags         | `CVAR_ARCHIVE`
+| Origin        | {vg-name}
+| In cup mode   | ignored; the feature is off while <<cvar.vg_fun>> is `0`
+| Range         | `0` – `1`
+| Since         | v0.13.0
+| Scope         | server
+|===
+
+Wounded players move slower: below <<cvar.vg_fun_hurtspeed_start>> % of their maximum health the speed drops linearly to <<cvar.vg_fun_hurtspeed_floor>> x at 0 HP. Run, sprint, crouch, prone, swim and ladder speeds all follow. The client predicts the speed exactly, so there is no jitter.
+
+[[vg_fun_hurtspeed-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun 1
+set vg_fun_hurtspeed 1
+----
+
+[[vg_fun_hurtspeed-see-also]]
+==== See also
+
+* <<cvar.vg_fun>>
+* <<fun-mode-pack-hurtspeed>>

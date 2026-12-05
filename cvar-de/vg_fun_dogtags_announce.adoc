@@ -1,0 +1,37 @@
+// Source: vanguard fun group D (v0.13.0): src/game/g_vg_fun_d.c
+// (vg_FunD_RegisterCvars defaults, vg_FunD_Refresh clamps) and
+// src/game/g_vg_fun_{playdead,poison,dogtags,hurtspeed}.c (behaviour).
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_dogtags_announce]]
+=== vg_fun_dogtags_announce
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `3`
+| Typ           | int (Bitmaske)
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name}
+| Im Cup-Mode   | ignoriert; wird nur gelesen, solange <<cvar.vg_fun>> und <<cvar.vg_fun_dogtags>> `1` sind
+| Wertebereich  | `0` – `7`
+| Seit          | v0.13.0
+| Bereich       | Server
+|===
+
+Wer eine Meldung erhält, wenn eine Marke eingesammelt oder verhindert wird; die Bits addieren: `1` der Sammler, `2` das Opfer, `4` alle. `0` = keine Meldungen. Von einer Map setzbar (<<fun-mode-map-settings>>).
+
+[[vg_fun_dogtags_announce-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun 1
+set vg_fun_dogtags 1
+set vg_fun_dogtags_announce 7   // tell everybody
+----
+
+[[vg_fun_dogtags_announce-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_dogtags>>
+* <<fun-mode-pack-dogtags>>

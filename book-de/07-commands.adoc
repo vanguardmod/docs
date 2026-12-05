@@ -23,7 +23,7 @@ ausführen; feiner abgestufte Levels gibt es nur für die `!`-Befehle des
 Admin-Systems. Zwei Befehle von
 {vg-name} können Spieler auch in ihrer eigenen Konsole eingeben:
 `/wg_status` (alle) und `/wg_players` (nur angemeldete Referees).
-`vg_throwknife` und `/vg_funinfo` sind Spielerbefehle für Fun-Server,
+`vg_throwknife`, `/vg_funinfo`, `/vg_playdead` und `/vg_dogtags` sind Spielerbefehle für Fun-Server,
 `/vg_link` verknüpft einen Spieler mit einem Website-Konto, und Admins
 öffnen das Admin-Menü im Spiel mit `/vg_adminmenu` (<<cmd.vg_adminmenu>>)
 und das Admin-Panel mit `/vg_adminpanel` (<<cmd.vg_adminpanel>>).
@@ -53,9 +53,13 @@ include::../cmd-de/vg_adminmenu.adoc[]
 
 include::../cmd-de/vg_adminpanel.adoc[]
 
+include::../cmd-de/vg_dogtags.adoc[]
+
 include::../cmd-de/vg_funinfo.adoc[]
 
 include::../cmd-de/vg_link.adoc[]
+
+include::../cmd-de/vg_playdead.adoc[]
 
 include::../cmd-de/vg_status.adoc[]
 

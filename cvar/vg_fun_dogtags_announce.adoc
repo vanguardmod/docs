@@ -1,0 +1,36 @@
+// Source: vanguard fun group D (v0.13.0): src/game/g_vg_fun_d.c
+// (vg_FunD_RegisterCvars defaults, vg_FunD_Refresh clamps) and
+// src/game/g_vg_fun_{playdead,poison,dogtags,hurtspeed}.c (behaviour).
+[[cvar.vg_fun_dogtags_announce]]
+=== vg_fun_dogtags_announce
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `3`
+| Type          | int (bitmask)
+| Flags         | `CVAR_ARCHIVE`
+| Origin        | {vg-name}
+| In cup mode   | ignored; only read while <<cvar.vg_fun>> and <<cvar.vg_fun_dogtags>> are `1`
+| Range         | `0` – `7`
+| Since         | v0.13.0
+| Scope         | server
+|===
+
+Who gets a message when a tag is collected or denied; add up the bits: `1` the collector, `2` the victim, `4` everybody. `0` = no messages. A map can set it (<<fun-mode-map-settings>>).
+
+[[vg_fun_dogtags_announce-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun 1
+set vg_fun_dogtags 1
+set vg_fun_dogtags_announce 7   // tell everybody
+----
+
+[[vg_fun_dogtags_announce-see-also]]
+==== See also
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_dogtags>>
+* <<fun-mode-pack-dogtags>>

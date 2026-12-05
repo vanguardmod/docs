@@ -1,0 +1,34 @@
+// Source: vanguard PR #68 (mod v0.13.0, fun-mode group C):
+// src/game/g_vg_fun_insanity.c (vg_FunC_RegisterCvars, cup default,
+// vg_FunC_Refresh clamps, behaviour)
+[[cvar.vg_fun_nocharge_classes]]
+=== vg_fun_nocharge_classes
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `0` (all classes)
+| Type          | integer (bitmask)
+| Flags         | `CVAR_ARCHIVE`
+| Origin        | {vg-name}
+| In cup mode   | ignored; the feature is off while <<cvar.vg_fun>> is `0`
+| Range         | `0` – `31` (clamped)
+| Since         | v0.13.0
+| Scope         | server; a map can set it (<<fun-mode-map-settings>>)
+|===
+
+Classes that get <<cvar.vg_fun_nocharge>>: `1` soldier, `2` medic, `4` engineer, `8` field ops, `16` covert ops; `0` *(default)* = all classes.
+
+[[vg_fun_nocharge_classes-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun 1
+set vg_fun_nocharge_classes 12
+----
+
+[[vg_fun_nocharge_classes-see-also]]
+==== See also
+
+* <<fun-mode-no-charge>>
+* <<cvar.vg_fun>>
