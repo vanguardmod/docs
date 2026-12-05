@@ -339,6 +339,25 @@ Doppelsprung v0.7.4 oder neuer.
 
 |===
 
+// Animation from https://github.com/vanguardmod/media (gifs/fun-modes-fall-damage.gif); how it was
+// recorded is in gifs/INDEX.md (mod v0.11.1 release, oasis, Omni-bots).
+// Only the still is embedded; the GIF (~1.3 MB) is linked to keep the
+// embedded GIF weight per edition small.
+.Fallschaden: derselbe Sturz mit `vg_fun_falldmg_dmg_50` `50` (Standard) und `10` https://github.com/vanguardmod/media/blob/main/gifs/fun-modes-fall-damage.gif[Animation]
+image::fun-modes-fall-damage-still.png[Fallschaden,pdfwidth=100%]
+
+// Animation from https://github.com/vanguardmod/media (gifs/fun-modes-fast-reload.gif); how it was
+// recorded is in gifs/INDEX.md (mod v0.11.1 release, oasis, Omni-bots).
+// The PDF cannot animate, so it shows the still frame (fun-modes-fast-reload-still.png).
+ifdef::backend-pdf[]
+.Schnelles Nachladen: mit `vg_fun_fastreload_multiplier 0.3` schießt die Thompson viel früher wieder Animation in der HTML-/Online-Version.
+image::fun-modes-fast-reload-still.png[Schnelles Nachladen,pdfwidth=100%]
+endif::[]
+ifndef::backend-pdf[]
+.Schnelles Nachladen: mit `vg_fun_fastreload_multiplier 0.3` schießt die Thompson viel früher wieder
+image::fun-modes-fast-reload.gif[Schnelles Nachladen]
+endif::[]
+
 Neue Zeilen werden alphabetisch nach dem Cvar-Namen einsortiert. Das Profil
 `public` des {vg-name}-Config-Builders ({vg-tools-repo}) wendet die oben
 genannten Public-Vorschläge für den Fallschaden an.
@@ -471,6 +490,13 @@ Panzerfaust, Granaten und Dynamit in diesem Modus keine Spieler mehr.
 tötet ihn. Zusammen machen Körpertreffer nichts, und jeder Kopftreffer
 tötet.
 
+// Animation from https://github.com/vanguardmod/media (gifs/fun-modes-headshot-instagib.gif); how it was
+// recorded is in gifs/INDEX.md (mod v0.11.1 release, oasis, Omni-bots).
+// Only the still is embedded; the GIF (~1.3 MB) is linked to keep the
+// embedded GIF weight per edition small.
+.Nur Kopfschüsse und Instagib: zwei Körpertreffer bewirken nichts, der Kopftreffer tötet https://github.com/vanguardmod/media/blob/main/gifs/fun-modes-headshot-instagib.gif[Animation]
+image::fun-modes-headshot-instagib-still.png[Nur Kopfschüsse,pdfwidth=100%]
+
 [[fun-mode-pack-movement]]
 === Endlos-Sprint und Schwerkraft
 
@@ -486,6 +512,18 @@ Beispiel für eine Mond-Map (<<fun-mode-map-settings>>). Sind beide
 gesetzt, ist `vg_fun_gravity` der Grundwert und `vg_fun_lowgrav`
 skaliert ihn: `vg_fun_gravity 400` mit `vg_fun_lowgrav 0.5` ergibt 200.
 
+// Animation from https://github.com/vanguardmod/media (gifs/fun-modes-infinite-sprint.gif); how it was
+// recorded is in gifs/INDEX.md (mod v0.11.1 release, oasis, Omni-bots).
+// The PDF cannot animate, so it shows the still frame (fun-modes-infinite-sprint-still.png).
+ifdef::backend-pdf[]
+.Unendlicher Sprint aus und an: die Ausdauerleiste (oben links) leert sich oder bleibt voll Animation in der HTML-/Online-Version.
+image::fun-modes-infinite-sprint-still.png[Unendlicher Sprint,pdfwidth=100%]
+endif::[]
+ifndef::backend-pdf[]
+.Unendlicher Sprint aus und an: die Ausdauerleiste (oben links) leert sich oder bleibt voll
+image::fun-modes-infinite-sprint.gif[Unendlicher Sprint]
+endif::[]
+
 // Still frame of https://github.com/vanguardmod/media (gifs/fun-modes-low-gravity.gif); the GIF
 // itself is only linked to keep the embedded GIF weight per edition small.
 .Niedrige Schwerkraft (`vg_fun_lowgrav 0.3`): langsame, schwebende Sprünge. https://github.com/vanguardmod/media/blob/main/gifs/fun-modes-low-gravity.gif[Animation]
@@ -499,11 +537,30 @@ image::fun-modes-low-gravity-still.png[Niedrige Schwerkraft,pdfwidth=100%]
 <<cvar.vg_fun_regen_ammo>> verteilt alle paar Sekunden ein Magazin für
 jede Schusswaffe (keine Granaten).
 
+// Animation from https://github.com/vanguardmod/media (gifs/fun-modes-regeneration.gif); how it was
+// recorded is in gifs/INDEX.md (mod v0.11.1 release, oasis, Omni-bots).
+// Only the still is embedded; the GIF (~1.3 MB) is linked to keep the
+// embedded GIF weight per edition small.
+.Regeneration: die HP steigen nach dem Sturz wieder, alle paar Sekunden kommt ein Magazin dazu https://github.com/vanguardmod/media/blob/main/gifs/fun-modes-regeneration.gif[Animation]
+image::fun-modes-regeneration-still.png[Regeneration,pdfwidth=100%]
+
 [[fun-mode-pack-knockback]]
 === Rückstoß
 
 <<cvar.vg_fun_knockback>> vervielfacht den Rückstoß durch Treffer und
 Explosionen: `0` schaltet ihn ab, `3` lässt Spieler fliegen.
+
+// Animation from https://github.com/vanguardmod/media (gifs/fun-modes-knockback.gif); how it was
+// recorded is in gifs/INDEX.md (mod v0.11.1 release, oasis, Omni-bots).
+// The PDF cannot animate, so it shows the still frame (fun-modes-knockback-still.png).
+ifdef::backend-pdf[]
+.Rückstoß: derselbe Gewehrtreffer mit `vg_fun_knockback 1` und `8` Animation in der HTML-/Online-Version.
+image::fun-modes-knockback-still.png[Rückstoß,pdfwidth=100%]
+endif::[]
+ifndef::backend-pdf[]
+.Rückstoß: derselbe Gewehrtreffer mit `vg_fun_knockback 1` und `8`
+image::fun-modes-knockback.gif[Rückstoß]
+endif::[]
 
 [[fun-mode-pack-dragging]]
 === Verwundete Teamkameraden ziehen
@@ -950,6 +1007,22 @@ Abgelehnte Keys bekommen eine eigene Zeile, zum Beispiel
   und <<cmd.vg_status>> zeigt eine Zeile `Map settings:`.
 * *Die Client-Vorhersage* funktioniert wie bei Werten, die der Operator
   setzt.
+
+// Screenshot from https://github.com/vanguardmod/media (console/console-fun-join-map-gravity.png); see its INDEX.md.
+.Die Beitrittszeile nennt den Wert, den die Map gesetzt hat
+image::console-fun-join-map-gravity.png[Beitrittszeile mit Map-Einstellungen,pdfwidth=85%]
+
+// Animation from https://github.com/vanguardmod/media (gifs/fun-modes-map-gravity.gif); how it was
+// recorded is in gifs/INDEX.md (mod v0.11.1 release, oasis, Omni-bots).
+// The PDF cannot animate, so it shows the still frame (fun-modes-map-gravity-still.png).
+ifdef::backend-pdf[]
+.Map-Einstellungen: eine Sidecar-Datei mit `vg_fun_gravity 150` gegen normale Schwerkraft Animation in der HTML-/Online-Version.
+image::fun-modes-map-gravity-still.png[Map-Schwerkraft,pdfwidth=100%]
+endif::[]
+ifndef::backend-pdf[]
+.Map-Einstellungen: eine Sidecar-Datei mit `vg_fun_gravity 150` gegen normale Schwerkraft
+image::fun-modes-map-gravity.gif[Map-Schwerkraft]
+endif::[]
 
 [[fun-mode-map-settings-no-script]]
 ==== Warum es keinen Mapscript-Befehl gibt

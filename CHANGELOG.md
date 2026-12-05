@@ -20,6 +20,12 @@ the release workflow uses it as the GitHub Release description.
   permissions and a command row in chapter 3, and 8 cvar pages
   (`vg_fun_tyranny*`) in `cvar/` and `cvar-de/`.
 
+- Chapter 5, both editions: media for the fun-pack features that had
+  none (mod v0.11.1, media repo PR #5): infinite-sprint, knockback,
+  fast-reload and map-gravity GIFs (still in the PDF), headshot-only +
+  instagib, regeneration and fall-damage stills with links to the GIFs,
+  and the console join line naming a map-set value (`(map: gravity 150;
+  ...)`) in the map-settings section.
 - Chapter 5, both editions, for mod v0.13.0 (fun-mode group C): new
   sections "Kill announcements", "Killer health and distance", "Fear",
   "Instant spawn", "Infinite ammo", "No charge cost", "Crazy gravity"
