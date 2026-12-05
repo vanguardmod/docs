@@ -15,6 +15,11 @@ the release workflow uses it as the GitHub Release description.
 
 ### Changed
 
+- The website (chapter 10, EN + DE): screenshots of the account page, a
+  clan page, the /clan-admin members page and the show-once invite link,
+  plus a GIF of the player link code (still frame in the PDF). Taken on a
+  local copy of the site with demo data; source: the media repository.
+
 - Multi-region hitbox (chapter 4, EN + DE; describes mod v0.12.0): the
   HEAD region now sits on `tag_head` and turns with the head. A new
   bullet under lag compensation covers the renderer-exact skeleton

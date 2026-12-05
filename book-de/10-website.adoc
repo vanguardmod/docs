@@ -51,6 +51,11 @@ Server operator (Serverbetreiber)::
 Delete account (Konto löschen)::
   Siehe <<website-account-delete>>.
 
+// Screenshot from https://github.com/vanguardmod/media (website/website-account-de.png); local copy of the
+// site with demo data only, see website/INDEX.md there for how it was taken.
+.Der obere Teil der Kontoseite (Demo-Konto)
+image::website-account-de.png[Kontoseite,pdfwidth=90%]
+
 // The anchor website-player-link is a public URL; the heading was
 // renamed when the in-game command (vanguard PR #42) landed.
 [[website-player-link]]
@@ -75,6 +80,17 @@ Der Server antwortet `Link request sent. Reload your account page on
 vanguardmod.com in about a minute.` Du kannst den Server sofort wieder verlassen.
 . Lade die Kontoseite nach etwa einer Minute neu: Sie zeigt den verknüpften
   Spieler.
+
+// Animation from https://github.com/vanguardmod/media (gifs/website-account-link-code-de.gif, demo data; how it was
+// recorded is in gifs/INDEX.md). The PDF cannot animate, so it shows the still frame.
+ifdef::backend-pdf[]
+.Der Verknüpfungscode erscheint auf der Kontoseite. Animation in der HTML-/Online-Version.
+image::website-account-link-code-de-still.png[Verknüpfungscode,pdfwidth=90%]
+endif::[]
+ifndef::backend-pdf[]
+.Der Verknüpfungscode erscheint auf der Kontoseite
+image::website-account-link-code-de.gif[Verknüpfungscode]
+endif::[]
 
 So funktioniert es: Der Server kontaktiert die Website nicht. Zwei Minuten
 lang zeigt er eine gehashte Form des Codes und deiner GUID in seinen
@@ -121,6 +137,11 @@ Rolle (*Leader*, *Officer*, *Member*) und Beitrittsdatum jedes Mitglieds.
 
 Ein Spieler kann jeweils nur in einem Clan sein.
 
+// Screenshot from https://github.com/vanguardmod/media (website/website-clan-de.png); local copy of the
+// site with demo data only, see website/INDEX.md there for how it was taken.
+.Eine Clanseite mit Mitgliederliste (Demo-Clan)
+image::website-clan-de.png[Clan,pdfwidth=90%]
+
 [[_founding_a_clan]]
 === Einen Clan gründen
 
@@ -156,6 +177,14 @@ Invite links (Einladungslinks)::
   zeigt, ob jeder Link offen, benutzt (und von wem), widerrufen oder
   abgelaufen ist; offene Links lassen sich widerrufen. Der eingeladene Spieler öffnet den Link
   angemeldet (mit bestätigter E-Mail-Adresse) und tritt als Member bei.
+
+// Screenshot from https://github.com/vanguardmod/media (website/website-clan-admin-members.png); local copy of the
+// site with demo data only, see website/INDEX.md there for how it was taken.
+.Die Mitgliederseite in /clan-admin (das Panel gibt es nur auf Englisch)
+image::website-clan-admin-members.png[Clan admin,pdfwidth=90%]
+
+.Ein neuer Einladungslink, nur einmal angezeigt
+image::website-clan-admin-invite-modal.png[Einladungslink,pdfwidth=90%]
 
 [[_leaving_a_clan]]
 === Einen Clan verlassen
