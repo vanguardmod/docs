@@ -163,7 +163,7 @@ die eine Map mitbringt, gelten) und die freie Spieler-Schwerkraft
 <<cvar.vg_fun_gravity,`vg_fun_gravity`>> (`0` = aus, sonst 100–1600; Werte dazwischen meldet die
 Prüfung, weil der Server sie stillschweigend ändern würde).
 `vg_fun_weaponwar` akzeptiert zusätzlich `off` und `none`. Beide Cvars
-sind neu nach {vg-name} v0.10.0; siehe <<etl-server-cvars-fun>>.
+und die zwei Schreibweisen sind neu in {vg-name} v0.11.0; siehe <<etl-server-cvars-fun>>.
 ====
 
 // Facts from server-tools PR #25 (2026-12-05, config-builder-v0.7.0):
@@ -179,7 +179,7 @@ v0.10.0) enthält die Cvars des Adminsystems aus <<server-admin>>:
 <<cvar.vg_adminlog>>, <<cvar.vg_admin_warnexpire>> und
 <<cvar.vg_admin_warnlimit>>, seit `config-builder-v0.8.0` auch die
 Aufbewahrung des Namensverlaufs <<cvar.vg_admin_historyexpire>>
-(Admin-Phase 2). Die Prüfung meldet eine Verfallszeit ohne
+(Admin-Phase 2, {vg-name} v0.11.0). Die Prüfung meldet eine Verfallszeit ohne
 Einheit (`7` statt `7d`), eine Aufbewahrung, die weder eine Dauer noch
 `perm` oder `off` ist, und Dateinamen, die der Server durch seinen
 Standardnamen ersetzen würde (absolute Pfade, `..`, `.pk3`), als Fehler.
