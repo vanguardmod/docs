@@ -145,7 +145,7 @@ Passwörter für Referees, Shoutcaster und private Slots, IP-Banns, Schutz vor F
 [[etl-server-cvars-admin]]
 == Server Admin
 
-Dieser Tab enthält die eigenen Cvars des Adminsystems von {vg-name} (<<server-admin>>), dokumentiert in <<cvars>>: <<cvar.vg_admin,vg_admin>>, <<cvar.vg_adminlevels,vg_adminlevels>>, <<cvar.vg_admindb,vg_admindb>>, <<cvar.vg_adminlog,vg_adminlog>>, <<cvar.vg_admin_warnexpire,vg_admin_warnexpire>>, <<cvar.vg_admin_warnlimit,vg_admin_warnlimit>>. Die Level-Datei bearbeitet der Builder auf einer eigenen Seite unter diesem Tab (<<config-builder-admin-levels>>).
+Dieser Tab enthält die eigenen Cvars des Adminsystems von {vg-name} (<<server-admin>>), dokumentiert in <<cvars>>: <<cvar.vg_admin,vg_admin>>, <<cvar.vg_adminlevels,vg_adminlevels>>, <<cvar.vg_admindb,vg_admindb>>, <<cvar.vg_adminlog,vg_adminlog>>, <<cvar.vg_admin_warnexpire,vg_admin_warnexpire>>, <<cvar.vg_admin_warnlimit,vg_admin_warnlimit>>, <<cvar.vg_admin_historyexpire,vg_admin_historyexpire>>. Die Level-Datei bearbeitet der Builder auf einer eigenen Seite unter diesem Tab (<<config-builder-admin-levels>>).
 
 [[etl-server-cvars-match]]
 == Warmup & Match

@@ -76,6 +76,17 @@ the release workflow uses it as the GitHub Release description.
 
 ### Changed
 
+- Appendix A and C, both editions: config builder v0.8.0 (server-tools
+  PR #29). The builder now marks the fields that release builds lack or
+  ignore (grey name, orange note, not written at their default, warning
+  when set), and the release-build note in Appendix A says so. Appendix A
+  also gets the admin phase 2 rights `finger`/`seen`/`adminchat`/`report`,
+  the phase 2 default levels template, `vg_admin_historyexpire`,
+  `vg_fun_mapsettings`, `vg_fun_gravity` and `vg_fun_weaponwar off`/`none`,
+  and the tab count goes to 334 cvars. Appendix C lists
+  `vg_admin_historyexpire` in the _Server Admin_ tab. The fun-pack note no
+  longer calls the pack unreleased (it shipped in mod v0.10.0).
+
 - Chapter 3, admin menu (EN + DE): the unmute button is labelled UNMUTE
   (was UN-MUTE), REFRESH added to the list; the German edition gives the
   German button labels with the English names in brackets.
