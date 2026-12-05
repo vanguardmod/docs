@@ -18,7 +18,8 @@ the release workflow uses it as the GitHub Release description.
 - Admin fun commands for mod v0.13.0, both editions: chapter 5 section
   "Admin fun commands" (`fun-mode-admin-commands`), the eight new
   permissions and a command row in chapter 3, and 8 cvar pages
-  (`vg_fun_tyranny*`) in `cvar/` and `cvar-de/`.
+  (`vg_fun_tyranny*`) in `cvar/` and `cvar-de/`; still of the admin-fun
+  GIF with a link (media repo).
 - Chapter 5, both editions: media for the fun-pack features that had
   none (mod v0.11.1, media repo PR #5): infinite-sprint, knockback,
   fast-reload and map-gravity GIFs (still in the PDF), headshot-only +

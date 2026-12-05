@@ -886,6 +886,11 @@ betroffen. `all` als Ziel braucht <<cvar.vg_fun_tyranny_all>>;
 <<cvar.vg_fun_tyranny_cooldown>> verhindert Spam durch Admins. Solange
 der Schalter an ist, listet `/vg_funinfo` „Admin-Spaßbefehle“.
 
+// Still frame of https://github.com/vanguardmod/media (gifs/fun-modes-admin-fun.gif); the GIF
+// itself is only linked to keep the embedded GIF weight per edition small.
+.`!pop` schlägt den Helm ab, `!launch` schießt den Spieler in die Luft. https://github.com/vanguardmod/media/blob/main/gifs/fun-modes-admin-fun.gif[Animation]
+image::fun-modes-admin-fun-still.png[Admin-Spaßbefehle,pdfwidth=60%]
+
 [[fun-mode-pack-info]]
 === Welche Features sind an?
 
