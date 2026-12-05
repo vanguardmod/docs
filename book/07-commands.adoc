@@ -24,7 +24,8 @@ the admin system. Two
 `/wg_status` (everyone) and `/wg_players` (logged-in referees only),
 `vg_throwknife`, `/vg_funinfo`, `/vg_playdead` and `/vg_dogtags` are player commands for fun servers,
 `/vg_link` links a player to a website account, and admins open the
-in-game admin menu with `/vg_adminmenu` (<<cmd.vg_adminmenu>>).
+in-game admin menu with `/vg_adminmenu` (<<cmd.vg_adminmenu>>) and the
+admin panel with `/vg_adminpanel` (<<cmd.vg_adminpanel>>).
 
 Client commands (`/ready`, `/callvote`, `/ref`, `/team`, …) and engine
 commands (`map`, `map_restart`, `status`, `serverinfo`, …) are
@@ -45,6 +46,8 @@ include::../cmd/vg_adm.adoc[]
 include::../cmd/vg_admin_setlevel.adoc[]
 
 include::../cmd/vg_adminmenu.adoc[]
+
+include::../cmd/vg_adminpanel.adoc[]
 
 include::../cmd/vg_dogtags.adoc[]
 

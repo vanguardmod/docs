@@ -464,6 +464,9 @@ with <<cmd.vg_adminmenu>>; bind it to a key:
 ] /bind F9 vg_adminmenu
 ----
 
+Since mod v0.12.0 the ESC menu also has an **ADMIN** entry under EXIT
+for players with an admin level on the server; it opens the same menu.
+
 It opens only for players the server reports with a level above 0;
 everybody else gets "You have no admin level on this server".
 
@@ -476,8 +479,11 @@ everybody else gets "You have no admin level on this server".
   30 minutes, 1 hour, 1 day, 1 week, permanent) is a selector: click for
   the next value, right-click for the previous one.
 * **Player buttons:** FINGER, KICK, BAN, MUTE CHAT, UNMUTE CHAT, WARN,
-  PUT AXIS, PUT ALLIES, PUT SPEC, RENAME, REPORT, REFRESH, LIST PLAYERS,
-  SHOW BANS.
+  PUT AXIS, PUT ALLIES, PUT SPEC, RENAME, REPORT, INFO PANEL (opens the
+  <<admin-panel>>), REFRESH, LIST PLAYERS, SHOW BANS.
+* **Last results** (since mod v0.12.0): under the fields, the latest
+  answers of the server to your commands, so you see the result of a
+  button at once.
 * **Match buttons:** RESTART THIS MAP, LOAD NEXT MAP, LOCK BOTH TEAMS,
   UNLOCK BOTH TEAMS, SHUFFLE TEAMS, SWAP SIDES, CANCEL VOTE, PASS VOTE,
   SPEC 999, and the MAP LIST of installed maps with CHANGE MAP.
@@ -498,7 +504,8 @@ Every button sends the same command you could type, always with the
 **slot number** of the selected player (`!kick 3 reason`,
 `!ban 3 1d reason`, `!put 3 r`). The server therefore checks permission,
 protection and rate limit exactly as for typed commands and logs the
-action; results and refusals appear in the console and the chat. The
+action; results and refusals appear under LAST RESULTS, in the
+<<admin-panel>> and, as before, in the console and the chat. The
 greyed-out buttons are only a convenience: the server checks every
 command again. The menu never sends a player's name.
 
@@ -508,6 +515,48 @@ team or class menu; fixed in v0.11.1.)
 
 The menu labels follow the game language (`cl_lang`), like the rest of
 the {vg-name} menus.
+
+[[admin-panel]]
+=== Admin panel
+
+Since mod v0.12.0 nothing an admin does needs the console. The admin
+panel opens with INFO PANEL in the admin menu or with
+<<cmd.vg_adminpanel>> (bindable, also straight to a tab:
+`/vg_adminpanel bans`). It has three tabs:
+
+* **RESULTS:** the answer of the server to every admin command you
+  give, from the menus or typed: finger, seen, help, level info,
+  confirmations of kick, ban, mute and warn, refusals. Each answer
+  stands under a `> !command` line, the newest at the bottom; CLEAR
+  empties the list.
+* **BANS:** the local bans of this server, ten per page (ban number,
+  short id, time left, name, banned by, reason), with PREVIOUS PAGE,
+  NEXT PAGE, RELOAD and UNBAN for the selected row. Needs the
+  `showbans` permission (UNBAN: `unban`). {wg-name} bans are not listed:
+  no admin can lift them (<<admin-local-bans>>).
+* **ADMIN CHAT:** admin chat (`/ac`) and player reports (`!report`) with
+  the time they arrived, and a field to answer (SEND TO ADMINS). A
+  "new:" counter next to the tabs shows lines you have not read yet.
+
+Above the tabs: a search field (name, part of a name, slot number or
+`#id`) with FINGER and SEEN (FINGER with an empty field takes the
+player selected in the admin menu), and PLAYER LIST, LEVELS, LEVEL INFO
+(the level typed in the search field, otherwise your own), HELP, ADMIN
+TEST and TIME. Like the admin menu, every button follows your level.
+
+The console and the chat show everything as before; the panel gets a
+copy. Only a game with mod v0.12.0 or newer receives that copy, so
+older clients on the same server see no difference.
+
+// Screenshots from https://github.com/vanguardmod/media (menus/); see its INDEX.md for how they were taken.
+.Admin panel, RESULTS: finger, admin test, time and report answers
+image::menus-adminpanel-results-en.png[Admin panel results,pdfwidth=100%]
+
+.Admin panel, BANS: one page of local bans with UNBAN
+image::menus-adminpanel-bans-en.png[Admin panel bans,pdfwidth=100%]
+
+.Admin panel, ADMIN CHAT: admin chat and a report
+image::menus-adminpanel-chat-en.png[Admin panel admin chat,pdfwidth=100%]
 
 [[admin-tab-completion]]
 === Tab completion
