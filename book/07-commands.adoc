@@ -26,6 +26,7 @@ commands (`map`, `map_restart`, `status`, `serverinfo`, …) are
 inherited unchanged from {etl-name} and are documented by the
 {etl-name} project ({etl-website}).
 
+[[_vanguardmod_commands]]
 == {vg-name} commands
 
 These commands are added by {vg-name}. Each page follows the same
@@ -48,6 +49,7 @@ include::../cmd/wg_players.adoc[]
 
 include::../cmd/wg_status.adoc[]
 
+[[_inherited_server_console_commands]]
 == Inherited server console commands
 
 The {vg-name} game module keeps the server console commands of

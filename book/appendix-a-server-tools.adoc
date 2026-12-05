@@ -96,6 +96,7 @@ same groups.
 * Importing a file matches cvar names without regard to case
   (`SV_HOSTNAME` is `sv_hostname`), as the server does.
 
+[[_download]]
 === Download
 
 The website's download page links the current version directly:
@@ -163,6 +164,7 @@ Administrators who prefer Python can also run it from a checkout of the
 repository (Python 3.10 or newer, with Tkinter for the editor); the
 repository's `config-builder/README.md` describes that route.
 
+[[_profiles]]
 === Profiles
 
 A profile is a named set of cvar values. Three profiles are bundled; all
@@ -328,6 +330,7 @@ update back.
 It needs Python 3.10 or newer and nothing else (standard library only),
 and runs on Linux and Windows.
 
+[[_install]]
 === Install
 
 Either install the command with https://pipx.pypa.io/[pipx]:
@@ -349,6 +352,7 @@ $ python3 vanguard_update.py --version
 On Windows run it as `py vanguard_update.py`. Every example below works
 with either form.
 
+[[_updating_a_server]]
 === Updating a server
 
 Run the updater as the operating-system user that owns the server files,
@@ -397,6 +401,7 @@ The installed version is read from the PK3 name
 | `--version` | Print the updater's version.
 |===
 
+[[_exit_codes]]
 === Exit codes
 
 [cols="1,4",options="header",frame=all]
@@ -413,6 +418,7 @@ The installed version is read from the PK3 name
 | `6`  | `--rollback`: there is no backup to restore.
 |===
 
+[[_what_it_changes_and_what_it_never_touches]]
 === What it changes and what it never touches
 
 Inside `vanguard/` the updater manages only the files the mod ships:
@@ -452,6 +458,7 @@ How an update runs:
 
 Nothing in `vanguard/` changes before steps 1 to 4 have succeeded.
 
+[[_rollback]]
 === Rollback
 
 `vanguard-update --rollback` restores the newest backup: it deletes the
@@ -464,6 +471,7 @@ Each backup folder contains `backup.json` (versions and file lists) and a
 `files/` folder with the previous files, so you can also restore by hand.
 The full reference is `updater/README.md` in {vg-tools-repo}.
 
+[[_automatic_checks]]
 === Automatic checks
 
 On Linux, a cron job can check every night and update only when needed
@@ -504,6 +512,7 @@ for the updater; a token without any scopes is enough.
 // resources/lang/en/servers.php "mod_status"). The state compares the
 // mod_version of the server's heartbeat with the latest stable mod release.
 // The public server list deliberately never shows "outdated".
+[[_update_status_on_the_website]]
 === Update status on the website
 
 The website also tells you when a registered server is behind. It

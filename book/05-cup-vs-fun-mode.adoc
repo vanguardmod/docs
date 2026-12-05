@@ -16,6 +16,7 @@
 disable cheat detection.
 ====
 
+[[_the_master_switch]]
 == The master switch
 
 See <<cvar.vg_fun>> for the full reference. In short:
@@ -39,6 +40,7 @@ The mode is set server-side via <<cvar.vg_fun>> and cannot be changed
 by clients. `vg_fun` is latched: switching takes effect at the next
 `map_restart`, so a match can never change mode halfway through.
 
+[[_how_players_see_the_mode]]
 === How players see the mode
 
 * `vg_fun` is a server-info cvar, so the mode is visible in the server
@@ -112,6 +114,7 @@ When you disconnect, your own values come back (the console shows
 after your next `vid_restart`. The full list and the reasons are in
 <<cup-cvar-rules>>.
 
+[[_stats_integrity]]
 == Stats integrity
 
 Cup integrity is protected by the leaderboard separation: a player's cup
@@ -136,6 +139,7 @@ is left out of *both* leaderboards for as long as the ban is listed. Their
 profile page stays reachable and shows a *Banned* note that links to the
 ban's entry.
 
+[[_locked_sub_cvars]]
 == Locked sub-cvars
 
 When `vg_fun 0` is active, every cvar in the `vg_fun_*` family is

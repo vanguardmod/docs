@@ -29,6 +29,7 @@ comes from:
 // Client-side cvars of the cgame module. They sit in their own group because
 // they are set by each player, not by the server admin; the only ones VanguardMod
 // adds are the filters for the vanguard_dev overlay.
+[[_c_cg_vanguard_client]]
 == C (cg_vanguard*, client)
 
 include::../cvar/cg_vanguardDevAlpha.adoc[]
@@ -37,6 +38,7 @@ include::../cvar/cg_vanguardDevHitboxes.adoc[]
 
 include::../cvar/cg_vanguardDevMultibox.adoc[]
 
+[[_i_v_vanguard]]
 == I-V (vanguard_*)
 
 include::../cvar/vanguard_cup_cvarrules.adoc[]
@@ -79,6 +81,7 @@ include::../cvar/vanguard_netcode_profile.adoc[]
 
 include::../cvar/vanguard_perf_stats.adoc[]
 
+[[_v_vg]]
 == V (vg_*)
 
 include::../cvar/vg_fun.adoc[]
@@ -139,6 +142,7 @@ include::../cvar/vg_link.adoc[]
 
 include::../cvar/vg_link_enable.adoc[]
 
+[[_w_wg]]
 == W (wg_*)
 
 // The wg_* cvars belong to WolfGuard's open parts: the host-side
@@ -183,6 +187,7 @@ can read top-to-bottom and end with a working mental model of a
 `server.cfg`. The annotated profiles in <<config-walkthrough>> use the
 same grouping.
 
+[[_server_identity_motd]]
 === Server identity & MOTD
 
 include::../cvar/sv_hostname.adoc[]
@@ -191,6 +196,7 @@ include::../cvar/g_motd.adoc[]
 
 include::../cvar/sv_master1.adoc[]
 
+[[_capacity_access]]
 === Capacity & access
 
 include::../cvar/sv_maxclients.adoc[]
@@ -203,6 +209,7 @@ include::../cvar/g_password.adoc[]
 
 include::../cvar/rconPassword.adoc[]
 
+[[_networking]]
 === Networking
 
 include::../cvar/fs_game.adoc[]
@@ -227,6 +234,7 @@ include::../cvar/sv_minPing.adoc[]
 
 include::../cvar/sv_maxPing.adoc[]
 
+[[_security_flood_protection]]
 === Security & flood protection
 
 include::../cvar/sv_floodProtect.adoc[]
@@ -239,6 +247,7 @@ include::../cvar/g_floodWait.adoc[]
 
 include::../cvar/g_inactivity.adoc[]
 
+[[_match_gametype]]
 === Match & gametype
 
 include::../cvar/g_gametype.adoc[]
@@ -263,18 +272,21 @@ include::../cvar/match_timeoutcount.adoc[]
 
 include::../cvar/match_warmupDamage.adoc[]
 
+[[_maps_rotation]]
 === Maps & rotation
 
 include::../cvar/mapname.adoc[]
 
 include::../cvar/nextmap.adoc[]
 
+[[_logging]]
 === Logging
 
 include::../cvar/g_log.adoc[]
 
 include::../cvar/g_logSync.adoc[]
 
+[[_debugging]]
 === Debugging
 
 // g_debugHitboxes is an upstream ETLegacy cheat cvar. It lives here, not in

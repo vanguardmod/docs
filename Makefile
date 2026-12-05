@@ -1,8 +1,13 @@
 # VanguardMod Docs — build entry point
 #
 # Usage:
-#   make pdf       Build the manual PDF
-#   make html      Build the single-file HTML manual
+#   make pdf       Build the manual PDF (English edition, book/)
+#   make html      Build the single-file HTML manual (English)
+#   make pdf-de    German edition (book-de/) -> build/vanguardmod-manual-de.pdf
+#   make html-de   German edition -> build/vanguardmod-manual-de.html
+#   make web-de    German website bundle build/vanguardmod-manual-$(VERSION)-de-web.zip
+#   make all       pdf + html of both editions
+#   make check     Editions in sync (tools/check_editions.py)
 #   make reference Generate Appendix B from the mod source (needs network;
 #                  MOD_TAG=v0.7.4 for a given tag, default: latest release)
 #   make web       Build the website bundle build/vanguardmod-manual-$(VERSION)-web.zip
@@ -19,6 +24,18 @@ MASTER   := book/master.adoc
 SOURCES  := $(shell find book cvar cmd -name '*.adoc')
 THEME    := theme/vanguardmod-theme.yml
 
+# --- German edition ----------------------------------------------------------
+# book-de/ mirrors book/ file for file (same names, same section ids; see
+# tools/check_editions.py). A sibling folder rather than book/de/ because
+# every relative path in the chapters (../images, ../cvar, ../cmd) then
+# stays identical in both editions, the per-file pairing is a plain name
+# match, and the web-bundle workflow can export it like book/. The English
+# targets and file names are unchanged; German outputs carry "-de".
+# The German book still includes the English cvar/ and cmd/ pages (phase 1)
+# and parts of book/ (Appendix C tables), so it depends on those too.
+MASTER_DE  := book-de/master.adoc
+SOURCES_DE := $(shell find book-de -name '*.adoc' 2>/dev/null) $(SOURCES)
+
 ASCIIDOCTOR     ?= bundle exec asciidoctor
 ASCIIDOCTOR_PDF ?= bundle exec asciidoctor-pdf
 PYTHON          ?= python3
@@ -32,6 +49,10 @@ PYTHON          ?= python3
 # invocation.
 REFERENCE := $(OUT)/generated/reference.adoc
 REF_ATTR   = $$(test -f $(REFERENCE) && echo "-a vg-reference=$(abspath $(REFERENCE))")
+# Same appendix with German headings for book-de/ (written in the same
+# `make reference` run, so both editions show the same mod release).
+REFERENCE_DE := $(OUT)/generated/reference-de.adoc
+REF_ATTR_DE   = $$(test -f $(REFERENCE_DE) && echo "-a vg-reference=$(abspath $(REFERENCE_DE))")
 # Mod tag to generate from; empty = latest published mod release.
 MOD_TAG   ?=
 # Extra generator flags; CI passes --github-annotations so coverage gaps
@@ -46,10 +67,12 @@ REF_FLAGS ?=
 CONTENT   ?= .
 WEB_DIR   := $(OUT)/web
 WEB_ZIP   := $(OUT)/vanguardmod-manual-$(VERSION)-web.zip
+WEB_DIR_DE := $(OUT)/web-de
+WEB_ZIP_DE := $(OUT)/vanguardmod-manual-$(VERSION)-de-web.zip
 
-.PHONY: all pdf html clean watch reference web
+.PHONY: all pdf html pdf-de html-de clean watch reference web web-de check
 
-all: pdf html
+all: pdf html pdf-de html-de
 
 pdf: $(OUT)/vanguardmod-manual.pdf
 
@@ -77,6 +100,36 @@ $(OUT)/vanguardmod-manual.html: $(SOURCES)
 	    -o vanguardmod-manual.html \
 	    $(CONTENT)/$(MASTER)
 
+# German edition: same theme, same attributes from the command line; the
+# language (captions, :lang: de) is set in book-de/master.adoc itself, so
+# these recipes differ from the English ones only in master, reference and
+# output name.
+pdf-de: $(OUT)/vanguardmod-manual-de.pdf
+
+$(OUT)/vanguardmod-manual-de.pdf: $(SOURCES_DE) $(THEME)
+	@mkdir -p $(OUT)
+	$(ASCIIDOCTOR_PDF) \
+	    -a pdf-theme=vanguardmod \
+	    -a pdf-themesdir=$(CONTENT)/theme \
+	    -a vg-version=$(VERSION) \
+	    -a revnumber=$(VERSION) \
+	    $(REF_ATTR_DE) \
+	    -D $(OUT) \
+	    -o vanguardmod-manual-de.pdf \
+	    $(CONTENT)/$(MASTER_DE)
+
+html-de: $(OUT)/vanguardmod-manual-de.html
+
+$(OUT)/vanguardmod-manual-de.html: $(SOURCES_DE)
+	@mkdir -p $(OUT)
+	$(ASCIIDOCTOR) \
+	    -a vg-version=$(VERSION) \
+	    -a revnumber=$(VERSION) \
+	    $(REF_ATTR_DE) \
+	    -D $(OUT) \
+	    -o vanguardmod-manual-de.html \
+	    $(CONTENT)/$(MASTER_DE)
+
 # Always regenerated (phony): the mod release it reads changes outside this
 # repo, so file timestamps cannot tell when it is stale.
 reference:
@@ -84,6 +137,7 @@ reference:
 	    $(if $(MOD_TAG),--tag $(MOD_TAG),--latest) \
 	    --docs $(CONTENT) \
 	    --out $(REFERENCE) \
+	    --out-de $(REFERENCE_DE) \
 	    --json $(OUT)/generated/reference.json \
 	    $(REF_FLAGS)
 
@@ -105,9 +159,27 @@ web:
 	    --out $(WEB_DIR)
 	cd $(WEB_DIR) && $(PYTHON) -m zipfile -c $(abspath $(WEB_ZIP)) *
 
+# German website bundle: same tool with --lang de (reads book-de/, labels
+# from the German captions, manifest "lang": "de", PDF asset name -de).
+web-de:
+	rm -rf $(WEB_DIR_DE) $(WEB_ZIP_DE)
+	bundle exec ruby tools/web_bundle.rb \
+	    --content $(CONTENT) \
+	    --lang de \
+	    --version $(VERSION) \
+	    --reference $(REFERENCE_DE) \
+	    --reference-json $(OUT)/generated/reference.json \
+	    --out $(WEB_DIR_DE)
+	cd $(WEB_DIR_DE) && $(PYTHON) -m zipfile -c $(abspath $(WEB_ZIP_DE)) *
+
+# Fails when book/ and book-de/ drift apart (missing chapter file, different
+# section ids, a heading without an explicit id). CI runs it before building.
+check:
+	$(PYTHON) tools/check_editions.py --docs $(CONTENT)
+
 watch:
 	@command -v entr >/dev/null || { echo "entr not installed"; exit 1; }
-	@find book cvar theme -name '*.adoc' -o -name '*.yml' | entr -c make pdf
+	@find book book-de cvar cmd theme -name '*.adoc' -o -name '*.yml' | entr -c make pdf pdf-de
 
 clean:
 	rm -rf $(OUT)

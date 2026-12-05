@@ -6,7 +6,8 @@
 # this workflow checks once a day (and on demand) and, if the mod tag differs
 # from the one recorded in the release's web bundle, rebuilds the bundle,
 # PDF and HTML of the latest published docs release and replaces those
-# release assets. vanguardmod.com's `docs:sync` then picks up the new bundle.
+# release assets (for releases with a German edition, book-de/, the -de
+# assets too). vanguardmod.com's `docs:sync` then picks up the new bundle.
 #
 # Polling instead of a push from the mod repo: a cross-repo trigger needs a
 # token with write access to this repo stored as a secret in vanguardmod/
@@ -87,7 +88,13 @@ jobs:
         run: |
           set -euo pipefail
           mkdir content
-          git archive "${{ steps.plan.outputs.docs_tag }}" book cvar cmd images theme | tar -x -C content
+          T="${{ steps.plan.outputs.docs_tag }}"
+          # book-de/ (German edition) exists from manual 0.6 on; older tags
+          # do not have it and git archive fails on a missing path, so it is
+          # only exported when the tag contains it.
+          DE=""
+          if git cat-file -e "$T:book-de" 2>/dev/null; then DE="book-de"; fi
+          git archive "$T" book $DE cvar cmd images theme | tar -x -C content
           # Releases older than the generated reference (v0.2.0 and before)
           # do not include Appendix B yet; add the same include line the
           # current book/master.adoc has, so every refreshed release gets it.
@@ -117,6 +124,14 @@ jobs:
           cp build/vanguardmod-manual.pdf  "dist/vanguardmod-manual-${V}.pdf"
           cp build/vanguardmod-manual.html "dist/vanguardmod-manual-${V}.html"
           cp "build/vanguardmod-manual-${V}-web.zip" dist/
+          # German edition, only for releases that have one (see export).
+          if [ -d content/book-de ]; then
+            make pdf-de html-de CONTENT=content VERSION="${V#v}"
+            make web-de CONTENT=content VERSION="$V"
+            cp build/vanguardmod-manual-de.pdf  "dist/vanguardmod-manual-${V}-de.pdf"
+            cp build/vanguardmod-manual-de.html "dist/vanguardmod-manual-${V}-de.html"
+            cp "build/vanguardmod-manual-${V}-de-web.zip" dist/
+          fi
           ls -la dist
 
       # --clobber replaces assets of the same name; the release text and the

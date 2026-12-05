@@ -5,6 +5,7 @@ This chapter walks a server administrator from a fresh {etl-name} install to a
 running {vg-name} server. Players require **no client-side install** — see
 <<client-requirements>>.
 
+[[_server_requirements]]
 == Server requirements
 
 // v0.8.0 layout (vanguard docs/INSTALL_SERVER.md, docs/BUILDING.md
@@ -164,6 +165,7 @@ A first-time download is faster from a HTTP redirect (`sv_wwwDownload`,
 these — UDP-only auto-download is slow.
 ====
 
+[[_quick_install]]
 == Quick install
 
 Five steps from "I just downloaded {etl-name}" to "my server is running
@@ -274,6 +276,7 @@ Every cvar has its own reference page in <<cvars>>. Where a cvar has a
 page, it is linked on first appearance.
 ====
 
+[[_profile_1_public_newbie_cfg]]
 === Profile 1 — `public-newbie.cfg`
 
 A friendly, low-skill public server. Fun Mode (<<cvar.vg_fun>>) is on,
@@ -363,6 +366,7 @@ The cvars referenced above each have their own page:
 <<cvar.g_log>>, <<cvar.g_logSync>>, <<cvar.vg_fun>>,
 <<cvar.vanguard_hitbox_strict>>.
 
+[[_profile_2_cup_eslruleset_cfg]]
 === Profile 2 — `cup-eslruleset.cfg`
 
 A cup-orthodox match server. Cup Mode (<<cvar.vg_fun>> = `0`) locks the
@@ -452,6 +456,7 @@ Cvars introduced here that did not appear in Profile 1:
 <<cvar.match_readypercent>>, <<cvar.match_warmupDamage>>,
 <<cvar.match_timeoutcount>>, <<cvar.g_complaintlimit>>.
 
+[[_profile_3_practice_cfg]]
 === Profile 3 — `practice.cfg`
 
 A solo / single-team practice server: short warmup, low capacity,
@@ -541,6 +546,7 @@ vstr m1
 The trailing `vstr m1` kicks the chain off; the engine then re-evaluates
 `nextmap` on every map end and walks around the loop.
 
+[[_where_the_canonical_example_lives]]
 === Where the canonical example lives
 
 The three profiles in this chapter are deliberately reproduced as
@@ -892,6 +898,7 @@ The first-party endpoint at {vg-website} is the canonical sink for cup
 stats. Server admins running fun-mode-only servers may additionally point
 at any number of third-party endpoints.
 
+[[_wolfguard_server_registration]]
 == WolfGuard server registration
 
 Since v0.8.0 there is a single, open {vg-name} build for every server;

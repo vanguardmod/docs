@@ -1,6 +1,7 @@
 [[intro]]
 = Introduction
 
+[[_about_vanguardmod]]
 == About {vg-name}
 
 {vg-name} is a fresh, ground-up game modification for {et-name}, built as a
@@ -38,6 +39,7 @@ mod takes inspiration from the ecosystem of community classics
 ** for server operators, the server admin panel:
    {vg-website}/server-admin (see <<wolfguard-registration>>)
 
+[[_about_this_manual]]
 == About this manual
 
 This manual is generated from AsciiDoc sources hosted at {vg-docs-repo}. Bug
@@ -64,6 +66,7 @@ Players and clan leaders::
 The manual can also be read online, one page per chapter, at
 {vg-website}/en/docs.
 
+[[_conventions]]
 == Conventions
 
 Throughout this manual:

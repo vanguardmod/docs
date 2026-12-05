@@ -37,7 +37,14 @@
 # instead of being re-parsed out of HTML. Asciidoctor is already a
 # dependency (Gemfile), so nothing new is installed.
 #
-# Usage (normally via `make web`):
+# Editions: the manual exists in English (book/master.adoc) and German
+# (book-de/master.adoc). `--lang de` renders the German book; the bundle
+# layout, chapter slugs and anchors are the same (the editions share all
+# ids, checked by tools/check_editions.py), so the website can switch
+# language without changing the URL path below /{locale}/docs/. Only the
+# manifest's "lang", the chapter labels and the PDF asset name differ.
+#
+# Usage (normally via `make web` / `make web-de`):
 #   bundle exec ruby tools/web_bundle.rb --content . --version v0.3.0 \
 #     --reference build/generated/reference.adoc \
 #     --reference-json build/generated/reference.json --out build/web
@@ -60,19 +67,29 @@ SEARCH_TEXT_MAX = 4000
 opts = { content: '.', out: 'build/web' }
 OptionParser.new do |o|
   o.banner = 'usage: web_bundle.rb --version V [--content DIR] [--reference FILE] ' \
-             '[--reference-json FILE] [--out DIR]'
+             '[--reference-json FILE] [--out DIR] [--lang en|de]'
   o.on('--content DIR') { |v| opts[:content] = v }
   o.on('--version V') { |v| opts[:version] = v }
   o.on('--reference FILE') { |v| opts[:reference] = v }
   o.on('--reference-json FILE') { |v| opts[:reference_json] = v }
   o.on('--out DIR') { |v| opts[:out] = v }
+  o.on('--lang LANG') { |v| opts[:lang] = v }
 end.parse!
 abort 'error: --version is required' unless opts[:version]
 
 # Release tags are vX.Y.Z; the Makefile may pass "0.3.0" or "v0.3.0".
 version = opts[:version].start_with?('v') ? opts[:version] : "v#{opts[:version]}"
 content = File.expand_path(opts[:content])
-master = File.join(content, 'book', 'master.adoc')
+# English is the source edition in book/; every other edition lives in
+# book-<lang>/ with the same file names (see README.md "Editions").
+lang = opts[:lang] || 'en'
+abort "error: --lang must be a short language code, got #{lang.inspect}" unless lang =~ /\A[a-z]{2}\z/
+book_dir = lang == 'en' ? 'book' : "book-#{lang}"
+master = File.join(content, book_dir, 'master.adoc')
+abort "error: no #{book_dir}/master.adoc in #{content}" unless File.file?(master)
+# Release asset suffix: "" for English (names unchanged since v0.1.0),
+# "-de" for German (vanguardmod-manual-vX.Y.Z-de.pdf).
+asset_suffix = lang == 'en' ? '' : "-#{lang}"
 out = File.expand_path(opts[:out])
 
 ref_json = nil
@@ -187,10 +204,12 @@ chapters.each_with_index do |ch, i|
     { 'id' => s.id, 'title' => plain(s.title), 'level' => s.level }
   end
 
+  # Labels come from the book's own caption attributes, so the German
+  # bundle says "Kapitel 3" / "Anhang B" without a second word list here.
   label = if ch.sectname == 'appendix'
-            "Appendix #{ch.numeral}"
+            "#{doc.attr('appendix-caption', 'Appendix')} #{ch.numeral}"
           elsif ch.numbered && ch.sectname == 'chapter'
-            "Chapter #{ch.numeral}"
+            "#{doc.attr('chapter-signifier', 'Chapter')} #{ch.numeral}"
           end
 
   manifest_chapters << {
@@ -238,9 +257,12 @@ used.each do |rel|
 end
 FileUtils.cp(opts[:reference_json], File.join(out, 'reference.json')) if ref_json
 
-pdf_name = "vanguardmod-manual-#{version}.pdf"
+pdf_name = "vanguardmod-manual-#{version}#{asset_suffix}.pdf"
 manifest = {
   'schema' => SCHEMA,
+  # Edition language. Added after schema 1 shipped; additive, so the schema
+  # number stays (a reader that does not know the key assumes English).
+  'lang' => lang,
   'title' => plain(doc.doctitle),
   'version' => version,
   'built_at' => Time.now.utc.iso8601,
@@ -275,5 +297,5 @@ problems.each do |m|
 end
 abort 'error: Asciidoctor reported problems, see above' unless problems.empty?
 
-warn "web bundle #{version}: #{chapters.size} chapters, #{search.size} search entries, " \
+warn "web bundle #{version} (#{lang}): #{chapters.size} chapters, #{search.size} search entries, " \
      "#{anchor_chapter.size} anchors, mod #{ref_json ? ref_json['mod_ref'] : 'none'} -> #{out}"

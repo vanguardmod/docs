@@ -12,6 +12,9 @@ and command, WolfGuard (bans and appeals) and migrating from other mods.
 Written in [AsciiDoc](https://asciidoc.org/), rendered to PDF with
 asciidoctor-pdf and to a single HTML file with Asciidoctor.
 
+The manual comes in two editions: **English** (`book/`, the original)
+and **German** (`book-de/`, a full translation). See [Editions](#editions).
+
 ## Status
 
 - **Latest release: [v0.5.0](https://github.com/vanguardmod/docs/releases/tag/v0.5.0)**
@@ -36,10 +39,14 @@ Requirements: Ruby >= 3.0 and Bundler (CI uses Ruby 3.2).
     bin/setup     # once: installs the gems into vendor/bundle (no sudo)
     make pdf      # -> build/vanguardmod-manual.pdf
     make html     # -> build/vanguardmod-manual.html
-    make          # both
+    make pdf-de   # German edition -> build/vanguardmod-manual-de.pdf
+    make html-de  # German edition -> build/vanguardmod-manual-de.html
+    make          # pdf + html of both editions
+    make check    # English and German editions in sync (files, ids)
     make reference  # Appendix B from the latest mod release (needs network;
                     # MOD_TAG=v0.7.4 for a given tag)
     make web      # -> build/vanguardmod-manual-<version>-web.zip
+    make web-de   # -> build/vanguardmod-manual-<version>-de-web.zip
     make watch    # rebuild the PDF on every change (needs entr)
     make clean
 
@@ -64,6 +71,9 @@ override it with `make pdf VERSION=0.5.0`.
                                  appendix A: the config builder (server-tools repo)
       appendix-b-generated-reference-stub.adoc
                                  offline placeholder for appendix B (generated)
+      appendix-c-etl-server-cvars.adoc
+                                 appendix C: ETLegacy server cvars
+    book-de/     German edition: same file names and section ids as book/
     cvar/        one page per cvar, included from book/06-cvars.adoc
     cmd/         one page per console command, included from book/07-commands.adoc
     images/      figures (book sets :imagesdir: to this folder)
@@ -72,9 +82,59 @@ override it with `make pdf VERSION=0.5.0`.
     tools/gen_reference.py
                  generates Appendix B + coverage report from the mod source
     tools/web_bundle.rb
-                 builds the website bundle (chapter fragments, manifest, search index)
+                 builds the website bundle (chapter fragments, manifest, search index;
+                 --lang de for the German edition)
+    tools/check_editions.py
+                 fails when book/ and book-de/ differ in files or section ids
     CHANGELOG.md manual changelog (Keep a Changelog), also the release text
     ROADMAP.md   roadmap across all vanguardmod repositories
+
+## Editions
+
+English (`book/`) is the source of truth; German (`book-de/`) is a full
+parallel edition. Rules:
+
+- **Every change updates EN and DE** in the same pull request: a change
+  to `book/X.adoc` comes with the matching German text in `book-de/X.adoc`.
+- Both trees have the **same file names** and the **same section ids**
+  (ids are URLs on the website and xref targets). Every heading has an
+  explicit id; the English auto ids (`_about_this_manual`) were frozen as
+  explicit ids when the German edition was added, so no URL changed.
+- `tools/check_editions.py` (`make check`, first step of CI and the
+  release) fails when a file exists in only one tree, when the explicit
+  ids of a file pair differ, or when a heading has no explicit id.
+- German style: du-form; cvar/command names, code, console output, file
+  names and URLs unchanged; ET terms like Map, Spawn, Warmup, Cup,
+  Fun-Mode stay. `.adoc` comments stay English.
+- Captions (Kapitel, Anhang, Abbildung, Tabelle, Hinweis, Tipp, Warnung,
+  Inhaltsverzeichnis) come from Asciidoctor's German locale attributes,
+  set in `book-de/master.adoc`. The PDF theme is shared.
+
+Why a sibling `book-de/` and not `book/de/`: the chapters' relative paths
+(`../images`, `../cvar`, `../cmd`) stay identical in both editions, the
+file pairing is a plain name match, and the web-bundle workflow exports it
+like `book/`.
+
+| | English | German |
+|---|---|---|
+| Local build | `build/vanguardmod-manual.{pdf,html}` | `build/vanguardmod-manual-de.{pdf,html}` |
+| Web bundle | `build/vanguardmod-manual-<v>-web.zip` | `build/vanguardmod-manual-<v>-de-web.zip` |
+| Release assets | `vanguardmod-manual-vX.Y.Z.{pdf,html}`, `-web.zip` | `vanguardmod-manual-vX.Y.Z-de.{pdf,html}`, `-de-web.zip` |
+| Bundle manifest | `"lang": "en"` | `"lang": "de"`, labels "Kapitel n" / "Anhang X" |
+
+**Phase 1 (now):** all chapter prose, the preface and Appendix A are
+German. The German book includes the English `cvar/` and `cmd/` pages and
+the English Appendix C tables (`include::../book/appendix-c-etl-server-cvars.adoc[tag=tables]`)
+with a note that they are not translated yet. Appendix B is generated
+with German headings (`gen_reference.py --out-de`, written by
+`make reference` next to the English file).
+
+**Phase 2 (planned):** `cvar-de/` and `cmd-de/` with the same file names
+and ids as `cvar/` and `cmd/` (the check requires a folder to be complete
+once it exists); German chapters 6 and 7 include them instead of the
+English pages; Appendix C tables translated in `book-de/`. Before that,
+the auto ids inside the cvar/cmd pages (`_synopsis_3` style) should get
+explicit ids, like the chapters did.
 
 ## Generated reference (Appendix B)
 
@@ -131,7 +191,8 @@ ids do.
   `force`). It compares the latest mod release with the mod tag in the
   bundle attached to the latest published docs release and, if they differ,
   rebuilds bundle, PDF and HTML of that release with the current tooling and
-  replaces the three assets (`gh release upload --clobber`). The release
+  replaces the three assets (`gh release upload --clobber`; six for releases
+  with a German edition). The release
   text and tag stay as they are. So the published manual's Appendix B always
   matches the latest mod release within a day.
 - Instant instead of daily (owner decision, needs a secret): create a
@@ -158,16 +219,19 @@ changelog entry names the mod version it describes where that matters).
 2. To release: rename `[Unreleased]` to `[X.Y.Z] — YYYY-MM-DD`, add a new
    empty `[Unreleased]`, update the compare links at the bottom, merge,
    then push the tag `vX.Y.Z`.
-3. The tag runs [`release.yml`](.github/workflows/release.yml): it generates
-   Appendix B from the latest mod release, builds PDF + HTML + web bundle,
-   attaches them as `vanguardmod-manual-vX.Y.Z.{pdf,html}` and
-   `vanguardmod-manual-vX.Y.Z-web.zip`
+3. The tag runs [`release.yml`](.github/workflows/release.yml): it checks
+   the editions, generates Appendix B from the latest mod release, builds
+   PDF + HTML + web bundle of both editions, attaches them as
+   `vanguardmod-manual-vX.Y.Z.{pdf,html}`, `vanguardmod-manual-vX.Y.Z-web.zip`
+   and the German `vanguardmod-manual-vX.Y.Z-de.{pdf,html}`,
+   `vanguardmod-manual-vX.Y.Z-de-web.zip`
    and uses the matching CHANGELOG section as the release text. It
    **fails** if that section is missing. The release is created as a
    **draft**; publish it on GitHub after checking it.
 
-[`ci.yml`](.github/workflows/ci.yml) generates the reference (coverage
-warnings), builds PDF, HTML and the web bundle on every pull request and
+[`ci.yml`](.github/workflows/ci.yml) checks the editions, generates the
+reference (coverage warnings), builds PDF, HTML and the web bundle of both
+editions on every pull request and
 every push to `main` and keeps them as 14-day artifacts. The website only
 picks up **published** releases: the draft from step 3 becomes visible on
 vanguardmod.com/docs within an hour of publishing it.
@@ -175,7 +239,10 @@ vanguardmod.com/docs within an hour of publishing it.
 ## Contributing
 
 - One cvar = one file in `cvar/`, one command = one file in `cmd/`;
-  include new pages from `book/06-cvars.adoc` / `book/07-commands.adoc`.
+  include new pages from `book/06-cvars.adoc` / `book/07-commands.adoc`
+  and the same place in `book-de/`.
+- Every chapter change in `book/` gets the German counterpart in
+  `book-de/` in the same PR (see [Editions](#editions)).
 - Cross-references: `<<anchor-id,Display Text>>`.
 - Never hardcode the mod name, version or URLs; use the attributes from
   `book/attributes.adoc` (e.g. `{vg-name}`, `{vg-website}`).
