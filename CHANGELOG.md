@@ -13,6 +13,21 @@ the release workflow uses it as the GitHub Release description.
 
 ## [Unreleased]
 
+### Added
+
+- Account linking in game (mod after v0.9.0, vanguard PR #42): command
+  page `vg_link` in chapter 07, cvar pages `vg_link_enable` and the
+  read-only serverinfo key `vg_link` (contract: `<c>.<g>`, up to three
+  entries, 120 s) in chapter 06.
+
+### Changed
+
+- Chapter 10, `website-player-link`: renamed to "Linking your player to
+  your website account" (anchor unchanged) and rewritten for the
+  working `/vg_link` command; the "does not work yet" box is gone.
+- Chapter 08 privacy table: the `guid_sha256` of a player who uses
+  `/vg_link` is visible in serverinfo for two minutes.
+
 ## [0.5.0] — 2026-12-05
 
 Describes mod v0.9.0.

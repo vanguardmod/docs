@@ -1,0 +1,67 @@
+// Source: vanguard PR #42 (unreleased, after v0.9.0):
+// src/game/g_vg_link_core.h (the contract, shared with the website's
+// getstatus poller) and src/game/g_vg_link.c (registration as
+// CVAR_SERVERINFO | CVAR_ROM without a vmCvar, life time, space check).
+// Documented like wg_agent: a read-only serverinfo key that happens to
+// be a cvar.
+[[cvar.vg_link]]
+=== vg_link
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | empty (not in serverinfo); set by <<cmd.vg_link>>
+| Type          | string, read-only
+| Flags         | `CVAR_SERVERINFO` `CVAR_ROM`
+| Origin        | {vg-name}
+| Since         | the release after v0.9.0 (unreleased)
+| Scope         | server (visible to clients)
+|===
+
+A read-only serverinfo key with the pending account-link requests made
+with <<cmd.vg_link>>. The website's server poller reads it with a UDP
+`getstatus` from every verified server, once a minute. Only the game
+module writes it; `set vg_link ...` at the console or over rcon fails
+with `vg_link is read only`.
+
+The value is empty (and the key absent) when nothing is pending,
+otherwise one to three entries separated by `,`. Each entry is
+`<c>.<g>`:
+
+`c`::
+  The first 16 lower-case hex characters of SHA-256 of `VGLINK:`
+  followed by the normalised code (upper case, no dashes or blanks,
+  `I`/`L` as `1`, `O` as `0`; 8 characters).
+`g`::
+  The player's `guid_sha256`: the SHA-256 of `cl_guid` as 64 lower-case
+  hex characters, computed exactly like the {wg-name} bridge does (same
+  function in the mod), so it is the same player key the website already
+  uses for bans and stats.
+
+Example with one request (code `ABCD-1234`, `cl_guid`
+`0123456789ABCDEF0123456789ABCDEF`):
+
+[source,text]
+----
+107c36942ffda5e0.cd6c1f7d1dc6717d6371d2647910ca71ba3bf0b611083d322466b8843b4285b6
+----
+
+Rules the mod keeps:
+
+* An entry is removed 120 seconds after it was made -- not when the
+  player disconnects, because the poller may not have run yet. After a
+  map change the pending entries are kept and their 120 seconds start
+  again.
+* One entry per player (a new request replaces the old one); with three
+  entries in use the oldest is dropped. The website accepts up to four,
+  but the mod publishes at most three so the value stays below the
+  255-character limit of a cvar value (three entries are 245 characters).
+* A request that would push the whole serverinfo over 1024 characters is
+  refused in game; other keys are never pushed out.
+* <<cvar.vg_link_enable>> `0` empties the key at once.
+
+Neither the code nor the raw `cl_guid` can be read from the key.
+
+==== See also
+
+* <<cmd.vg_link>>, <<cvar.vg_link_enable>>
+* <<website-player-link>>

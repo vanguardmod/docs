@@ -18,7 +18,8 @@ Anyone who knows <<cvar.rconPassword>> can run every server command in
 this chapter; there are no finer-grained privilege levels. Two
 {vg-name} commands can also be typed by players in their own console:
 `/wg_status` (everyone) and `/wg_players` (logged-in referees only),
-and `vg_throwknife` is a player command for fun servers.
+`vg_throwknife` is a player command for fun servers, and `/vg_link`
+links a player to a website account.
 
 Client commands (`/ready`, `/callvote`, `/ref`, `/team`, …) and engine
 commands (`map`, `map_restart`, `status`, `serverinfo`, …) are
@@ -33,6 +34,8 @@ layout as the cvar pages in <<cvars>>.
 // Alphabetical. wg_denycache only exists while wg_bridge is set (it is
 // handled by the bridge provider); wg_cvarrules_apply is an internal
 // marker, documented because it shows up in the command list.
+include::../cmd/vg_link.adoc[]
+
 include::../cmd/vg_status.adoc[]
 
 include::../cmd/vg_throwknife.adoc[]
