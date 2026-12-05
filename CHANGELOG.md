@@ -13,6 +13,21 @@ the release workflow uses it as the GitHub Release description.
 
 ## [Unreleased]
 
+### Added
+
+- Admin system phase 2 (mod release after v0.10.0), both editions:
+  in-game admin menu (`[[admin-menu]]`) and tab completion
+  (`[[admin-tab-completion]]`), name history (`[[admin-name-history]]`),
+  the commands `!finger`, `!seen`, `!ac` / `/ac`, `!report` and the
+  offline `!ban #id`, the permissions `finger`, `seen`, `adminchat`,
+  `report`, the new default levels with an upgrade note, the cvar page
+  `vg_admin_historyexpire` and the command page `vg_adminmenu`.
+
+### Changed
+
+- Chapter 3: "Planned: GUI and phase 2" is now "Planned: phase 3" (same
+  id `admin-gui-plan`); the done items moved to their own sections.
+
 ## [0.6.1] — 2026-12-05
 
 ### Fixed
