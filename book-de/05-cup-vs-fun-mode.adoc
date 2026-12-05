@@ -55,11 +55,11 @@ den Modus wechseln.
   und die vollständige Liste der Unter-Cvars mit ihren Cup-Standardwerten zu
   sehen.
 
-[NOTE]
-====
-Eine Ankündigung im Chat oder per Centerprint beim Verbinden gibt es noch
-nicht.
-====
+* Auf einem Fun-Server bekommt jeder Spieler beim Betreten eine
+  Konsolenzeile mit den eingeschalteten Features (seit dem
+  Fun-Mode-Featurepaket, dem Release nach v0.9.0) und kann sie jederzeit
+  mit <<cmd.vg_funinfo,`/vg_funinfo`>> erneut abrufen. Siehe
+  <<fun-mode-pack-info>>.
 
 // Player-facing summary of the v0.8.1 cup client cvar rules. Deliberately
 // short and phrased for players; the admin view with every rule and its
@@ -181,6 +181,8 @@ Doppelsprung v0.7.4 oder neuer.
 
 | <<cvar.vg_fun_doublejump_stamina,`vg_fun_doublejump_stamina`>> | `0` | Kosten auf der Sprintleiste pro zweitem Sprung (Einheiten von 100)
 
+| <<cvar.vg_fun_dragbodies,`vg_fun_dragbodies`>> | `0` | `1` lässt Sanitäter verwundete Teamkameraden mit `+activate` ziehen (unveröffentlicht)
+
 | <<cvar.vg_fun_falldmg_delta_10,`vg_fun_falldmg_delta_10`>> | `38.75` | Landeschwelle für die Stufe DMG_10 (v0.7.4)
 
 | <<cvar.vg_fun_falldmg_delta_15,`vg_fun_falldmg_delta_15`>> | `48` | Landeschwelle für die Stufe DMG_15 (v0.7.4)
@@ -212,11 +214,151 @@ Doppelsprung v0.7.4 oder neuer.
 | <<cvar.vg_fun_falldmg_kb_50,`vg_fun_falldmg_kb_50`>> | `1000` | Betäubung in ms, Stufe DMG_50 (v0.7.4)
 
 | <<cvar.vg_fun_fastreload_multiplier,`vg_fun_fastreload_multiplier`>> | `1.0` | Faktor für die Nachladezeit, `0.1`–`1.0` (v0.7.4)
+
+| <<cvar.vg_fun_goomba,`vg_fun_goomba`>> | `0` | `1`: Landen auf dem Kopf eines Gegners verletzt ihn (unveröffentlicht)
+
+| <<cvar.vg_fun_goomba_damage,`vg_fun_goomba_damage`>> | `1.0` | Faktor für den Goomba-Schaden, `0.1`–`10` (unveröffentlicht)
+
+| <<cvar.vg_fun_headshotonly,`vg_fun_headshotonly`>> | `0` | `1` = nur Kopftreffer verletzen Spieler (unveröffentlicht)
+
+| <<cvar.vg_fun_infinitesprint,`vg_fun_infinitesprint`>> | `0` | `1` = Sprinten verbraucht keine Ausdauer (unveröffentlicht)
+
+| <<cvar.vg_fun_instagib,`vg_fun_instagib`>> | `0` | `1` = jeder Schadenstreffer an einem Gegner tötet (unveröffentlicht)
+
+| <<cvar.vg_fun_knockback,`vg_fun_knockback`>> | `1.0` | Faktor für den Rückstoß, `0`–`10` (unveröffentlicht)
+
+| <<cvar.vg_fun_lowgrav,`vg_fun_lowgrav`>> | `1.0` | Faktor für die Spieler-Schwerkraft, `0.1`–`1.0` (unveröffentlicht)
+
+| <<cvar.vg_fun_regen_ammo,`vg_fun_regen_ammo`>> | `0` | Sekunden zwischen Gratis-Magazinen, `0` = aus (unveröffentlicht)
+
+| <<cvar.vg_fun_regen_health,`vg_fun_regen_health`>> | `0` | regenerierte HP pro Sekunde, `0` = aus (unveröffentlicht)
+
+| <<cvar.vg_fun_regen_health_delay,`vg_fun_regen_health_delay`>> | `5` | Sekunden nach Schaden bis zur Lebensregeneration (unveröffentlicht)
+
+| <<cvar.vg_fun_shove,`vg_fun_shove`>> | `0` | `1` = Schubsen mit `+activate`, auch bei `g_shove 0` (unveröffentlicht)
+
+| <<cvar.vg_fun_shove_cooldown,`vg_fun_shove_cooldown`>> | `500` | ms zwischen zwei Schubsern (unveröffentlicht)
+
+| <<cvar.vg_fun_shove_strength,`vg_fun_shove_strength`>> | `300` | Schubs-Geschwindigkeit in Units/s (unveröffentlicht)
+
+| <<cvar.vg_fun_weaponwar,`vg_fun_weaponwar`>> | empty | `panzer`, `sniper`, `rifle` oder `knife` = Waffenkrieg (unveröffentlicht)
+
+| <<cvar.vg_fun_weaponwar_ammo_regen,`vg_fun_weaponwar_ammo_regen`>> | `0` | Sekunden zwischen Gratis-Magazinen der Kriegswaffe (unveröffentlicht)
+
+| <<cvar.vg_fun_weaponwar_damage,`vg_fun_weaponwar_damage`>> | `1.0` | Schadensfaktor der Kriegswaffe (unveröffentlicht)
+
+| <<cvar.vg_fun_weaponwar_reload,`vg_fun_weaponwar_reload`>> | `1.0` | Nachladezeit-Faktor der Kriegswaffe, `0.1`–`3.0` (unveröffentlicht)
 |===
 
 Neue Zeilen werden alphabetisch nach dem Cvar-Namen einsortiert. Das Profil
 `public` des {vg-name}-Config-Builders ({vg-tools-repo}) wendet die oben
 genannten Public-Vorschläge für den Fallschaden an.
+
+// Source: vanguard fun-mode feature pack (unreleased, after v0.9.0),
+// src/game/g_vg_funmods.c and docs/VG_FUN_MODE.md ("Fun-mode feature
+// pack"). German counterpart of the English section; keep the ids equal.
+[[fun-mode-pack]]
+== Fun-Mode-Features
+
+Neben Fallschaden, Doppelsprung, schnellem Nachladen und Wurfmessern hat
+der Fun-Mode ein Paket an Spielzeugen fürs Gameplay. Jedes hat eine eigene
+Cvar, ist **standardmäßig aus** und tut wie jede `vg_fun_*`-Cvar nichts,
+solange <<cvar.vg_fun>> `0` ist. Du kannst sie beliebig kombinieren. Eine
+Änderung per `rcon` wirkt innerhalb eines Server-Frames; ein `map_restart`
+ist nicht nötig (nur `vg_fun` selbst ist latched).
+
+[source,console]
+----
+set vg_fun 1
+set vg_fun_weaponwar sniper
+set vg_fun_headshotonly 1
+set vg_fun_instagib 1
+set vg_fun_regen_ammo 10
+----
+
+[[fun-mode-pack-shove]]
+=== Schubsen
+
+Mit <<cvar.vg_fun_shove>> schubst ein Spieler mit `+activate` den, der vor
+ihm steht, mit <<cvar.vg_fun_shove_strength>> und
+<<cvar.vg_fun_shove_cooldown>>, auch wenn das normale Schubsen
+(<<etl-cvar.g_shove>>) auf `0` steht. Kein Schaden. Wer noch seinen
+Spawnschutz hat, kann Teamkameraden schubsen, aber keine Gegner, damit
+niemand aus dem Spawn geschoben wird; ein geschützter Spieler wird nie
+geschubst.
+
+[[fun-mode-pack-goomba]]
+=== Goomba-Stomp
+
+Mit <<cvar.vg_fun_goomba>> verletzt du einen Gegner, wenn du aus etwa 56
+Units Höhe oder mehr auf seinem Kopf landest; je schneller der Fall, desto
+mehr Schaden (etwa 40 bei 100 Units, 80 bei 400 Units, mal
+<<cvar.vg_fun_goomba_damage>>). Du prallst dabei ab. Der Kill erscheint
+als „was crushed“.
+
+[[fun-mode-pack-weapon-wars]]
+=== Waffenkriege
+
+<<cvar.vg_fun_weaponwar>> `panzer`, `sniper`, `rifle` oder `knife` gibt
+jedem Spieler nur diese Waffe plus das Messer. Die Klassen bleiben:
+Engineers behalten Zange und Dynamit, Sanitäter Spritze und Medipacks,
+Field Ops ihre Munitionspakete, damit Objectives und Wiederbelebungen
+weiter funktionieren. Granaten, Pistolen, Minen, Luftschläge und die
+übrigen Klassenwaffen fallen weg. <<cvar.vg_fun_weaponwar_ammo_regen>>
+verteilt Gratis-Magazine der Kriegswaffe, <<cvar.vg_fun_weaponwar_damage>>
+und <<cvar.vg_fun_weaponwar_reload>> stellen ihren Schaden und ihre
+Nachladezeit ein. Bots spielen mit der Waffe mit, die sie bekommen.
+
+[[fun-mode-pack-headshot-instagib]]
+=== Nur Kopftreffer und Instagib
+
+<<cvar.vg_fun_headshotonly>>: Nur Treffer am Kopf verletzen Spieler.
+Beachte, dass Explosionen nie „den Kopf“ treffen, daher verletzen
+Panzerfaust, Granaten und Dynamit in diesem Modus keine Spieler mehr.
+<<cvar.vg_fun_instagib>>: Jeder Treffer, der einem Gegner Schaden macht,
+tötet ihn. Zusammen machen Körpertreffer nichts, und jeder Kopftreffer
+tötet.
+
+[[fun-mode-pack-movement]]
+=== Endlos-Sprint und niedrige Schwerkraft
+
+<<cvar.vg_fun_infinitesprint>> hält die Ausdauerleiste beim Sprinten
+voll. <<cvar.vg_fun_lowgrav>> skaliert die Schwerkraft der Spieler (zum
+Beispiel `0.5` = halbe Schwerkraft), ohne <<etl-cvar.g_gravity>> zu
+ändern; Granaten und Items behalten die normale Schwerkraft. Beides sagt
+der Client voraus, die Bewegung bleibt also flüssig.
+
+[[fun-mode-pack-regeneration]]
+=== Regeneration
+
+<<cvar.vg_fun_regen_health>> gibt jede Sekunde HP zurück, sobald
+<<cvar.vg_fun_regen_health_delay>> Sekunden ohne Schaden vergangen sind.
+<<cvar.vg_fun_regen_ammo>> verteilt alle paar Sekunden ein Magazin für
+jede Schusswaffe (keine Granaten).
+
+[[fun-mode-pack-knockback]]
+=== Rückstoß
+
+<<cvar.vg_fun_knockback>> vervielfacht den Rückstoß durch Treffer und
+Explosionen: `0` schaltet ihn ab, `3` lässt Spieler fliegen.
+
+[[fun-mode-pack-dragging]]
+=== Verwundete Teamkameraden ziehen
+
+Mit <<cvar.vg_fun_dragbodies>> zielt ein Sanitäter auf einen verwundeten
+Teamkameraden und hält `+activate`, um ihn in Deckung zu ziehen und dort
+wiederzubeleben. Lässt er die Taste los, bleibt der Körper liegen.
+Bot-Sanitäter ziehen nicht; verwundete Bots können gezogen werden.
+
+[[fun-mode-pack-info]]
+=== Welche Features sind an?
+
+Auf einem Fun-Server bekommt jeder Spieler beim Betreten eine
+Konsolenzeile, zum Beispiel `Fun mode: weapon war: panzer, low gravity
+x0.50, health regen 5/s (details: /vg_funinfo)`.
+<<cmd.vg_funinfo,`/vg_funinfo`>> zeigt sie jederzeit erneut an; auf einem
+Cup-Server antwortet der Befehl, dass der Fun-Mode aus ist. Admins sehen
+dieselbe Liste am Ende von <<cmd.vg_status>>.
 
 // Source of truth: vanguard docs/CVAR_RULES.md (v0.9.0) and the rule file
 // etmain/configs/vanguard_cvarrules_cup.cfg. The rule tables below follow

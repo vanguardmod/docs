@@ -1,0 +1,40 @@
+// Source: vanguard fun-mode feature pack (unreleased, after v0.9.0):
+// src/game/g_vanguard.c (vg_Fun_Init registration, cup default) and
+// src/game/g_vg_funmods.c (vg_FunMods_Refresh clamps, behaviour).
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_shove]]
+=== vg_fun_shove
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `0`
+| Typ           | int (0/1)
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name}
+| Im Cup-Mode   | ignoriert; solange <<cvar.vg_fun>> `0` ist, gibt es nur das normale Schubsen (<<etl-cvar.g_shove>>)
+| Wertebereich  | `0` – `1`
+| Seit          | das Release nach v0.9.0 (unveröffentlicht)
+| Bereich       | Server
+|===
+
+Schaltet das Fun-Mode-Schubsen ein. Ein Spieler schubst mit `+activate` (der Benutzen-Taste) den Spieler vor sich, mit der Geschwindigkeit aus <<cvar.vg_fun_shove_strength>> und höchstens einmal pro <<cvar.vg_fun_shove_cooldown>>. Das funktioniert auch, wenn das normale Schubsen aus ist (`g_shove 0`), und macht keinen Schaden.
+
+{etl-name} hat bereits ein Schubsen (<<etl-cvar.g_shove>>); dieser Schalter baut auf demselben Code auf, daher bleiben dessen Regeln: Ein Spieler mit Spawnschutz wird nie geschubst, Spieler an einem MG werden nicht geschubst, und ein Sturztod nach einem Schubser wird dem Schubsenden angerechnet. Eine Regel kommt hinzu: Wer selbst noch Spawnschutz hat, kann keine *Gegner* schubsen (kein Schieben aus dem Spawn), nur Teamkameraden.
+
+[[vg_fun_shove-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun 1
+set vg_fun_shove 1
+----
+
+[[vg_fun_shove-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_shove_strength>>
+* <<cvar.vg_fun_shove_cooldown>>
+* <<etl-cvar.g_shove>>
+* <<fun-mode-pack-shove>>

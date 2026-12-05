@@ -1,0 +1,34 @@
+// Source: vanguard fun-mode feature pack (unreleased, after v0.9.0):
+// src/game/g_vanguard.c (vg_Fun_Init registration, cup default) and
+// src/game/g_vg_funmods.c (vg_FunMods_Refresh clamps, behaviour).
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_weaponwar_reload]]
+=== vg_fun_weaponwar_reload
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `1.0`
+| Typ           | float
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name}
+| Im Cup-Mode   | ignoriert; die Funktion ist aus, solange <<cvar.vg_fun>> `0` ist
+| Wertebereich  | `0.1` – `3.0` (begrenzt)
+| Seit          | das Release nach v0.9.0 (unveröffentlicht)
+| Bereich       | Server
+|===
+
+Faktor für die Nachladezeit der Kriegswaffe: unter `1` lädt schneller, über `1` langsamer nach. Der Client sagt das voraus, die Nachlade-Animation passt also.
+
+[[vg_fun_weaponwar_reload-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun_weaponwar_reload 0.5
+----
+
+[[vg_fun_weaponwar_reload-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_weaponwar>>

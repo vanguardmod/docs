@@ -1,0 +1,33 @@
+// Source: vanguard fun-mode feature pack (unreleased, after v0.9.0):
+// src/game/g_vanguard.c (vg_Fun_Init registration, cup default) and
+// src/game/g_vg_funmods.c (vg_FunMods_Refresh clamps, behaviour).
+[[cvar.vg_fun_shove_cooldown]]
+=== vg_fun_shove_cooldown
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `500`
+| Type          | int (ms)
+| Flags         | `CVAR_ARCHIVE`
+| Origin        | {vg-name}
+| In cup mode   | ignored; the feature is off while <<cvar.vg_fun>> is `0`
+| Range         | `100` – `5000` (clamped)
+| Since         | the release after v0.9.0 (unreleased)
+| Scope         | server
+|===
+
+Minimum time in milliseconds between two shoves of the same player. `500` matches the stock shove.
+
+[[vg_fun_shove_cooldown-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun_shove_cooldown 1000
+----
+
+[[vg_fun_shove_cooldown-see-also]]
+==== See also
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_shove>>

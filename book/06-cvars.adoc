@@ -138,6 +138,42 @@ include::../cvar/vg_fun_throwknives_classes.adoc[]
 
 include::../cvar/vg_fun_throwknives_lifetime.adoc[]
 
+include::../cvar/vg_fun_shove.adoc[]
+
+include::../cvar/vg_fun_shove_strength.adoc[]
+
+include::../cvar/vg_fun_shove_cooldown.adoc[]
+
+include::../cvar/vg_fun_goomba.adoc[]
+
+include::../cvar/vg_fun_goomba_damage.adoc[]
+
+include::../cvar/vg_fun_weaponwar.adoc[]
+
+include::../cvar/vg_fun_weaponwar_ammo_regen.adoc[]
+
+include::../cvar/vg_fun_weaponwar_damage.adoc[]
+
+include::../cvar/vg_fun_weaponwar_reload.adoc[]
+
+include::../cvar/vg_fun_headshotonly.adoc[]
+
+include::../cvar/vg_fun_instagib.adoc[]
+
+include::../cvar/vg_fun_infinitesprint.adoc[]
+
+include::../cvar/vg_fun_lowgrav.adoc[]
+
+include::../cvar/vg_fun_regen_health.adoc[]
+
+include::../cvar/vg_fun_regen_health_delay.adoc[]
+
+include::../cvar/vg_fun_regen_ammo.adoc[]
+
+include::../cvar/vg_fun_knockback.adoc[]
+
+include::../cvar/vg_fun_dragbodies.adoc[]
+
 include::../cvar/vg_link.adoc[]
 
 include::../cvar/vg_link_enable.adoc[]

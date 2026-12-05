@@ -1,0 +1,34 @@
+// Source: vanguard fun-mode feature pack (unreleased, after v0.9.0):
+// src/game/g_vanguard.c (vg_Fun_Init registration, cup default) and
+// src/game/g_vg_funmods.c (vg_FunMods_Refresh clamps, behaviour).
+[[cvar.vg_fun_dragbodies]]
+=== vg_fun_dragbodies
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `0`
+| Type          | int (0/1)
+| Flags         | `CVAR_ARCHIVE`
+| Origin        | {vg-name}
+| In cup mode   | ignored; the feature is off while <<cvar.vg_fun>> is `0`
+| Range         | `0` – `1`
+| Since         | the release after v0.9.0 (unreleased)
+| Scope         | server
+|===
+
+Lets medics drag wounded teammates into cover. Aim at a wounded (not yet tapped-out) teammate within use range and **hold** `+activate`: the body follows, about 48 units in front of you. Releasing the key drops it; the drag also ends when the body is revived, taps out or gibs. While you drag, `+activate` does nothing else. Bot medics do not drag; wounded bots can be dragged.
+
+[[vg_fun_dragbodies-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun 1
+set vg_fun_dragbodies 1
+----
+
+[[vg_fun_dragbodies-see-also]]
+==== See also
+
+* <<cvar.vg_fun>>
+* <<fun-mode-pack-dragging>>

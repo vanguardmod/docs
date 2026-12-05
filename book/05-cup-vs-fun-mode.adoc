@@ -51,10 +51,10 @@ by clients. `vg_fun` is latched: switching takes effect at the next
 * Admins can run `vg_status` on the server console for the mode and the
   full list of sub-cvars with their cup defaults.
 
-[NOTE]
-====
-There is no in-game chat or centerprint announcement on connect yet.
-====
+* On a fun server every player gets one console line when joining that
+  lists the switched-on features (since the fun-mode feature pack, the
+  release after v0.9.0), and can repeat it any time with
+  <<cmd.vg_funinfo,`/vg_funinfo`>>. See <<fun-mode-pack-info>>.
 
 // Player-facing summary of the v0.8.1 cup client cvar rules. Deliberately
 // short and phrased for players; the admin view with every rule and its
@@ -169,6 +169,8 @@ was effectively unreachable, so use v0.7.4 or later for double-jump too.
 
 | <<cvar.vg_fun_doublejump_stamina,`vg_fun_doublejump_stamina`>> | `0` | sprint-bar cost per second jump (units of 100)
 
+| <<cvar.vg_fun_dragbodies,`vg_fun_dragbodies`>> | `0` | `1` lets medics drag wounded teammates with `+activate` (unreleased)
+
 | <<cvar.vg_fun_falldmg_delta_10,`vg_fun_falldmg_delta_10`>> | `38.75` | landing threshold for the DMG_10 band (v0.7.4)
 
 | <<cvar.vg_fun_falldmg_delta_15,`vg_fun_falldmg_delta_15`>> | `48` | landing threshold for the DMG_15 band (v0.7.4)
@@ -200,11 +202,149 @@ was effectively unreachable, so use v0.7.4 or later for double-jump too.
 | <<cvar.vg_fun_falldmg_kb_50,`vg_fun_falldmg_kb_50`>> | `1000` | stun in ms, DMG_50 band (v0.7.4)
 
 | <<cvar.vg_fun_fastreload_multiplier,`vg_fun_fastreload_multiplier`>> | `1.0` | reload time factor, `0.1`–`1.0` (v0.7.4)
+
+| <<cvar.vg_fun_goomba,`vg_fun_goomba`>> | `0` | `1` makes landing on an enemy's head hurt him (unreleased)
+
+| <<cvar.vg_fun_goomba_damage,`vg_fun_goomba_damage`>> | `1.0` | goomba damage factor, `0.1`–`10` (unreleased)
+
+| <<cvar.vg_fun_headshotonly,`vg_fun_headshotonly`>> | `0` | `1` = only headshots hurt players (unreleased)
+
+| <<cvar.vg_fun_infinitesprint,`vg_fun_infinitesprint`>> | `0` | `1` = sprint never drains stamina (unreleased)
+
+| <<cvar.vg_fun_instagib,`vg_fun_instagib`>> | `0` | `1` = every damaging hit on an enemy kills (unreleased)
+
+| <<cvar.vg_fun_knockback,`vg_fun_knockback`>> | `1.0` | knockback factor, `0`–`10` (unreleased)
+
+| <<cvar.vg_fun_lowgrav,`vg_fun_lowgrav`>> | `1.0` | player gravity factor, `0.1`–`1.0` (unreleased)
+
+| <<cvar.vg_fun_regen_ammo,`vg_fun_regen_ammo`>> | `0` | seconds between free clips, `0` = off (unreleased)
+
+| <<cvar.vg_fun_regen_health,`vg_fun_regen_health`>> | `0` | HP regenerated per second, `0` = off (unreleased)
+
+| <<cvar.vg_fun_regen_health_delay,`vg_fun_regen_health_delay`>> | `5` | seconds after damage before health regeneration (unreleased)
+
+| <<cvar.vg_fun_shove,`vg_fun_shove`>> | `0` | `1` = shove with `+activate`, also with `g_shove 0` (unreleased)
+
+| <<cvar.vg_fun_shove_cooldown,`vg_fun_shove_cooldown`>> | `500` | ms between two shoves (unreleased)
+
+| <<cvar.vg_fun_shove_strength,`vg_fun_shove_strength`>> | `300` | shove speed in units/s (unreleased)
+
+| <<cvar.vg_fun_weaponwar,`vg_fun_weaponwar`>> | empty | `panzer`, `sniper`, `rifle` or `knife` = weapon war (unreleased)
+
+| <<cvar.vg_fun_weaponwar_ammo_regen,`vg_fun_weaponwar_ammo_regen`>> | `0` | seconds between free war-weapon clips (unreleased)
+
+| <<cvar.vg_fun_weaponwar_damage,`vg_fun_weaponwar_damage`>> | `1.0` | war-weapon damage factor (unreleased)
+
+| <<cvar.vg_fun_weaponwar_reload,`vg_fun_weaponwar_reload`>> | `1.0` | war-weapon reload time factor, `0.1`–`3.0` (unreleased)
 |===
 
 New rows go in alphabetical order on the cvar name. The `public` profile
 of the {vg-name} config-builder ({vg-tools-repo}) applies the public
 fall-damage suggestions above.
+
+// Source: vanguard fun-mode feature pack (unreleased, after v0.9.0),
+// src/game/g_vg_funmods.c and docs/VG_FUN_MODE.md ("Fun-mode feature
+// pack"). Every behaviour below was checked on the test rig; the cvar
+// pages carry the exact ranges.
+[[fun-mode-pack]]
+== Fun Mode features
+
+Besides fall damage, double-jump, fast reload and throwing knives,
+Fun Mode has a pack of game-play toys. Each has its own cvar, is **off
+by default** and, like every `vg_fun_*` cvar, does nothing while
+<<cvar.vg_fun>> is `0`. They can be combined freely. A change made with
+`rcon` takes effect within one server frame; no `map_restart` is needed
+(only `vg_fun` itself is latched).
+
+[source,console]
+----
+set vg_fun 1
+set vg_fun_weaponwar sniper
+set vg_fun_headshotonly 1
+set vg_fun_instagib 1
+set vg_fun_regen_ammo 10
+----
+
+[[fun-mode-pack-shove]]
+=== Shove
+
+<<cvar.vg_fun_shove>> lets a player push whoever stands in front of him
+with `+activate`, with <<cvar.vg_fun_shove_strength>> and
+<<cvar.vg_fun_shove_cooldown>>, even when the stock shove
+(<<etl-cvar.g_shove>>) is `0`. No damage. A player who still has his
+spawn shield can shove teammates but not enemies, so nobody gets pushed
+out of the spawn; a shielded player is never pushed.
+
+[[fun-mode-pack-goomba]]
+=== Goomba stomp
+
+With <<cvar.vg_fun_goomba>>, landing on an enemy's head from a drop of
+about 56 units or more hurts him; the faster the fall, the more damage
+(about 40 for 100 units, 80 for 400 units, times
+<<cvar.vg_fun_goomba_damage>>). The stomper bounces off. The kill shows
+as "was crushed".
+
+[[fun-mode-pack-weapon-wars]]
+=== Weapon wars
+
+<<cvar.vg_fun_weaponwar>> `panzer`, `sniper`, `rifle` or `knife` gives
+every player only that weapon plus the knife. Classes stay: engineers
+keep pliers and dynamite, medics their syringe and med packs, field ops
+their ammo packs, so objectives and revives still work. Grenades,
+pistols, mines, airstrikes and the other class weapons are removed.
+<<cvar.vg_fun_weaponwar_ammo_regen>> hands out free clips of the war
+weapon, <<cvar.vg_fun_weaponwar_damage>> and
+<<cvar.vg_fun_weaponwar_reload>> tune its damage and reload time. Bots
+play along with the weapon they get.
+
+[[fun-mode-pack-headshot-instagib]]
+=== Headshot-only and instagib
+
+<<cvar.vg_fun_headshotonly>>: only hits to the head hurt players. Mind
+that explosions never hit "the head", so panzers, grenades and
+dynamite stop hurting players in this mode. <<cvar.vg_fun_instagib>>:
+any hit that damages an enemy kills him. Together, body shots do
+nothing and every headshot kills.
+
+[[fun-mode-pack-movement]]
+=== Infinite sprint and low gravity
+
+<<cvar.vg_fun_infinitesprint>> keeps the stamina bar full while
+sprinting. <<cvar.vg_fun_lowgrav>> scales the gravity of players (for
+example `0.5` = half gravity) without touching
+<<etl-cvar.g_gravity>>; grenades and items keep the normal gravity. Both
+are predicted by the client, so movement stays smooth.
+
+[[fun-mode-pack-regeneration]]
+=== Regeneration
+
+<<cvar.vg_fun_regen_health>> gives HP back every second once
+<<cvar.vg_fun_regen_health_delay>> seconds have passed without damage.
+<<cvar.vg_fun_regen_ammo>> hands out one clip for every firearm every
+few seconds (not grenades).
+
+[[fun-mode-pack-knockback]]
+=== Knockback
+
+<<cvar.vg_fun_knockback>> multiplies the push players get from hits and
+explosions: `0` switches it off, `3` sends players flying.
+
+[[fun-mode-pack-dragging]]
+=== Dragging wounded teammates
+
+With <<cvar.vg_fun_dragbodies>>, a medic aims at a wounded teammate and
+holds `+activate` to drag him into cover, then revives him there.
+Releasing the key drops the body. Bot medics do not drag; wounded bots
+can be dragged.
+
+[[fun-mode-pack-info]]
+=== Which features are on?
+
+On a fun server every player gets a console line when joining, for
+example `Fun mode: weapon war: panzer, low gravity x0.50, health regen
+5/s (details: /vg_funinfo)`. <<cmd.vg_funinfo,`/vg_funinfo`>> repeats
+it at any time; on a cup server it answers that Fun Mode is off.
+Admins see the same list at the end of <<cmd.vg_status>>.
 
 // Source of truth: vanguard docs/CVAR_RULES.md (v0.9.0) and the rule file
 // etmain/configs/vanguard_cvarrules_cup.cfg. The rule tables below follow
