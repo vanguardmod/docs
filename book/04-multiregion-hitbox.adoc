@@ -256,12 +256,28 @@ prints one line:
 
 [source]
 ----
-VG_DIAG: mdx_hit_test -> hit_type=<n> impactpoint=<0-9> fraction=<0.000> mod=<n>
+VG_DIAG: mdx_hit_test -> hit_type=<n> impactpoint=<0-9> fraction=<0.000> mod=<n> attacker=<slot> target=<slot>
 ----
 
 `impactpoint` uses the values from <<multiregion-hitbox>> (`0` = no
 capsule matched), `fraction` is the position of the hit along the
-trace, and `mod` is the means-of-death number of the weapon.
+trace, `mod` is the means-of-death number of the weapon, and
+`attacker`/`target` are the client slots of shooter and victim (since
+mod v0.10.0).
+
+A hit that matched a capsule adds a line with the result (since mod
+v0.10.0):
+
+[source]
+----
+VG_DIAG: hit attacker=<slot> target=<slot> region=<name> mult=<x.xx> take=<n> hp_before=<n> helmet=<state> mod=<n>
+----
+
+`take` is the damage after the region multiplier (and, for a head hit,
+after the helmet reduction), `hp_before` the victim's health before the
+hit. `helmet` is `popped(first head hit)` for the first head hit of a
+life (80 % damage, except scoped K43/Garand), `already-off` for later
+head hits (full damage) and `n/a` for other regions.
 
 When a hit matches no capsule, a second line explains what happened:
 
