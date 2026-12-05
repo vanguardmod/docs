@@ -15,15 +15,48 @@ the release workflow uses it as the GitHub Release description.
 
 ### Added
 
-- Throwing knives (fun mode, next mod release): cvar pages for
+- Throwing knives (fun mode, mod v0.9.0): cvar pages for
   `vg_fun_throwknives`, `_count`, `_damage`, `_speed`, `_classes` and
-  `_lifetime` in chapter 06.
+  `_lifetime` in chapter 06, and a command page for `vg_throwknife`.
+- WolfGuard bridge and enforcement (mod v0.9.0), chapter 08: new sections
+  "The bridge to the agent" (`wolfguard-bridge`, with its log lines and
+  the open test agent `tools/wg_test_agent.py`), "Enforcement"
+  (`wolfguard-enforcement`), "Deny cache" (`wolfguard-denycache`) and
+  "Serverinfo keys" (`wolfguard-serverinfo`).
+- Cvar pages `wg_bridge`, `wg_bridge_secret`, `wg_announce`,
+  `wg_appeal_url`, `wg_cvarrules`, `wg_agent` and `wg_proof`; command
+  pages `wg_players`, `wg_denycache` and `wg_cvarrules_apply` (internal
+  marker). Appendix B now has full coverage for mod v0.9.0.
+- `wg_status`: the player command `/wg_status`, and the new status lines
+  (enforcement, serverinfo, cvar rules, players, bridge, deny cache).
+- Chapter 05: `wg_cvarrules` in the rule switch table, the server-side
+  `rate`/`snaps` check with its `cvar_violation` log line and the 10 s
+  grace period, own rule sets via `wg_cvarrules <name>`, the 960-byte
+  refusal of named sets.
+- Chapter 02: "Upgrading from v0.8.x to v0.9.0" (`upgrading-to-0.9.0`).
+- `tools/gen_reference.py`: resolves cvar defaults written as a string
+  macro (`wg_appeal_url` was missing from Appendix B) and finds the
+  console commands the WolfGuard bridge handles itself (`wg_denycache`).
 
 ### Changed
 
 - Appendix A: config builder v0.5.0 (WolfGuard tab, `vanguard_cup_cvarrules`,
   the expected "unknown cvar" warning for `wg_telemetry_salt`); download
   examples point at v0.5.0.
+- Start-up banner as printed by mod v0.9.0 (`WolfGuard: phase 2 bridge
+  (verdicts via agent)`, `Provider: bridge off (no enforcement)` and the
+  other `Provider` states) in chapters 02 and 08 and on the `wg_status`
+  page, with a table of the older wordings.
+- Chapter 08: the parts table (bridge and test agent shipped, agent not
+  public yet), "What a banned user sees" with the real v0.9.0 kick and
+  ban messages instead of the illustrative example, the `act` log line
+  format with end time, source and outcome, and the privacy table (no
+  name, IP or raw GUID over the bridge; deny cache file).
+- Console lines of the client cvar rules: `WolfGuard: cvarrules ...`
+  replaces the v0.8.1 `VG_Netcode: applying cup client cvar rules` line
+  (chapters 04 and 05, `vanguard_netcode_profile`,
+  `vanguard_cup_cvarrules`).
+- Throwing-knife cvar pages: "Since" is now v0.9.0.
 
 ## [0.4.0] — 2026-12-04
 

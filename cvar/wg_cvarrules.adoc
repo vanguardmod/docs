@@ -1,0 +1,112 @@
+// Source: vanguard v0.9.0, src/game/wolfguard/wg_cvarrules.c
+// (wg_CvrDecide = the precedence table below, wg_CvrQueue, the 960-byte
+// refusal in wg_CvrMeasureAndLog, the mid-map change notice) and
+// docs/CVAR_RULES.md "Turning it on and off". Since v0.9.0 this module is
+// the only place that execs a rule set; g_vanguard.c no longer does, so
+// the v0.8.1 "VG_Netcode: applying cup client cvar rules" line is gone.
+[[cvar.wg_cvarrules]]
+=== wg_cvarrules
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | empty (v0.8.1 behaviour: `cup` set on cup servers)
+| Type          | string (set name, `off` or empty)
+| Flags         | `CVAR_ARCHIVE`
+| Origin        | {vg-name} ({wg-name} host side)
+| In cup mode   | works on every netcode profile and in both modes
+| Since         | v0.9.0
+| Scope         | server
+|===
+
+Chooses the *client cvar rule set* the server applies on every map load
+and `map_restart`: a file of `sv_cvar` rules that every connected
+client's game enforces on itself (<<cup-cvar-rules>>). It replaces the
+old advice to `exec configs/vanguard_cvarrules_cup.cfg` by hand, which
+only lasted until the next map.
+
+empty *(default)*::
+  Exactly the v0.8.1 behaviour: the shipped `cup` set on a server with
+  <<cvar.vanguard_netcode_profile>> `cup`, unless
+  <<cvar.vanguard_cup_cvarrules>> is `0`; no set on the `public` and
+  `custom` profiles.
+`<name>`::
+  The set `configs/vanguard_cvarrules_<name>.cfg`, on any profile.
+  `cup` is the set shipped in the mod PK3; your own sets go into
+  `<homepath>/vanguard/configs/` (never into the PK3, which would change
+  its checksum). Names may use letters, digits, `_` and `-`, at most 32
+  characters.
+`off` (or `none`)::
+  No set, also not on a cup server.
+
+[cols="1,2,2",options="header",frame=all]
+|===
+| `wg_cvarrules` | Profile / `vanguard_cup_cvarrules` | Set applied on every map load
+
+| empty | `cup` + `1` (default) | `cup`
+| empty | `cup` + `0`           | none
+| empty | `public` or `custom`  | none
+| `<name>` | any                | `configs/vanguard_cvarrules_<name>.cfg`
+| `off` or `none` | any         | none
+|===
+
+The set is chosen once, at the start of each map. A change in the
+middle of a map takes effect at the next map or `map_restart`; the
+console says so:
+
+[source]
+----
+WolfGuard: wg_cvarrules changed to "<value>" - takes effect at the next map or map_restart
+----
+
+At map load the console shows `WolfGuard: cvarrules applying <file>
+(<reason>)` or `WolfGuard: cvarrules none (<reason>)`. Half a second
+after the set has run, the server measures the rule configstring and
+writes one line to the console and the game log:
+
+[source]
+----
+WolfGuard: cvarrules=<name> rules=<n> bytes=<b>
+----
+
+`rules` and `bytes` count everything the clients receive, including
+rules from a `.config` file. A set that would push the total above 960
+of the 1024 allowed bytes is **refused as a whole**: the rules it added
+are removed again, the rules it changed get their old values back, and
+the log says
+
+[source]
+----
+WolfGuard: [warn] cvarrules=<name> refused: <b> bytes > 960 - previous rules kept (rules=<n> bytes=<b>)
+----
+
+Other warnings: `WolfGuard: [warn] cvarrules=<name> file <path> not
+found - no set applied` and `WolfGuard: [warn] cvarrules name invalid
+...`. <<cmd.wg_status>> shows the active set as
+`Cvar rules: set=<name> rules=<n> bytes=<b>/1024 (wg_cvarrules "<value>")`
+(`set=-` when no set was applied on this map).
+
+With a set active, the server also checks `rate` and `snaps` in every
+player's userinfo itself and logs a `cvar_violation` line when one
+breaks the rules (log only, after a 10-second grace period; see
+<<cup-cvar-rules-violations>>).
+
+==== Examples
+
+.Own rule set on a public server
+[source,console]
+----
+// file: <homepath>/vanguard/configs/vanguard_cvarrules_league.cfg
+set wg_cvarrules "league"
+----
+
+.Cup server without any client cvar rules
+[source,console]
+----
+set vanguard_netcode_profile "cup"
+set wg_cvarrules "off"
+----
+
+==== See also
+
+* <<cup-cvar-rules>> -- the shipped `cup` rules, what players notice, pitfalls.
+* <<cvar.vanguard_cup_cvarrules>> -- the v0.8.1 switch, still honoured when `wg_cvarrules` is empty.

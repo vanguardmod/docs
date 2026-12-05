@@ -65,7 +65,9 @@ From v0.8.1 a cup server (one with
 <<cvar.vanguard_netcode_profile,`vanguard_netcode_profile cup`>>) sets
 some of your client settings for you while you are connected. If your
 value is outside the allowed range, your game silently sets it back --
-you are not kicked and nothing is reported. The ones you may notice:
+you are not kicked. (Since v0.9.0 the server notes in its log when your
+`rate` or `snaps` stays outside the rules; see
+<<cup-cvar-rules-violations>>.) The ones you may notice:
 
 [cols="2,3",options="header",frame=all]
 |===
@@ -200,19 +202,23 @@ New rows go in alphabetical order on the cvar name. The `public` profile
 of the {vg-name} config-builder ({vg-tools-repo}) applies the public
 fall-damage suggestions above.
 
-// Source of truth: vanguard docs/CVAR_RULES.md (v0.8.1) and the rule file
+// Source of truth: vanguard docs/CVAR_RULES.md (v0.9.0) and the rule file
 // etmain/configs/vanguard_cvarrules_cup.cfg. The rule tables below follow
 // CVAR_RULES.md in substance; when the mod changes a rule, update them
-// from there. Note the trigger is the *netcode* profile
+// from there. Note the default trigger is the *netcode* profile
 // (vanguard_netcode_profile cup), not vg_fun: a Fun Mode server can run
-// the cup netcode profile and then gets the rules too.
+// the cup netcode profile and then gets the rules too. Since v0.9.0
+// wg_cvarrules can pick a set on any profile (section id kept as
+// "cup-cvar-rules" because ids are public URLs).
 [[cup-cvar-rules]]
 == Client cvar rules (cup servers)
 
 From v0.8.1 a server with <<cvar.vanguard_netcode_profile>> `cup`
 applies a vetted set of 30 restrictions on client cvars on every map
 load. The rules are in `configs/vanguard_cvarrules_cup.cfg` inside the
-mod PK3; every rule there has a comment with its reason.
+mod PK3; every rule there has a comment with its reason. Since v0.9.0
+<<cvar.wg_cvarrules>> chooses the rule set on any server -- the shipped
+`cup` set, your own set, or none.
 
 The mechanism is {etl-name}'s, the "mod-side `sv_cvar`" that {vg-name}
 inherits from the {etl-name} game code: the server command
@@ -228,43 +234,65 @@ and `WB` (bit is set).
 ====
 The rules are **honest-client enforcement**: the player's own game
 polices itself. They stop old configs, accidents and naive scripts, not
-a modified client. They are not a {wg-name} detection, and violations
-are not reported anywhere yet (see <<cup-cvar-rules-violations>>).
+a modified client. They are not a {wg-name} detection. The server only
+sees and logs violations of `rate` and `snaps` (since v0.9.0, see
+<<cup-cvar-rules-violations>>).
 ====
 
 [[cup-cvar-rules-switch]]
 === Turning the rules on and off
 
+// Precedence per vanguard v0.9.0 wg_cvarrules.c (wg_CvrDecide). Since
+// v0.9.0 only that module execs a set; the v0.8.1 VG_Netcode console
+// lines no longer exist.
 [cols="2,3",options="header",frame=all]
 |===
 | Setting | Effect
 
-| `vanguard_netcode_profile cup` + <<cvar.vanguard_cup_cvarrules>> `1` (default)
-| Rules applied on **every** map load and `map_restart`.
+| <<cvar.wg_cvarrules>> empty (default) + `vanguard_netcode_profile cup` + <<cvar.vanguard_cup_cvarrules>> `1` (default)
+| The `cup` set on **every** map load and `map_restart` -- the v0.8.1 behaviour.
 
-| `vanguard_cup_cvarrules 0`
+| `wg_cvarrules` empty + `vanguard_cup_cvarrules 0`
 | Cup profile without the rules, from the next map.
 
-| `vanguard_netcode_profile public` or `custom`
-| Rules never applied automatically.
+| `wg_cvarrules` empty + `vanguard_netcode_profile public` or `custom`
+| No rules.
+
+| `wg_cvarrules <name>` (v0.9.0)
+| The set `configs/vanguard_cvarrules_<name>.cfg` on every map load, on
+  **any** profile. `cup` is the shipped set.
+
+| `wg_cvarrules off` (v0.9.0)
+| No set, also on a cup server.
 
 | `rcon exec configs/vanguard_cvarrules_cup.cfg`
-| Apply the rules by hand, on any profile. Lasts until the next map load.
+| Apply the rules by hand, on any profile. Lasts until the next map load;
+  no measurement, no log line. Use `wg_cvarrules cup` instead.
 
-| `command "exec configs/vanguard_cvarrules_cup.cfg"` in the `init` block of a `.config` file (`g_customConfig`)
-| The rules on every map, without the cup profile.
+| `sv_cvar` lines in the `init` block of a `.config` file (`g_customConfig`)
+| Applied on every map. They run before the set chosen by
+  `wg_cvarrules`, so both combine; for the same cvar the set wins.
 
 | `rcon sv_cvarempty`
 | Remove **all** rules for the current map only (including those of a `.config`).
 |===
 
-At map load the console shows one of these two lines:
+A change of `wg_cvarrules` takes effect at the next map or
+`map_restart`. At map load the console shows which set is applied and
+why, and half a second later the game log gets one line with the size
+of the whole rule list:
 
 [source]
 ----
-VG_Netcode: applying cup client cvar rules (configs/vanguard_cvarrules_cup.cfg, vanguard_cup_cvarrules 0 to disable)
-VG_Netcode: cup client cvar rules disabled (vanguard_cup_cvarrules 0)
+WolfGuard: cvarrules applying configs/vanguard_cvarrules_cup.cfg (auto: cup profile + vanguard_cup_cvarrules 1)
+WolfGuard: cvarrules=cup rules=30 bytes=633
 ----
+
+Without a set the console shows `WolfGuard: cvarrules none (<reason>)`,
+for example `(profile is not cup)` or `(vanguard_cup_cvarrules 0)`. Up
+to v0.8.1 the console showed `VG_Netcode: applying cup client cvar
+rules (...)` instead. <<cmd.wg_status>> shows the active set in its
+`Cvar rules:` line, players see it with `/wg_status`.
 
 [WARNING]
 ====
@@ -272,8 +300,8 @@ An `exec configs/vanguard_cvarrules_cup.cfg` in `server.cfg` is **not
 enough**. The rules live in the game module's per-map state, which is
 wiped on every map load, so such an exec only covers the first map (and
 fails before the first map, when the game module is not loaded yet).
-That is why the cup profile re-applies them on every map, and why manual
-use belongs in a `.config` `init` block.
+That is why the mod re-applies the set chosen by <<cvar.wg_cvarrules>>
+on every map; use that cvar instead of an `exec`.
 ====
 
 The rule file does not call `sv_cvarempty`. Rules from a `.config` (for
@@ -287,8 +315,8 @@ by the cup rule: `snaps EQ 20` from `defaultpublic.config` becomes
 
 * A value outside a rule is **silently set back** to a compliant value,
   every frame. No kick, no warning, no message to the player.
-* Nothing is logged on the server, and the server does not learn about
-  it at all.
+* For most rules the server does not learn about it at all. The
+  exception since v0.9.0 is `rate` and `snaps` (below).
 * When the player disconnects, their own values are restored (console:
   `Restoring CVARS forced by server`).
 * Latched renderer cvars (`r_mapOverBrightBits`, `r_subdivisions`,
@@ -296,10 +324,47 @@ by the cup rule: `snaps EQ 20` from `defaultpublic.config` becomes
   next `vid_restart`; until then the console shows
   `latched: "<value>"`.
 
-Planned: reporting of violations as `cvar_violation` log lines in
-v0.9.x, and in v0.9.0 a {wg-name} cvar `wg_cvarrules` plus a
-server-side check of `rate` and `snaps`, which the server can verify
-itself.
+// v0.9.0 server-side rate/snaps check, vanguard wg_cvarrules.c
+// (wg_CvrGraceFrame, the 10 s grace added after rc1) and
+// docs/CVAR_RULES.md "Server-side rate / snaps check".
+**Server-side `rate` / `snaps` check (v0.9.0).** `rate` and `snaps` are
+the two restricted cvars the server can see itself: the client sends
+them in its userinfo. The server compares them with the active rules for
+`rate` and `snaps` -- from any source, the named set or a `.config` --
+using the same rules as the client (including "a bound of `0` means no
+bound"). When a player's value breaks a rule, it writes a line to the
+console and the game log:
+
+[source]
+----
+WolfGuard: cvar_violation client=<slot> guid_hash=<16 hex|-> cvar=<rate|snaps> rule=<MODE> value=<v> src=userinfo class=net count=<k>
+----
+
+* The player is identified by slot and the salted GUID pseudonym of the
+  `check=` lines (<<wolfguard-checks>>), never by name, IP address or raw
+  GUID. Bots are skipped.
+* **10-second grace period.** A player is only judged 10 seconds after
+  entering the map, on every map, with the value at that moment. At
+  connect the server only knows the client's own defaults (for example
+  `snaps 20`), because the client applies the rules only once its game
+  runs. v0.9.0-rc1 judged at connect and logged nearly every player on a
+  cup server; the release judges after the grace. A team change does not
+  restart it.
+* After the grace, every change *into* a breaking value is logged at
+  once. Re-sending the same bad value (for example with a name change)
+  is not a new finding.
+* At most one line per player and cvar every 30 seconds; `count` counts
+  all findings for this player and cvar on this map, including the ones
+  not written.
+* Log only: nobody is kicked. The findings also appear in the `cv`
+  column of <<cmd.wg_players>>.
+
+An honest client is therefore never logged. A finding means the value
+was still wrong 10 seconds after entering, or was changed into a bad one
+later (a bind, a script, or a client that ignores the rules).
+
+Planned for v0.9.x: the client reports its own compliance for the other
+rules (for example the tripwires below).
 
 [[cup-cvar-rules-table]]
 === The rules
@@ -392,10 +457,12 @@ The whole set takes 633 of the 1024 bytes the configstring allows.
 === Your own rules
 
 Do **not** edit the file inside the PK3: that changes the PK3's
-checksum, which every client has to match. Instead set
-<<cvar.vanguard_cup_cvarrules>> to `0` and put your own `sv_cvar` lines
-into the `init` block of a `.config` file (or copy the file under
-another name into `vanguard/configs/` and exec that from the `.config`).
+checksum, which every client has to match. Since v0.9.0 copy it to
+`<homepath>/vanguard/configs/vanguard_cvarrules_<yourname>.cfg`, edit it
+and set <<cvar.wg_cvarrules>> to `<yourname>`. Set names may use
+letters, digits, `_` and `-`, at most 32 characters. Alternatively put
+your own `sv_cvar` lines into the `init` block of a `.config` file and
+set `wg_cvarrules off`.
 
 [[cup-cvar-rules-pitfalls]]
 === Pitfalls when writing rules
@@ -416,7 +483,10 @@ sv_cvar: WARNING rule for <cvar> dropped - CS_SVCVAR would exceed 1024 bytes. Re
 +
 This applies to every `sv_cvar` use. The cup file together with a full
 {etl-name} competition `.config` (30-38 rules of its own) can hit the
-limit.
+limit. A set chosen by <<cvar.wg_cvarrules>> that would bring the whole
+list above 960 bytes is **refused as a whole** (v0.9.0): its rules are
+taken back, the previous rules stay, and the log says
+`WolfGuard: [warn] cvarrules=<name> refused: <b> bytes > 960 - previous rules kept (...)`.
 * **`EQ` compares strings.** Write the value exactly as the engine
   stores its default (`0.5`, not `.5`).
 * **No spaces in values.**

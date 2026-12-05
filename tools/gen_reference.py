@@ -202,9 +202,18 @@ def is_vanguard_name(name: str) -> bool:
 _STR = r'"((?:[^"\\]|\\.)*)"'
 
 # trap_Cvar_Register(&s.x, "name", "default", FLAGS) — may span lines.
+# The default is either a string literal (group 2) or an upper-case macro
+# name (group 3). Mod v0.9.0 registers wg_appeal_url with the macro
+# WG_MSG_APPEAL_DEFAULT (the same constant the ban messages fall back to),
+# which a literal-only pattern skipped silently: the cvar then showed up
+# neither in Appendix B nor in the coverage report. The macro is resolved
+# through RE_STR_DEFINE in extract(). Flags are group 4.
 RE_TRAP_REG = re.compile(
     r"\btrap_Cvar_Register\s*\(\s*(?:&\s*[\w.\[\]>-]+|NULL)\s*,\s*" + _STR +
-    r"\s*,\s*" + _STR + r"\s*,\s*([^)]*?)\s*\)")
+    r"\s*,\s*(?:" + _STR + r"|([A-Z_][A-Z0-9_]*))\s*,\s*([^)]*?)\s*\)")
+
+# #define NAME "value" — string macros a cvar default may refer to.
+RE_STR_DEFINE = re.compile(r"^\s*#\s*define\s+([A-Z_][A-Z0-9_]*)\s+" + _STR, re.M)
 
 # vg_Fun_RegisterCvar("name", "default", FLAGS)
 RE_FUN_REG = re.compile(
@@ -221,6 +230,21 @@ RE_CMD_ROW = re.compile(r'\{\s*"([A-Za-z_][\w]*)"\s*,\s*(\w+)')
 
 # Client-side command registration by name only.
 RE_ADDCMD = re.compile(r'\btrap_AddCommand\s*\(\s*"([A-Za-z_]\w*)"\s*\)')
+
+# Server console commands handled inside the WolfGuard bridge provider
+# (mod v0.9.0, src/game/wolfguard/wg_bridge.c, wgb_ConsoleCommand). They
+# are not in any command table: the game passes unknown "wg_*" console
+# commands to the provider, which compares the part after "wg_" and
+# calls its handler, e.g.
+#     if (!strcmp(cmd + 3, "denycache")) { ...; wgb_DenyCacheCmd(line); }
+# Group 1 is the name without the "wg_" prefix. The handler is the first
+# wgb_* call after the match (see extract()). Such a command exists only
+# while the bridge is on (wg_bridge set); with the bridge off the engine
+# answers "unknown command".
+RE_BRIDGE_CMD = re.compile(r'!\s*strcmp\s*\(\s*cmd\s*\+\s*3\s*,\s*"([a-z_]\w*)"\s*\)')
+RE_BRIDGE_HANDLER = re.compile(r"\b(wgb_\w+)\s*\(")
+BRIDGE_FILE = "src/game/wolfguard/wg_bridge.c"
+BRIDGE_CMD_KIND = "server console / rcon (only with `wg_bridge` set)"
 
 RE_COMMENT = re.compile(r"/\*.*?\*/|//[^\n]*", re.DOTALL)
 
@@ -332,6 +356,14 @@ def extract(files: dict[str, str]) -> tuple[list[Cvar], list[Command]]:
     cvars: dict[str, Cvar] = {}
     cmds: dict[str, Command] = {}
 
+    # String macros from every parsed file, for cvar defaults written as a
+    # macro name (see RE_TRAP_REG). Names are unique enough in the mod
+    # that one global table is fine; an unknown macro is shown by name.
+    defines: dict[str, str] = {}
+    for text in files.values():
+        for m in RE_STR_DEFINE.finditer(text):
+            defines.setdefault(m.group(1), m.group(2))
+
     for path in sorted(files):
         text = files[path]
         lines = text.split("\n")
@@ -341,7 +373,8 @@ def extract(files: dict[str, str]) -> tuple[list[Cvar], list[Command]]:
         hits: list[tuple[int, str, str, str, str, str]] = []  # (line, name, def, flags, kind, var)
         for m in RE_TRAP_REG.finditer(text):
             if not in_spans(m.start(), spans):
-                hits.append((line_of(text, m.start()), m.group(1), m.group(2), m.group(3), "cvar", ""))
+                default = m.group(2) if m.group(2) is not None else defines.get(m.group(3), m.group(3))
+                hits.append((line_of(text, m.start()), m.group(1), default, m.group(4), "cvar", ""))
         for m in RE_FUN_REG.finditer(text):
             if not in_spans(m.start(), spans):
                 hits.append((line_of(text, m.start()), m.group(1), m.group(2), m.group(3), "fun", ""))
@@ -392,14 +425,27 @@ def extract(files: dict[str, str]) -> tuple[list[Cvar], list[Command]]:
             if in_spans(m.start(), spans) or not is_vanguard_name(name):
                 continue
             _add_cmd(cmds, files, name, "", path, line_of(text, m.start()))
+        if path == BRIDGE_FILE:
+            for m in RE_BRIDGE_CMD.finditer(text):
+                if in_spans(m.start(), spans):
+                    continue
+                # Look only a few lines ahead for the handler, so a
+                # missing call cannot pick up an unrelated function.
+                h = RE_BRIDGE_HANDLER.search(text, m.end(), m.end() + 300)
+                _add_cmd(cmds, files, "wg_" + m.group(1), h.group(1) if h else "", path,
+                         line_of(text, m.start()), kind=BRIDGE_CMD_KIND)
 
     return (sorted(cvars.values(), key=lambda c: c.name.lower()),
             sorted(cmds.values(), key=lambda c: c.name.lower()))
 
 
 def _add_cmd(cmds: dict[str, Command], files: dict[str, str], name: str,
-             handler: str, path: str, ln: int) -> None:
-    """Record a command; its doc comment is the one above the handler."""
+             handler: str, path: str, ln: int, kind: str | None = None) -> None:
+    """Record a command; its doc comment is the one above the handler.
+
+    `kind` overrides the "typed at" label derived from the file, for
+    commands whose file does not say where they are typed (bridge).
+    """
     comment = ""
     if handler:
         hpath, hline, comment = find_function_comment(files, handler, prefer=path)
@@ -407,7 +453,7 @@ def _add_cmd(cmds: dict[str, Command], files: dict[str, str], name: str,
     if name in cmds:
         cmds[name].locations.append(loc)
     else:
-        cmds[name] = Command(name, handler, command_kind(path), [loc])
+        cmds[name] = Command(name, handler, kind or command_kind(path), [loc])
 
 
 def find_function_comment(files: dict[str, str], func: str, prefer: str) -> tuple[str, int, str]:

@@ -1,0 +1,55 @@
+// Source: vanguard v0.9.0, src/game/wolfguard/wg_host.c (registration with
+// WG_MSG_APPEAL_DEFAULT, validation and fallback warning) and
+// wg_messages.c / wg_messages.h (WG_Msg_ValidAppealBase, WG_MSG_APPEAL_MAX
+// = 64, the {url}/{site} placeholders). CVAR_INIT so an rcon user cannot
+// send banned players to another site.
+[[cvar.wg_appeal_url]]
+=== wg_appeal_url
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `+https://vanguardmod.com/bans/+`
+| Type          | string (URL)
+| Flags         | `CVAR_INIT`
+| Origin        | {vg-name} ({wg-name} enforcement)
+| Since         | v0.9.0
+| Scope         | server
+|===
+
+The start of the appeal link in the ban messages {wg-name} shows to a
+banned player (<<banned-user-view>>). The mod appends the ban id, so
+with the default a player banned with id `WG-7K2M-Q9XE` reads
+`Appeal: https://vanguardmod.com/bans/WG-7K2M-Q9XE`. A ban without an id
+shows `Ban ID pending. See https://vanguardmod.com/bans` instead: the
+value without the trailing slash.
+
+The value must start with `https://` or `http://`, be at most 64
+characters long and contain only printable ASCII without spaces, quotes,
+backslashes, `%`, `;`, `^` or `'`. Anything else is not used: the server
+logs, once per map,
+
+[source]
+----
+WolfGuard: [warn] wg_appeal_url is not a usable http(s) URL of at most 64 characters - using https://vanguardmod.com/bans/
+----
+
+and uses the default.
+
+The cvar is `CVAR_INIT`: set it on the server's command line (or in a
+config the command line executes before the first map). It cannot be
+changed over rcon, so somebody who knows the rcon password cannot send
+banned players to a different site. Most servers should keep the
+default.
+
+[NOTE]
+====
+The short website address `/bans/WG-...` that the default points to is
+not final yet. Until it exists, the ban's detail page is
+`{vg-website}/en/bans/WG-XXXX-XXXX` and the appeal form is described in
+<<appeals>>.
+====
+
+==== See also
+
+* <<wolfguard-enforcement>>
+* <<cvar.wg_announce>>

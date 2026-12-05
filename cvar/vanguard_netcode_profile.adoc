@@ -27,7 +27,9 @@ The cvar is latched: a change takes effect on the next map load.
 // sv_cvar rule set, every map load, unless vanguard_cup_cvarrules is 0.
 From v0.8.1 the `cup` profile also applies the client cvar rules of
 <<cup-cvar-rules>> on every map load and `map_restart`, unless
-<<cvar.vanguard_cup_cvarrules>> is `0`.
+<<cvar.vanguard_cup_cvarrules>> is `0`. Since v0.9.0 this is the
+default of <<cvar.wg_cvarrules>> (empty), which can also choose another
+set or none on any profile.
 
 `custom`::
   {vg-name} does not touch `sv_fps`, `g_antilag` or `g_antiwarp`; the
@@ -37,9 +39,10 @@ From v0.8.1 the `cup` profile also applies the client cvar rules of
 Any other value behaves like `public`.
 
 At map start the console prints `VG_Netcode: profile=<value>`, followed
-for `cup` by one `VG_Netcode: applied <cvar>=<value>` line per cvar and,
-from v0.8.1, `VG_Netcode: applying cup client cvar rules (...)` or
-`VG_Netcode: cup client cvar rules disabled (...)`.
+for `cup` by one `VG_Netcode: applied <cvar>=<value>` line per cvar.
+The client cvar rules then report with `WolfGuard: cvarrules ...` lines
+(v0.9.0; v0.8.1 printed `VG_Netcode: applying cup client cvar rules
+(...)` or `VG_Netcode: cup client cvar rules disabled (...)`).
 
 ==== Examples
 
@@ -62,4 +65,5 @@ set vanguard_netcode_profile "custom"
 
 * <<cvar.sv_fps>>
 * <<cvar.vanguard_cup_cvarrules>> -- client cvar rules of the `cup` profile (v0.8.1).
+* <<cvar.wg_cvarrules>> -- the rule set on any profile (v0.9.0).
 * <<multiregion-hitbox>> — lag compensation and the netcode profiles.

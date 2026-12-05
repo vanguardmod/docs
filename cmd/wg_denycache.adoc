@@ -1,0 +1,89 @@
+// Source: vanguard v0.9.0, src/game/wolfguard/wg_bridge.c
+// (wgb_DenyCacheCmd, wgb_ConsoleCommand) and docs/WG_BRIDGE.md §8. The
+// command is handled inside the bridge provider, not in a command table:
+// with wg_bridge "" the bridge is inert and the engine answers "unknown
+// command". The list rounds the ban end up to the minute since the rc1
+// fix, like the player message (WG_Msg_FormatUtcCeil).
+[[cmd.wg_denycache]]
+=== wg_denycache
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Privilege     | rcon password or server console
+| Source        | server console, `/rcon`
+| Since         | v0.9.0
+| Scope         | server; only while <<cvar.wg_bridge>> is set
+|===
+
+Lists the {wg-name} *deny cache* -- the bans this server refuses at
+connect -- or lifts one ban on this server. The deny cache and when it
+is used are described in <<wolfguard-denycache>>.
+
+[source]
+----
+wg_denycache
+wg_denycache remove <WG-XXXX-XXXX | GUID hash or a prefix of at least 8 hex digits>
+----
+
+The command belongs to the {wg-name} bridge. With <<cvar.wg_bridge>>
+empty (the default) there is no deny cache and the server answers
+`Unknown command`. It works while the agent is down, which is exactly
+when an admin may need it.
+
+==== Listing
+
+Without arguments the command prints the number of entries, the file,
+and up to 64 entries: the first 16 hex digits of the GUID hash, the
+tier, the ban id, the end of the ban in UTC and the public reason.
+
+[source]
+----
+deny cache: 2 entries (/home/et/.etlegacy/vanguard/wolfguard/denycache)
+  e64517ce20ff9494 TEMP_BAN   WG-7K2M-Q9XE until 2026-12-05 22:31 "cheat detection"
+  0b9d2a71c4e8f5a3 GLOBAL_BAN WG-3H8R-T2VW until - "cheat detection"
+----
+
+The end time is rounded up to the full minute, exactly like in the
+player's ban message and the `WolfGuard: act` log line, so all three
+show the same time. `until -` means no end (a global ban without an end
+date). A ban without an id shows `(pending)`. The values above are made
+up.
+
+==== Removing
+
+`remove` takes either a ban id in the form `WG-XXXX-XXXX`, or the GUID
+hash -- the full 64 hex digits or a prefix of at least 8 (upper or lower
+case). Every matching entry is removed, the file is rewritten at once,
+and the action is logged to the console and the game log:
+
+[source]
+----
+WolfGuard: bridge: deny cache: 1 entries removed by console command (WG-7K2M-Q9XE), 1 left
+----
+
+The removal is **local and may not last**: the agent's next full sync
+brings back every ban its own list still contains. A global ban is
+lifted on the website, not on a game server.
+
+Anything else prints the usage line:
+
+[source]
+----
+usage: wg_denycache [remove <WG-XXXX-XXXX | guid_sha256 or a prefix of >= 8 hex>]
+----
+
+==== Examples
+
+[source,console]
+----
+] /rconPassword YOUR-RCON-PASSWORD
+] /rcon wg_denycache
+] /rcon wg_denycache remove WG-7K2M-Q9XE
+] /rcon wg_denycache remove e64517ce
+----
+
+==== See also
+
+* <<wolfguard-denycache>> -- what the deny cache is and where it lives.
+* <<cmd.wg_status>> -- the `Deny cache:` line.
+* <<cmd.wg_players>> -- refused connects of the current map.

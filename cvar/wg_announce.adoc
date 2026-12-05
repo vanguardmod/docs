@@ -1,0 +1,56 @@
+// Source: vanguard v0.9.0, src/game/wolfguard/wg_host.c (registration,
+// wg_HostAnnounce) and the chat templates in wg_messages.c
+// (WG_TXT_ANNOUNCE_*). The agent's per-verdict flags can switch the line
+// on or off, but never against an admin's 0 -- that rule is in
+// wg_HostAnnounce and is the reason for the "0 always wins" sentence.
+[[cvar.wg_announce]]
+=== wg_announce
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `1`
+| Type          | int (`0`, `1` or `2`)
+| Flags         | `CVAR_ARCHIVE`
+| Origin        | {vg-name} ({wg-name} enforcement)
+| Since         | v0.9.0
+| Scope         | server
+|===
+
+Whether the other players see a chat line when {wg-name} removes a
+player. Only matters on a server with a connected {wg-name} agent
+(<<cvar.wg_bridge>>); without one {wg-name} never removes anybody.
+
+`0`::
+  Never a chat line.
+`1` *(default)*::
+  A chat line for every temporary and global ban. For a kick only when
+  the agent asks for one; the agent may also suppress the line for a
+  single ban.
+`2`::
+  Also a chat line for every kick.
+
+`0` always wins: the agent can switch the line on or off per verdict,
+but not on a server that set `wg_announce 0`. Bans refused at connect by
+the deny cache never produce a chat line (the player never joined).
+
+The lines, exactly as the mod writes them (the player's name keeps its
+colours):
+
+[source]
+----
+<name> was banned by WolfGuard (<ban-id>).
+<name> was banned by WolfGuard.
+<name> was kicked by WolfGuard.
+----
+
+The second form is used for a ban without a ban id. The chat line is
+also printed on the server console (`WolfGuard: chat: ...`) but never
+written to the game log, because it contains the name. The wording is
+not final and may change in a later release.
+
+The cvar can be changed at any time.
+
+==== See also
+
+* <<wolfguard-enforcement>> -- what each tier does and what the player sees.
+* <<cvar.wg_appeal_url>>

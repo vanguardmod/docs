@@ -28,11 +28,13 @@ What a {vg-name} admin has today:
 * **rcon and the server console.** Everyone who knows
   <<cvar.rconPassword>> can run every server console command, including
   `kick`, `ban`, `mute`, `forceteam`, `makeReferee` and the {vg-name}
-  commands `vg_status` and `wg_status`. The full list is in
+  commands `vg_status`, `wg_status`, `wg_players` and (with a
+  {wg-name} bridge configured) `wg_denycache`. The full list is in
   <<commands>>.
 * **Referees and shoutcasters** from {etl-name}: players who know
   `refereePassword` (or are promoted with `makeReferee`) can use the
-  `/ref` commands in game; `shoutcastPassword` and `makeShoutcaster`
+  `/ref` commands in game, and since v0.9.0 `/wg_players`
+  (<<cmd.wg_players>>); `shoutcastPassword` and `makeShoutcaster`
   work the same way for shoutcasters.
 
 The rest of this chapter describes the shrubbot-style model familiar

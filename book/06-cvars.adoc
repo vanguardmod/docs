@@ -137,11 +137,29 @@ include::../cvar/vg_fun_throwknives_lifetime.adoc[]
 
 == W (wg_*)
 
-// The wg_* cvars belong to WolfGuard's open, host-side collectors (mod
-// v0.8.0). They run in every build; the closed provider has no cvars here.
+// The wg_* cvars belong to WolfGuard's open parts: the host-side
+// collectors (mod v0.8.0), and since v0.9.0 the bridge (wg_bridge,
+// wg_bridge_secret, the serverinfo keys wg_agent/wg_proof), enforcement
+// (wg_announce, wg_appeal_url) and the client cvar rule set
+// (wg_cvarrules). All run in every build; the closed agent has no cvars
+// in the mod.
+include::../cvar/wg_agent.adoc[]
+
+include::../cvar/wg_announce.adoc[]
+
+include::../cvar/wg_appeal_url.adoc[]
+
+include::../cvar/wg_bridge.adoc[]
+
+include::../cvar/wg_bridge_secret.adoc[]
+
 include::../cvar/wg_checks.adoc[]
 
+include::../cvar/wg_cvarrules.adoc[]
+
 include::../cvar/wg_integrity.adoc[]
+
+include::../cvar/wg_proof.adoc[]
 
 include::../cvar/wg_telemetry.adoc[]
 

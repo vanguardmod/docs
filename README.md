@@ -84,9 +84,12 @@ drafts are ignored) as a tarball and extracts every VanguardMod cvar and
 console command:
 
 - `trap_Cvar_Register(...)`, `vg_Fun_RegisterCvar(...)` and the cvar tables
-  in `g_cvars.c` / `cg_cvars.c` / `ui_cvars.c`;
+  in `g_cvars.c` / `cg_cvars.c` / `ui_cvars.c`; a default written as a
+  string macro (`#define NAME "..."`, e.g. `wg_appeal_url`) is resolved;
 - command tables (`g_svcmds.c`, `g_cmds.c`, `cg_consolecmds.c`) and
-  `trap_AddCommand(...)`;
+  `trap_AddCommand(...)`, plus the console commands the WolfGuard bridge
+  handles itself in `wg_bridge.c` (e.g. `wg_denycache`, only present
+  while `wg_bridge` is set);
 - only names that are VanguardMod's by convention (`vanguard_*`, `vg_*`,
   `wg_*`, `*vanguard*`), not the inherited ETLegacy ones;
 - the comment above each registration (or above the command handler).

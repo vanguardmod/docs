@@ -1,5 +1,7 @@
 // Source: vanguard v0.8.1, src/game/g_vanguard.c (vg_Netcode_Init /
-// vg_Netcode_ApplyCupProfile) and docs/CVAR_RULES.md. Registered with
+// vg_Netcode_ApplyCupProfile) and docs/CVAR_RULES.md; v0.9.0: the exec
+// moved to src/game/wolfguard/wg_cvarrules.c (wg_CvrDecide), which reads
+// this cvar only while wg_cvarrules is empty. Registered with
 // CVAR_ARCHIVE only (not latched): the mod reads it once per map load, so
 // a change still only takes effect at the next map. Registered for every
 // profile so it can be set before switching to cup; only the cup branch
@@ -18,6 +20,13 @@
 | Scope         | server
 |===
 
+[NOTE]
+====
+Since v0.9.0 <<cvar.wg_cvarrules>> chooses the rule set on any server.
+`vanguard_cup_cvarrules` keeps working unchanged, but only while
+`wg_cvarrules` is empty (the default); a non-empty `wg_cvarrules` wins.
+====
+
 Decides whether a server with <<cvar.vanguard_netcode_profile>> `cup`
 also applies the shipped *client cvar rules*: 30 restrictions on player
 settings such as `cg_fov`, `rate`, `snaps` or `cl_timenudge`, read from
@@ -27,27 +36,33 @@ reason for each one and what players notice are described in
 
 `1` *(default)*::
   On a cup server the rules are applied on every map load and every
-  `map_restart`. The console shows
+  `map_restart`. The console shows (v0.9.0)
 +
 [source]
 ----
-VG_Netcode: applying cup client cvar rules (configs/vanguard_cvarrules_cup.cfg, vanguard_cup_cvarrules 0 to disable)
+WolfGuard: cvarrules applying configs/vanguard_cvarrules_cup.cfg (auto: cup profile + vanguard_cup_cvarrules 1)
 ----
++
+v0.8.1 showed `VG_Netcode: applying cup client cvar rules (...)`
+instead.
 
 `0`::
   The cup profile runs without the rules (`sv_fps 40`, `g_antilag 1`
-  and `g_antiwarp 1` still apply). The console shows
+  and `g_antiwarp 1` still apply). The console shows (v0.9.0)
 +
 [source]
 ----
-VG_Netcode: cup client cvar rules disabled (vanguard_cup_cvarrules 0)
+WolfGuard: cvarrules none (vanguard_cup_cvarrules 0)
 ----
 +
-Use this to run your own rule set instead (see <<cup-cvar-rules-custom>>)
-or none at all.
+v0.8.1 showed `VG_Netcode: cup client cvar rules disabled (...)`.
++
+Since v0.9.0, `wg_cvarrules off` (no rules) or `wg_cvarrules <name>`
+(your own set) is the clearer way to do the same (see
+<<cup-cvar-rules-custom>>).
 
-The cvar has no effect with the `public` or `custom` profile: those
-never apply the rules automatically. It is not latched, but the mod only
+The cvar has no effect with the `public` or `custom` profile, and none
+when <<cvar.wg_cvarrules>> is set. It is not latched, but the mod only
 reads it at map load, so a change takes effect on the next map. To drop
 the rules on the current map right away, run `rcon sv_cvarempty`
 (this removes *all* client cvar rules, including those of a `.config`).
@@ -72,3 +87,4 @@ set vanguard_cup_cvarrules   0
 
 * <<cup-cvar-rules>> -- the rule table, what players see, pitfalls.
 * <<cvar.vanguard_netcode_profile>> -- the profile that turns the rules on.
+* <<cvar.wg_cvarrules>> -- chooses the rule set on any profile (v0.9.0).

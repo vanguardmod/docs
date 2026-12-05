@@ -62,7 +62,7 @@ step run locally. Merge order for the stack: #12 → #13 → #15 → #16; #18 si
 - 🔀 **v0.7.3** — Tier-2 fall damage: `vg_fun_falldmg_delta_*`, `vg_fun_falldmg_kb_*` (PR #15).
   Server-only, so no configstring sync needed.
 - 🔀 **v0.7.4** — fast reload: `vg_fun_fastreload_multiplier` (PR #16), predicted on both sides.
-- 🔀 **unreleased** — fun-mode throwing knives: `vg_fun_throwknives_*`, weapalt or `vg_throwknife`
+- 🔀 **v0.9.0** — fun-mode throwing knives: `vg_fun_throwknives_*`, weapalt or `vg_throwknife`
   with the knife, pick-up refills, bots do not throw (vanguard PR #36).
 - 🔀 Test server launcher works as documented: executable bit, `vanguard/` symlink, `omnibot_path`,
   no WET paks in `build/vanguard/` (PR #14).

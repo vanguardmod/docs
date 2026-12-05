@@ -561,46 +561,44 @@ Five smoke tests, in order. If all five pass, you have a working
 {vg-name} server.
 
 . **Boot banner.** Watch the server console at startup. The game module
-  prints a framed banner once per map load, from `G_InitGame`. On every
-  current server it reads:
+  prints a framed banner once per map load, from `G_InitGame`. On a
+  v0.9.0 server with the default configuration it reads:
 +
-// Banner text as printed by vanguard v0.8.1 (src/game/wolfguard/wg_banner.c,
-// WG_PrintStartupBanner; colour codes removed). v0.8.1 reworded the two
-// WolfGuard lines; the v0.8.0 wording is quoted below the examples so an
-// admin on an older build recognises it.
+// Banner text as printed by vanguard v0.9.0 (src/game/wolfguard/wg_banner.c,
+// WG_PrintStartupBanner; colour codes removed). v0.9.0 final changed the
+// first WolfGuard line to "phase 2 bridge (verdicts via agent)" (rc1 and
+// v0.8.x: "phase 1 (log-only signal collection)") and the Provider line
+// now names the bridge state. All older wordings are listed on the
+// wg_status page.
 [source]
 ----
 ========================================================
-  VANGUARDMOD v0.8.1
+  VANGUARDMOD v0.9.0
 --------------------------------------------------------
-  WolfGuard:    phase 1 (log-only signal collection)
-  Provider:     null (no enforcement)
+  WolfGuard:    phase 2 bridge (verdicts via agent)
+  Provider:     bridge off (no enforcement)
   Info:         https://vanguardmod.com
   Mode:         cup-orthodox
   Build mode:   community
 ========================================================
 ----
 +
-The banner has a second form, shown only when an active {wg-name}
-provider is linked. No released build has one (see <<wolfguard-parts>>);
-it is reserved for the planned bridge to the {wg-name} agent:
-+
-[source]
-----
-  WolfGuard:    phase 1 + active provider
-  Provider:     active v<provider-version>
-  Backend:      api.vanguardmod.com
-  Mode:         cup-orthodox
-  Build mode:   protected
-----
-+
-Up to v0.8.0 the two {wg-name} lines read `WolfGuard: [ NOT INCLUDED ]`
-and `Protection: disabled` (active form: `WolfGuard: [ ACTIVE ]` and
-`Protection: enabled`). The meaning is the same: the open collectors
-run, the `null` provider enforces nothing.
+The `WolfGuard:` line is the same on every v0.9.0 server. The
+`Provider:` line says whether {wg-name} enforces anything: `bridge off
+(no enforcement)` without <<cvar.wg_bridge>> (the default, and the right
+setting until the {wg-name} agent is available), `agent not connected
+(deny cache only)` on a server with the bridge configured. The banner is
+printed before the bridge connects, so it never shows `agent connected
+(enforcing)` at map start; <<cmd.wg_status>> prints the live state. The
+meaning of each `Provider` line, the reserved form for a
+backend-verified provider, and the wordings of older versions
+(`phase 1 (log-only signal collection)` up to v0.9.0-rc1, with
+`Provider: null (no enforcement)` in v0.8.x; `WolfGuard: [ NOT INCLUDED ]`
+in v0.8.0)
+are listed on the <<cmd.wg_status>> page.
 +
 The version after `VANGUARDMOD` is the build version taken from the git
-tag (`v0.8.1` above is an example). `Mode:` shows `cup-orthodox` when
+tag (`v0.9.0` above is an example). `Mode:` shows `cup-orthodox` when
 <<cvar.vg_fun>> is `0` and `fun-public` when it is `1`. The banner is
 printed with {et-name-abbr} colour codes; a plain-text log shows them as
 raw `^` sequences (for example `^8VANGUARD^7MOD`). The same banner can be printed again at any time with the server
@@ -670,22 +668,25 @@ for the format). The `VG_DIAG` lines are console output, not
 `etconsole.log` when the engine cvar `logfile` is set. Switch the cvar
 back to `0` after the test — the per-hit stream is verbose.
 
-. **{wg-name} state.** Run <<cmd.wg_status>>. On every current server the
-// Banner text per v0.8.1 (see the comment at step 1).
-  banner shows `WolfGuard:    phase 1 (log-only signal collection)`,
-  `Provider:     null (no enforcement)` and `Build mode:   community`
-  (v0.8.0: `WolfGuard:    [ NOT INCLUDED ]`, same meaning) -- that is
-  expected: since v0.8.0 every server runs the same open build
-  with the built-in `null` provider, and the closed {wg-name} agent is
-  not available yet (see <<wolfguard-parts>>). From v0.8.0, check the
-  lines below the banner instead: `Provider: null (running)`, the
-  `Checks:` line, and `Integrity: ok`.
+. **{wg-name} state.** Run <<cmd.wg_status>>. On every v0.9.0 server
+// Banner text per v0.9.0 (see the comment at step 1).
+  without an agent the banner shows
+  `WolfGuard:    phase 2 bridge (verdicts via agent)`,
+  `Provider:     bridge off (no enforcement)` and
+  `Build mode:   community` -- that is expected: every server runs the
+  same open build, and the closed {wg-name} agent is not available yet
+  (see <<wolfguard-parts>>). Then check the lines below the banner:
+  `Provider: bridge (running)`, `Enforcement: no enforcement; ...`, the
+  `Checks:` line, `Integrity: ok`, and `Bridge: off (wg_bridge "")`. On a
+  cup server, `Cvar rules: set=cup rules=30 bytes=633/1024` confirms the
+  client cvar rules.
 +
 [NOTE]
 ====
 The banner does not report a registration handshake with {vg-website};
-that will be the {wg-name} agent's job, and the mod prints no handshake
-line.
+that will be the {wg-name} agent's job. The mod only logs its own side,
+the connection to a local agent (`WolfGuard: bridge: ...` lines, see
+<<wolfguard-bridge-log>>), when <<cvar.wg_bridge>> is set.
 
 From v0.8.0 the mod itself logs one case: if the linked provider is
 incompatible or fails to start, the game log shows
@@ -787,6 +788,42 @@ v0.8.1 is a drop-in patch release: replace the files as described above
   are worded differently (see <<verifying-the-installation>>); nothing
   else about {wg-name} changed.
 
+// RELEASE_NOTES v0.9.0 "Upgrade notes (v0.8.x -> v0.9.0)" and "Fixed
+// since rc1". Same archive layout as v0.8.x, no config change needed.
+[[upgrading-to-0.9.0]]
+=== Upgrading from v0.8.x to v0.9.0
+
+v0.9.0 has the same archive layout as v0.8.x: replace the files as
+described above (remove the old `+vanguard_v0.8.*.pk3+`) and restart.
+**No config change is needed.** Without <<cvar.wg_bridge>> -- the
+default -- there is no {wg-name} enforcement and no deny cache, and cup
+servers keep their client cvar rules. What you may notice:
+
+* **Start-up banner:** the {wg-name} line reads
+  `phase 2 bridge (verdicts via agent)` and the `Provider` line
+  `bridge off (no enforcement)` (v0.8.x: `phase 1 (log-only signal
+  collection)` and `Provider: null (no enforcement)`). Scripts that
+  match the old banner text need an update.
+* **New lines in `games.log`:** `WolfGuard: cvarrules=<name> rules=<n>
+  bytes=<b>` after every map load with a client cvar rule set, and
+  `WolfGuard: cvar_violation ... cvar=<rate|snaps> ...` when a player's
+  `rate` or `snaps` breaks the active rules (see
+  <<cup-cvar-rules-violations>>). Log parsers should expect them. The
+  console line `VG_Netcode: applying cup client cvar rules (...)` of
+  v0.8.1 is gone; `WolfGuard: cvarrules applying ...` replaces it.
+* **New cvars:** <<cvar.wg_cvarrules>> (choose a client cvar rule set
+  on any server), <<cvar.wg_bridge>>, <<cvar.wg_bridge_secret>>,
+  <<cvar.wg_announce>>, <<cvar.wg_appeal_url>>, and the throwing-knife
+  cvars of Fun Mode (<<cvar.vg_fun_throwknives>>).
+  `wg_bridge`, `wg_bridge_secret` and `wg_appeal_url` are set at server
+  start (`+set` on the command line); they cannot be changed over rcon.
+* **New commands:** <<cmd.wg_players>>, <<cmd.wg_denycache>> (only with
+  the bridge configured), `/wg_status` for players, and
+  <<cmd.vg_throwknife>>.
+* If your homepath is the install directory, keep `vanguard/wolfguard/`
+  when replacing files: it holds the telemetry files and, with the
+  bridge, the deny cache (<<wolfguard-denycache>>).
+
 [CAUTION]
 ====
 Never edit a release PK3. If you need to ship per-server overrides
@@ -858,10 +895,11 @@ at any number of third-party endpoints.
 == WolfGuard server registration
 
 Since v0.8.0 there is a single, open {vg-name} build for every server;
-nothing has to be registered to run it. {wg-name} enforcement will come
-from a separate {wg-name} agent that runs next to the game server and
-needs a one-time server registration at {vg-website}. The agent is not
-available yet.
+nothing has to be registered to run it. {wg-name} enforcement comes from
+a separate {wg-name} agent that runs next to the game server, talks to
+the mod through the open bridge (since v0.9.0, <<wolfguard-bridge>>),
+and needs a one-time server registration at {vg-website}. The agent is
+not available yet.
 
 Registering a server on the website, its API keys and the heartbeat are
 described in <<wolfguard-registration>>; which {wg-name} parts exist today
