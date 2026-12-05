@@ -25,6 +25,12 @@ the release workflow uses it as the GitHub Release description.
 
 ### Changed
 
+- Chapter 3 "In-game admin menu", both editions, for mod v0.11.1: new
+  button names (REPORT, MUTE CHAT, RESTART THIS MAP ... / German MAP NEU
+  STARTEN, TEAMS SPERREN, STUMMSCHALTEN ...), greyed-out buttons for
+  commands the level lacks, input boxes and duration selector, the
+  mouse-cursor fix; two screenshots per edition (level 5 and level 1).
+  `vg_adminmenu` command page updated in both editions.
 - Appendix A, both editions: `vg_admin_historyexpire`, `vg_fun_mapsettings`,
   `vg_fun_gravity` and `vg_fun_weaponwar off`/`none` are named as new in
   mod v0.11.0 (was "new after v0.10.0"); config builder v0.8.1 shows
