@@ -1,0 +1,38 @@
+// Source: vanguard (release after v0.9.0): src/game/g_cvars.c (gameCvarTable,
+// CVAR_ARCHIVE) and src/game/g_vg_admin.c; design in docs/ADMIN.md.
+[[cvar.vg_admin]]
+=== vg_admin
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `1`
+| Typ           | bool (`0` oder `1`)
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name} (Admin-System)
+| Im Cup-Mode   | funktioniert im Cup- und im Fun-Mode gleich
+| Seit          | dem Release nach v0.9.0 (unveröffentlicht)
+| Bereich       | Server
+|===
+
+Hauptschalter des Admin-Systems (<<server-admin>>).
+
+`1` *(Standardwert)*::
+  Der Server lädt bei jedem Mapstart die Level-Datei und die
+  Admin-Datenbank, beantwortet `!`-Befehle und weist lokal gebannte
+  Spieler ab.
+
+`0`::
+  Alles ist aus: keine `!`-Befehle (Chatzeilen mit `!` sind normaler
+  Chat), `/!befehl`, `vg_adm` und `vg_admin_setlevel` antworten, dass das
+  System abgeschaltet ist, und **lokale Bans werden nicht geprüft**. Die
+  Dateien bleiben unangetastet. {wg-name}-Bans sind davon nicht betroffen.
+
+Wird beim Mapstart gelesen: Nach dem Ändern die Map wechseln (oder
+`map_restart`), damit der Wert gilt.
+
+[[vg_admin-see-also]]
+==== Siehe auch
+
+* <<server-admin>>
+* <<admin-local-bans>>
+* <<cvar.vg_admindb>>

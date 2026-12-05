@@ -15,6 +15,20 @@ the release workflow uses it as the GitHub Release description.
 
 ### Added
 
+- Admin system (mod release after v0.9.0; owner decision 2026-12-05: own
+  implementation, no Lua suite): chapter 3 *Server Admin* rewritten for
+  the real system — identity, synopsis, targeting, durations, operation
+  and files, quickstart (first admin via `vg_admin_setlevel`), permission
+  table with letters, protection, default levels, editing levels,
+  command table, local vs. WolfGuard bans, logging/privacy, security,
+  planned GUI; new section ids `#admin-identity`, `#admin-targeting`,
+  `#admin-durations`, `#admin-files`, `#admin-protection`,
+  `#admin-default-levels`, `#admin-commands`, `#admin-local-bans`,
+  `#admin-logging`, `#admin-security`, `#admin-gui-plan`. Cvar pages
+  `vg_admin`, `vg_adminlevels`, `vg_admindb`, `vg_adminlog`,
+  `vg_admin_warnexpire`, `vg_admin_warnlimit` and command pages `vg_adm`,
+  `vg_admin_setlevel`, each also in German (`cvar-de/`, `cmd-de/`).
+
 - Global WolfGuard ban list (mod release after v0.9.0): new section
   *Global ban list* (`#wolfguard-banlist`, with `#wolfguard-banlist-trust`
   and `#wolfguard-banlist-files`) in the WolfGuard chapter, cvar pages
@@ -78,6 +92,14 @@ the release workflow uses it as the GitHub Release description.
   has no explicit id.
 
 ### Changed
+
+- Chapter 3 (`#server-admin`): the "no admin system" notice and the
+  shrubbot reference model are replaced by the real admin system; the ids
+  `#_synopsis`, `#_operation`, `#quickstart-checklist`, `#privileges`,
+  `#_examples` and `#managing-acls` (now *Editing levels and permissions*)
+  are kept. Chapter 7 intro and the migration chapter (table row,
+  Jaymod, silEnT, ETPub) no longer say that VanguardMod has no admin
+  system.
 
 - Every section heading in `book/` now has an explicit id. The ids are
   the ones Asciidoctor generated before (e.g. `_about_this_manual`), so

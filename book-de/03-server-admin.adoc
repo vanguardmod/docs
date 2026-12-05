@@ -1,334 +1,551 @@
+// Source: vanguard (release after v0.9.0): src/game/g_vg_admin.c,
+// g_vg_admin_cmds.c, g_vg_admin_core.{c,h}, docs/ADMIN.md. Owner
+// decision 2026-12-05: own implementation in the game module, no Lua
+// suite (release builds have FEATURE_LUA=OFF).
 [[server-admin]]
 = Serveradmin
 
-Das Admin-System ist eine Sammlung von Befehlen, die dir bei der
-Serveradministration helfen. Damit kannst du textbasierte Befehle aus
-verschiedenen Quellen absetzen, die dann auf dem Gameserver ausgeführt werden.
-Das System ist von den shrubbot-artigen Befehlen geprägt, die die
-{et-name-abbr}-Modding-Community gewohnt ist, und {vg-name} behält eine gewisse
-äußerliche Ähnlichkeit für Admins bei, die von {mod-jaymod}, {mod-noquarter}
-oder {mod-silent} umsteigen.
+{vg-name} hat ein eigenes Admin-System, direkt im Spielmodul: nummerierte
+**Levels** mit **Rechten**, vertraute `!`-Befehle (`!kick`, `!ban`,
+`!mute`, `!put`, `!setlevel`, ...), **lokale Bans** für deinen Server und
+ein **Admin-Log**. Wer von {mod-jaymod}, {mod-noquarter}, {mod-silent}
+oder {mod-etpub} kommt, erkennt die Befehlsnamen und die Idee der
+Rechte-Buchstaben wieder; Dateien, Buchstaben und Details sind aber
+{vg-name}-eigen und nicht mit diesen Mods kompatibel (siehe
+<<migration>>).
 
-[IMPORTANT]
+[NOTE]
 ====
-**Das in diesem Kapitel beschriebene Admin-System mit `!`-Befehlen ist
-derzeit nicht Teil von {vg-name}.** Geprüft am Quellcode der Mod (v0.7.4):
-
-* Das Spielmodul registriert keine Cvar für eine Admin-Datei (kein
-  `g_admin`, `g_adminLog`, `vg_admin` oder Ähnliches) und enthält keinen
-  Parser für `!`-Befehle, Level, Benutzereinträge oder ACL-Rechte. `!help`,
-  `!admintest`, `!readconfig`, `!levadd`, `!setlevel`, `!banuser` und die
-  übrigen Befehle unten gibt es nicht.
-* {etl-name} kann ein shrubbot-artiges System über Lua (WolfAdmin)
-  nachrüsten, aber die Release-Builds von {vg-name} werden ohne Lua-Unterstützung
-  (`FEATURE_LUA=OFF`) und ohne die mitgelieferten Extras
-  (`INSTALL_EXTRA=OFF`) gebaut, daher lässt sich WolfAdmin darauf nicht laden.
-
-Was ein {vg-name}-Admin heute zur Verfügung hat:
-
-* **rcon und die Serverkonsole.** Wer <<cvar.rconPassword>> kennt, kann
-  jeden Befehl der Serverkonsole ausführen, darunter `kick`, `ban`,
-  `mute`, `forceteam`, `makeReferee` und die {vg-name}-Befehle
-  `vg_status`, `wg_status`, `wg_players` sowie (mit konfigurierter
-  {wg-name}-Bridge) `wg_denycache`. Die vollständige Liste findest du in
-  <<commands>>.
-* **Referees und Shoutcaster** aus {etl-name}: Spieler, die das
-  `refereePassword` kennen (oder per `makeReferee` befördert wurden),
-  können im Spiel die `/ref`-Befehle nutzen und seit v0.9.0 auch
-  `/wg_players` (<<cmd.wg_players>>); `shoutcastPassword` und
-  `makeShoutcaster` funktionieren für Shoutcaster genauso.
-
-Der Rest dieses Kapitels beschreibt das shrubbot-artige Modell, das du
-von {mod-jaymod} kennst. Es bleibt als Referenz für Admins, die von
-diesen Mods kommen, und als mögliches Designziel erhalten; es beschreibt
-nicht das aktuelle Verhalten von {vg-name}.
-
-**TODO** (Owner) — entscheiden, ob {vg-name} ein Admin-System bekommt
-(eigene Implementierung, eine unterstützte Lua-Suite mit einem Build mit
-Lua, oder gar keins). Die Abschnitte unten entsprechend neu schreiben oder
-entfernen.
+Das Admin-System kommt mit dem Release nach v0.9.0 (beim Schreiben noch
+unveröffentlicht). Entschieden am 2026-12-05: {vg-name} bekommt eine
+eigene Implementierung statt einer Lua-Suite -- Release-Builds werden ohne
+Lua gebaut (`FEATURE_LUA=OFF`), und ein Admin-System ist zu zentral, um
+von einer optionalen Skriptschicht abzuhängen. Unter v0.9.0 und älter gibt
+es nur rcon und die Referees von {etl-name}.
 ====
+
+Was du bekommst:
+
+* Spieler haben ein **Level** (0 = alle, höher = mehr Vertrauen). Jedes
+  Level hat einen Namen, eine optionale Begrüßung und eine Menge Rechte.
+* Admins tippen `!befehle` in den Chat oder `/!befehle` in die Konsole.
+  Serverkonsole und rcon führen dieselben Befehle mit **unbegrenzten**
+  Rechten aus.
+* Ein Admin kann nur auf Spieler mit **niedrigerem** Level wirken.
+* Alles liegt in zwei einfachen Textdateien im Mod-Ordner des
+  Home-Verzeichnisses -- der **Level-Datei** und der **Admin-Datenbank** --
+  dazu das Admin-Log.
+
+[[admin-identity]]
+== Identität
+
+Admins und gebannte Spieler werden an ihrer `guid_sha256` erkannt: einem
+SHA-256-Hash der `cl_guid` (etkey) des Spielers. Es ist derselbe Wert,
+den {wg-name} und die Kontoverknüpfung (<<cmd.vg_link>>) verwenden. Die
+rohe `cl_guid` schreibt das Admin-System nie in eine Datei oder ein Log.
+
+* Die Listen im Spiel zeigen eine **Kurz-ID**: die ersten 8 Hex-Zeichen
+  des Hashes (`1a2b3c4d`). Das reicht, um Spieler zu unterscheiden und
+  einen gezielt anzusprechen (`#1a2b3c4d`).
+* Spieler ohne gültige `cl_guid` (alte oder veränderte Clients) und
+  **Bots** haben keine Identität: Sie sind immer Level 0, können kein
+  Level bekommen und nicht lokal gebannt werden. `!kick`, `!put`, `!mute`
+  und `!warn` wirken bei ihnen für die laufende Verbindung.
+* Namen dienen nie zur Erkennung eines Admins: Wer den Namen eines Admins
+  kopiert, gewinnt damit nichts.
 
 [[_synopsis]]
-== Übersicht
+== Überblick
 
-Admin-Befehle sind kurze Textzeichenfolgen mit dem Präfix `!`, gefolgt von
-null oder mehr Argumenten. Du kannst sie aus jeder der folgenden Quellen
-absetzen, und sie verhalten sich unabhängig von der Quelle gleich (vorbehaltlich
-der in <<privileges>> beschriebenen Rechte):
-
-[cols="1,3",options="header",frame=all]
+[cols="1,2,1",options="header",frame=all]
 |===
-| Quelle                  | Wie
-| Client-Konsole          | `!command ARG…` — in die Konsole im Spiel eingegeben
-| Chat (global)           | `!command ARG…` — in den globalen Chat eingegeben
-| Team-Chat               | `!command ARG…` — in den Team-Chat eingegeben
-| Fireteam-Chat           | `!command ARG…` — in den Fireteam-Chat eingegeben
-| Say-Bind                | `bind X "say !command ARG…"` — per Taste ausgelöst
-| Remote-Konsole (rcon)   | `/rcon !command ARG…` — von einem verbundenen Client
-| Serverkonsole           | `!command ARG…` — an der Konsole des Dedicated Servers eingegeben
+| Quelle | So geht's | Rechte
+| Chat (global, Team, Fireteam) | `!kick 3 spamming` | dein Level
+| Say-Bind | `bind X "say !spec999"` | dein Level
+| Client-Konsole | `/!kick 3 spamming` | dein Level
+| Serverkonsole, rcon | `!kick 3 spamming` oder `vg_adm kick 3 spamming` (<<cmd.vg_adm>>) | unbegrenzt
+| Serverkonsole, rcon | `vg_admin_setlevel 3 5` (<<cmd.vg_admin_setlevel>>) | unbegrenzt
 |===
 
-Die Konsole des Dedicated Servers führt jeden Befehl mit der höchsten
-Rechtestufe aus. Von einem Client aus gilt die Rechtestufe, die deinem Slot
-über die Admin-Datei zugewiesen ist (siehe <<managing-acls>>).
-
-Ein eingebauter `!help`-Befehl listet die Befehle auf, die dem aufrufenden
-Benutzer auf seiner aktuellen Rechtestufe zur Verfügung stehen.
-`!help COMMAND` zeigt die Verwendung eines bestimmten Befehls.
+* Eine Chatzeile, deren erstes Wort ein **bekannter** Admin-Befehl ist,
+  sehen die anderen Spieler nicht -- dein `!ban` kündigt sich nicht an,
+  bevor er passiert. Die Antwort geht an dich; sichtbare Folgen (ein
+  Kick, ein Mute, ein Teamwechsel) verkündet der Befehl selbst. Ein
+  `!wort`, das kein Befehl ist (`!!!`, `!gg`), bleibt normaler Chat.
+* Ein Befehl, den du nicht benutzen darfst, antwortet mit „you do not have
+  permission“; der Versuch wird geloggt.
+* Gemutete Admins können Admin-Befehle weiter benutzen.
+* `!help` listet nur die Befehle, die du benutzen darfst; `!help BEFEHL`
+  zeigt die Syntax und das nötige Recht.
+* Höchstens 5 Befehle pro 10 Sekunden und Spieler (die Konsole hat kein
+  Limit).
 
 [source,console]
 ----
-] !help
-] !help banuser
+] say !help
+] say !help ban
+] /rcon !listplayers
 ----
+
+[[admin-targeting]]
+=== Spieler auswählen
+
+Wo ein Befehl `<player>` erwartet, kannst du angeben:
+
+. eine **Slot-Nummer** -- `!kick 3` (exakt; die Slots stehen in
+  `!listplayers`),
+. eine **Kurz-ID** -- `#` und mindestens 4 Hex-Zeichen, `!ban #1a2b3c4d 1d`,
+. einen **Namen** oder einen Teil davon -- Farbcodes und Groß-/Kleinschreibung
+  spielen keine Rolle; ein exakter Name gewinnt gegen einen Teiltreffer.
+
+Passen mehrere Spieler, passiert nichts: Der Befehl listet die passenden
+Spieler mit Slot und Kurz-ID, und du wiederholst ihn mit dem Slot. Wer
+den Namen eines anderen kopiert, kann einen Befehl also nie auf die
+falsche Person umlenken.
+
+[[admin-durations]]
+=== Zeitangaben
+
+`!ban` und `!mute` nehmen eine optionale Dauer: eine Zahl mit Einheit --
+`30s`, `10m`, `2h`, `7d`, `1w` -- auch kombiniert (`1h30m`), oder `perm`.
+Eine Zahl ohne Einheit (`!ban foo 7`) wird abgelehnt, weil nicht klar ist,
+ob 7 Minuten oder 7 Tage gemeint waren. Die längste Dauer ist 10 Jahre;
+für länger nimm `perm`.
 
 [[_operation]]
 == Bedienung
 
-Das Admin-System liest seine Konfiguration aus einer einfachen Datei auf dem
-Server, auf die eine Cvar verweist:
+Das Admin-System wird über sechs Cvars gesteuert (alle archiviert):
 
-[cols="1h,4",frame=all,grid=rows]
+[cols="1h,1,3",options="header",frame=all]
 |===
-| `g_admin`
-| Pfad zur Admin-Konfigurationsdatei relativ zum `fs_game`-Verzeichnis der
-  Mod. Enthält Level-Definitionen, Benutzereinträge und ACL-Rechte.
-| `g_adminLog`
-| Pfad zum Log der Admin-Befehle. Jeder ausgeführte Admin-Befehl wird mit
-  Zeitstempel, aufrufendem Benutzer, Quelle und Argumenten an diese Datei
-  angehängt. Dient zur Moderationsprüfung und zur Nachbereitung von Vorfällen.
+| Cvar | Standardwert | Bedeutung
+| <<cvar.vg_admin>> | `1` | Hauptschalter. `0` = keine Admin-Befehle **und keine Prüfung lokaler Bans**. Wird beim Mapstart gelesen: Nach dem Umschalten die Map wechseln.
+| <<cvar.vg_adminlevels>> | `vg_adminlevels.cfg` | Die Level-Datei.
+| <<cvar.vg_admindb>> | `vg_admin.db` | Die Admin-Datenbank.
+| <<cvar.vg_adminlog>> | `vg_admin.log` | Das Admin-Log; leer = aus.
+| <<cvar.vg_admin_warnexpire>> | `1d` | Wie lange eine Verwarnung zählt.
+| <<cvar.vg_admin_warnlimit>> | `0` | Verwarnungen bis zum automatischen Kick; `0` = nie.
 |===
 
-[NOTE]
-====
-Keine der beiden Cvars existiert in {vg-name}; die Mod registriert unter
-keinem Namen eine Cvar für eine Admin-Config (siehe den Hinweis am Anfang
-dieses Kapitels). Auch das Spielmodul des Upstream-{etl-name} hat keine
-solche Cvar; sein shrubbot-Pendant WolfAdmin ist ein Lua-Add-on, das über
-eigene Dateien konfiguriert wird, und es läuft nicht auf den Release-Builds
-von {vg-name}, weil diese ohne Lua gebaut werden.
-====
+Die Dateien liegen im Mod-Ordner des Home-Pfads des Servers, zum Beispiel
+`~/.etlegacy/vanguard/` (der Ordner, auf den `fs_homepath` zeigt, plus
+`vanguard/`). Der Server liest beide bei jedem Mapstart und wenn ein Admin
+`!readconfig` ausführt, und schreibt einen kurzen Bericht in die Konsole:
 
-So lädst du die Admin-Datei ohne Serverneustart neu:
-
-[source,console]
+[source]
 ----
-] /rcon !readconfig
+vg_admin: 6 levels, 3 admins, 2 bans, 0 mutes, 1 warnings (vg_adminlevels.cfg, vg_admin.db)
 ----
 
-`!readconfig` liest die Datei unter `g_admin` erneut ein und wendet die neuen
-Level- und Benutzerdefinitionen auf alle aktuell verbundenen Spieler an.
+[[admin-files]]
+=== Level-Datei und Datenbank
+
+**Level-Datei** (<<cvar.vg_adminlevels>>) -- deine Konfiguration. Der
+Server schreibt sie nur einmal, mit den Standard-Levels, wenn es sie noch
+nicht gibt. Bearbeite sie nach Belieben und führe danach `!readconfig`
+aus oder wechsle die Map.
+
+[source,ini]
+----
+# vg_adminlevels 1
+[level]
+level    = 2
+name     = Moderator
+greeting = ^3Moderator ^7[n] ^3has connected
+letters  =
+flags    = help admintest time listplayers kick mute warn put spec999 showbans
+----
+
+`[n]` in einer Begrüßung wird durch den Spielernamen ersetzt, `[l]` durch
+den Level-Namen. Die Begrüßung erscheint im Chat, wenn ein Spieler dieses
+Levels verbindet (nicht nach Mapwechseln). Die Rechte-Schlüssel `letters`
+und `flags` erklärt <<privileges>>.
+
+**Admin-Datenbank** (<<cvar.vg_admindb>>) -- Admins, lokale Bans, Mutes
+und Verwarnungen. Der Server schreibt sie bei jeder Änderung neu. Von Hand
+bearbeitest du sie nur bei gestopptem Server, oder du führst direkt nach
+dem Speichern `!readconfig` aus.
+
+[source,ini]
+----
+# vg_admindb 1
+[admin]
+id      = 1a2b3c4d...   (64 Hex-Zeichen: guid_sha256)
+name    = SomeAdmin
+level   = 5
+by      = console
+created = 1764933000
+
+[ban]
+num     = 1
+id      = 9f8e7d6c...
+name    = Cheater
+reason  = wallhack
+by      = SomeAdmin
+created = 1764933000
+expires = 1765537800
+----
+
+Zeiten sind Unix-Sekunden (UTC); `expires = 0` heißt dauerhaft. Einträge
+`[mute]` und `[warn]` sehen aus wie `[ban]`, nur ohne `num` (Verwarnungen
+auch ohne `expires`). Abgelaufene Bans, Mutes und Verwarnungen werden
+automatisch entfernt.
+
+Warum Textdateien: Sie sind leicht zu sichern (eine Datei kopieren), zu
+vergleichen (`diff`) und zu erzeugen (der Config-Builder,
+<<config-builder>>); eine beschädigte Zeile kostet nur diesen Eintrag,
+der Rest wird geladen. Unbekannte Schlüssel und Abschnitte werden
+übersprungen, neuere Versionen können also Felder ergänzen, ohne ältere
+Dateien zu brechen.
+
+Schutzmaßnahmen:
+
+* Die Datenbank wird in eine temporäre Datei geschrieben, die dann über
+  die alte umbenannt wird; ein Absturz oder eine volle Platte lässt die
+  alte Datei heil.
+* Bei jedem Mapstart wird die geladene Datenbank nach `vg_admin.db.bak`
+  kopiert.
+* Hat die Datenbank Fehler und keinen einzigen gültigen Eintrag (etwa weil
+  <<cvar.vg_admindb>> auf eine falsche Datei zeigt), überschreibt der
+  Server sie **nicht**; repariere sie und führe `!readconfig` aus.
+* Ein Dateinamen-Cvar mit unsicherem Wert (absoluter Pfad, `..`, ein Name
+  auf `.pk3`, `.so`, `.dll`, ...) wird mit einer Warnung in der Konsole
+  abgelehnt, und der Standardname gilt.
+* Zwei Server dürfen sich keine Datenbank teilen: Gib jedem Server seinen
+  eigenen `fs_homepath` oder seine eigene <<cvar.vg_admindb>>.
 
 [[quickstart-checklist]]
 == Checkliste für den Schnellstart
 
-Ein kompakter Durchgang von einer frischen Serverinstallation bis zu einer
-funktionierenden Admin-Liste.
-
-. **Setze ein rcon-Passwort.** In der `server.cfg`:
+. **Setze ein rcon-Passwort** in `server.cfg` und starte den Server neu:
 +
 [source,console]
 ----
 set rconpassword "CHANGEME"
 ----
-+
-Starte den Server neu. Melde dich von einem Client aus an:
+
+. **Prüfe, ob das Admin-System läuft.** Die Serverkonsole zeigt beim
+  Mapstart die Berichtszeile `vg_admin:`. In der Konsole (oder per rcon):
 +
 [source,console]
 ----
 ] /rconPassword CHANGEME
+] /rcon !levlist
 ----
++
+Bei einer frischen Installation hat der Server die Standard-Level-Datei
+`vg_adminlevels.cfg` geschrieben; `!levlist` zeigt die Levels 0 bis 5.
 
-. **Prüfe, ob das Admin-System läuft.** In der Client-Konsole:
+. **Mach dich selbst zum Admin.** Nach der Installation hat niemand ein
+  Level, und es gibt kein Passwort im Spiel, um eins zu beanspruchen.
+  Verbinde dich mit dem Server, such deinen Slot und befördere dich per
+  rcon oder Serverkonsole:
 +
 [source,console]
 ----
-] /rcon !admintest
+] /rcon !listplayers
+] /rcon vg_admin_setlevel 2 5
 ----
 +
-Bei einer Standardinstallation ohne definierte Benutzer meldet `!admintest`
-das Level deines Slots (typischerweise `0`).
+Level 5 („Server Owner“) hat alle Rechte und ist immun. Du brauchst eine
+gültige `cl_guid` (jeder normale {etl-name}-Client hat eine).
 
-. **Lege die Admin-Datei an** (der Pfad entspricht `g_admin`):
-+
-[source,console]
-----
-$ touch ~/etlserver/vanguard/admin.dat
-----
-+
-Setze dann `!readconfig` ab, damit die Mod sie öffnet.
+. **Teste es im Spiel:** `say !admintest` verkündet dein Level, `say !help`
+  listet deine Befehle.
 
-. **Lege das Head-Admin-Level** mit vollen Rechten an. Per rcon:
-+
-[source,console]
-----
-] /rcon !levadd 100 "Head Admin"
-] /rcon !levedit 100 -acl +@all
-----
+. **Passe die Levels** in `vg_adminlevels.cfg` an, falls die Standards
+  nicht passen (siehe <<privileges>> und <<managing-acls>>), dann
+  `!readconfig`.
 
-. **Lege ein Moderator-Level** mit einer ausgewählten ACL an:
-+
-[source,console]
-----
-] /rcon !levadd 50 "Moderator"
-] /rcon !levedit 50 -acl +@commands -C/banuser -B/banPermanent
-----
+. **Befördere dein Team** im Spiel: `!setlevel <player> 2` (du kannst nur
+  Levels unterhalb deines eigenen vergeben).
 
-. **Lege ein Donator-Level an**, das nur Vote-Immunität und eine eigene
-  Begrüßung gewährt:
-+
-[source,console]
-----
-] /rcon !levadd 10 "Donator"
-] /rcon !levedit 10 -acl +B/voteImmunity
-----
-
-. **Befördere einen Spieler.** Wenn das Ziel in Slot 3 verbunden ist:
-+
-[source,console]
-----
-] /rcon !setlevel 3 100
-----
-
-. **Speichern.** Alle Änderungen durch `!levadd`, `!levedit`, `!useredit`
-  und `!setlevel` werden sofort in die Admin-Datei geschrieben. Die
-  Serverkonsole gibt für jeden Schreibvorgang eine Bestätigungszeile aus.
-
-. **Prüfen.** Verfolge die Datei, auf die `g_adminLog` verweist, mit `tail`,
-  um jeden Admin-Befehl bei seiner Ausführung zu sehen.
+. **Kontrolle:** Jede Admin-Aktion steht in `vg_admin.log` (siehe
+  <<admin-logging>>).
 
 [[privileges]]
 == Rechte
 
-Ein Recht ist eine einzelne Befugnis, die ein Level oder ein einzelner
-Benutzer besitzt. Rechte sind in drei Kategorien gruppiert:
+Jeder Befehl hat ein gleichnamiges Recht. Zwei Rechte sind keine Befehle:
+`permban` und `immune`. Jedes Recht hat außerdem einen Buchstaben als
+Kürzel.
 
-Pseudo-Rechte::
-  Gruppenselektoren, die zu vielen echten Rechten expandieren. Praktisch,
-  um mit einem einzigen Eintrag eine umfassende Menge an Rechten zu vergeben.
-+
-[cols="1,3",options="header",frame=all]
+[cols="1,1,3",options="header",frame=all]
 |===
-| Pseudo        | Expandiert zu
-| `@all`        | Jedes Verhalten und jeder Befehl
-| `@behaviors`  | Jedes Verhalten, keine Befehle
-| `@commands`   | Jeder Befehl, keine Verhaltensrechte
-|===
-
-Verhaltensrechte::
-  Passive Rechte — Dinge, die der Benutzer *sein* darf, nicht Befehle, die
-  er *absetzen* kann. Beispiele (kanonische {mod-jaymod}-Namen; gleiche sie
-  mit deinem Release ab):
-+
-[cols="1,3",options="header",frame=all]
-|===
-| Verhalten            | Bedeutung
-| `B/balanceImmunity`  | Vom automatischen Team-Balancing ausgenommen
-| `B/banPermanent`     | Banns, die dieser Benutzer verhängt, sind permanent statt zeitlich begrenzt
-| `B/voteImmunity`     | Kann nicht Ziel eines Callvotes sein (z. B. `!callvote kick`)
-| `B/seeHidden`        | Sieht Admins, die per `!hide` versteckt sind
-| `B/silentLogin`      | Kündigt den Admin-Login beim Verbinden nicht an
-|===
-
-Befehle::
-  Das Recht, einen bestimmten `!command` abzusetzen. In der ACL-Grammatik
-  als `C/<command>` geschrieben:
-+
-[cols="1,3",options="header",frame=all]
-|===
-| Recht           | Wirkung
-| `C/banuser`     | Darf `!banuser` absetzen
-| `C/setlevel`    | Darf `!setlevel` absetzen
-| `C/kick`        | Darf `!kick` absetzen
-| `C/mute`        | Darf `!mute` absetzen
-| `C/help`        | Darf `!help` absetzen (typischerweise allen Leveln gewährt)
+| Recht | Buchstabe | Erlaubt
+| `help` | `h` | `!help`
+| `admintest` | `a` | `!admintest`
+| `time` | `t` | `!time`
+| `listplayers` | `i` | `!listplayers`
+| `kick` | `k` | `!kick`
+| `ban` | `b` | `!ban` mit Dauer
+| `permban` | `P` | `!ban` ohne Dauer (dauerhaft)
+| `unban` | `u` | `!unban`
+| `showbans` | `B` | `!showbans`
+| `mute` | `m` | `!mute`, `!unmute`
+| `warn` | `w` | `!warn`
+| `put` | `p` | `!put`
+| `spec999` | `S` | `!spec999`
+| `setlevel` | `s` | `!setlevel`
+| `levlist` | `l` | `!levlist`, `!levinfo`
+| `readconfig` | `G` | `!readconfig`
+| `lock` | `K` | `!lock`, `!unlock`
+| `shuffle` | `f` | `!shuffle`
+| `swap` | `W` | `!swap`
+| `restart` | `r` | `!restart`
+| `map` | `M` | `!map`
+| `nextmap` | `n` | `!nextmap`
+| `cancelvote` | `c` | `!cancelvote`
+| `passvote` | `V` | `!passvote`
+| `rename` | `R` | `!rename`
+| `immune` | `!` | kann von niemandem außer der Konsole ausgewählt werden
 |===
 
-[NOTE]
-====
-Eine vollständige Liste gibt es nicht: {vg-name} implementiert keines der
-obigen Verhaltensrechte und keines der `C/`-Rechte. Die Befehle, auf die
-{vg-name} tatsächlich reagiert, sind Befehle der Serverkonsole, aufgelistet
-in <<commands>>; sie sind nur durch das rcon-Passwort geschützt.
-====
+[[admin-protection]]
+=== Schutz
+
+* Du kannst nur auf einen Spieler wirken, wenn dein Level **höher** ist
+  als seins (gleich reicht nicht) und er nicht `immune` ist.
+* `!setlevel` kann nur Levels **unterhalb** deines eigenen setzen; so kann
+  niemand Gleichgestellte oder Vorgesetzte erschaffen.
+* `!kick`, `!ban`, `!mute`, `!warn` wirken nicht auf dich selbst; `!put`
+  und `!rename` schon.
+* Serverkonsole und rcon stehen über jedem Level und ignorieren `immune`.
+
+[[admin-default-levels]]
+=== Standard-Levels
+
+[cols="1,2,4",options="header",frame=all]
+|===
+| Level | Name | Rechte
+| 0 | Guest | `help admintest time`
+| 1 | Regular | wie 0, dazu `listplayers`
+| 2 | Moderator | wie 1, dazu `kick mute warn put spec999 showbans`
+| 3 | Admin | wie 2, dazu `ban unban lock shuffle swap restart map nextmap cancelvote passvote rename levlist`
+| 4 | Senior Admin | `*` (alles außer `immune`)
+| 5 | Server Owner | `* immune`
+|===
+
+Level 3 kann nur befristet bannen; dauerhafte Bans brauchen `permban`
+(Levels 4 und 5).
 
 [[managing-acls]]
-== ACLs verwalten
+== Levels und Rechte bearbeiten
 
-ACL-Einträge werden mit dem Flag `-acl` und einer Folge von Rechten auf ein
-Level (`!levedit`) oder auf einen einzelnen Benutzer (`!useredit`) angewendet:
+Die Rechte eines Levels setzt du mit zwei Schlüsseln in der Level-Datei;
+beide sind optional und addieren sich.
 
-[cols="1,3",options="header",frame=all]
+`letters`::
+  Ein Zeichen pro Recht (`letters = ahtik`). `*` gibt alles außer
+  `immune`; nach einem `-` werden die folgenden Buchstaben entfernt
+  (`letters = *-sG`).
+
+`flags`::
+  Rechte-**Namen**, durch Leerzeichen getrennt, von links nach rechts nach
+  `letters` gelesen: Ein Name gibt das Recht, `*` gibt alles außer
+  `immune`, `-name` nimmt eins weg (`flags = * -setlevel`).
+
+Buchstaben haben absichtlich einen eigenen Schlüssel: Stünden sie mit in
+`flags`, bestünde ein vertippter Name wie `kik` aus gültigen Buchstaben
+(`k`, `i`) und gäbe stillschweigend die falschen Rechte. `immune` ist nie
+Teil von `*`; ein Level ist nur immun, wenn du `immune` (oder `!`)
+schreibst.
+
+Unbekannte Namen oder Buchstaben werden beim Laden gemeldet
+(Konsolenzeile `vg_admin: vg_adminlevels.cfg: N problem(s), first: ...`)
+und ignoriert; die bekannten gelten trotzdem. `!levinfo LEVEL` zeigt, was
+ein Level tatsächlich bekommen hat.
+
+Gut zu wissen:
+
+* Levels sind unabhängig: Level 3 erbt nicht die Rechte von Level 2.
+  Schreib jedes Recht hin, das ein Level haben soll.
+* Ein Admin, dessen Level in der Level-Datei nicht definiert ist, behält
+  die Nummer (der Schutz greift weiter), hat aber keine Rechte; das Laden
+  meldet es.
+* Definiert die Level-Datei gar kein Level, gelten die eingebauten
+  Standards.
+* Änderungen wirken mit `!readconfig` oder der nächsten Map.
+
+[[admin-commands]]
+== Befehle
+
+`<player>`: siehe <<admin-targeting>>. `<duration>`: siehe
+<<admin-durations>>.
+
+[cols="2,3,4",options="header",frame=all]
 |===
-| Operator | Bedeutung
-| `+X`     | `X` gewähren
-| `-X`     | `X` verweigern (überschreibt frühere Rechte im selben Eintrag)
-| `!X`     | Einen vorherigen `X`-Eintrag löschen, ohne zu gewähren oder zu verweigern
+| Befehl | Argumente | Was er tut
+| `!help` | `[command]` | Listet die Befehle, die du benutzen darfst, oder zeigt einen.
+| `!admintest` | | Zeigt allen dein Level.
+| `!time` | | Serverzeit, lokal und UTC.
+| `!listplayers` | | Slot, Level, Kurz-ID, Team (`R`/`B`/`S`, `C` = verbindet), Markierungen (`M` gemutet, `W2` zwei Verwarnungen, `B` Bot) und Name jedes Spielers.
+| `!kick` | `<player> [reason]` | Wirft den Spieler raus. Kein Ban: Er kann sofort wieder verbinden.
+| `!ban` | `<player> [duration] [reason]` | Lokaler Ban (<<admin-local-bans>>). Ohne Dauer ist der Ban dauerhaft und braucht `permban`. Der Spieler wird entfernt.
+| `!unban` | `<ban number>` | Hebt einen lokalen Ban auf (Nummern in `!showbans`).
+| `!showbans` | `[page]` | Listet die lokalen Bans: Nummer, Kurz-ID, Restzeit, Name, von wem, Grund; 10 pro Seite.
+| `!mute` | `<player> [duration] [reason]` | Schaltet Chat und Voice-Chat stumm. Ohne Dauer bis `!unmute`. Bleibt bestehen, wenn der Spieler neu verbindet.
+| `!unmute` | `<player>` | Hebt ein Mute auf.
+| `!warn` | `<player> <reason>` | Verwarnt den Spieler (Einblendung in der Bildschirmmitte) und zeigt die Zahl der Verwarnungen; mit <<cvar.vg_admin_warnlimit>> fliegt er beim Limit raus.
+| `!put` | `<player> <r\|b\|s>` | Schiebt den Spieler zu Axis, Allies oder den Zuschauern.
+| `!spec999` | | Schiebt alle Spieler mit Ping 999 zu den Zuschauern.
+| `!setlevel` | `<player> <level>` | Setzt das Level eines verbundenen Spielers (`0` entfernt den Admin-Eintrag).
+| `!levlist` | | Die definierten Levels und wie viele Admins jedes hat.
+| `!levinfo` | `<level>` | Name, Begrüßung, Buchstaben und Rechte eines Levels.
+| `!readconfig` | | Lädt Level-Datei und Datenbank neu.
+| `!lock`, `!unlock` | | Sperrt/entsperrt beide Teams (ein leeres Team wird nicht gesperrt).
+| `!shuffle` | | Mischt die Teams nach XP und startet die Map neu.
+| `!swap` | | Tauscht die Teams.
+| `!restart` | | Startet die Map neu.
+| `!map` | `<mapname>` | Wechselt die Map. Nur Buchstaben, Ziffern, `_` und `-`; die Map muss installiert sein.
+| `!nextmap` | | Nächste Map der Rotation (`vstr nextmap`).
+| `!cancelvote`, `!passvote` | | Bricht die laufende Abstimmung ab / lässt sie durchgehen.
+| `!rename` | `<player> <new name>` | Ändert den Namen eines Spielers (bis er ihn selbst wieder ändert).
 |===
 
-Die Reihenfolge zählt: Gewährungen und Verweigerungen werden von links nach
-rechts angewendet.
+Hinweise:
 
-`!levedit LEVEL -acl …`::
-  Bearbeitet die ACL eines Levels. Alle Benutzer auf diesem Level erben das
-  Ergebnis. Praktisch für grobe Rollendefinitionen (Head Admin, Moderator,
-  Donator).
+* Mutes werden gespeichert; Rausgehen und neu Verbinden hebt sie nicht
+  auf. Der {etl-name}-Konsolenbefehl `unmute` hebt ein Mute nur bis zum
+  nächsten Verbinden auf; nimm `!unmute`.
+* Verwarnungen zählen <<cvar.vg_admin_warnexpire>> lang (Standard: ein
+  Tag). Spieler ohne Identität (Bots) bekommen nur einen Zähler für die
+  laufende Verbindung.
+* Spaßbefehle (`!slap`, `!gib`, ...) gibt es absichtlich nicht.
 
-`!useredit USER -acl …`::
-  Bearbeitet die ACL eines einzelnen Benutzers, identifiziert über GUID oder
-  Slot. Die ACL des Benutzers liegt *über* der ACL seines Levels. Praktisch
-  für Ausnahmen pro Benutzer, ohne ein neues Level erfinden zu müssen.
+[[admin-local-bans]]
+== Lokale Bans und {wg-name}-Bans
 
-Zwei gängige Muster:
+Ein Server kann einen Spieler aus zwei verschiedenen Gründen abweisen. Sie
+bleiben streng getrennt:
 
-. **Alles außer einigen riskanten Befehlen gewähren** für ein Moderator-Level:
-+
-[source,console]
+[cols="1,2,2",options="header",frame=all]
+|===
+| | Lokaler Ban | {wg-name}-Ban
+| Wer entscheidet | ein Admin **dieses** Servers (`!ban`) | {wg-name}: die signierte globale Bannliste (<<wolfguard-banlist>>) oder das Urteil eines Agents (<<wolfguard-enforcement>>)
+| Wo er gilt | auf diesem Server (seiner Admin-Datenbank) | auf jedem {vg-name}-Server
+| Gespeichert in | <<cvar.vg_admindb>> | den Dateien von {wg-name} (Bannliste, Deny-Cache)
+| Aufgehoben durch | `!unban` auf diesem Server | nur das {wg-name}-Backend
+|===
+
+Beide werden im selben Moment geprüft, wenn der Spieler verbindet und
+bevor im Spiel irgendetwas von ihm sichtbar ist: zuerst der lokale Ban,
+dann {wg-name}. Der Ablehnungstext sagt, welcher greift, damit der
+Spieler weiß, an wen er sich wenden muss:
+
+[source]
 ----
-] /rcon !levedit 50 -acl +@commands -C/banuser -C/setlevel
+You are banned from this server (local ban #12) until 2026-12-12 18:00 UTC. Reason: wallhack
 ----
 
-. **Einen einzelnen Benutzer über sein Level hinaus befördern**, ohne das
-  Level selbst zu ändern (z. B. einem Moderator das Recht zum Bannen geben):
-+
-[source,console]
+Das Admin-System liest oder ändert nie Daten von {wg-name}, und
+{wg-name} fasst lokale Bans nie an. Mit <<cvar.vg_admin>> `0` werden
+lokale Bans nicht geprüft.
+
+Ein lokaler Ban hängt an der `guid_sha256` des Spielers. Ein
+entschlossener Cheater kann seine `cl_guid` ändern; dafür ist {wg-name}
+das stärkere Werkzeug. IP-Bans gibt es weiterhin über die
+{etl-name}-Befehle `addip` und `removeip`, absichtlich nicht automatisch
+(geteilte und wechselnde IPs).
+
+[[admin-logging]]
+== Logging und Datenschutz
+
+Jede Admin-Aktion -- auch abgelehnte (keine Berechtigung, geschütztes
+Ziel, Rate-Limit) -- wird an <<cvar.vg_adminlog>> angehängt:
+
+[source]
 ----
-] /rcon !useredit GUID -acl +C/banuser
+2026-12-05T14:03:11Z kick ok actor="SomeAdmin" actor_id=1a2b3c4d level=5 target="Cheater" target_id=9f8e7d6c args="spamming"
 ----
+
+Befehle aus Konsole oder rcon stehen als `actor="console"` und
+`level=-1` drin. Dieselbe Zeile (ohne Zeitstempel) landet als
+`vg_admin: ...` im Server-Log (`games.log`), damit vorhandene Log-Tools
+Admin-Aktionen sehen.
+
+* Spieler erscheinen mit ihrer Kurz-ID; die volle `guid_sha256` steht in
+  der Datenbank. Keine rohen GUIDs, keine IP-Adressen.
+* Namen und Argumente werden vor dem Schreiben bereinigt, damit ein
+  präparierter Name keine Log-Zeilen fälschen kann.
+* Die Datenbank entfernt abgelaufene Einträge selbst. Das Log wächst nur:
+  Rotiere es mit den Werkzeugen deines Systems (zum Beispiel `logrotate`)
+  und bewahre es so lange auf, wie du es für Streitfälle brauchst -- 30 bis
+  90 Tage sind ein vernünftiger Rahmen. Es enthält personenbezogene Daten
+  deiner Spieler.
+
+[[admin-security]]
+== Sicherheit
+
+* **Keine Befehlsinjektion.** Befehle wirken über Spielfunktionen. Wo ein
+  vorhandener Konsolenbefehl genutzt wird (`forceteam`, `shuffle_teams`,
+  `swap_teams`, `map_restart`, `vstr nextmap`), ist der Text fest und
+  enthält höchstens eine Slot-Nummer; der einzige getippte Wert, der die
+  Konsole erreicht, ist der Mapname von `!map`, und der wird streng
+  geprüft. Gründe und Namen, die Spieler sehen, werden bereinigt
+  (Anführungszeichen, `;`, `\`, Steuerzeichen).
+* **Keine Identitätstäuschung.** Admins werden an der `guid_sha256`
+  erkannt, Ziele an Slot, Kurz-ID oder einem eindeutigen Namen
+  (<<admin-targeting>>).
+* **Der erste Admin nur über die Konsole.** <<cmd.vg_admin_setlevel>>
+  funktioniert nur in der Serverkonsole und per rcon; es gibt kein
+  Beanspruchungs-Passwort. Schütze dein rcon-Passwort: Es steht über jedem
+  Admin-Level.
+* **Rate-Limit** von 5 Befehlen pro 10 Sekunden und Spieler.
+
+[[admin-gui-plan]]
+== Geplant: GUI und Phase 2
+
+Geplant, nicht Teil der ersten Version:
+
+* ein **Admin-Menü im Spiel** (Spielerliste mit Knöpfen für Kick, Ban,
+  Mute, Put, Warn), das dieselben `!`-Befehle sendet, sodass Rechte und
+  Logging gleich bleiben; damit auch Tab-Vervollständigung für `/!`,
+* Level-Bearbeitung im **Config-Builder** (<<config-builder>>),
+* **Fernverwaltung auf {vg-website}** (Admins und Bans über verknüpfte
+  Konten),
+* Spielerdetails (wie `!finger`), Namensverlauf und `!seen`, Admin-Chat,
+  `!report`, Bans für Spieler, die schon weg sind (per ID), eine über die
+  Website von mehreren Servern geteilte Datenbank.
 
 [[_examples]]
 == Beispiele
 
-.Donator-Level nur mit Vote-Immunität
-[source,console]
+.Ein Moderator-Level, das nicht kicken, nur muten und verwarnen darf
+[source,ini]
 ----
-] /rcon !levadd 10 "Donator"
-] /rcon !levedit 10 -acl +B/voteImmunity
-----
-
-.Nachträglicher Bann eines Spielers, der bereits getrennt ist
-[source,console]
-----
-] /rcon !banuser -guid GUID -duration 7d -reason "wallhack — see demo r1m3"
+[level]
+level   = 2
+name    = Helper
+letters = hati
+flags   = mute warn put
 ----
 
-.Eine veraltete Level-Definition entfernen
-[source,console]
+.Alles außer Levels setzen und neu laden
+[source,ini]
 ----
-] /rcon !levdel 25
-----
-
-.Die ACL eines bestehenden Levels verschärfen, ohne es neu aufzubauen
-[source,console]
-----
-] /rcon !levedit 50 -acl -C/banuser !B/banPermanent
+[level]
+level = 4
+name  = Senior Admin
+flags = * -setlevel -readconfig
 ----
 
-[NOTE]
-====
-Die `!`-Befehle in diesen Beispielen haben keine Seiten in <<commands>>,
-weil {vg-name} sie nicht implementiert. Die nächstliegenden vorhandenen
-Entsprechungen sind die Befehle `ban`, `kick`, `mute` und `makeReferee` der
-Serverkonsole (siehe <<commands>>).
-====
+.Typische Moderation im Chat
+[source,console]
+----
+say !listplayers
+say !warn 7 stop spawn killing
+say !mute 7 10m insults
+say !ban #9f8e7d6c 3d wallhack, demo on the forum
+say !showbans
+say !unban 12
+----
+
+.Per rcon (unbegrenzte Rechte)
+[source,console]
+----
+] /rcon !put 4 s
+] /rcon vg_adm kick 4 afk
+] /rcon !map oasis
+----

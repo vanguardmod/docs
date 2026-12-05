@@ -84,6 +84,18 @@ include::../cvar/vanguard_perf_stats.adoc[]
 [[_v_vg]]
 == V (vg_*)
 
+include::../cvar/vg_admin.adoc[]
+
+include::../cvar/vg_admin_warnexpire.adoc[]
+
+include::../cvar/vg_admin_warnlimit.adoc[]
+
+include::../cvar/vg_admindb.adoc[]
+
+include::../cvar/vg_adminlevels.adoc[]
+
+include::../cvar/vg_adminlog.adoc[]
+
 include::../cvar/vg_fun.adoc[]
 
 include::../cvar/vg_fun_doublejump.adoc[]

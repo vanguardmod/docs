@@ -24,8 +24,9 @@ was {vg-name} tatsächlich hat. Geprüft am Quellcode der Mod (v0.7.4) ist das:
 | Bereich | Entsprechung in {vg-name}
 
 | Admin-System (shrubbot, Levels, `!`-Befehle)
-| Nicht eingebaut. Nur rcon, Befehle der Serverkonsole und Referees von {etl-name}
-  — siehe <<server-admin>> und <<commands>>.
+| Eigenes Admin-System (seit dem Release nach v0.9.0): Levels, Rechte,
+  `!`-Befehle und lokale Bans — siehe <<server-admin>>. Admin-Dateien
+  anderer Mods lassen sich nicht importieren; Levels und Admins legst du neu an.
 
 | Treffererkennung, Anpassungen für Headshots und Körperzonen
 | Multi-Region-Kapseln: `vanguard_hitbox_mode`,
@@ -51,9 +52,11 @@ Entsprechung in {vg-name} und sollten aus der portierten Config entfernt werden.
 == Von {mod-jaymod}
 
 Das shrubbot-artige Admin-System von {mod-jaymod} (Levels, Benutzereinträge,
-`!`-Befehle und die ACL-Grammatik mit `+`/`-`/`!`) hat in {vg-name} **kein**
-Gegenstück: Admin-Datei, Levels und ACLs lassen sich nicht portieren, und die Admin-Arbeit
-wandert zu rcon und Referees (siehe <<server-admin>>). Die anderen großen
+`!`-Befehle und die ACL-Grammatik mit `+`/`-`/`!`) lässt sich nicht 1:1
+übernehmen: {vg-name} hat ein eigenes Admin-System mit ähnlichen
+Befehlsnamen, aber eigenen Dateien, Rechte-Namen und Buchstaben (siehe
+<<server-admin>>). Leg die Levels in `vg_adminlevels.cfg` neu an und
+befördere deine Admins mit `!setlevel`; ACLs pro Benutzer gibt es nicht. Die anderen großen
 Unterschiede sind das Multi-Region-Treffermodell (siehe <<multiregion-hitbox>>)
 und die Trennung in Cup- und Fun-Mode (siehe <<cup-vs-fun-mode>>).
 
@@ -118,8 +121,9 @@ Standard-Configs genau dieses Releases, nicht aus dem Gedächtnis. Jede Zeile so
 == Von {mod-silent}
 
 {mod-silent} ist auf Public-Servern weit verbreitet und bringt eigene
-Admin-Erweiterungen auf Basis der shrubbot-Linie mit. Diese lassen sich **nicht** portieren:
-{vg-name} hat kein System für Levels, Benutzereinträge oder ACLs (siehe
+Admin-Erweiterungen auf Basis der shrubbot-Linie mit. Diese lassen sich **nicht**
+direkt portieren: {vg-name} hat ein eigenes Level-System mit vertrauten
+`!`-Befehlen, aber eigenen Dateien und Rechte-Buchstaben (siehe
 <<server-admin>>). Die Wettkampf-Schalter von {mod-silent}
 (Waffen-Tweaks, Anpassungen der Treffererkennung) gehen im
 Multi-Region-Kapselmodell von {vg-name} und der Trennung in Cup- und Fun-Mode auf — es gibt keinen
@@ -153,8 +157,8 @@ Standard-Configs genau dieses Releases, nicht aus dem Gedächtnis. Jede Zeile so
 == Von {mod-etpub}
 
 {mod-etpub} deckt für Admins von Public-Servern ein ähnliches Feld ab wie {mod-silent}.
-Sein von shrubbot abgeleitetes Admin-Modell hat in {vg-name} kein Gegenstück
-(siehe <<server-admin>>); seine Gameplay-Cvars musst du gegen die Cup-Standardwerte
+Sein von shrubbot abgeleitetes Admin-Modell lässt sich nur von Hand auf
+das eigene Admin-System von {vg-name} übertragen (siehe <<server-admin>>); seine Gameplay-Cvars musst du gegen die Cup-Standardwerte
 neu bewerten, die <<cvar.vg_fun>> festschreibt.
 
 [cols="2,2,3",options="header",frame=all]

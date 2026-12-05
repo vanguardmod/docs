@@ -1,0 +1,32 @@
+// Source: vanguard (release after v0.9.0): src/game/g_cvars.c (gameCvarTable,
+// CVAR_ARCHIVE) and src/game/g_vg_admin.c; design in docs/ADMIN.md.
+[[cvar.vg_adminlog]]
+=== vg_adminlog
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `vg_admin.log`
+| Type          | string (file name, empty = off)
+| Flags         | `CVAR_ARCHIVE`
+| Origin        | {vg-name} (admin system)
+| In cup mode   | works the same in Cup and Fun Mode
+| Since         | the release after v0.9.0 (unreleased)
+| Scope         | server
+|===
+
+File name of the admin log: one line per admin action, also for refused
+ones (format in <<admin-logging>>). Relative to the mod folder in the
+server's home path; the same name rules as for <<cvar.vg_adminlevels>>
+apply (an unsafe name switches the log off with a console warning).
+Empty = no admin log file; the `vg_admin:` lines in the server log are
+written anyway.
+
+The log contains short ids and names, no raw GUIDs and no IP addresses.
+It only grows: rotate it with your system's tools (for example
+`logrotate`) and keep it only as long as you need it.
+
+[[vg_adminlog-see-also]]
+==== See also
+
+* <<admin-logging>>
+* <<server-admin>>

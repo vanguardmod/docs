@@ -1,0 +1,37 @@
+// Source: vanguard (release after v0.9.0): src/game/g_cvars.c (gameCvarTable,
+// CVAR_ARCHIVE) and src/game/g_vg_admin.c; design in docs/ADMIN.md.
+[[cvar.vg_admin]]
+=== vg_admin
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `1`
+| Type          | bool (`0` or `1`)
+| Flags         | `CVAR_ARCHIVE`
+| Origin        | {vg-name} (admin system)
+| In cup mode   | works the same in Cup and Fun Mode
+| Since         | the release after v0.9.0 (unreleased)
+| Scope         | server
+|===
+
+Master switch of the admin system (<<server-admin>>).
+
+`1` *(default)*::
+  The server loads the levels file and the admin database at every map
+  start, answers `!` commands and refuses locally banned players.
+
+`0`::
+  Everything is off: no `!` commands (chat lines starting with `!` are
+  normal chat), `/!command`, `vg_adm` and `vg_admin_setlevel` answer that
+  the system is disabled, and **local bans are not checked**. The files on
+  disk stay untouched. {wg-name} bans are not affected.
+
+Read at map start: after changing the value, change the map (or
+`map_restart`) to apply it.
+
+[[vg_admin-see-also]]
+==== See also
+
+* <<server-admin>>
+* <<admin-local-bans>>
+* <<cvar.vg_admindb>>

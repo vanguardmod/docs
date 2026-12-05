@@ -3,8 +3,11 @@
 
 This chapter lists the commands an admin can run on a {vg-name} server.
 
-{vg-name} has **no** `!`-prefixed chat-command system of its own (see
-<<server-admin>>). Admin work is done with **server console commands**:
+Since the release after v0.9.0, {vg-name} has its own admin system with
+levels and `!` commands (`!kick`, `!ban`, `!mute`, ...); those commands
+are described in <<server-admin>> (<<admin-commands>>), and only their
+console forms <<cmd.vg_adm>> and <<cmd.vg_admin_setlevel>> have pages
+here. Besides that, admin work is done with **server console commands**:
 typed at the dedicated server console, or sent from a client through
 rcon after setting the rcon password:
 
@@ -15,7 +18,8 @@ rcon after setting the rcon password:
 ----
 
 Anyone who knows <<cvar.rconPassword>> can run every server command in
-this chapter; there are no finer-grained privilege levels. Two
+this chapter; finer-grained levels exist only for the `!` commands of
+the admin system. Two
 {vg-name} commands can also be typed by players in their own console:
 `/wg_status` (everyone) and `/wg_players` (logged-in referees only),
 `vg_throwknife` and `/vg_funinfo` are player commands for fun servers,
@@ -35,6 +39,10 @@ layout as the cvar pages in <<cvars>>.
 // Alphabetical. wg_denycache only exists while wg_bridge is set (it is
 // handled by the bridge provider); wg_cvarrules_apply is an internal
 // marker, documented because it shows up in the command list.
+include::../cmd/vg_adm.adoc[]
+
+include::../cmd/vg_admin_setlevel.adoc[]
+
 include::../cmd/vg_funinfo.adoc[]
 
 include::../cmd/vg_link.adoc[]

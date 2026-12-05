@@ -1,0 +1,36 @@
+// Source: vanguard (release after v0.9.0): src/game/g_cvars.c (gameCvarTable,
+// CVAR_ARCHIVE) and src/game/g_vg_admin.c; design in docs/ADMIN.md.
+[[cvar.vg_adminlevels]]
+=== vg_adminlevels
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `vg_adminlevels.cfg`
+| Typ           | string (Dateiname)
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name} (Admin-System)
+| Im Cup-Mode   | funktioniert im Cup- und im Fun-Mode gleich
+| Seit          | dem Release nach v0.9.0 (unveröffentlicht)
+| Bereich       | Server
+|===
+
+Dateiname der Level-Datei: die Admin-Levels mit Name, Begrüßung und
+Rechten (Format in <<admin-files>>, Rechte in <<privileges>>). Relativ
+zum Mod-Ordner im Home-Pfad des Servers (zum Beispiel
+`~/.etlegacy/vanguard/vg_adminlevels.cfg`).
+
+Gibt es die Datei nicht, schreibt der Server einmal die Standard-Levels
+hinein (<<admin-default-levels>>). Danach liest er sie nur noch: bei
+jedem Mapstart und bei `!readconfig`.
+
+Erlaubt sind nur Buchstaben, Ziffern, `_`, `.`, `-` und `/`; kein
+absoluter Pfad, kein `..`, kein Name auf `.pk3`, `.so`, `.dll`, `.dylib`
+oder `.exe`. Ein unsicherer Wert wird mit einer Warnung in der Konsole
+abgelehnt, und der Standardwert gilt.
+
+[[vg_adminlevels-see-also]]
+==== Siehe auch
+
+* <<managing-acls>>
+* <<cvar.vg_admindb>>
+* <<server-admin>>

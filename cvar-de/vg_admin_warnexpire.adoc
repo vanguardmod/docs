@@ -1,0 +1,29 @@
+// Source: vanguard (release after v0.9.0): src/game/g_cvars.c (gameCvarTable,
+// CVAR_ARCHIVE) and src/game/g_vg_admin.c; design in docs/ADMIN.md.
+[[cvar.vg_admin_warnexpire]]
+=== vg_admin_warnexpire
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `1d`
+| Typ           | Dauer (`30m`, `12h`, `1d`, `1w`, ... oder `perm`)
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name} (Admin-System)
+| Im Cup-Mode   | funktioniert im Cup- und im Fun-Mode gleich
+| Seit          | dem Release nach v0.9.0 (unveröffentlicht)
+| Bereich       | Server
+|===
+
+Wie lange eine Verwarnung von `!warn` zählt. Ältere Verwarnungen zählen
+nicht mehr zu der Zahl, die `!warn` und `!listplayers` zeigen, und nicht
+mehr für <<cvar.vg_admin_warnlimit>>; sie werden aus der Datenbank
+entfernt.
+
+Der Wert nutzt die Zeitangaben der Admin-Befehle (<<admin-durations>>).
+`perm` (oder ein ungültiger Wert) heißt: Verwarnungen laufen nie ab.
+
+[[vg_admin_warnexpire-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_admin_warnlimit>>
+* <<admin-commands>>
