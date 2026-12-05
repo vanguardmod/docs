@@ -13,6 +13,14 @@ the release workflow uses it as the GitHub Release description.
 
 ## [Unreleased]
 
+## [0.6.1] — 2026-12-05
+
+### Fixed
+
+- The single-file HTML downloads (`vanguardmod-manual-vX.Y.Z.html`,
+  `-de.html`) now embed their images (`-a data-uri`); before, they linked
+  `../images/` and showed no screenshots when opened on their own.
+
 ### Added
 
 - Screenshots from the new media repository (vanguardmod/media, copied

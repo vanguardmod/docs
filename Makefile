@@ -90,6 +90,10 @@ $(OUT)/vanguardmod-manual.pdf: $(SOURCES) $(THEME)
 	    -o vanguardmod-manual.pdf \
 	    $(CONTENT)/$(MASTER)
 
+# -a data-uri embeds every image (logo, screenshots) into the single HTML
+# file as base64, so the downloaded .html shows its images on its own. Without
+# it the file links ../images/*.png, which only exists in a checkout. The web
+# bundle (make web) keeps separate image files and is not affected.
 html: $(OUT)/vanguardmod-manual.html
 
 $(OUT)/vanguardmod-manual.html: $(SOURCES)
@@ -98,6 +102,7 @@ $(OUT)/vanguardmod-manual.html: $(SOURCES)
 	    -a vg-version=$(VERSION) \
 	    -a revnumber=$(VERSION) \
 	    $(REF_ATTR) \
+	    -a data-uri \
 	    -D $(OUT) \
 	    -o vanguardmod-manual.html \
 	    $(CONTENT)/$(MASTER)
@@ -128,6 +133,7 @@ $(OUT)/vanguardmod-manual-de.html: $(SOURCES_DE)
 	    -a vg-version=$(VERSION) \
 	    -a revnumber=$(VERSION) \
 	    $(REF_ATTR_DE) \
+	    -a data-uri \
 	    -D $(OUT) \
 	    -o vanguardmod-manual-de.html \
 	    $(CONTENT)/$(MASTER_DE)
