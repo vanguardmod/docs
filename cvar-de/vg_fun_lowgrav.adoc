@@ -17,7 +17,7 @@
 | Bereich       | Server
 |===
 
-Faktor für die Schwerkraft der Spieler: `0.5` = halbe Schwerkraft, höhere und längere Sprünge. Er wird jeden Frame auf die eigene Schwerkraft jedes Spielers angewendet; <<etl-cvar.g_gravity>> selbst wird nie geändert, daher muss nichts zurückgesetzt werden, wenn die Funktion oder der Fun-Mode ausgeschaltet wird, und Granaten und Items behalten die normale Schwerkraft. Der Client sagt das voraus.
+Faktor für die Schwerkraft der Spieler: `0.5` = halbe Schwerkraft, höhere und längere Sprünge. Er wird jeden Frame auf die eigene Schwerkraft jedes Spielers angewendet; <<etl-cvar.g_gravity>> selbst wird nie geändert, daher muss nichts zurückgesetzt werden, wenn die Funktion oder der Fun-Mode ausgeschaltet wird, und Granaten und Items behalten die normale Schwerkraft. Der Client sagt das voraus. Ist <<cvar.vg_fun_gravity>> gesetzt, skaliert der Faktor diesen Wert statt `g_gravity`.
 
 [[vg_fun_lowgrav-example]]
 ==== Beispiel
@@ -32,5 +32,6 @@ set vg_fun_lowgrav 0.5
 ==== Siehe auch
 
 * <<cvar.vg_fun>>
+* <<cvar.vg_fun_gravity>>
 * <<etl-cvar.g_gravity>>
 * <<fun-mode-pack-movement>>

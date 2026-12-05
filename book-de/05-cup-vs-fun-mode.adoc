@@ -219,6 +219,8 @@ Doppelsprung v0.7.4 oder neuer.
 
 | <<cvar.vg_fun_goomba_damage,`vg_fun_goomba_damage`>> | `1.0` | Faktor für den Goomba-Schaden, `0.1`–`10` (unveröffentlicht)
 
+| <<cvar.vg_fun_gravity,`vg_fun_gravity`>> | `0` | Schwerkraft der Spieler in Einheiten/s², `100`–`1600`, `0` = aus (unveröffentlicht)
+
 | <<cvar.vg_fun_headshotonly,`vg_fun_headshotonly`>> | `0` | `1` = nur Kopftreffer verletzen Spieler (unveröffentlicht)
 
 | <<cvar.vg_fun_infinitesprint,`vg_fun_infinitesprint`>> | `0` | `1` = Sprinten verbraucht keine Ausdauer (unveröffentlicht)
@@ -241,7 +243,7 @@ Doppelsprung v0.7.4 oder neuer.
 
 | <<cvar.vg_fun_shove_strength,`vg_fun_shove_strength`>> | `300` | Schubs-Geschwindigkeit in Units/s (unveröffentlicht)
 
-| <<cvar.vg_fun_weaponwar,`vg_fun_weaponwar`>> | empty | `panzer`, `sniper`, `rifle` oder `knife` = Waffenkrieg (unveröffentlicht)
+| <<cvar.vg_fun_weaponwar,`vg_fun_weaponwar`>> | empty | `panzer`, `sniper`, `rifle` oder `knife` = Waffenkrieg; `off` = keiner (unveröffentlicht)
 
 | <<cvar.vg_fun_weaponwar_ammo_regen,`vg_fun_weaponwar_ammo_regen`>> | `0` | Sekunden zwischen Gratis-Magazinen der Kriegswaffe (unveröffentlicht)
 
@@ -330,13 +332,19 @@ tötet ihn. Zusammen machen Körpertreffer nichts, und jeder Kopftreffer
 tötet.
 
 [[fun-mode-pack-movement]]
-=== Endlos-Sprint und niedrige Schwerkraft
+=== Endlos-Sprint und Schwerkraft
 
 <<cvar.vg_fun_infinitesprint>> hält die Ausdauerleiste beim Sprinten
 voll. <<cvar.vg_fun_lowgrav>> skaliert die Schwerkraft der Spieler (zum
 Beispiel `0.5` = halbe Schwerkraft), ohne <<etl-cvar.g_gravity>> zu
 ändern; Granaten und Items behalten die normale Schwerkraft. Beides sagt
 der Client voraus, die Bewegung bleibt also flüssig.
+
+<<cvar.vg_fun_gravity>> setzt die Schwerkraft der Spieler stattdessen auf
+einen festen Wert (`100`–`1600`, Standard ist `800`; `0` = aus), zum
+Beispiel für eine Mond-Map (<<fun-mode-map-settings>>). Sind beide
+gesetzt, ist `vg_fun_gravity` der Grundwert und `vg_fun_lowgrav`
+skaliert ihn: `vg_fun_gravity 400` mit `vg_fun_lowgrav 0.5` ergibt 200.
 
 [[fun-mode-pack-regeneration]]
 === Regeneration
@@ -368,10 +376,136 @@ Konsolenzeile, zum Beispiel `Fun mode: weapon war: panzer, low gravity
 x0.50, health regen 5/s (details: /vg_funinfo)`.
 <<cmd.vg_funinfo,`/vg_funinfo`>> zeigt sie jederzeit erneut an; auf einem
 Cup-Server antwortet der Befehl, dass der Fun-Mode aus ist. Admins sehen
-dieselbe Liste am Ende von <<cmd.vg_status>>.
+dieselbe Liste am Ende von <<cmd.vg_status>>. Einstellungen, die die Map
+gewählt hat (<<fun-mode-map-settings>>), werden extra genannt, zum
+Beispiel `(map: weapon war sniper; details: /vg_funinfo)`.
 
 .`/vg_funinfo` auf einem Fun-Server
 image::fun-modes-vg-funinfo.png[vg_funinfo,pdfwidth=85%]
+
+// Source: vanguard PR #58 (unreleased, after v0.10.0):
+// src/game/g_vg_funmap.c (game glue: worldspawn, sidecar, overrides, log),
+// src/game/g_vg_funmap_core.c (whitelist, value check, parser) and
+// docs/VG_FUN_MODE.md "For mappers". Checked with tests/funmap/smoke.sh.
+[[fun-mode-map-settings]]
+=== Für Mapper
+
+Eine Map kann ihre eigenen Fun-Mode-Einstellungen mitbringen: eine
+Waffenkrieg-Map, die immer `sniper` ist, eine Mond-Map mit niedriger
+Schwerkraft, eine Messer-Arena mit Instagib. Server im Fun-Mode wenden
+sie für diese Map automatisch an; Cup-Server ignorieren sie. Es gibt
+zwei Wege, sie mitzuliefern.
+
+[[fun-mode-map-settings-worldspawn]]
+==== Worldspawn-Keys in der .bsp
+
+Trag die Keys in deinem Editor beim *Worldspawn*-Entity der Map ein (in
+Radiant: die Welt auswählen, Entity-Fenster öffnen) und kompiliere wie
+gewohnt:
+
+[source]
+----
+"vg_fun_weaponwar" "sniper"
+"vg_fun_gravity"   "400"
+----
+
+Normales ETLegacy und andere Mods ignorieren Keys, die sie nicht kennen,
+die Map bleibt also überall spielbar.
+
+[[fun-mode-map-settings-sidecar]]
+==== Begleitdatei für Maps, die du nicht neu kompilieren kannst
+
+Leg eine kleine Textdatei neben die .bsp, *in das pk3 der Map*, benannt
+nach der Map in Kleinbuchstaben: `maps/<mapname>.vgfun`, zum Beispiel
+`maps/oasis.vgfun`:
+
+[source]
+----
+# moon arena: low gravity, snipers only
+vg_fun_weaponwar sniper
+vg_fun_gravity   200     // plays better than the real moon
+vg_fun_infinitesprint 1
+----
+
+Eine Zeile `key value` pro Einstellung; der Wert darf in doppelten
+Anführungszeichen stehen. Leerzeilen und Kommentare mit `#` oder `//`
+sind erlaubt, auch hinter dem Wert. Eine Zeile, die der Server nicht
+annimmt, wird übersprungen und mit ihrer Zeilennummer geloggt; die
+übrigen Zeilen gelten trotzdem. Höchstens 8 KB.
+
+Setzen .bsp und Begleitdatei denselben Key, *gewinnt die Begleitdatei*;
+so kann sie eine schon veröffentlichte Map korrigieren. Server-Operatoren
+können jeder Map auf dieselbe Weise Fun-Einstellungen geben, mit einer
+eigenen Begleitdatei in einem pk3 oder in `<fs_homepath>/vanguard/maps/`.
+
+[[fun-mode-map-settings-keys]]
+==== Welche Keys eine Map setzen darf
+
+Nur Gameplay-Einstellungen des Fun-Mode: jede `vg_fun_*`-Cvar aus
+<<_locked_sub_cvars>> (Fallschaden, Doppelsprung, schnelles Nachladen,
+Wurfmesser und alle Features oben, auch <<cvar.vg_fun_gravity>>). Werte
+müssen 1 bis 31 Zeichen aus `A-Z a-z 0-9 . + -` sein; Zahlen werden auf
+dieselben Bereiche begrenzt wie bei den Cvars. Um einen Waffenkrieg für
+deine Map auszuschalten, schreib `vg_fun_weaponwar off`; leere Werte
+werden abgelehnt.
+
+Eine Map kann *nie* <<cvar.vg_fun>> selbst setzen (sie kann keinen
+Cup-Server zum Fun-Server machen), auch nicht
+<<cvar.vg_fun_mapsettings>> (den Schalter des Operators) oder irgendeine
+andere Cvar (`g_*`, `sv_*`, Passwörter und so weiter). Solche Keys
+werden abgelehnt und geloggt. Groß- und Kleinschreibung spielen keine
+Rolle.
+
+[[fun-mode-map-settings-server]]
+==== Was der Server damit macht
+
+* *Nur im Fun-Mode.* Mit <<cvar.vg_fun>> `0` werden Map-Einstellungen
+  komplett ignoriert, und das Log sagt das.
+* *Nur für diese Map.* Die Werte der Map treten an die Stelle der Cvars,
+  solange die Map läuft. Die eigenen Cvars des Operators werden nie
+  geschrieben, und nichts landet in `etconfig_server.cfg`. Die nächste
+  Map (oder ein `map_restart`) beginnt mit ihren eigenen Keys, daher muss
+  nichts zurückgesetzt werden.
+* *Der Operator entscheidet.* <<cvar.vg_fun_mapsettings>> `0` ignoriert
+  alle Map-Einstellungen, sofort und ohne Neustart. Ändert der Operator
+  während der Map eine der überschriebenen Cvars (zum Beispiel
+  `rcon vg_fun_weaponwar panzer`), gewinnt sein Wert für den Rest dieser
+  Map; die anderen Map-Einstellungen bleiben.
+* *Geloggt.* Beim Map-Start bekommen Konsole und Game-Log eine Zeile:
++
+[source,console]
+----
+VG_FunMap: map oasis settings applied for this map: vg_fun_weaponwar=sniper vg_fun_gravity=400 (from worldspawn + maps/oasis.vgfun)
+----
++
+oder `... - ignored: cup mode (vg_fun 0)` / `... - ignored: vg_fun_mapsettings 0`.
+Abgelehnte Keys bekommen eine eigene Zeile, zum Beispiel
+`VG_FunMap: maps/oasis.vgfun line 5: "vg_fun" ignored: not a map-settable fun setting`.
+* *Für Spieler sichtbar.* Die Join-Zeile endet mit
+  `(map: weapon war sniper, gravity 400; details: /vg_funinfo)`,
+  <<cmd.vg_funinfo,`/vg_funinfo`>> ergänzt `Set by this map (oasis): ...`
+  und <<cmd.vg_status>> zeigt eine Zeile `Map settings:`.
+* *Die Client-Vorhersage* funktioniert wie bei Werten, die der Operator
+  setzt.
+
+[[fun-mode-map-settings-no-script]]
+==== Warum es keinen Mapscript-Befehl gibt
+
+Eine `.script`-Aktion wie `vg_fun weaponwar sniper` wurde absichtlich
+weggelassen: ETLegacy bricht das Laden einer Map ab, deren Script eine
+unbekannte Aktion benutzt, so eine Map würde also auf normalem ETLegacy
+und jeder anderen Mod nicht mehr starten. Worldspawn-Keys und die
+Begleitdatei werden dort einfach ignoriert.
+
+[[fun-mode-map-settings-testing]]
+==== Deine Map testen
+
+Starte einen lokalen Server mit `vg_fun 1`, lade die Map und such in der
+Konsole nach der Zeile `VG_FunMap:`, oder tipp im Spiel `/vg_funinfo`.
+Um Worldspawn-Keys ohne Neukompilieren auszuprobieren, nimm den
+normalen Entity-Override von ETLegacy: Eine Kopie der Entities der Map
+als `maps/<mapname>.ent` neben der .bsp wird statt der Entities in der
+.bsp geladen.
 
 // Source of truth: vanguard docs/CVAR_RULES.md (v0.9.0) and the rule file
 // etmain/configs/vanguard_cvarrules_cup.cfg. The rule tables below follow

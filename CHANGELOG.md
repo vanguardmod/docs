@@ -22,9 +22,20 @@ the release workflow uses it as the GitHub Release description.
   offline `!ban #id`, the permissions `finger`, `seen`, `adminchat`,
   `report`, the new default levels with an upgrade note, the cvar page
   `vg_admin_historyexpire` and the command page `vg_adminmenu`.
+- Fun Mode for map makers (mod release after v0.10.0, vanguard PR #58),
+  both editions: chapter 5 section "For map makers" / "Für Mapper"
+  (`[[fun-mode-map-settings]]` with `-worldspawn`, `-sidecar`, `-keys`,
+  `-server`, `-no-script`, `-testing`): worldspawn keys, the sidecar
+  `maps/<mapname>.vgfun`, the key whitelist, how overrides apply and are
+  logged, why there is no mapscript command. New cvar pages
+  `vg_fun_gravity` and `vg_fun_mapsettings`.
 
 ### Changed
 
+- Chapter 5 "Infinite sprint and gravity" (id `fun-mode-pack-movement`
+  unchanged) and "Which features are on?" describe `vg_fun_gravity` and
+  the map-settings info; `vg_fun_weaponwar` accepts `off` / `none`;
+  `vg_fun_lowgrav` explains how it combines with `vg_fun_gravity`.
 - Chapter 3: "Planned: GUI and phase 2" is now "Planned: phase 3" (same
   id `admin-gui-plan`); the done items moved to their own sections.
 

@@ -16,7 +16,7 @@
 | Scope         | server
 |===
 
-Gravity multiplier for players: `0.5` = half gravity, higher and longer jumps. It is applied to each player's own gravity every frame; <<etl-cvar.g_gravity>> itself is never changed, so nothing has to be restored when the feature or Fun Mode is switched off, and grenades and items keep the normal gravity. The client predicts it.
+Gravity multiplier for players: `0.5` = half gravity, higher and longer jumps. It is applied to each player's own gravity every frame; <<etl-cvar.g_gravity>> itself is never changed, so nothing has to be restored when the feature or Fun Mode is switched off, and grenades and items keep the normal gravity. The client predicts it. With <<cvar.vg_fun_gravity>> set, the factor scales that value instead of `g_gravity`.
 
 [[vg_fun_lowgrav-example]]
 ==== Example
@@ -31,5 +31,6 @@ set vg_fun_lowgrav 0.5
 ==== See also
 
 * <<cvar.vg_fun>>
+* <<cvar.vg_fun_gravity>>
 * <<etl-cvar.g_gravity>>
 * <<fun-mode-pack-movement>>

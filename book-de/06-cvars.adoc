@@ -181,6 +181,8 @@ include::../cvar-de/vg_fun_infinitesprint.adoc[]
 
 include::../cvar-de/vg_fun_lowgrav.adoc[]
 
+include::../cvar-de/vg_fun_gravity.adoc[]
+
 include::../cvar-de/vg_fun_regen_health.adoc[]
 
 include::../cvar-de/vg_fun_regen_health_delay.adoc[]
@@ -190,6 +192,8 @@ include::../cvar-de/vg_fun_regen_ammo.adoc[]
 include::../cvar-de/vg_fun_knockback.adoc[]
 
 include::../cvar-de/vg_fun_dragbodies.adoc[]
+
+include::../cvar-de/vg_fun_mapsettings.adoc[]
 
 include::../cvar-de/vg_link.adoc[]
 
