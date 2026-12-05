@@ -34,8 +34,8 @@ What players see in the server browser and on the connect screen, plus the maste
 | Cvar | Default | Explanation
 | [[etl-cvar.sv_hostname]]`sv_hostname` | `+ETLHost+` | Server name shown in the server browser. Details: <<cvar.sv_hostname>>.
 | [[etl-cvar.g_motd]]`g_motd` | _(empty)_ | Message of the Day shown to connecting players. Details: <<cvar.g_motd>>.
-| [[etl-cvar.rconPassword]]`rconPassword` | _(empty)_ | Remote console password (KEEP SECRET). Details: <<cvar.rconPassword>>.
-| [[etl-cvar.g_password]]`g_password` | `+none+` | Server join password; "none" or empty = public server. Details: <<cvar.g_password>>.
+| [[etl-cvar.rconPassword]]`rconPassword` | _(empty)_ | Remote console password (KEEP SECRET). Empty = rcon disabled. Details: <<cvar.rconPassword>>.
+| [[etl-cvar.g_password]]`g_password` | `+none+` | Server join password. Leave empty for a public server (the builder writes the ETLegacy default "none", which means the same). Details: <<cvar.g_password>>.
 | [[etl-cvar.server_motd0]]`server_motd0` | `+" ^NEnemy Territory ^7MOTD "+` | Line 1 of the MOTD box on the connect/limbo screen (colour codes allowed).
 | [[etl-cvar.server_motd1]]`server_motd1` | _(empty)_ | Line 2 of the MOTD box on the connect/limbo screen.
 | [[etl-cvar.server_motd2]]`server_motd2` | _(empty)_ | Line 3 of the MOTD box on the connect/limbo screen.
@@ -46,7 +46,7 @@ What players see in the server browser and on the connect screen, plus the maste
 | [[etl-cvar.sv_fullmsg]]`sv_fullmsg` | `+Server is full.+` | Message a player gets when trying to join a full server.
 | [[etl-cvar.sv_hidden]]`sv_hidden` | `+0+` | Hide the server from status queries and from the master servers. `0`/`1`.
 | [[etl-cvar.sv_advert]]`sv_advert` | `+1+` | Where the server announces itself. Flags (add up): `1` Announce to the master servers; `2` Send statistics to the tracker (`sv_tracker`). `0` means not advertised at all.
-| [[etl-cvar.sv_master1]]`sv_master1` | `+etmaster.idsoftware.com+` | Master server 1 the server registers with (heartbeat); empty = none. Details: <<cvar.sv_master1>>.
+| [[etl-cvar.sv_master1]]`sv_master1` | `+etmaster.idsoftware.com+` | Master server 1 the server registers with (heartbeat); empty = none. Slot 2 is always the ETLegacy master (`sv_master2`, cannot be set in a cfg); use `sv_master3`-5 for more. Details: <<cvar.sv_master1>>.
 | [[etl-cvar.sv_master3]]`sv_master3` | _(empty)_ | Additional master server 3; empty = none (`sv_master2` is fixed to the ETLegacy master).
 | [[etl-cvar.sv_master4]]`sv_master4` | _(empty)_ | Additional master server 4; empty = none.
 | [[etl-cvar.sv_master5]]`sv_master5` | _(empty)_ | Additional master server 5; empty = none.
@@ -98,9 +98,9 @@ Passwords for referees, shoutcasters and private slots, IP bans, flood and refle
 [cols="3,2,7",options="header",frame=all,grid=rows]
 |===
 | Cvar | Default | Explanation
-| [[etl-cvar.refereePassword]]`refereePassword` | `+none+` | Password for /ref referee login; "none" = referee login disabled.
-| [[etl-cvar.shoutcastPassword]]`shoutcastPassword` | `+none+` | Password for shoutcaster login; "none" = disabled.
-| [[etl-cvar.sv_privatePassword]]`sv_privatePassword` | _(empty)_ | Password for the reserved private slots (`sv_privateClients`). Details: <<cvar.sv_privatePassword>>.
+| [[etl-cvar.refereePassword]]`refereePassword` | `+none+` | Password for /ref referee login. Empty (or "none", the ETLegacy default) = referee login disabled.
+| [[etl-cvar.shoutcastPassword]]`shoutcastPassword` | `+none+` | Password for shoutcaster login. Empty (or "none", the ETLegacy default) = disabled.
+| [[etl-cvar.sv_privatePassword]]`sv_privatePassword` | _(empty)_ | Password for the reserved private slots (`sv_privateClients`). Empty = the private slots cannot be used. Details: <<cvar.sv_privatePassword>>.
 | [[etl-cvar.sv_privateClients]]`sv_privateClients` | `+0+` | Number of slots reserved for players who know `sv_privatePassword`. Range 0–64. Details: <<cvar.sv_privateClients>>.
 | [[etl-cvar.g_banIPs]]`g_banIPs` | _(empty)_ | Space-separated IP ban list (managed with addip/removeip/listip).
 | [[etl-cvar.g_filterBan]]`g_filterBan` | `+1+` | 1 = IPs in `g_banIPs` are banned; 0 = only those IPs may join (whitelist). `0`/`1`.
