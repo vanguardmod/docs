@@ -19,6 +19,49 @@ the release workflow uses it as the GitHub Release description.
   German)" (`client-language`) — the mod's own texts follow the client's
   `cl_lang`; how to switch and what stays English (mod: first release
   after v0.10.0).
+- Animated GIFs of the config builder v0.7.0 in Appendix A, both
+  editions (from the media repository's `gifs/`; the German edition
+  shows the German UI): switching the language, choosing a profile with
+  a validation warning and the live preview, the admin levels editor
+  with a duplicate level number, and the export of `server.cfg` plus
+  `vg_adminlevels.cfg`. The PDF shows a still frame of each with the
+  note "Animation in the HTML/online version"; about 0.5 MB of GIFs per
+  edition. No new headings.
+
+- Admin system phase 2 (mod release after v0.10.0), both editions:
+  in-game admin menu (`[[admin-menu]]`) and tab completion
+  (`[[admin-tab-completion]]`), name history (`[[admin-name-history]]`),
+  the commands `!finger`, `!seen`, `!ac` / `/ac`, `!report` and the
+  offline `!ban #id`, the permissions `finger`, `seen`, `adminchat`,
+  `report`, the new default levels with an upgrade note, the cvar page
+  `vg_admin_historyexpire` and the command page `vg_adminmenu`.
+- Contributor guide for the manual: `CONTRIBUTING.md` and
+  `CONTRIBUTING.de.md` (build and check, English + German rule, section
+  ids, changelog rule), linked from the README. No change to the book.
+
+- Chapter 9 (Migration), both editions: new section "From the ETLegacy
+  `legacy` mod" (`[[migration-legacy]]`) with a cvar table (what changes:
+  `fs_game`, no Lua / rating / prestige in release builds, no-op XP
+  saver, netcode profile, hit model) and a WolfAdmin → VanguardMod
+  command table; filled Jaymod cvar and command tables and an N!tmod cvar
+  table. All rows come from public sources (cited in comments above each
+  table) and were checked against the mod source; tables now have a
+  Status column (same / renamed / different / not available /
+  VanguardMod-only).
+
+### Changed
+
+- Chapter 9: the "what VanguardMod offers" table is updated to v0.10.0
+  (full `vg_fun_*` list, admin phase 2). The placeholder rows for
+  NoQuarter, silEnT, ETPub and ETPro are replaced by short notes, and the
+  unverified ETPro `g_realBody` row is removed (no public ETPro source
+  confirmed it; `g_realBody` now appears in the N!tmod table).
+- Chapter 3: "Planned: GUI and phase 2" is now "Planned: phase 3" (same
+  id `admin-gui-plan`); the done items moved to their own sections.
+- Multi-region hitbox diagnostics (EN + DE): the `VG_DIAG: mdx_hit_test`
+  line now shows `attacker=`/`target=`, and the new `VG_DIAG: hit` line
+  (region, damage, health before the hit, helmet state) is documented
+  (mod v0.10.0).
 
 ## [0.6.1] — 2026-12-05
 

@@ -1,0 +1,37 @@
+// Source: vanguard PR #54 (admin phase 2, release after v0.10.0):
+// src/ui/ui_vg_admin.c (UI_VgAdmin_OpenMenu_f, registered in ui_atoms.c),
+// etmain/ui/vg_admin.menu, src/cgame/cg_vg_admin.c (level from the
+// server's vgadm_perms); design in docs/ADMIN.md "In-game admin menu".
+[[cmd.vg_adminmenu]]
+=== vg_adminmenu
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Privilege     | players with an admin level above 0 on the server
+| Source        | client console, key binding
+| Since         | the release after v0.10.0 (unreleased)
+| Scope         | client
+|===
+
+Opens the in-game admin menu (<<admin-menu>>): player list with level
+and marks, buttons for finger, kick, ban, mute, warn, put and rename,
+and the match controls (restart, next map, change map, lock, shuffle,
+swap, votes). Bind it to a key:
+
+[source,console]
+----
+] /bind F9 vg_adminmenu
+----
+
+The command runs in your own game; the level it checks is the one the
+server announced when you joined. Every button then sends a normal `!`
+command with the slot number, which the server checks like a typed one.
+Without an admin level it prints "You have no admin level on this
+server", outside a server "The admin menu works only on a server".
+
+[[vg_adminmenu-see-also]]
+==== See also
+
+* <<admin-menu>>
+* <<admin-commands>>
+* <<admin-tab-completion>>

@@ -86,6 +86,8 @@ include::../cvar/vanguard_perf_stats.adoc[]
 
 include::../cvar/vg_admin.adoc[]
 
+include::../cvar/vg_admin_historyexpire.adoc[]
+
 include::../cvar/vg_admin_warnexpire.adoc[]
 
 include::../cvar/vg_admin_warnlimit.adoc[]

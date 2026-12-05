@@ -1,0 +1,39 @@
+// Source: vanguard PR #54 (admin phase 2, release after v0.10.0):
+// src/game/g_cvars.c (gameCvarTable, CVAR_ARCHIVE), src/game/g_vg_admin.c
+// (vg_Admin_HistoryOn, retention in vg_admin_loadAll) and
+// src/game/g_vg_admin_core.c (vg_AdminDB_PruneHistory); design in
+// docs/ADMIN.md "Name history".
+[[cvar.vg_admin_historyexpire]]
+=== vg_admin_historyexpire
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `90d`
+| Typ           | Dauer (`30d`, `12w`, ...), `perm` oder `off`
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name} (Admin-System)
+| Im Cup-Mode   | funktioniert im Cup- und im Fun-Mode gleich
+| Seit          | dem Release nach v0.10.0 (unveröffentlicht)
+| Bereich       | Server
+|===
+
+Wie lange der Namensverlauf eines Spielers (<<admin-name-history>>) nach
+dem letzten Besuch aufbewahrt wird: die gehashte ID, bis zu 6 Namen und
+der erste und letzte Besuch, genutzt von `!seen`, `!finger` und
+Offline-Bans. Spieler, die länger nicht da waren, fliegen beim nächsten
+Mapstart raus.
+
+Der Wert nutzt die Zeitangaben der Admin-Befehle (<<admin-durations>>).
+`perm` (oder `0`, oder ein ungültiger Wert) behält den Verlauf für immer.
+`off` erfasst nichts und löscht den gespeicherten Verlauf beim nächsten
+Mapstart; `!seen` antwortet dann, dass der Verlauf abgeschaltet ist.
+Bans, Mutes, Verwarnungen und Admin-Einträge sind davon nicht betroffen.
+
+Der Verlauf enthält personenbezogene Daten deiner Spieler: Bewahre ihn
+nur so lange auf, wie deine Moderation ihn braucht.
+
+[[vg_admin_historyexpire-see-also]]
+==== Siehe auch
+
+* <<admin-name-history>>
+* <<cvar.vg_admindb>>

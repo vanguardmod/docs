@@ -64,6 +64,18 @@ starts in the language of the operating system's locale; the menu
 selects the language of the messages. The generated `server.cfg` and the
 cvar names always stay English, whatever the language.
 
+// Animation from https://github.com/vanguardmod/media (gifs/config-builder-language-switch.gif); how it was
+// recorded is in gifs/INDEX.md. The PDF cannot animate, so it shows a still frame
+// of the GIF (config-builder-language-switch-still.png) with a note pointing to the HTML/online version.
+ifdef::backend-pdf[]
+.Switching the language at runtime: _Language / Sprache_ -> _Deutsch_ (config builder v0.7.0). Animation in the HTML/online version.
+image::config-builder-language-switch-still.png[Config builder language switch,pdfwidth=100%]
+endif::[]
+ifndef::backend-pdf[]
+.Switching the language at runtime: _Language / Sprache_ -> _Deutsch_ (config builder v0.7.0).
+image::config-builder-language-switch.gif[Config builder language switch]
+endif::[]
+
 // Screenshot from https://github.com/vanguardmod/media (config-builder/); see its INDEX.md for how it was taken.
 .The config builder (v0.5.0), Server Identity page
 image::config-builder-identity.png[Config Builder,pdfwidth=100%]
@@ -77,9 +89,11 @@ image::config-builder-identity.png[Config Builder,pdfwidth=100%]
 
 Since `config-builder-v0.6.0` the editor covers every
 server-side cvar of {etl-name} 2.83.2, not only the ones this manual
-documents in <<cvars>>: 325 cvars in 17 tabs, shown as a list on the
+documents in <<cvars>>: 331 cvars in 18 tabs (since
+`config-builder-v0.7.0`), shown as a list on the
 left side of the window; the selected tab is highlighted. The tabs are _Server Identity_, _Network & Netcode_,
-_Security & Moderation_, _Warmup & Match_, _Gameplay_, _Teams & Limits_,
+_Security & Moderation_, _Server Admin_ (with the _Admin levels file_ editor
+below it, see <<config-builder-admin-levels>>), _Warmup & Match_, _Gameplay_, _Teams & Limits_,
 _Voting_, _Maps & Campaign_, _XP, Skills & Ratings_, _Logging, Demos &
 IRC_, _Downloads_, _Bots (Omni-bot)_, _Engine, Lua & Debug_, _Hitbox /
 Combat_, _Anti-Cheat & Dev_, _Fun Mode (vg_fun)_ and _WolfGuard_. <<etl-server-cvars>> explains every {etl-name} field, in the
@@ -126,6 +140,78 @@ an error, since the server would silently turn the weapon war off. A
 server that runs a mod release without the pack does not know these
 cvars; leave them at their defaults there.
 ====
+
+// Facts from server-tools PR #25 (2026-12-05, config-builder-v0.7.0):
+// admin system cvars and the vg_adminlevels.cfg editor. Permission table
+// and default levels as in the mod (src/game/g_vg_admin_core.c,
+// docs/ADMIN.md); see also <<server-admin>>.
+[[config-builder-admin-levels]]
+=== Admin system and levels file
+
+The _Server Admin_ tab (since `config-builder-v0.7.0`, for {vg-name}
+v0.10.0) holds the cvars of the admin system described in
+<<server-admin>>: <<cvar.vg_admin>>, <<cvar.vg_adminlevels>>,
+<<cvar.vg_admindb>>, <<cvar.vg_adminlog>>, <<cvar.vg_admin_warnexpire>>
+and <<cvar.vg_admin_warnlimit>>. Validation reports a warning expiry
+without a unit (`7` instead of `7d`) and file names the server would
+replace with its default (absolute paths, `..`, `.pk3`) as errors.
+
+The entry *Admin levels file* below the tab edits the levels file
+(`vg_adminlevels.cfg`, see <<admin-files>>): a list of levels on the
+left; number, name and greeting of the selected level on the right, with
+a preview of the greeting (`[n]` becomes the player name, `[l]` the
+level name); below them one check box per permission, labelled with its
+name and letter (`kick (k)`, `ban (b)`, ... `immune (!)`); hovering
+shows what it grants. The editor starts with the six default levels of
+<<admin-default-levels>>; *Default levels* restores them. It checks the
+levels while you edit: duplicate level numbers, unknown permissions,
+more than 32 levels and texts longer than the server accepts are errors.
+
+// Animation from https://github.com/vanguardmod/media (gifs/config-builder-admin-levels.gif); how it was
+// recorded is in gifs/INDEX.md. The PDF cannot animate, so it shows a still frame
+// of the GIF (config-builder-admin-levels-still.png) with a note pointing to the HTML/online version.
+ifdef::backend-pdf[]
+.Admin levels file: ticking permissions for level 1; a second level 3 is reported as an error (v0.7.0). Animation in the HTML/online version.
+image::config-builder-admin-levels-still.png[Config builder admin levels editor,pdfwidth=100%]
+endif::[]
+ifndef::backend-pdf[]
+.Admin levels file: ticking permissions for level 1; a second level 3 is reported as an error (v0.7.0).
+image::config-builder-admin-levels.gif[Config builder admin levels editor]
+endif::[]
+
+*Export levels file...* saves the file anywhere; *Import levels
+file...* loads an existing one. When you export `server.cfg`, the
+builder also writes the levels file into the same folder, under the
+name in `vg_adminlevels` (untick *Also write it next to server.cfg on
+export* to stop that; it is also skipped with `vg_admin 0`). If a
+different file of that name is already there, it asks before replacing
+it. The admin database (`vg_admin.db`: admins, bans, mutes, warnings) is
+written by the server only; the builder never touches it.
+
+// Animation from https://github.com/vanguardmod/media (gifs/config-builder-export.gif); how it was
+// recorded is in gifs/INDEX.md. The PDF cannot animate, so it shows a still frame
+// of the GIF (config-builder-export-still.png) with a note pointing to the HTML/online version.
+ifdef::backend-pdf[]
+._Export..._ writes `server.cfg` and `vg_adminlevels.cfg` into the same folder (v0.7.0). Animation in the HTML/online version.
+image::config-builder-export-still.png[Config builder export,pdfwidth=100%]
+endif::[]
+ifndef::backend-pdf[]
+._Export..._ writes `server.cfg` and `vg_adminlevels.cfg` into the same folder (v0.7.0).
+image::config-builder-export.gif[Config builder export]
+endif::[]
+
+On the command line:
+
+[source,console]
+----
+vanguard-config-builder admin-levels generate -o vg_adminlevels.cfg
+vanguard-config-builder admin-levels generate --from old.cfg -o vg_adminlevels.cfg
+vanguard-config-builder admin-levels validate vg_adminlevels.cfg
+----
+
+`generate` writes the default levels, or with `--from` checks an
+existing file and writes it back sorted. `validate` reports problems
+like `validate` does for a `server.cfg`, with the same exit codes.
 
 [[_download]]
 === Download
@@ -243,10 +329,22 @@ passwords -- and the map rotation still have to be filled in by you,
 in the editor or afterwards in the file. Compare the result with the annotated templates in
 <<config-walkthrough>>.
 
+// Animation from https://github.com/vanguardmod/media (gifs/config-builder-profile-validation.gif); how it was
+// recorded is in gifs/INDEX.md. The PDF cannot animate, so it shows a still frame
+// of the GIF (config-builder-profile-validation-still.png) with a note pointing to the HTML/online version.
+ifdef::backend-pdf[]
+.Choosing the cup profile, then unticking `g_antilag`: validation warns and the preview updates (v0.7.0). Animation in the HTML/online version.
+image::config-builder-profile-validation-still.png[Config builder profile and validation,pdfwidth=100%]
+endif::[]
+ifndef::backend-pdf[]
+.Choosing the cup profile, then unticking `g_antilag`: validation warns and the preview updates (v0.7.0).
+image::config-builder-profile-validation.gif[Config builder profile and validation]
+endif::[]
+
 [[config-builder-cli]]
 === Command line: generate and validate
 
-The command line has five subcommands; the two you need most are
+The command line has six subcommands; the two you need most are
 `generate` and `validate`. Every subcommand accepts `--help`.
 
 .Write a cup configuration
@@ -311,8 +409,9 @@ each issue is an object with `severity` and `message`, plus the counters
 exit code is `0`.
 
 The other subcommands are `list-profiles` (bundled profiles),
-`list-cvars` (the cvar database, filterable with `--category`) and
-`diff A B` (compare two configs cvar by cvar).
+`list-cvars` (the cvar database, filterable with `--category`),
+`diff A B` (compare two configs cvar by cvar) and `admin-levels` (the
+admin levels file, see <<config-builder-admin-levels>>).
 
 The exit code tells scripts what happened:
 
