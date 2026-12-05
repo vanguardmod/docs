@@ -1,0 +1,36 @@
+// Source: vanguard (release after v0.9.0): src/game/g_cvars.c (gameCvarTable,
+// CVAR_ARCHIVE) and src/game/g_vg_admin.c; design in docs/ADMIN.md.
+[[cvar.vg_admindb]]
+=== vg_admindb
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `vg_admin.db`
+| Type          | string (file name)
+| Flags         | `CVAR_ARCHIVE`
+| Origin        | {vg-name} (admin system)
+| In cup mode   | works the same in Cup and Fun Mode
+| Since         | the release after v0.9.0 (unreleased)
+| Scope         | server
+|===
+
+File name of the admin database: admins (by `guid_sha256`), local bans,
+mutes and warnings (format in <<admin-files>>). Relative to the mod folder
+in the server's home path. The same name rules as for
+<<cvar.vg_adminlevels>> apply.
+
+The server rewrites the file on every change (via a temporary file and a
+rename) and copies the state it loaded at map start to `<name>.bak`.
+Edit it by hand only while the server is stopped, or run `!readconfig`
+right after saving. If the file has errors and no valid record at all,
+the server does not overwrite it until it is fixed.
+
+Two servers must not use the same database: give each one its own
+`fs_homepath` or its own `vg_admindb`.
+
+[[vg_admindb-see-also]]
+==== See also
+
+* <<admin-files>>
+* <<admin-local-bans>>
+* <<cvar.vg_adminlevels>>

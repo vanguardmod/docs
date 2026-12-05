@@ -24,8 +24,9 @@ Whatever mod you come from, its settings can only map onto what
 | Area | {vg-name} equivalent
 
 | Admin system (shrubbot, levels, `!` commands)
-| None built in. rcon, server console commands and {etl-name}
-  referees only — see <<server-admin>> and <<commands>>.
+| Own admin system (since the release after v0.9.0): levels, permissions,
+  `!` commands and local bans — see <<server-admin>>. Admin files of
+  other mods cannot be imported; levels and admins are set up anew.
 
 | Hit detection, headshot and body-region tweaks
 | Multi-region capsules: `vanguard_hitbox_mode`,
@@ -51,9 +52,11 @@ Settings from another mod that fall outside this table have no
 == From {mod-jaymod}
 
 {mod-jaymod}'s shrubbot-style admin system (levels, user records,
-`!` commands and the `+`/`-`/`!` ACL grammar) has **no** counterpart in
-{vg-name}: the admin file, levels and ACLs cannot be ported, and admin
-work moves to rcon and referees (see <<server-admin>>). The other big
+`!` commands and the `+`/`-`/`!` ACL grammar) cannot be ported 1:1:
+{vg-name} has its own admin system with similar command names, but its
+own files, permission names and letters (see <<server-admin>>). Set the
+levels up again in `vg_adminlevels.cfg` and promote your admins with
+`!setlevel`; per-user ACLs do not exist. The other big
 differences are the multi-region hit model (see <<multiregion-hitbox>>)
 and the cup/fun mode split (see <<cup-vs-fun-mode>>).
 
@@ -118,9 +121,9 @@ default configs, not from memory. Each row should map onto an entry of
 == From {mod-silent}
 
 {mod-silent} is widely deployed for public servers and ships its own
-admin extensions on top of the shrubbot lineage. These do **not** port:
-{vg-name} has no level, user-record or ACL system (see
-<<server-admin>>). {mod-silent}'s competitive feature toggles
+admin extensions on top of the shrubbot lineage. These do **not** port
+directly: {vg-name} has its own level system with familiar `!` commands
+but its own files and permission letters (see <<server-admin>>). {mod-silent}'s competitive feature toggles
 (weapon-tweak family, hit-detection tweaks) collapse into the {vg-name}
 multi-region capsule model and the cup/fun split — there is no
 per-feature toggle for hit detection, because every region is "real" by
@@ -153,8 +156,8 @@ default configs, not from memory. Each row should map onto an entry of
 == From {mod-etpub}
 
 {mod-etpub} occupies similar ground to {mod-silent} for public-server
-admins. Its shrubbot-derived admin model has no {vg-name} counterpart
-(see <<server-admin>>); its gameplay tuning cvars need to be re-evaluated against the cup-defaults
+admins. Its shrubbot-derived admin model maps onto {vg-name}'s own admin
+system only by hand (see <<server-admin>>); its gameplay tuning cvars need to be re-evaluated against the cup-defaults
 locked by <<cvar.vg_fun>>.
 
 [cols="2,2,3",options="header",frame=all]

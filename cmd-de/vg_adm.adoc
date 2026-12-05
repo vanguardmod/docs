@@ -1,0 +1,39 @@
+// Source: vanguard (release after v0.9.0): src/game/g_vg_admin.c
+// (vg_Admin_ConsoleCommand) and src/game/g_svcmds.c (ConsoleCommand).
+[[cmd.vg_adm]]
+=== vg_adm
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Berechtigung  | rcon-Passwort oder Serverkonsole
+| Aufruf        | Serverkonsole, `/rcon`
+| Seit          | dem Release nach v0.9.0 (unveröffentlicht)
+| Bereich       | Server
+|===
+
+Führt einen Admin-Befehl (<<admin-commands>>) in der Serverkonsole oder
+per rcon ohne das `!` aus: `vg_adm kick 3 afk` ist dasselbe wie
+`!kick 3 afk`. Praktisch in Skripten und mit rcon-Tools, die `!`
+besonders behandeln. `!kick 3 afk` direkt in der Konsole oder per rcon
+funktioniert genauso.
+
+Befehle aus der Konsole laufen mit **unbegrenzten** Rechten: jedes
+Recht, über jedem Level, `immune` wird ignoriert. Die Antwort geht an
+die Konsole bzw. den rcon-Client zurück; die Aktion wird mit
+`actor="console"` geloggt (<<admin-logging>>).
+
+[source,console]
+----
+] /rcon vg_adm listplayers
+] /rcon vg_adm put 4 s
+] /rcon vg_adm help
+----
+
+Ohne Argumente zeigt er seine Verwendung. Solange <<cvar.vg_admin>> auf
+`0` steht, antwortet er, dass das Admin-System abgeschaltet ist.
+
+[[vg_adm-see-also]]
+==== Siehe auch
+
+* <<cmd.vg_admin_setlevel>>
+* <<server-admin>>

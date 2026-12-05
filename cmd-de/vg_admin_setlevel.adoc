@@ -1,0 +1,38 @@
+// Source: vanguard (release after v0.9.0): src/game/g_vg_admin.c
+// (vg_Admin_ConsoleCommand) and src/game/g_svcmds.c (ConsoleCommand).
+[[cmd.vg_admin_setlevel]]
+=== vg_admin_setlevel
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Berechtigung  | rcon-Passwort oder Serverkonsole
+| Aufruf        | Serverkonsole, `/rcon`
+| Seit          | dem Release nach v0.9.0 (unveröffentlicht)
+| Bereich       | Server
+|===
+
+Setzt das Admin-Level eines verbundenen Spielers: `vg_admin_setlevel
+<player> <level>`, wobei `<player>` eine Slot-Nummer, eine Kurz-ID
+(`#1a2b3c4d`) oder ein eindeutiger Name ist (<<admin-targeting>>). So
+legst du nach der Installation den **ersten Admin** an: Es gibt kein
+Passwort im Spiel, um ein Level zu beanspruchen.
+
+[source,console]
+----
+] /rcon !listplayers
+] /rcon vg_admin_setlevel 2 5
+----
+
+Er tut dasselbe wie `!setlevel` aus der Konsole und existiert nur in der
+Serverkonsole und per rcon. Das Level muss in der Level-Datei definiert
+sein (<<cvar.vg_adminlevels>>); `0` entfernt den Admin-Eintrag. Der
+Spieler braucht eine gültige `cl_guid`; Bots und Clients ohne eine
+können kein Level bekommen. Die Änderung wird sofort in
+<<cvar.vg_admindb>> gespeichert und im Chat verkündet.
+
+[[vg_admin_setlevel-see-also]]
+==== Siehe auch
+
+* <<quickstart-checklist>>
+* <<cmd.vg_adm>>
+* <<admin-protection>>

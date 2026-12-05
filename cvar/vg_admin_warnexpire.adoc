@@ -1,0 +1,29 @@
+// Source: vanguard (release after v0.9.0): src/game/g_cvars.c (gameCvarTable,
+// CVAR_ARCHIVE) and src/game/g_vg_admin.c; design in docs/ADMIN.md.
+[[cvar.vg_admin_warnexpire]]
+=== vg_admin_warnexpire
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `1d`
+| Type          | duration (`30m`, `12h`, `1d`, `1w`, ... or `perm`)
+| Flags         | `CVAR_ARCHIVE`
+| Origin        | {vg-name} (admin system)
+| In cup mode   | works the same in Cup and Fun Mode
+| Since         | the release after v0.9.0 (unreleased)
+| Scope         | server
+|===
+
+How long a warning from `!warn` counts. Older warnings no longer count
+towards the number shown by `!warn` and `!listplayers` or towards
+<<cvar.vg_admin_warnlimit>>, and are removed from the database.
+
+The value uses the duration syntax of the admin commands
+(<<admin-durations>>). `perm` (or an invalid value) means warnings never
+expire.
+
+[[vg_admin_warnexpire-see-also]]
+==== See also
+
+* <<cvar.vg_admin_warnlimit>>
+* <<admin-commands>>

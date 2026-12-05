@@ -4,8 +4,11 @@
 Dieses Kapitel listet die Befehle auf, die ein Admin auf einem {vg-name}-Server
 ausführen kann.
 
-{vg-name} hat **kein** eigenes Chat-Befehlssystem mit `!`-Präfix (siehe
-<<server-admin>>). Die Admin-Arbeit erledigst du mit **Befehlen der Serverkonsole**:
+Seit dem Release nach v0.9.0 hat {vg-name} ein eigenes Admin-System mit
+Levels und `!`-Befehlen (`!kick`, `!ban`, `!mute`, ...); diese Befehle
+beschreibt <<server-admin>> (<<admin-commands>>), und nur ihre
+Konsolenformen <<cmd.vg_adm>> und <<cmd.vg_admin_setlevel>> haben hier
+eigene Seiten. Darüber hinaus erledigst du die Admin-Arbeit mit **Befehlen der Serverkonsole**:
 direkt in der Konsole des Dedicated Servers eingetippt oder von einem Client aus
 per rcon gesendet, nachdem du das rcon-Passwort gesetzt hast:
 
@@ -16,7 +19,8 @@ per rcon gesendet, nachdem du das rcon-Passwort gesetzt hast:
 ----
 
 Wer <<cvar.rconPassword>> kennt, kann jeden Serverbefehl in diesem Kapitel
-ausführen; feiner abgestufte Rechte gibt es nicht. Zwei Befehle von
+ausführen; feiner abgestufte Levels gibt es nur für die `!`-Befehle des
+Admin-Systems. Zwei Befehle von
 {vg-name} können Spieler auch in ihrer eigenen Konsole eingeben:
 `/wg_status` (alle) und `/wg_players` (nur angemeldete Referees).
 `vg_throwknife` und `/vg_funinfo` sind Spielerbefehle für Fun-Server,
@@ -39,6 +43,10 @@ die Cvar-Seiten in <<cvars>>.
 // Alphabetical. wg_denycache only exists while wg_bridge is set (it is
 // handled by the bridge provider); wg_cvarrules_apply is an internal
 // marker, documented because it shows up in the command list.
+include::../cmd-de/vg_adm.adoc[]
+
+include::../cmd-de/vg_admin_setlevel.adoc[]
+
 include::../cmd-de/vg_funinfo.adoc[]
 
 include::../cmd-de/vg_link.adoc[]

@@ -1,0 +1,29 @@
+// Source: vanguard (release after v0.9.0): src/game/g_cvars.c (gameCvarTable,
+// CVAR_ARCHIVE) and src/game/g_vg_admin.c; design in docs/ADMIN.md.
+[[cvar.vg_admin_warnlimit]]
+=== vg_admin_warnlimit
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `0`
+| Typ           | Ganzzahl (`0` = aus)
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name} (Admin-System)
+| Im Cup-Mode   | funktioniert im Cup- und im Fun-Mode gleich
+| Seit          | dem Release nach v0.9.0 (unveröffentlicht)
+| Bereich       | Server
+|===
+
+Anzahl der Verwarnungen (gezählt innerhalb von
+<<cvar.vg_admin_warnexpire>>), bei der `!warn` den Spieler automatisch
+kickt. Der Kick wird verkündet und geloggt; es ist ein einfacher Kick,
+kein Ban.
+
+`0` *(Standardwert)*::
+  Nie automatisch kicken; Verwarnungen werden nur gezählt.
+
+[[vg_admin_warnlimit-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_admin_warnexpire>>
+* <<admin-commands>>
