@@ -134,7 +134,7 @@ der GitHub-Releases-Seite des Server-Tools-Repositorys veröffentlicht:
 
 Nimm das neueste Release, dessen Tag mit `config-builder-` beginnt (das
 Repository enthält mehr als ein Tool, deshalb tragen die Tags jedes Tools dessen Namen;
-die aktuelle Version ist `config-builder-v0.5.0`). Jedes Release hat eine
+die aktuelle Version ist `config-builder-v0.6.0`). Jedes Release hat eine
 eigenständige Datei pro Plattform, benannt
 `vanguard-config-builder-<platform>-v<version>` (plus `.exe` unter Windows);
 eine Python-Installation ist nicht nötig.
@@ -163,10 +163,11 @@ eine Python-Installation ist nicht nötig.
 | `macos-x64`     | wenn der Build geklappt hat | Macs mit Intel-Prozessor
 |===
 
-// Checked with `gh release view config-builder-v0.5.0` (2026-12-04): all
-// nine assets are attached to the published v0.5.0 release.
+// Checked with `gh release view config-builder-v0.5.0` (2026-12-04) and
+// `config-builder-v0.6.0` (2026-12-05): all nine assets are attached to
+// both published releases.
 `config-builder-v0.4.0` war das erste Release mit allen neun Dateien;
-`config-builder-v0.5.0` hat sie ebenfalls. Grundsätzlich
+`config-builder-v0.5.0` und `config-builder-v0.6.0` haben sie ebenfalls. Grundsätzlich
 sind nur `linux-x64` und `windows-x64` in jedem Release garantiert. Die
 übrigen Dateien werden im selben Release-Lauf gebaut und angehängt, wenn ihr
 Build gelingt; eine fehlende Datei kann später zu einem bestehenden Release hinzugefügt werden.
@@ -175,7 +176,7 @@ andere System -- BSD, Alpine oder ein anderes musl-basiertes Linux, ein Linux mi
 älterer glibc, andere Prozessoren -- führst du das Tool aus dem Quellcode aus (siehe unten).
 
 Unter Linux und macOS machst du die Datei nach dem Herunterladen ausführbar, zum
-Beispiel `chmod +x vanguard-config-builder-linux-x64-v0.5.0`. Die macOS-Builds
+Beispiel `chmod +x vanguard-config-builder-linux-x64-v0.6.0`. Die macOS-Builds
 sind nicht von Apple notarisiert; entferne vor dem ersten Start einmal die Download-Quarantäne
 mit `xattr -d com.apple.quarantine <file>` (oder
 erlaube die Datei unter System Settings -> Privacy & Security).
@@ -185,7 +186,7 @@ Unterbefehl (siehe <<config-builder-cli>>) läuft es auf der Kommandozeile und
 beendet sich danach. Unter Windows sind die `.exe`-Dateien als grafische Programme gebaut: Die
 Unterbefehle funktionieren, aber ihre Ausgabe erscheint nicht in einem interaktiven
 `cmd`- oder PowerShell-Fenster. Eine Umleitung funktioniert, zum Beispiel
-`vanguard-config-builder-windows-x64-v0.5.0.exe validate server.cfg > result.txt`.
+`vanguard-config-builder-windows-x64-v0.6.0.exe validate server.cfg > result.txt`.
 
 Wer Python bevorzugt, kann das Tool auch aus einem Checkout des
 Repositorys ausführen (Python 3.10 oder neuer, mit Tkinter für den Editor); die

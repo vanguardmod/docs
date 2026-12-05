@@ -134,7 +134,7 @@ the GitHub Releases page of the server-tools repository:
 
 Pick the newest release whose tag starts with `config-builder-` (the
 repository holds more than one tool, so each tool's tags carry its name;
-the current version is `config-builder-v0.5.0`). Each release has one
+the current version is `config-builder-v0.6.0`). Each release has one
 stand-alone file per platform, named
 `vanguard-config-builder-<platform>-v<version>` (plus `.exe` on Windows);
 no Python installation is needed.
@@ -163,10 +163,11 @@ no Python installation is needed.
 | `macos-x64`     | if its build succeeded | Macs with an Intel processor
 |===
 
-// Checked with `gh release view config-builder-v0.5.0` (2026-12-04): all
-// nine assets are attached to the published v0.5.0 release.
+// Checked with `gh release view config-builder-v0.5.0` (2026-12-04) and
+// `config-builder-v0.6.0` (2026-12-05): all nine assets are attached to
+// both published releases.
 `config-builder-v0.4.0` was the first release with all nine files;
-`config-builder-v0.5.0` has them too. In
+`config-builder-v0.5.0` and `config-builder-v0.6.0` have them too. In
 general only `linux-x64` and `windows-x64` are guaranteed in every release. The
 other files are built in the same release run and attached when their
 build succeeds; a missing one can be added to an existing release later.
@@ -175,7 +176,7 @@ other system -- BSD, Alpine or other musl-based Linux, a Linux with an
 older glibc, other processors -- run the tool from source (see below).
 
 On Linux and macOS, make the file executable after downloading, for
-example `chmod +x vanguard-config-builder-linux-x64-v0.5.0`. The macOS
+example `chmod +x vanguard-config-builder-linux-x64-v0.6.0`. The macOS
 builds are not notarized by Apple; remove the download quarantine once
 with `xattr -d com.apple.quarantine <file>` before the first start (or
 allow the file under System Settings -> Privacy & Security).
@@ -185,7 +186,7 @@ subcommand (see <<config-builder-cli>>) it runs on the command line and
 exits. On Windows the `.exe` files are built as graphical programs: the
 subcommands work, but their output does not appear in an interactive
 `cmd` or PowerShell window. Redirecting it works, for example
-`vanguard-config-builder-windows-x64-v0.5.0.exe validate server.cfg > result.txt`.
+`vanguard-config-builder-windows-x64-v0.6.0.exe validate server.cfg > result.txt`.
 
 Administrators who prefer Python can also run it from a checkout of the
 repository (Python 3.10 or newer, with Tkinter for the editor); the
