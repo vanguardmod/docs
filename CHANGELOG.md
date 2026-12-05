@@ -15,6 +15,14 @@ the release workflow uses it as the GitHub Release description.
 
 ### Added
 
+- Appendix C "ETLegacy server cvars": every server-side ETLegacy 2.83.2
+  cvar with its source default and a short explanation, grouped like the
+  Config Builder's tabs, plus the cvars that cannot be set in
+  `server.cfg`. Appendix A gets a "Tabs and fields" section for the
+  extended builder. `tools/gen_reference.py` checks Appendix C against
+  the mod source (missing rows, rows without code, wrong defaults), adds
+  an ETLegacy server cvar table to Appendix B and writes it to the JSON
+  output.
 - Account linking in game (mod after v0.9.0, vanguard PR #42): command
   page `vg_link` in chapter 07, cvar pages `vg_link_enable` and the
   read-only serverinfo key `vg_link` (contract: `<c>.<g>`, up to three

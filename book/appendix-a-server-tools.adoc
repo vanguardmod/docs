@@ -24,10 +24,10 @@ the mod files.
 == Config builder
 
 The *config builder* (`vanguard-config-builder`) writes and checks
-`server.cfg` files for {vg-name}. It knows every cvar this manual
-documents for day-one administration (identity, network, match rules,
-hitbox and combat, anti-cheat, Fun Mode), with its type, default, allowed
-range and the {vg-name} version that introduced it. It uses that
+`server.cfg` files for {vg-name}. It knows every server-side cvar of
+{etl-name} 2.83.2 and of {vg-name} (see <<config-builder-tabs>>), with
+its type, default, allowed range and, for {vg-name} cvars, the version
+that introduced it. It uses that
 knowledge in two ways:
 
 * **Generate** a complete `server.cfg` from a ready-made profile, so a new
@@ -50,7 +50,46 @@ cup and scrim profiles set it to `1`, and validation warns
 `0`. The builder deliberately does not offer <<cvar.wg_telemetry_salt>>:
 the server generates that secret itself, so validating a `server.cfg`
 that sets it shows an "unknown cvar" warning. That warning is expected,
-not an error.
+not an error. From the release after `config-builder-v0.5.0` it is a
+more specific "cannot be set from a cfg" warning (see
+<<config-builder-tabs>>).
+
+// Facts from server-tools PR #18/#19 (2026-12-05, unreleased; the next
+// config-builder release after v0.5.0). Tab list = categories in
+// config-builder/src/vanguard_config_builder/data/cvars.yaml. Keep it in
+// step with Appendix C, which uses the same groups.
+[[config-builder-tabs]]
+=== Tabs and fields
+
+From the release after `config-builder-v0.5.0` the editor covers every
+server-side cvar of {etl-name} 2.83.2, not only the ones this manual
+documents in <<cvars>>: 307 cvars in 17 tabs, shown down the left side
+of the window. The tabs are _Server Identity_, _Network & Netcode_,
+_Security & Moderation_, _Warmup & Match_, _Gameplay_, _Teams & Limits_,
+_Voting_, _Maps & Campaign_, _XP, Skills & Ratings_, _Logging, Demos &
+IRC_, _Downloads_, _Bots (Omni-bot)_, _Engine, Lua & Debug_, _Hitbox /
+Combat_, _Anti-Cheat & Dev_, _Fun Mode (vg_fun)_ and _WolfGuard_. <<etl-server-cvars>> explains every {etl-name} field, in the
+same groups.
+
+* Every field has a tooltip with the explanation, the default and the
+  allowed range.
+* Cvars that are a sum of flags (bit masks such as `g_misc`,
+  `sv_advert` or `vg_fun_doublejump_classes`) are a row of check boxes;
+  the file gets the resulting number.
+* The class and heavy-weapon limits (`team_maxSoldiers`,
+  `team_maxMortars`, ...) take a number or a share of the team, such as
+  `25%`.
+* The preview and the saved file contain only the cvars whose value
+  differs from the default, so the file stays short and shows what you
+  changed. Tick *Write all cvars (incl. defaults)* under the preview to
+  write every cvar instead.
+* Some cvars cannot be set from `server.cfg` at all: read-only status
+  values, command-line-only cvars, cheat-protected debug switches. The
+  editor does not offer them, and validating a file that sets one gives
+  the warning "_name_ cannot be set from a cfg" with the reason. The list
+  is in <<etl-server-cvars-not-configurable>>.
+* Importing a file matches cvar names without regard to case
+  (`SV_HOSTNAME` is `sv_hostname`), as the server does.
 
 === Download
 

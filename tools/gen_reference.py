@@ -32,6 +32,24 @@ VanguardMod". So the generator keeps names that are VanguardMod's by
 naming convention: vanguard_*, vg_*, wg_* and anything containing
 "vanguard" (e.g. cg_vanguardDevAlpha). See is_vanguard_name().
 
+ETLegacy server cvars (Appendix C)
+----------------------------------
+Since manual 0.6 the inherited ETLegacy server cvars have their own
+hand-written appendix, book/appendix-c-etl-server-cvars.adoc (grouped like
+the Config Builder's tabs). The generator does not write it - the
+explanations are human work - but it checks it against the source:
+  * it also extracts the server-side registrations of ETLegacy cvars
+    (game cvar table, Cvar_Get/Cvar_GetAndDescribe in the engine's server,
+    qcommon, IRC and database code), with the "first registration wins"
+    rule of the engine (Cvar_Get keeps the default of the first call);
+  * Appendix B gets a table of them (default and flags as registered),
+    linked to the Appendix C rows;
+  * coverage reports server cvars without an Appendix C row, rows without
+    a registration in the source, and rows whose default differs from the
+    source.
+If a docs tree has no Appendix C (older docs releases rebuilt by the
+web-bundle workflow), all of this is skipped and Appendix B looks as before.
+
 Only the Python standard library is used, so CI needs no pip install.
 
 Usage
@@ -247,6 +265,167 @@ BRIDGE_FILE = "src/game/wolfguard/wg_bridge.c"
 BRIDGE_CMD_KIND = "server console / rcon (only with `wg_bridge` set)"
 
 RE_COMMENT = re.compile(r"/\*.*?\*/|//[^\n]*", re.DOTALL)
+
+# --------------------------------------------------------------------------
+# ETLegacy server cvars (Appendix C check)
+# --------------------------------------------------------------------------
+
+# Engine-side registrations: Cvar_Get("name", default, flags) and
+# Cvar_GetAndDescribe("name", default, flags, "description"). The default
+# and flags are parsed with split_args() because defaults are often
+# expressions (va("%i", PORT_SERVER), DEFAULT_SV_FPS_STR, ...).
+RE_CVAR_GET = re.compile(r'\bCvar_Get(?:AndDescribe)?\s*\(\s*"([A-Za-z_]\w*)"\s*,')
+# Game cvar table row start: { &var, "name",   (or NULL instead of &var).
+RE_TABLE_START = re.compile(r'\{\s*(?:&\s*\w+|NULL)\s*,\s*"([A-Za-z_]\w*)"\s*,')
+
+# Where server-side ETLegacy registrations live. Engine files come first:
+# the engine registers its cvars at startup, before the game module loads,
+# and Cvar_Get keeps the default of the first registration (that is why
+# g_complaintlimit defaults to the engine's 6, not the game table's 0).
+ETL_ENGINE_PREFIXES = ("src/server/", "src/qcommon/", "src/irc/", "src/db/")
+ETL_GAME_FILES = ("src/game/g_cvars.c",)
+# Registrations in these files count for "server cvar missing in Appendix C".
+# qcommon is left out on purpose: it registers client and engine-internal
+# cvars too (com_maxfps, com_introplayed, ...), which would only be noise;
+# its entries are still used to check the defaults Appendix C lists.
+ETL_COVERAGE_PREFIXES = ("src/server/", "src/irc/", "src/db/", "src/game/g_cvars.c")
+# Client-side names never belong in a server appendix.
+CLIENT_PREFIXES = ("cg_", "ui_", "r_", "s_", "in_", "cl_", "con_", "vid_")
+
+APPENDIX_C = "book/appendix-c-etl-server-cvars.adoc"
+# One row per line: | [[etl-cvar.NAME]]`NAME` | DEFAULT | explanation
+# (the "cannot be set" table has no default column: group 2 is then None).
+# [ \t] instead of \s: a row must never continue onto the next line.
+RE_ETL_ROW = re.compile(
+    r"^\|[ \t]*\[\[etl-cvar\.([^\]]+)\]\]`[^`]*`[ \t]*(?:\|[ \t]*(\S[^\n]*?)[ \t]*\|[ \t]*\S)?",
+    re.M)
+
+
+@dataclasses.dataclass
+class EtlCvar:
+    """A server-side ETLegacy cvar as the source registers it."""
+    name: str
+    default: str        # resolved value, or the raw C expression
+    resolved: bool      # False when `default` is an unresolved expression
+    flags: list[str]
+    location: Location  # the registration that set the default
+
+
+def split_args(text: str, pos: int) -> list[str]:
+    """Top-level comma-separated arguments from `pos` up to the closing paren.
+
+    `pos` is just after the opening "(" (or after a consumed argument).
+    Nested parens and string literals are skipped, so va("%i", X) stays one
+    argument. Stops at the first unbalanced ")" or "}".
+    """
+    args: list[str] = []
+    depth, start, i, n = 0, pos, pos, len(text)
+    while i < n:
+        ch = text[i]
+        if ch == '"':
+            i += 1
+            while i < n and text[i] != '"':
+                i += 2 if text[i] == "\\" else 1
+        elif ch in "([{":
+            depth += 1
+        elif ch in ")]}":
+            if depth == 0:
+                args.append(text[start:i].strip())
+                return args
+            depth -= 1
+        elif ch == "," and depth == 0:
+            args.append(text[start:i].strip())
+            start = i + 1
+        i += 1
+    args.append(text[start:].strip())
+    return args
+
+
+def resolve_default(expr: str, defines: dict[str, str]) -> tuple[str, bool]:
+    """Evaluate a default made of string literals and string macros.
+
+    Handles "20", DEFAULT_SV_FPS_STR and MODNAME "/omni-bot" (C string
+    concatenation). Anything else (va(...), XSTRING(...)) comes back raw
+    with resolved=False, so the default check skips it instead of guessing.
+    """
+    out: list[str] = []
+    for tok in re.findall(r'"(?:[^"\\]|\\.)*"|[A-Za-z_]\w*|\S', expr):
+        if tok.startswith('"'):
+            out.append(tok[1:-1])
+        elif tok in defines:
+            out.append(defines[tok])
+        else:
+            return expr, False
+    return "".join(out), True
+
+
+def extract_etl(files: dict[str, str]) -> dict[str, EtlCvar]:
+    """Server-side ETLegacy cvar registrations, first registration wins."""
+    defines: dict[str, str] = {}
+    for text in files.values():
+        for m in RE_STR_DEFINE.finditer(text):
+            defines.setdefault(m.group(1), m.group(2))
+    engine = sorted(p for p in files if p.startswith(ETL_ENGINE_PREFIXES))
+    game = [p for p in ETL_GAME_FILES if p in files]
+    found: dict[str, EtlCvar] = {}
+    for path in engine + game:
+        text = files[path]
+        spans = comment_spans(text)
+        rx = RE_TABLE_START if path in ETL_GAME_FILES else RE_CVAR_GET
+        for m in rx.finditer(text):
+            name = m.group(1)
+            if in_spans(m.start(), spans) or is_vanguard_name(name):
+                continue
+            args = split_args(text, m.end())
+            if len(args) < 2:
+                continue
+            default, ok = resolve_default(args[0], defines)
+            flags = split_flags(args[1])
+            if name in found:
+                # Later registrations add flags (Cvar_Get ORs them in) but
+                # never change the default.
+                found[name].flags = sorted(set(found[name].flags) | set(flags))
+                continue
+            found[name] = EtlCvar(name, default, ok, flags,
+                                  Location(path, line_of(text, m.start()) + 1, ""))
+    return found
+
+
+def etl_in_scope(c: EtlCvar) -> bool:
+    """Should Appendix C have a row for this cvar?"""
+    return (c.location.path.startswith(ETL_COVERAGE_PREFIXES)
+            and not c.name.lower().startswith(CLIENT_PREFIXES))
+
+
+def appendix_c_rows(docs: Path) -> dict[str, str | None] | None:
+    """{name: default-cell or None} from Appendix C; None if there is none."""
+    f = docs / APPENDIX_C
+    if not f.is_file():
+        return None
+    return {m.group(1): m.group(2) for m in RE_ETL_ROW.finditer(f.read_text(encoding="utf-8"))}
+
+
+def doc_default(cell: str) -> str:
+    """The value an Appendix C default cell shows (inverse of the row format)."""
+    cell = cell.strip()
+    if cell == "_(empty)_":
+        return ""
+    m = re.fullmatch(r"`\+(.*)\+`", cell)
+    value = m.group(1).replace("\\|", "|") if m else cell.strip("`")
+    # Values with leading/trailing blanks are written in quotes.
+    if len(value) >= 2 and value[0] == value[-1] == '"':
+        value = value[1:-1]
+    return value
+
+
+def same_default(doc: str, src: str) -> bool:
+    """Equal as text, or as numbers ("0" vs "0.0")."""
+    if doc == src:
+        return True
+    try:
+        return float(doc) == float(src)
+    except ValueError:
+        return False
 
 
 def comment_spans(text: str) -> list[tuple[int, int]]:
@@ -508,8 +687,43 @@ def included_pages(docs: Path) -> set[str]:
 # Coverage
 # --------------------------------------------------------------------------
 
-def coverage(cvars: list[Cvar], cmds: list[Command], docs: Path) -> dict:
+def coverage(cvars: list[Cvar], cmds: list[Command], docs: Path,
+             etl: dict[str, EtlCvar] | None = None,
+             files: dict[str, str] | None = None) -> dict:
     pages = doc_pages(docs)
+    etl = etl or {}
+    rows = appendix_c_rows(docs)
+    etl_cov: dict = {"etl_cvars_without_entry": [], "etl_entries_without_code": [],
+                     "etl_default_mismatch": [], "appendix_c": rows is not None,
+                     "etl_rows": sorted(rows) if rows else []}
+    if rows is not None:
+        rows_lc = {n.lower(): n for n in rows}
+        etl_lc = {n.lower(): c for n, c in etl.items()}
+        etl_cov["etl_cvars_without_entry"] = sorted(
+            (c.name for c in etl.values() if etl_in_scope(c) and c.name.lower() not in rows_lc),
+            key=str.lower)
+        # "Without code": not registered anywhere we parse and not even
+        # mentioned as a string literal in the source. Numbered cvars such
+        # as sv_master3 are only read through va("sv_master%i", i), so
+        # "sv_master%i" in the source counts for them too.
+        blob = "\n".join((files or {}).values()).lower()
+
+        def mentioned(n: str) -> bool:
+            lc = n.lower()
+            return f'"{lc}"' in blob or f'"{re.sub(r"[0-9]+$", "%i", lc)}"' in blob
+
+        etl_cov["etl_entries_without_code"] = sorted(
+            (n for n in rows if n.lower() not in etl_lc and not mentioned(n)
+             and not is_vanguard_name(n)), key=str.lower)
+        for lc, name in rows_lc.items():
+            c = etl_lc.get(lc)
+            cell = rows[name]
+            if c is None or cell is None or not c.resolved:
+                continue
+            if not same_default(doc_default(cell), c.default):
+                etl_cov["etl_default_mismatch"].append(
+                    f"{name}: appendix {doc_default(cell)!r}, source {c.default!r} "
+                    f"({c.location.path}:{c.location.line})")
     inc = included_pages(docs)
     code_cvars = {c.name for c in cvars}
     code_cmds = {c.name for c in cmds}
@@ -526,6 +740,7 @@ def coverage(cvars: list[Cvar], cmds: list[Command], docs: Path) -> dict:
             rel(f) for kind in ("cvar", "cmd") for f in set(pages[kind].values())
             if rel(f) not in inc),
         "page_files": {k: {n: rel(f) for n, f in v.items()} for k, v in pages.items()},
+        **etl_cov,
     }
 
 
@@ -552,6 +767,12 @@ def annotate(cov: dict, cvars: list[Cvar], cmds: list[Command], ref: str) -> Non
           cov["page_files"]["cmd"][n])
     for f in cov["pages_not_included"]:
         w(f"{f} is not included from any chapter in book/", f)
+    for n in cov.get("etl_cvars_without_entry", []):
+        w(f"ETLegacy server cvar {n} (mod {ref}) has no row in {APPENDIX_C}", APPENDIX_C)
+    for n in cov.get("etl_entries_without_code", []):
+        w(f"{APPENDIX_C} lists {n}, which the mod source at {ref} does not register", APPENDIX_C)
+    for d in cov.get("etl_default_mismatch", []):
+        w(f"default differs from the mod source at {ref}: {d}", APPENDIX_C)
 
 
 # --------------------------------------------------------------------------
@@ -571,7 +792,7 @@ def mono(value: str) -> str:
 
 
 def write_adoc(cvars: list[Cvar], cmds: list[Command], cov: dict, repo: str,
-               ref: str, sha: str) -> str:
+               ref: str, sha: str, etl: dict[str, EtlCvar] | None = None) -> str:
     pages = cov["page_files"]
     blob = f"https://github.com/{repo}/blob/{ref}"
     short = sha[:7] if sha else ""
@@ -636,6 +857,35 @@ def write_adoc(cvars: list[Cvar], cmds: list[Command], cov: dict, repo: str,
     else:
         a("{vg-name} adds no console commands at this release.")
     a("")
+    if cov.get("appendix_c") and etl:
+        # ETLegacy server cvars, only when the docs tree has Appendix C
+        # (the links below point there; see the module docstring).
+        rows = {n.lower(): n for n in cov["etl_rows"]}
+        scope = sorted((c for c in etl.values() if etl_in_scope(c)), key=lambda c: c.name.lower())
+        a("[[generated-reference-etl]]")
+        a("== ETLegacy server cvars")
+        a("")
+        a(f"{len(scope)} server-side cvars inherited from {{etl-name}}, as registered in the "
+          f"{{vg-name}} source at `{ref}` (game cvar table and the engine's server, IRC and "
+          "database code). When the engine and the game register the same cvar, the "
+          "engine's default is shown, because the engine registers first and its default "
+          "wins. The explanations are in <<etl-server-cvars>>.")
+        a("")
+        a('[cols="5,3,4,4,3",options="header",frame=all,grid=all]')
+        a("|===")
+        a("| Cvar | Default | Flags | Registered in | Manual")
+        for c in scope:
+            flags = " ".join(f"`{f}`" for f in c.flags) or "none"
+            # No backslash inside the f-string expression: that is a syntax
+            # error before Python 3.12, and CI may run an older python3.
+            raw = c.default.replace("|", "\\|")
+            default = mono(c.default) if c.resolved else f"`{raw}` (expression)"
+            doc = rows.get(c.name.lower())
+            man = f"<<etl-cvar.{doc}>>" if doc else "_not documented yet_"
+            a(f"| `{c.name}` | {default} | {flags} | "
+              f"link:{blob}/{c.location.path}#L{c.location.line}[`{c.location.path.rsplit('/', 1)[-1]}`] | {man}")
+        a("|===")
+        a("")
     a("[[generated-reference-source-notes]]")
     a("== Source notes")
     a("")
@@ -701,9 +951,10 @@ def main(argv: list[str] | None = None) -> int:
               "has the registration pattern changed?", file=sys.stderr)
         return 3
 
-    cov = coverage(cvars, cmds, args.docs)
+    etl = extract_etl(files)
+    cov = coverage(cvars, cmds, args.docs, etl, files)
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(write_adoc(cvars, cmds, cov, args.repo, ref, sha), encoding="utf-8")
+    args.out.write_text(write_adoc(cvars, cmds, cov, args.repo, ref, sha, etl), encoding="utf-8")
     if args.json:
         # Same data as the appendix, for tools (the website bundle ships it
         # as reference.json so the site can use it without parsing HTML).
@@ -718,7 +969,11 @@ def main(argv: list[str] | None = None) -> int:
             "commands": [{"name": c.name, "handler": c.handler, "typed_at": c.kind,
                           "documented": c.name in cov["page_files"]["cmd"],
                           "sources": [dataclasses.asdict(l) for l in c.locations]} for c in cmds],
-            "coverage": {k: v for k, v in cov.items() if k != "page_files"},
+            "etl_cvars": [{"name": c.name, "default": c.default, "resolved": c.resolved,
+                           "flags": c.flags, "in_appendix_c_scope": etl_in_scope(c),
+                           "source": dataclasses.asdict(c.location)}
+                          for c in sorted(etl.values(), key=lambda c: c.name.lower())],
+            "coverage": {k: v for k, v in cov.items() if k not in ("page_files", "etl_rows")},
         }, indent=2) + "\n", encoding="utf-8")
 
     # Human-readable summary on stderr so stdout stays clean for annotations.
@@ -728,7 +983,10 @@ def main(argv: list[str] | None = None) -> int:
                        ("cvar_pages_without_code", "cvar/ pages without code"),
                        ("cmds_without_page", "commands without a cmd/ page"),
                        ("cmd_pages_without_code", "cmd/ pages without code"),
-                       ("pages_not_included", "pages not included in the book")]:
+                       ("pages_not_included", "pages not included in the book"),
+                       ("etl_cvars_without_entry", "ETLegacy server cvars without an Appendix C row"),
+                       ("etl_entries_without_code", "Appendix C rows without code"),
+                       ("etl_default_mismatch", "Appendix C defaults that differ from the source")]:
         say(f"  {title}: {', '.join(cov[key]) or 'none'}")
     if args.github_annotations:
         annotate(cov, cvars, cmds, ref)
