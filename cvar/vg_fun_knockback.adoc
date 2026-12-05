@@ -1,0 +1,35 @@
+// Source: vanguard fun-mode feature pack (unreleased, after v0.9.0):
+// src/game/g_vanguard.c (vg_Fun_Init registration, cup default) and
+// src/game/g_vg_funmods.c (vg_FunMods_Refresh clamps, behaviour).
+[[cvar.vg_fun_knockback]]
+=== vg_fun_knockback
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `1.0`
+| Type          | float
+| Flags         | `CVAR_ARCHIVE`
+| Origin        | {vg-name}
+| In cup mode   | ignored; the stock value is used while <<cvar.vg_fun>> is `0`
+| Range         | `0` – `10` (clamped)
+| Since         | the release after v0.9.0 (unreleased)
+| Scope         | server
+|===
+
+Multiplier for the push a player gets when he takes damage. `0` = no knockback, `3` = three times the stock push; above `1` the stock limit for explosion pushes grows by the same factor.
+
+[[vg_fun_knockback-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun 1
+set vg_fun_knockback 3
+----
+
+[[vg_fun_knockback-see-also]]
+==== See also
+
+* <<cvar.vg_fun>>
+* <<etl-cvar.g_knockback>>
+* <<fun-mode-pack-knockback>>

@@ -15,6 +15,15 @@ the release workflow uses it as the GitHub Release description.
 
 ### Added
 
+- Fun Mode feature pack (mod release after v0.9.0): cvar pages for the
+  18 new cvars (`vg_fun_shove*`, `vg_fun_goomba*`, `vg_fun_weaponwar*`,
+  `vg_fun_headshotonly`, `vg_fun_instagib`, `vg_fun_infinitesprint`,
+  `vg_fun_lowgrav`, `vg_fun_regen_*`, `vg_fun_knockback`,
+  `vg_fun_dragbodies`), the command page `vg_funinfo`, a new section
+  *Fun Mode features* (`#fun-mode-pack`) in the Cup vs Fun chapter (EN
+  and DE), the new rows in the locked sub-cvar table and the
+  `Active features` line of `vg_status`. The "no announcement on
+  connect" note is replaced by the join line.
 - Appendix A, config builder: the user interface is bilingual
   (English/German; OS locale, menu *Language / Sprache*, `--lang en|de`,
   `VGM_LANG`); generated `server.cfg` and cvar names stay English

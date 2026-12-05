@@ -1,0 +1,37 @@
+// Source: vanguard fun-mode feature pack (unreleased, after v0.9.0):
+// src/game/g_vanguard.c (vg_Fun_Init registration, cup default) and
+// src/game/g_vg_funmods.c (vg_FunMods_Refresh clamps, behaviour).
+[[cvar.vg_fun_goomba]]
+=== vg_fun_goomba
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `0`
+| Type          | int (0/1)
+| Flags         | `CVAR_ARCHIVE`
+| Origin        | {vg-name}
+| In cup mode   | ignored; the feature is off while <<cvar.vg_fun>> is `0`
+| Range         | `0` – `1`
+| Since         | the release after v0.9.0 (unreleased)
+| Scope         | server
+|===
+
+Turns the goomba stomp on: a player who lands on the head of a living enemy with at least 300 units/s of falling speed (a drop of about 56 units at `g_gravity 800`) hurts him. Damage = falling speed / 10 × <<cvar.vg_fun_goomba_damage>>, so about 40 for a 100-unit drop and 80 for a 400-unit drop. The stomper bounces off like a normal jump; that bounce is too slow to stomp again, so standing on a head never chains.
+
+Teammates are just stood on. The kill counts as `MOD_CRUSH` ("was crushed"), so obituaries, stats and bots need nothing new; spawn shield, friendly fire and warmup rules apply as for any damage.
+
+[[vg_fun_goomba-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun 1
+set vg_fun_goomba 1
+----
+
+[[vg_fun_goomba-see-also]]
+==== See also
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_goomba_damage>>
+* <<fun-mode-pack-goomba>>
