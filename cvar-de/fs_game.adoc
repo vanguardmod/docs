@@ -1,0 +1,48 @@
+[[cvar.fs_game]]
+=== fs_game
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `""` (leer — die Engine wählt `etmain`)
+| Typ           | string (Name des Spielverzeichnisses)
+| Flags         | `CVAR_INIT` `CVAR_SYSTEMINFO`
+| Herkunft      | Engine ({et-name} / {etl-name})
+| Im Cup-Mode   | gesperrt — auf `vanguard` gesetzt, wird während einer Sitzung nie geändert
+| Bereich       | Server (muss beim Client übereinstimmen)
+|===
+
+Das Spielverzeichnis, aus dem die Engine Spielcode und Assets lädt. Das
+ist **der** Schalter, der einen {etl-name}-Server zu einem
+{vg-name}-Server macht: Ohne `fs_game vanguard` lädt die Engine
+stattdessen den Spielcode von {etl-name}.
+
+Das Flag `_INIT` bedeutet, dass die Cvar einmal beim Start der Engine
+gelesen wird und zur Laufzeit nicht geändert werden kann; du musst sie auf
+der Kommandozeile übergeben, nicht über ein späteres `set` in `server.cfg`.
+
+[[_examples_17]]
+==== Beispiele
+
+.Startbefehl für einen {vg-name}-Server (Linux)
+[source,console]
+----
+$ etlded \
+    +set dedicated 2 \
+    +set fs_game vanguard \
+    +exec server.cfg \
+    +map oasis
+----
+
+.Aktives Spielverzeichnis zur Laufzeit prüfen
+[source,console]
+----
+] /rcon serverinfo
+----
++
+Das Feld `gamename` in der Ausgabe sollte `vanguard` sein.
+
+[[_see_also_70]]
+==== Siehe auch
+
+* <<installation>>
+* <<verifying-the-installation>>

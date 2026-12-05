@@ -1,0 +1,23 @@
+[[cvar.vanguard_dmg_legs]]
+=== vanguard_dmg_legs
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `0.7`
+| Typ           | float (Multiplikator)
+| Flags         | `CVAR_ARCHIVE`
+| Seit          | v0.3.3
+| Bereich       | Server
+|===
+
+Schadensmultiplikator für Treffer, die auf den Impactpoint
+`LEGS` (9) fallen, beide Unterschenkel (siehe <<multiregion-hitbox>>). Der Schaden der Waffe wird mit
+diesem Wert multipliziert. Nicht latched: Eine Änderung gilt ab dem nächsten Treffer.
+
+Wird nur verwendet, solange `vanguard_hitbox_mode` auf `1` steht.
+
+[[_see_also_14]]
+==== Siehe auch
+
+* <<cvar.vanguard_dmg_default>>
+* <<multiregion-hitbox>>

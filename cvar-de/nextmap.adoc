@@ -1,0 +1,42 @@
+[[cvar.nextmap]]
+=== nextmap
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `""` (leer); wird beim Map-Start intern auf `"map_restart 0"` gesetzt
+| Typ           | string (Engine-Befehl)
+| Flags         | `CVAR_TEMP`
+| Herkunft      | Engine ({et-name} / {etl-name})
+| Im Cup-Mode   | einstellbar
+| Bereich       | Server
+|===
+
+Engine-Befehl, der ausgeführt wird, wenn die aktuelle Map endet (Ziel
+erreicht, Zeit abgelaufen oder `vstr nextmap` aufgerufen). Die Engine
+belegt ihn bei jedem Map-Start mit `"map_restart 0"` vor, sodass ein Server
+ohne Rotation einfach dieselbe Map erneut startet.
+
+Eine eigene Map-Rotation verkettet `nextmap`-Definitionen miteinander (das
+Rundenende jeder Map schreibt den nächsten Eintrag in `nextmap`), gesteuert
+über eine `map_rotation.cfg` — siehe <<map-rotation>>.
+
+[[_examples_44]]
+==== Beispiele
+
+.Nach der aktuellen Map zu einer bestimmten Map wechseln
+[source]
+----
+set nextmap "map radar"
+----
+
+.In einen Rotationseintrag verketten
+[source]
+----
+set nextmap "vstr m2"
+----
+
+[[_see_also_97]]
+==== Siehe auch
+
+* <<cvar.mapname>>
+* <<map-rotation>>

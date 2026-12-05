@@ -1,0 +1,36 @@
+[[cvar.g_inactivity]]
+=== g_inactivity
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `0` (deaktiviert)
+| Typ           | int (Sekunden)
+| Flags         | keine
+| Herkunft      | Spielmodul ({etl-name})
+| Im Cup-Mode   | einstellbar; im Cup üblich ist `0` (AFK-Spieler während eines Matches nicht kicken)
+| Bereich       | Server
+|===
+
+Timer für den Inaktivitäts-Kick. Ein Spieler, der so viele Sekunden lang
+keine Eingabe gemacht hat, wird in den Zuschauermodus gezwungen (oder je nach
+Spieltyp gekickt). `0` deaktiviert den Timer.
+
+Nützlich auf vollen Public-Servern, um Slots von Untätigen freizumachen; auf
+Cup-Servern sollte er deaktiviert sein, denn dort darf ein Spieler, der
+berechtigterweise ohne Eingabe eine Position hält, nicht mitten im Match
+entfernt werden.
+
+[[_examples_32]]
+==== Beispiele
+
+.Public-Server: AFK-Spieler nach drei Minuten kicken
+[source]
+----
+set g_inactivity 180
+----
+
+.Cup- oder Trainingsserver: AFK-Spieler nie kicken
+[source]
+----
+set g_inactivity 0
+----

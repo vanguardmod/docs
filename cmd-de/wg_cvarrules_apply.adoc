@@ -1,0 +1,31 @@
+// Source: vanguard v0.9.0, src/game/wolfguard/wg_cvarrules.c
+// (wg_CvrQueue queues "wg_cvarrules_apply begin <name>", the exec, and
+// "wg_cvarrules_apply end <name>"; WG_Cvr_ApplyCmd ignores every call it
+// did not queue itself). Documented only because it shows up in the
+// server's command list and in Appendix B; admins never need to type it.
+[[cmd.wg_cvarrules_apply]]
+=== wg_cvarrules_apply
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Berechtigung  | intern (Serverkonsole)
+| Aufruf        | vom Spielmodul selbst eingereiht
+| Seit          | v0.9.0
+| Bereich       | Server
+|===
+
+Ein interner Markierungsbefehl von <<cvar.wg_cvarrules>>. Wenn der Server
+beim Map-Laden einen Satz Client-Cvar-Regeln anwendet, reiht er
+`wg_cvarrules_apply begin <name>` ein, dann das `exec` der Datei des Satzes,
+dann `wg_cvarrules_apply end <name>`. An den beiden Markierungen erkennt die
+Mod, welche Regeln der Satz hinzugefügt oder geändert hat, sodass sie den Satz
+vermessen und ihn rückgängig machen kann, falls er zu groß ist.
+
+Den Befehl von Hand einzugeben bewirkt nichts: Jeder Aufruf, den die Mod
+nicht selbst für den aktuellen Satz eingereiht hat, wird ignoriert (mit
+`developer 1` zeigt die Konsole `wg_cvarrules_apply: internal command, nothing to do`).
+
+[[_see_also_104]]
+==== Siehe auch
+
+* <<cvar.wg_cvarrules>>

@@ -1,0 +1,34 @@
+[[cvar.g_motd]]
+=== g_motd
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `""` (leer)
+| Typ           | string
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | Spielmodul ({etl-name})
+| Im Cup-Mode   | einstellbar
+| Bereich       | Server
+|===
+
+Nachricht des Tages, die Clients beim Verbinden angezeigt wird. Das
+originale {et-name} hat keine eigene Cvar `sv_motd`; `g_motd` aus dem
+{etl-name}-Spielmodul ist die einzige Quelle für diesen Text.
+
+Ein kurzer, einzeiliger Gruß funktioniert am besten — die Nachricht erscheint
+im Verbindungsbildschirm des Clients, der nur wenig vertikalen Platz hat.
+{et-name}-Farbcodes werden akzeptiert.
+
+[[_examples_11]]
+==== Beispiele
+
+.In der `server.cfg` setzen
+[source]
+----
+set g_motd "Welcome to our server"
+----
+
+[[_see_also_63]]
+==== Siehe auch
+
+* <<cvar.sv_hostname>>

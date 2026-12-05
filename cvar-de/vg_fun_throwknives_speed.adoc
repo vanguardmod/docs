@@ -1,0 +1,28 @@
+[[cvar.vg_fun_throwknives_speed]]
+=== vg_fun_throwknives_speed
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `1500`
+| Typ           | int
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name}
+| Im Cup-Mode   | ignoriert; solange <<cvar.vg_fun>> auf `0` steht, ist die Funktion aus
+| Wertebereich  | `300` – `3000` (begrenzt)
+| Seit          | v0.9.0
+| Bereich       | Server
+|===
+
+Abwurfgeschwindigkeit in Units pro Sekunde. Das Messer fällt außerdem wie eine Granate mit der Schwerkraft, daher sinken langsamere Messer über die Distanz stärker ab.
+
+.Beispiel
+[source,console]
+----
+set vg_fun_throwknives_speed 1200
+----
+
+[[_see_also_46]]
+==== Siehe auch
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_throwknives>>

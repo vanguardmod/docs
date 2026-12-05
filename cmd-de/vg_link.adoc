@@ -1,0 +1,68 @@
+// Source: vanguard PR #42 (unreleased, after v0.9.0):
+// src/game/g_vg_link.c (vg_Link_Cmd: checks, messages, log line),
+// src/game/g_vg_link_core.h (serverinfo contract with the website),
+// src/game/g_cmds_ext.c (command table row, flood protected) and
+// src/cgame/cg_consolecmds.c (tab completion). The website side is the
+// getstatus poller, which only trusts verified servers.
+[[cmd.vg_link]]
+=== vg_link
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Berechtigung  | jeder Spieler
+| Aufruf        | Client-Konsole (wird an den Server gesendet)
+| Seit          | das Release nach v0.9.0 (unveröffentlicht)
+| Bereich       | Client an Server
+|===
+
+Verknüpft die Spielidentität des Spielers mit einem Account auf {vg-website}. Den
+Code bekommst du auf der Account-Seite (siehe <<website-player-link>>):
+
+[source,console]
+----
+] /vg_link ABCD-1234
+----
+
+Groß-/Kleinschreibung, Bindestriche und Leerzeichen spielen keine Rolle, und die
+leicht verwechselbaren Buchstaben `I`, `L` und `O` zählen als `1`, `1` und `0`.
+Nach diesen Regeln muss der Code aus genau 8 Zeichen aus `0-9` und `A-Z` ohne
+`I L O U` bestehen.
+
+Die Mod kontaktiert die Website nicht. Sie veröffentlicht die Anfrage für
+120 Sekunden im öffentlichen Serverinfo-Schlüssel <<cvar.vg_link>> des Servers,
+als Hash aus dem Code und der `guid_sha256` des Spielers; die Website fragt
+jeden verifizierten Server einmal pro Minute ab und verknüpft den Spieler, wenn
+der Hash zu einem offenen Code des Accounts passt. Der Befehl funktioniert also
+nur auf einem Server, den die Website als verifiziert führt, und die Verknüpfung
+erscheint innerhalb von etwa einer Minute auf der Account-Seite. Die Anfrage
+übersteht einen Disconnect und einen Mapwechsel, der Spieler darf also direkt
+nach der Eingabe gehen.
+
+Was der Spieler sieht:
+
+* **Angenommen:** `Link request sent. Reload your account page on vanguardmod.com in about a minute.`
+* **Kein Code angegeben:** die Usage-Zeile mit der korrekten Syntax.
+* **Fehlerhafter Code:** `That is not a valid link code. ...` -- es wird nichts
+  veröffentlicht. Ob der Code *richtig* ist, prüft die Website; ein falscher,
+  aber korrekt geformter Code wird veröffentlicht und passt einfach nie.
+* **Erneut innerhalb von 10 Sekunden:** `Please wait N seconds before using /vg_link again.`
+  Jeder Versuch zählt, auch ein fehlerhafter.
+* **Kein gültiger `cl_guid`** (Bots, leere GUID, die Platzhalter `unknown` oder
+  `NO_GUID` alter 2.60b-Clients): `Your game client has no valid cl_guid (etkey), ...`
+  -- es gibt keine stabile Identität, die verknüpft werden könnte.
+* **Serverinfo fast voll:** `This server cannot take a link request right now (server info is full). ...`
+  Die Serverinfo ist auf 1024 Zeichen begrenzt und eine Anfrage belegt 90
+  davon, auf einem Server mit vielen Serverinfo-Schlüsseln passt also immer nur
+  eine Anfrage gleichzeitig; versuch es erneut, sobald sie abgelaufen ist
+  (höchstens 120 s), oder auf einem anderen Server.
+* **Deaktiviert** mit <<cvar.vg_link_enable>> `0`: `Account linking is disabled on this server.`
+
+Ein neues `/vg_link` desselben Spielers ersetzt die vorherige Anfrage. Der
+Code wird anderen Spielern nie angezeigt und nie ins Server-Log geschrieben;
+das Log erhält nur `vg_link: client N requested a link (c=<hash>)`.
+
+[[_see_also_101]]
+==== Siehe auch
+
+* <<website-player-link>>
+* <<cvar.vg_link>>, <<cvar.vg_link_enable>>

@@ -1,0 +1,88 @@
+[[cmd.vg_status]]
+=== vg_status
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Berechtigung  | rcon-Passwort oder Serverkonsole
+| Aufruf        | Serverkonsole, `/rcon`
+| Seit          | v0.7.0
+| Bereich       | Server
+|===
+
+Gibt den Zustand des Cup/Fun-Schalters aus: den Wert von
+<<cvar.vg_fun>>, den daraus folgenden Modus und jede `vg_fun_*`-Unter-Cvar, die das
+Spielmodul registriert hat, jeweils mit ihrem Cup-Standardwert. Der Cup-Standardwert
+ist der Wert, den das Spiel verwendet, solange <<cvar.vg_fun>> `0` ist, egal worauf
+die Cvar selbst gesetzt ist.
+
+Der Befehl nimmt keine Argumente. Er liest nur den Zustand und ändert
+nichts, daher kannst du ihn gefahrlos auf einem laufenden Match-Server ausführen. Die Ausgabe geht
+an die Serverkonsole (und zurück an den Client, wenn der Befehl über
+`/rcon` gesendet wurde).
+
+[[_output]]
+==== Ausgabe
+
+Auf einem v0.7.4-Server im Cup-Mode (`vg_fun 0`):
+
+[source]
+----
+========================================================
+  VG_FUN STATE
+--------------------------------------------------------
+  Master:           vg_fun = 0 (cup)
+  Registered:       20 sub-cvars
+    vg_fun_falldmg_dmg_10                (cup-default: 10)
+    vg_fun_falldmg_dmg_15                (cup-default: 15)
+    vg_fun_falldmg_dmg_25                (cup-default: 25)
+    vg_fun_falldmg_dmg_50                (cup-default: 50)
+    vg_fun_falldmg_gib_health            (cup-default: -175)
+    vg_fun_falldmg_delta_short           (cup-default: 7)
+    vg_fun_falldmg_delta_10              (cup-default: 38.75)
+    vg_fun_falldmg_delta_15              (cup-default: 48)
+    vg_fun_falldmg_delta_25              (cup-default: 58)
+    vg_fun_falldmg_delta_50              (cup-default: 67)
+    vg_fun_falldmg_delta_die             (cup-default: 77)
+    vg_fun_falldmg_kb_10                 (cup-default: 1000)
+    vg_fun_falldmg_kb_15                 (cup-default: 1000)
+    vg_fun_falldmg_kb_25                 (cup-default: 250)
+    vg_fun_falldmg_kb_50                 (cup-default: 1000)
+    vg_fun_doublejump                    (cup-default: 0)
+    vg_fun_doublejump_height             (cup-default: 270)
+    vg_fun_doublejump_classes            (cup-default: 0)
+    vg_fun_doublejump_stamina            (cup-default: 0)
+    vg_fun_fastreload_multiplier         (cup-default: 1.0)
+========================================================
+----
+
+Die Zeile `Master:` zeigt `(fun)` statt `(cup)`, wenn
+<<cvar.vg_fun>> `1` ist. `Registered:` zählt die Unter-Cvars, die das
+Spielmodul kennt; die Liste wächst mit jedem Release, das eine Fun-Mode-Funktion
+hinzufügt (v0.7.0 lieferte den Befehl mit leerer Registry aus und gab
+statt der Liste eine Platzhalterzeile `(none ...)` aus).
+
+Die Liste zeigt Cup-Standardwerte, nicht die aktuellen Werte. Um zu sehen, worauf eine
+Unter-Cvar gesetzt ist, frag sie direkt ab, z. B. `/rcon vg_fun_doublejump`.
+
+[[_examples_47]]
+==== Beispiele
+
+.Von einem verbundenen Client
+[source,console]
+----
+] /rconPassword YOUR-RCON-PASSWORD
+] /rcon vg_status
+----
+
+.An der Konsole des Dedicated Servers
+[source,console]
+----
+vg_status
+----
+
+[[_see_also_102]]
+==== Siehe auch
+
+* <<cvar.vg_fun>> — der Cup/Fun-Hauptschalter.
+* <<cup-vs-fun-mode>> — was die beiden Modi sperren und freischalten.
+* <<cmd.wg_status>> — der passende Befehl für das {wg-name}-Banner.

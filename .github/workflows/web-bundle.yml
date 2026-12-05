@@ -92,8 +92,13 @@ jobs:
           # book-de/ (German edition) exists from manual 0.6 on; older tags
           # do not have it and git archive fails on a missing path, so it is
           # only exported when the tag contains it.
+          # The same for the German reference pages cvar-de/ and cmd-de/
+          # (phase 2 of the German edition): the German chapters 6 and 7
+          # include them, so a tag that has them must export them too.
           DE=""
-          if git cat-file -e "$T:book-de" 2>/dev/null; then DE="book-de"; fi
+          for d in book-de cvar-de cmd-de; do
+            if git cat-file -e "$T:$d" 2>/dev/null; then DE="$DE $d"; fi
+          done
           git archive "$T" book $DE cvar cmd images theme | tar -x -C content
           # Releases older than the generated reference (v0.2.0 and before)
           # do not include Appendix B yet; add the same include line the

@@ -1,0 +1,37 @@
+[[cvar.g_floodWait]]
+=== g_floodWait
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `1000`
+| Typ           | int (Millisekunden)
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | Spielmodul ({etl-name})
+| Im Cup-Mode   | einstellbar
+| Bereich       | Server
+|===
+
+Länge des gleitenden Zeitfensters in Millisekunden, das der
+<<cvar.g_floodProtection,Flood-Schutz der Mod>> verwendet. Ein Client darf
+innerhalb dieses Fensters <<cvar.g_floodLimit>> Chat-Befehle absetzen, bevor
+er gedrosselt wird.
+
+Der Standardwert `1000` (eine Sekunde) erlaubt zusammen mit dem Standardwert
+`g_floodLimit 5` bis zu fünf Chatzeilen pro Sekunde und Client. Höhere Werte
+vergrößern das Fenster und tolerieren kurze Schübe, auf die Ruhe folgt;
+niedrigere Werte bestrafen schon kurze Schübe.
+
+[[_examples_31]]
+==== Beispiele
+
+.Standardwert
+[source]
+----
+set g_floodWait 1000
+----
+
+[[_see_also_84]]
+==== Siehe auch
+
+* <<cvar.g_floodProtection>>
+* <<cvar.g_floodLimit>>

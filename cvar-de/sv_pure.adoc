@@ -1,0 +1,44 @@
+[[cvar.sv_pure]]
+=== sv_pure
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `1` (aktiviert)
+| Typ           | bool (`0` oder `1`)
+| Flags         | `CVAR_SYSTEMINFO`
+| Herkunft      | Engine ({et-name} / {etl-name})
+| Im Cup-Mode   | sollte `1` bleiben
+| Bereich       | Server
+|===
+
+Wenn aktiviert, verlangt der Server von jedem verbindenden Client, dass er
+genau dieselben Paks (PK3-Archive) lädt wie der Server — keine zusätzlichen,
+keine ersetzten. Clients, die die Prüfung nicht bestehen, werden abgewiesen.
+
+Das ist eine grundlegende Anti-Cheat-Maßnahme: Sie verhindert, dass ein
+Client ein eigenes Asset-Paket verwendet, das zum Beispiel Wandgeometrie
+entfernt oder Spielermodelle gegen besonders gut sichtbare Versionen
+austauscht. Jede cup-taugliche Konfiguration **muss** das auf `1` lassen.
+
+[CAUTION]
+====
+Wenn du `sv_pure` deaktivierst, können verbindende Clients veränderte Assets
+verwenden, die der Server nicht prüfen kann. Betrachte `sv_pure 0` als reine
+Debugging-Einstellung. {wg-name} (der Anti-Cheat von {vg-name}) ersetzt
+`sv_pure` nicht — beides greift.
+====
+
+[[_examples_21]]
+==== Beispiele
+
+.Standard (richtig für fast jeden Server)
+[source]
+----
+set sv_pure 1
+----
+
+[[_see_also_74]]
+==== Siehe auch
+
+* <<cvar.sv_allowDownload>>
+* <<wolfguard>>

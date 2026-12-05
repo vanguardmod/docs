@@ -1,0 +1,25 @@
+[[cvar.vg_fun_falldmg_delta_10]]
+=== vg_fun_falldmg_delta_10
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `38.75`
+| Typ           | float
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name}
+| Im Cup-Mode   | ignoriert; der Engine-Wert `38.75` gilt, solange <<cvar.vg_fun>> `0` ist
+| Wertebereich  | `0` – `1000`
+| Seit          | v0.7.4 (gebaut als v0.7.3; eine v0.7.3 wurde nie veröffentlicht)
+| Bereich       | Server
+|===
+
+Schwelle für den Landeaufprall. Eine Landung, deren Aufprall-`delta` (grob die quadrierte Landegeschwindigkeit / 10000) *über* diesem Wert liegt, löst `EV_FALL_DMG_10` aus — und die horizontale Geschwindigkeit des Spielers wird auf null gesetzt.
+
+Die Schwellen werden von `die` abwärts geprüft und der erste Treffer gewinnt, halte sie also aufsteigend: `short < 10 < 15 < 25 < 50 < die`. Alle um etwa 20 % anzuheben passt gut zu einer höheren <<cvar.vg_fun_doublejump_height>>.
+
+Nur der Server wertet Landungen aus, eine Synchronisation mit dem Client ist also nicht nötig.
+
+[[_see_also_27]]
+==== Siehe auch
+
+* <<cvar.vg_fun>>

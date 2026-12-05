@@ -1,0 +1,30 @@
+[[cvar.cg_vanguardDevHitboxes]]
+=== cg_vanguardDevHitboxes
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `1`
+| Typ           | bool (`0` oder `1`)
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name} (Client-Spielmodul)
+| Seit          | v0.4.3
+| Bereich       | Client
+|===
+
+Clientseitiger Filter für das Entwickler-Hitbox-Overlay: Mit `1` zeichnet der Client
+die klassischen Engine-Bounding-Boxes (Kopf, Körper, Beine) aller
+anderen Spieler als Drahtgitter. Das Overlay erscheint nur, solange der Server
+<<cvar.vanguard_dev>> auf `1` gesetzt hat; auf jedem anderen Server bewirkt diese Cvar
+nichts.
+
+`0` blendet diese Boxen aus. Die Cvar arbeitet unabhängig von
+<<cvar.cg_vanguardDevMultibox>>, sodass ein Spieler die Engine-Boxen,
+die Multi-Region-Kapseln, beides oder keines von beiden anzeigen kann. Jeder Wert außer `0`
+gilt als eingeschaltet.
+
+[[_see_also_2]]
+==== Siehe auch
+
+* <<cvar.vanguard_dev>>
+* <<cvar.cg_vanguardDevMultibox>>
+* <<cvar.cg_vanguardDevAlpha>>

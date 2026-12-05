@@ -7,9 +7,10 @@
 // same pull request (docs/CLAUDE.md). Comments stay English: they are for
 // maintainers, not readers.
 //
-// Phase 1: the cvar/ and cmd/ reference pages and the Appendix C tables
-// are included in English; phase 2 adds cvar-de/ and cmd-de/ (see
-// README.md, "Editions").
+// Phase 2: the cvar/command reference pages are translated in cvar-de/
+// and cmd-de/ (same file names and ids as cvar/ and cmd/), the Appendix C
+// tables in book-de/appendix-c-etl-server-cvars.adoc (see README.md,
+// "Editions").
 = VanguardMod Handbuch
 wahke <https://wolffiles.eu>
 {vg-version}, {docdate}
@@ -82,10 +83,7 @@ v1.0.0 markiert den **Beta**-Meilenstein mit einem stabilen Cvar-Vertrag.
 [NOTE]
 ====
 Dies ist die deutsche Ausgabe. Die englische Ausgabe ist die Originalfassung;
-bei Abweichungen gilt sie. Die Referenzseiten (die einzelnen Cvar- und
-Befehlsseiten in <<cvars>> und <<commands>> sowie die Tabellen in
-<<etl-server-cvars>>) sind noch englisch; sie werden in einem späteren
-Schritt übersetzt.
+bei Abweichungen gilt sie.
 ====
 
 include::01-intro.adoc[leveloffset=+1]

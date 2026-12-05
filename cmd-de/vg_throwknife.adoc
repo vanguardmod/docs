@@ -1,0 +1,51 @@
+// Source: vanguard v0.9.0, src/game/g_vg_throwknife.c (vg_ThrowKnife_Cmd,
+// file header "Input -- why a client command and not a button"),
+// src/game/g_cmds_ext.c (command table row) and src/cgame/cg_weapons.c
+// (CG_AltWeapon_f sends the command for weapalt with the knife). The
+// tunables are documented on the vg_fun_throwknives* cvar pages (docs
+// PR #32); this page only covers the command.
+[[cmd.vg_throwknife]]
+=== vg_throwknife
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Berechtigung  | jeder Spieler
+| Aufruf        | Client-Konsole (wird an den Server gesendet) oder eine Tastenbelegung
+| Seit          | v0.9.0
+| Bereich       | Client an Server
+|===
+
+Wirft das Messer, das der Spieler in der Hand hält, auf einem Server, der
+Wurfmesser erlaubt (<<cvar.vg_fun>> `1` und <<cvar.vg_fun_throwknives>>
+`1`). Spieler tippen den Befehl selten: Mit ausgewähltem Messer sendet die
+Alt-Fire-Taste (`weapalt`, standardmäßig MOUSE2) denselben Befehl. Eine
+direkte Belegung funktioniert ebenfalls, auch mit einem Client, der nicht
+das cgame von {vg-name} ausführt:
+
+[source,console]
+----
+] /bind f vg_throwknife
+----
+
+Was passiert:
+
+* **Funktion aus** (jeder Cup-Server und Fun-Server ohne
+  `vg_fun_throwknives 1`): Der Spieler erhält die Konsolenzeile
+  `Throwing knives are disabled on this server (fun mode feature: vg_fun 1 + vg_fun_throwknives 1).`
+  Auf einem solchen Server macht `weapalt` mit dem Messer dasselbe wie vorher.
+* **Andere Waffe ausgewählt:** `Select your knife to throw it.`
+* **Als Zuschauer, tot, im Limbo, während einer Pause, an einem montierten MG:**
+  Es passiert nichts.
+* Andernfalls fliegt das Messer im Bogen, verursacht beim ersten getroffenen
+  Spieler Schaden (<<cvar.vg_fun_throwknives_damage>>, Multiplikatoren der
+  Trefferzonen gelten), zählt als Messer-Kill und bleibt danach auf dem
+  Boden liegen; wer darüberläuft, bekommt ein Messer zurück. Jeder Spieler
+  hat <<cvar.vg_fun_throwknives_count>> Messer pro Leben.
+
+Bots werfen nie: Sie senden keine Client-Befehle.
+
+[[_see_also_103]]
+==== Siehe auch
+
+* <<cvar.vg_fun_throwknives>> und ihre Unter-Cvars -- die Stellschrauben.
+* <<cup-vs-fun-mode>>

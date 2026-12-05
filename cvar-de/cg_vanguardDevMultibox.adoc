@@ -1,0 +1,27 @@
+[[cvar.cg_vanguardDevMultibox]]
+=== cg_vanguardDevMultibox
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `1`
+| Typ           | bool (`0` oder `1`)
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name} (Client-Spielmodul)
+| Seit          | v0.4.3
+| Bereich       | Client
+|===
+
+Clientseitiger Filter für das Entwickler-Hitbox-Overlay: Mit `1` zeichnet der Client
+die {vg-name}-Multi-Region-Kapseln (siehe <<multiregion-hitbox>>) aller
+anderen Spieler. Wie alle Teile des Overlays erscheinen sie nur, solange
+der Server <<cvar.vanguard_dev>> auf `1` gesetzt hat.
+
+`0` blendet die Kapseln aus. Die Cvar wirkt unabhängig von
+<<cvar.cg_vanguardDevHitboxes>>. Jeder Wert außer `0` gilt als an.
+
+[[_see_also_3]]
+==== Siehe auch
+
+* <<cvar.vanguard_dev>>
+* <<cvar.cg_vanguardDevHitboxes>>
+* <<cvar.cg_vanguardDevAlpha>>

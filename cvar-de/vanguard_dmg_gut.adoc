@@ -1,0 +1,23 @@
+[[cvar.vanguard_dmg_gut]]
+=== vanguard_dmg_gut
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `1.1`
+| Typ           | float (Multiplikator)
+| Flags         | `CVAR_ARCHIVE`
+| Seit          | v0.3.3
+| Bereich       | Server
+|===
+
+Schadensmultiplikator für Treffer, die auf den Impactpoint
+`GUT` (3) aufgelöst werden (siehe <<multiregion-hitbox>>). Der Schaden der Waffe wird mit
+diesem Wert multipliziert. Nicht latched: Eine Änderung gilt ab dem nächsten Treffer.
+
+Wird nur verwendet, solange `vanguard_hitbox_mode` `1` ist.
+
+[[_see_also_10]]
+==== Siehe auch
+
+* <<cvar.vanguard_dmg_default>>
+* <<multiregion-hitbox>>

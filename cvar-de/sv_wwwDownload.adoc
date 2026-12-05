@@ -1,0 +1,39 @@
+[[cvar.sv_wwwDownload]]
+=== sv_wwwDownload
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `0` (deaktiviert)
+| Typ           | bool (`0` oder `1`)
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | Engine ({et-name} / {etl-name})
+| Im Cup-Mode   | einstellbar
+| Bereich       | Server
+|===
+
+Aktiviert den HTTP-Redirect-Weg des Auto-Download-Systems. Bei `1` weist
+der Server einen Client, dem ein Pak fehlt, an, die Datei über einfaches
+HTTP von der URL in <<cvar.sv_wwwBaseURL>> zu holen, statt sie über den
+langsamen UDP-Kanal im Spielprotokoll zu streamen.
+
+Das erfordert <<cvar.sv_allowDownload>> = `1` und eine funktionierende
+<<cvar.sv_wwwBaseURL>>. Schlägt der HTTP-Abruf fehl, fällt die Engine auf
+UDP zurück, sofern <<cvar.sv_wwwDlDisconnected>> nicht gesetzt ist.
+
+[[_examples_23]]
+==== Beispiele
+
+.Public-Server mit HTTP-Mirror
+[source]
+----
+set sv_allowDownload  1
+set sv_wwwDownload    1
+set sv_wwwBaseURL     "http://example.org/etpaks"
+----
+
+[[_see_also_76]]
+==== Siehe auch
+
+* <<cvar.sv_wwwBaseURL>>
+* <<cvar.sv_wwwDlDisconnected>>
+* <<cvar.sv_allowDownload>>

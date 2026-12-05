@@ -1,0 +1,75 @@
+[[cvar.vg_fun]]
+=== vg_fun
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `0`
+| Typ           | bool (`0` oder `1`)
+| Flags         | `CVAR_ARCHIVE` `CVAR_LATCH` `CVAR_SERVERINFO`
+| Herkunft      | {vg-name}
+| Seit          | v0.7.0
+| Bereich       | Server
+|===
+
+Hauptschalter zwischen **Cup-Mode** und **Fun-Mode** (siehe <<cup-vs-fun-mode>>).
+Das ist die wichtigste Konfigurations-Cvar auf einem {vg-name}-Server.
+
+`vg_fun 0` *(Standardwert — Cup-Mode)*::
+  Strenges, ESL-konformes Profil. Jede `vg_fun_*`-Unter-Cvar wird ignoriert, und
+  es gilt der Engine-Wert, egal was `cfg` oder `rcon` gesetzt hat. Stats-Ereignisse
+  werden mit `mode=cup` markiert und fließen in das Cup-Leaderboard ein.
+
+`vg_fun 1` *(Fun-Mode)*::
+  Der Funktionsumfang für Public-Server ist freigeschaltet. Alle `vg_fun_*`-Unter-Cvars
+  wirken. Stats-Ereignisse werden mit `mode=fun` markiert und fließen in das
+  Fun-Leaderboard ein, das auf den Spielerprofilen unter {vg-website} getrennt
+  angezeigt wird.
+
+Die Cvar ist **latched**: Eine Änderung wirkt erst beim nächsten `map_restart`
+oder Mapwechsel, nie mitten in einem laufenden Match.
+
+[IMPORTANT]
+====
+{wg-name} ist **in beiden Modi aktiv**. Es gibt keinen „Fun“ ohne Anti-Cheat.
+====
+
+[[_how_the_mode_is_visible]]
+==== Wie der Modus sichtbar ist
+
+* Das Banner der Serverkonsole zeigt beim Start `Mode: cup-orthodox` oder
+  `Mode: fun-public`, und bei jedem Map-Start wird die Log-Zeile
+  `VG_Fun: mode=cup|fun (...)` ausgegeben.
+* `vg_fun` ist eine `CVAR_SERVERINFO`-Cvar, daher sehen Spieler sie im
+  Serverbrowser und über `serverstatus`, bevor sie sich verbinden.
+* Der Serverkonsolen-Befehl `vg_status` gibt den Modus und jede
+  registrierte Unter-Cvar mit ihrem Cup-Standardwert aus.
+
+[[_examples_6]]
+==== Beispiele
+
+.Reiner Cup-Server
+[source,console]
+----
+set vg_fun 0
+----
+
+.Öffentlicher Fun-Server
+[source,console]
+----
+set vg_fun 1
+set vg_fun_doublejump 1
+set vg_fun_falldmg_dmg_50 40
+set vg_fun_falldmg_gib_health -300
+----
+
+.Einen laufenden Server umschalten
+[source,console]
+----
+rcon vg_fun 1
+rcon map_restart
+----
+
+[[_see_also_22]]
+==== Siehe auch
+
+* <<cup-vs-fun-mode>> — die vollständige Liste der Unter-Cvars

@@ -1,0 +1,29 @@
+[[cvar.vg_fun_falldmg_dmg_25]]
+=== vg_fun_falldmg_dmg_25
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `25`
+| Typ           | int
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name}
+| Im Cup-Mode   | ignoriert; der Engine-Wert `25` gilt, solange <<cvar.vg_fun>> `0` ist
+| Wertebereich  | `0` – `200` (Bereich des Config-Builders)
+| Seit          | v0.7.1
+| Bereich       | Server
+|===
+
+Schaden bei einem *schweren* Sturz, also einer Landung im Band `EV_FALL_DMG_25`. Welche Landungen in dieses Band fallen, legt <<cvar.vg_fun_falldmg_delta_25>> fest.
+
+.Beispiel
+[source,console]
+----
+set vg_fun 1
+set vg_fun_falldmg_dmg_25 20    // public profile: -20%
+----
+
+[[_see_also_35]]
+==== Siehe auch
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_falldmg_gib_health>>

@@ -1,0 +1,37 @@
+// Source: vanguard PR #42 (unreleased, after v0.9.0):
+// src/game/g_cvars.c (gameCvarTable row, CVAR_ARCHIVE, deliberately not
+// serverinfo) and src/game/g_vg_link.c (vg_Link_Cmd refusal,
+// vg_Link_Frame withdraws pending requests).
+[[cvar.vg_link_enable]]
+=== vg_link_enable
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `1`
+| Typ           | bool (`0` oder `1`)
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name}
+| Seit          | das Release nach v0.9.0 (unveröffentlicht)
+| Bereich       | Server
+|===
+
+Schaltet den Spielerbefehl <<cmd.vg_link>> ein oder aus.
+
+`1` *(Standardwert)*::
+  Spieler können ihre Spielidentität mit ihrem Konto auf {vg-website}
+  verknüpfen. Der Server veröffentlicht nur Hashes im Serverinfo-Key
+  <<cvar.vg_link>>; von sich aus sendet er nichts an die Website.
+
+`0`::
+  `/vg_link` antwortet `Account linking is disabled on this server.`, und
+  noch ausstehende Anfragen werden sofort zurückgezogen (der Key
+  <<cvar.vg_link>> wird geleert). Wirkt sofort, kein Mapwechsel nötig.
+
+Die Cvar ist nicht Teil der Serverinfo: Die Website braucht nur den Key
+<<cvar.vg_link>>.
+
+[[_see_also_50]]
+==== Siehe auch
+
+* <<cmd.vg_link>>
+* <<website-player-link>>

@@ -1,0 +1,41 @@
+[[cvar.sv_privateClients]]
+=== sv_privateClients
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `0`
+| Typ           | int
+| Flags         | `CVAR_SERVERINFO`
+| Herkunft      | Engine ({et-name} / {etl-name})
+| Im Cup-Mode   | einstellbar
+| Bereich       | Server
+|===
+
+Anzahl der <<cvar.sv_maxclients,Slots insgesamt>>, die für Clients
+reserviert sind, die sich mit dem richtigen <<cvar.sv_privatePassword,privaten
+Passwort>> verbinden. Damit sicherst du Admins und Freunden den Zugang zu
+einem vollen Public-Server oder reservierst auf einem Cup-Server Slots für
+Cup-Referees.
+
+Setzt du `sv_privateClients` auf `N`, werden die obersten `N` Slots aus
+`sv_maxclients` herausgenommen — öffentliche Clients sehen im Browser nur
+`sv_maxclients - N` freie Slots. Die Engine setzt die Reservierung beim
+Verbinden durch.
+
+[[_examples_13]]
+==== Beispiele
+
+.Public-Server mit 4 reservierten Admin-Slots von insgesamt 24
+[source]
+----
+set sv_maxclients      24
+set sv_privateClients  4
+set sv_privatePassword "CHANGEME-private"
+----
+
+[[_see_also_66]]
+==== Siehe auch
+
+* <<cvar.sv_maxclients>>
+* <<cvar.sv_privatePassword>>
+* <<cvar.g_password>>

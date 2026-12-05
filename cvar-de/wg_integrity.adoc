@@ -1,0 +1,48 @@
+[[cvar.wg_integrity]]
+=== wg_integrity
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | von der Mod gesetzt (`ok` oder `weak:<list>`)
+| Typ           | string, schreibgeschützt
+| Flags         | `CVAR_SERVERINFO` `CVAR_ROM`
+| Herkunft      | {vg-name} ({wg-name}, Host-Seite)
+| Seit          | v0.8.0
+| Bereich       | Server (für Clients sichtbar)
+|===
+
+Ein schreibgeschützter Status, den der Server in seiner Serverinfo veröffentlicht: ob
+vier grundlegende Sicherheitseinstellungen vorhanden sind. Admins können ihn nicht setzen; die Mod
+berechnet ihn eine Sekunde nach dem Start jeder Map und danach alle fünf
+Sekunden:
+
+[cols="1,1,3",options="header",frame=all]
+|===
+| Cvar             | Erforderlich | Warum
+
+| `sv_pure`        | `1` | Clients müssen die pk3-Dateien des Servers verwenden.
+| `sv_cheats`      | `0` | Keine Cheat-Cvars (noclip, timescale, ...).
+| `g_antiwarp`     | `1` | Mildert Lag-Switches und Warping.
+| `sv_wh_active`   | `1` | Der Anti-Wallhack der Engine: Spieler, die hinter Wänden verborgen sind, werden nicht an Clients gesendet.
+|===
+
+Der Wert ist `ok`, wenn alle vier erfüllt sind, sonst `weak:`, gefolgt von den
+Namen der nicht erfüllten Einstellungen, durch Kommas getrennt, zum Beispiel
+`weak:sv_cheats,sv_wh_active`. Das Log erhält eine Zeile pro Spielstart (Map-Laden,
+`map_restart`, Neustart nach dem Warmup) und eine pro Änderung, nie eine
+pro Prüfung (siehe <<wolfguard-integrity>>), und <<cmd.wg_status>> listet jede Einstellung mit
+ihrem aktuellen und dem erforderlichen Wert auf.
+
+[NOTE]
+====
+`wg_integrity` ist eine **Selbstauskunft** des Servers. Ein modifizierter Build kann
+sie alles Mögliche behaupten lassen. Sie ist eine Information für Spieler, Server-Tracker und
+die Website -- sie ist *keine* Behauptung „{wg-name}-geschützt“. Dieser Status
+kommt ausschließlich vom {wg-name}-Backend.
+====
+
+[[_see_also_58]]
+==== Siehe auch
+
+* <<wolfguard-integrity>>
+* <<cvar.sv_pure>>

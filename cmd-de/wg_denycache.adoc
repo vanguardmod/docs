@@ -1,0 +1,94 @@
+// Source: vanguard v0.9.0, src/game/wolfguard/wg_bridge.c
+// (wgb_DenyCacheCmd, wgb_ConsoleCommand) and docs/WG_BRIDGE.md §8. The
+// command is handled inside the bridge provider, not in a command table:
+// with wg_bridge "" the bridge is inert and the engine answers "unknown
+// command". The list rounds the ban end up to the minute since the rc1
+// fix, like the player message (WG_Msg_FormatUtcCeil).
+[[cmd.wg_denycache]]
+=== wg_denycache
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Berechtigung  | rcon-Passwort oder Serverkonsole
+| Aufruf        | Serverkonsole, `/rcon`
+| Seit          | v0.9.0
+| Bereich       | Server; nur solange <<cvar.wg_bridge>> gesetzt ist
+|===
+
+Listet den {wg-name}-*Deny-Cache* auf -- die Banns, die dieser Server beim
+Verbinden abweist -- oder hebt einen Bann auf diesem Server auf. Was der
+Deny-Cache ist und wann er greift, beschreibt <<wolfguard-denycache>>.
+
+[source]
+----
+wg_denycache
+wg_denycache remove <WG-XXXX-XXXX | GUID hash or a prefix of at least 8 hex digits>
+----
+
+Der Befehl gehört zur {wg-name}-Bridge. Ist <<cvar.wg_bridge>>
+leer (der Standardwert), gibt es keinen Deny-Cache, und der Server antwortet
+mit `Unknown command`. Er funktioniert auch, wenn der Agent nicht läuft --
+genau dann, wenn ein Admin ihn vielleicht braucht.
+
+[[_listing]]
+==== Auflisten
+
+Ohne Argumente gibt der Befehl die Anzahl der Einträge, die Datei
+und bis zu 64 Einträge aus: die ersten 16 Hex-Ziffern des GUID-Hashs, die
+Stufe, die Bann-ID, das Bann-Ende in UTC und den öffentlichen Grund.
+
+[source]
+----
+deny cache: 2 entries (/home/et/.etlegacy/vanguard/wolfguard/denycache)
+  e64517ce20ff9494 TEMP_BAN   WG-7K2M-Q9XE until 2026-12-05 22:31 "cheat detection"
+  0b9d2a71c4e8f5a3 GLOBAL_BAN WG-3H8R-T2VW until - "cheat detection"
+----
+
+Die Endzeit wird auf die volle Minute aufgerundet, genau wie in der
+Bann-Nachricht an den Spieler und in der Log-Zeile `WolfGuard: act`, sodass alle drei
+dieselbe Zeit zeigen. `until -` bedeutet kein Ende (ein globaler Bann ohne
+Enddatum). Ein Bann ohne ID zeigt `(pending)`. Die Werte oben sind
+erfunden.
+
+[[_removing]]
+==== Entfernen
+
+`remove` nimmt entweder eine Bann-ID der Form `WG-XXXX-XXXX` oder den GUID-Hash
+-- die vollen 64 Hex-Ziffern oder ein Präfix von mindestens 8 (Groß- oder
+Kleinschreibung). Jeder passende Eintrag wird entfernt, die Datei sofort
+neu geschrieben, und die Aktion wird in der Konsole und im Game-Log protokolliert:
+
+[source]
+----
+WolfGuard: bridge: deny cache: 1 entries removed by console command (WG-7K2M-Q9XE), 1 left
+----
+
+Das Entfernen ist **lokal und womöglich nicht von Dauer**: Der nächste
+vollständige Sync des Agents bringt jeden Bann zurück, den seine eigene Liste
+noch enthält. Ein globaler Bann wird auf der Website aufgehoben, nicht auf
+einem Gameserver.
+
+Alles andere gibt die Usage-Zeile aus:
+
+[source]
+----
+usage: wg_denycache [remove <WG-XXXX-XXXX | guid_sha256 or a prefix of >= 8 hex>]
+----
+
+[[_examples_48]]
+==== Beispiele
+
+[source,console]
+----
+] /rconPassword YOUR-RCON-PASSWORD
+] /rcon wg_denycache
+] /rcon wg_denycache remove WG-7K2M-Q9XE
+] /rcon wg_denycache remove e64517ce
+----
+
+[[_see_also_105]]
+==== Siehe auch
+
+* <<wolfguard-denycache>> -- was der Deny-Cache ist und wo er liegt.
+* <<cmd.wg_status>> -- die Zeile `Deny cache:`.
+* <<cmd.wg_players>> -- abgewiesene Verbindungen der aktuellen Map.

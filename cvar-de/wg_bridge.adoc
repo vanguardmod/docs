@@ -1,0 +1,84 @@
+// Source: vanguard v0.9.0, src/game/wolfguard/wg_host.c (registration,
+// CVAR_INIT), wg_bridge.c / wg_bridge_io.c (socket, peer check, HMAC),
+// docs/WG_BRIDGE.md §1-3 and §8. CVAR_INIT is the security point: an rcon
+// user must not be able to point the bridge at a fake agent, so the page
+// says "command line" everywhere instead of "server.cfg".
+[[cvar.wg_bridge]]
+=== wg_bridge
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | leer (Bridge aus)
+| Typ           | string (Pfad oder Pipe-Name)
+| Flags         | `CVAR_INIT`
+| Herkunft      | {vg-name} ({wg-name}-Bridge)
+| Im Cup-Mode   | funktioniert im Cup- und im Fun-Mode gleich
+| Seit          | v0.9.0
+| Bereich       | Server
+|===
+
+Wo die {wg-name}-*Bridge* den lokalen {wg-name}-Agent findet: der Pfad
+eines Unix-Domain-Sockets unter Linux und macOS (zum Beispiel
+`/run/wolfguard/wg.sock`) oder eine Named Pipe unter Windows (zum Beispiel
+`\\.\pipe\wolfguard`). Die Bridge ist der offene Teil von {vg-name}, der
+den Gameserver mit einem Agent-Prozess auf derselben Maschine verbindet;
+siehe <<wolfguard-bridge>>.
+
+leer *(Standard)*::
+  Die Bridge ist aus und völlig untätig: kein Socket, keine Log-Zeile,
+  keine Zusatzarbeit pro Spielerbefehl, kein Deny-Cache, keine
+  Serverinfo-Schlüssel <<cvar.wg_agent>> und <<cvar.wg_proof>>. {wg-name}
+  kickt oder bannt niemals jemanden. Das Startbanner zeigt
+  `Provider: bridge off (no enforcement)`. Das ist heute der richtige Wert
+  für jeden Server: **Der {wg-name}-Agent ist noch nicht öffentlich
+  verfügbar**.
+ein Pfad oder Pipe-Name::
+  Die Bridge verbindet sich mit dem Agent unter dieser Adresse, versucht es
+  mit wachsender Verzögerung erneut (1 s, verdoppelt bis 30 s), solange kein
+  Agent antwortet, und setzt die Urteile des Agents um, sobald er sich
+  authentifiziert hat (<<wolfguard-enforcement>>). Bekannte Banns aus dem
+  Deny-Cache werden beim Verbinden abgewiesen, selbst während der Agent
+  nicht läuft (<<wolfguard-denycache>>).
+
+`CVAR_INIT` bedeutet, dass der Wert nur beim Serverstart gesetzt werden kann:
+auf der Kommandozeile (`+set wg_bridge ...`) oder in einer Config-Datei, die
+die Kommandozeile vor dem Laden der ersten Map ausführt. Sobald das
+Spielmodul geladen ist, lässt er sich nicht mehr ändern, weder über rcon
+noch in der Konsole, sodass niemand mit dem rcon-Passwort die Bridge auf
+einen gefälschten Agent umlenken kann.
+
+Bevor irgendein Spielereignis gesendet wird, muss der Agent zwei Prüfungen
+bestehen: Das Betriebssystem bestätigt, dass der Agent-Prozess als Eigentümer
+des Verzeichnisses läuft, das den Socket enthält (unter Windows: das
+Verzeichnis der Secret-Datei), und beide Seiten beweisen mit einer
+HMAC-SHA-256-Challenge, dass sie das gemeinsame Secret kennen (siehe
+<<cvar.wg_bridge_secret>>). Das Spiel wartet nie auf den Agent: Fehlt er,
+ist er langsam oder defekt, spielt der Server weiter, als wäre die Bridge
+aus (abgesehen vom Deny-Cache).
+
+Der Agent erhält niemals einen Spielernamen, eine IP-Adresse oder eine rohe
+GUID -- nur Slot-Nummern, Session-IDs und `guid_sha256`, den SHA-256-Hash
+der `cl_guid` des Spielers.
+
+[[_examples_7]]
+==== Beispiele
+
+.Linux-Server mit einem Agent, der auf `/run/wolfguard/wg.sock` lauscht
+[source,console]
+----
+./etlded +set fs_game vanguard +set wg_bridge /run/wolfguard/wg.sock +exec server.cfg +map oasis
+----
+
+.Die Bridge mit dem offenen Test-Agent ausprobieren (siehe <<wolfguard-bridge-test>>)
+[source,console]
+----
+tools/wg_test_agent.py --socket /tmp/wg/wg.sock
+./etlded +set fs_game vanguard +set wg_bridge /tmp/wg/wg.sock +map oasis
+----
+
+[[_see_also_54]]
+==== Siehe auch
+
+* <<wolfguard-bridge>> -- was die Bridge tut und garantiert.
+* <<cvar.wg_bridge_secret>> -- die Datei mit dem gemeinsamen Secret.
+* <<cmd.wg_status>> -- der aktuelle Zustand von Bridge und Agent.
