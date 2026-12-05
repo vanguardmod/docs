@@ -1,0 +1,35 @@
+// Source: vanguard fun group A, items & classes (v0.13.0):
+// src/game/g_vg_fun_adrenshare.c (vg_FunAdren_Cmd, refusal messages)
+// and src/game/g_cmds_ext.c (command table row: not during the
+// intermission, flood-protected).
+[[cmd.vg_adrenother]]
+=== vg_adrenother
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Privilege     | every player
+| Source        | client console (sent to the server)
+| Since         | v0.13.0
+| Scope         | client to server
+|===
+
+Gives your adrenaline to the teammate you aim at. Only works on a fun
+server with bit `2` of <<cvar.vg_fun_adrenshare>> set, for a living
+medic with adrenaline. The teammate must be alive and within
+<<cvar.vg_fun_adrenshare_range>> units. It costs the same charge as a
+normal adrenaline shot. It takes no arguments; bind it to a key:
+
+[source,console]
+----
+bind h vg_adrenother
+----
+
+When it is refused, the player gets the reason, for example
+`Aim at a living teammate close to you.` or
+`Not enough charge for adrenaline yet.`
+
+[[vg_adrenother-see-also]]
+==== See also
+
+* <<fun-mode-adrenshare>>
+* <<cvar.vg_fun_adrenshare>>

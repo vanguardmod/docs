@@ -1,0 +1,36 @@
+// Source: vanguard fun group A, items & classes (v0.13.0):
+// src/game/g_vg_fun_a.c (vg_FunA_RegisterCvars registration,
+// vg_FunA_Refresh clamps), src/game/g_vg_fun_classsteal.c (behaviour) and
+// docs/VG_FUN_MODE.md "Fun mode: items & classes".
+[[cvar.vg_fun_classsteal_charge]]
+=== vg_fun_classsteal_charge
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default     | `0`
+| Type        | bool
+| Flags       | `CVAR_ARCHIVE`
+| Origin      | {vg-name}
+| In cup mode | ignored; the feature is off while <<cvar.vg_fun>> is `0`
+| Range       | `0` / `1`
+| Since       | v0.13.0
+| Scope       | server
+|===
+
+Class take-over: `1` keeps the player's charge bar; `0` the bar of the new class starts empty, so a take-over never skips a charge time.
+
+More in <<fun-mode-classsteal>>.
+
+[[vg_fun_classsteal_charge-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun_classsteal_charge 1
+----
+
+[[vg_fun_classsteal_charge-see-also]]
+==== See also
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_classsteal>>

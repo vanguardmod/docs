@@ -1,0 +1,37 @@
+// Source: vanguard fun group A, items & classes (v0.13.0):
+// src/game/g_vg_fun_a.c (vg_FunA_RegisterCvars registration,
+// vg_FunA_Refresh clamps), src/game/g_vg_fun_livesteal.c (behaviour) and
+// docs/VG_FUN_MODE.md "Fun mode: items & classes".
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_livesteal_notify]]
+=== vg_fun_livesteal_notify
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert | `1`
+| Typ          | bool
+| Flags        | `CVAR_ARCHIVE`
+| Herkunft     | {vg-name}
+| Im Cup-Mode  | ignoriert; die Funktion ist aus, solange <<cvar.vg_fun>> `0` ist
+| Wertebereich | `0` / `1`
+| Seit         | v0.13.0
+| Bereich      | Server
+|===
+
+Uniform von hinten stehlen: das Opfer benachrichtigen ("Jemand hat deine Uniform gestohlen!", ohne Namen des Diebs).
+
+Mehr dazu in <<fun-mode-livesteal>>.
+
+[[vg_fun_livesteal_notify-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun_livesteal_notify 0
+----
+
+[[vg_fun_livesteal_notify-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_livesteal>>

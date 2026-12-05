@@ -1,0 +1,52 @@
+// Source: vanguard fun group A, items & classes (v0.13.0):
+// src/game/g_vg_fun_drop.c (vg_FunDrop_Cmd, refusal rules) and
+// src/game/g_cmds_ext.c (command table row).
+// German counterpart of cmd/vg_drop.adoc; keep the ids equal.
+[[cmd.vg_drop]]
+=== vg_drop
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Berechtigung  | jeder Spieler
+| Aufruf        | Client-Konsole (wird an den Server gesendet)
+| Seit          | v0.13.0
+| Bereich       | Client an Server
+|===
+
+Wirft einen Gegenstand für deine Teamkameraden ab. Funktioniert nur auf
+einem Fun-Server mit eingeschaltetem <<cvar.vg_fun_drop>> (jede Art von
+Gegenstand hat ihr eigenes Bit).
+
+[source,console]
+----
+vg_drop [weapon|nade|clip]
+----
+
+* `weapon` (`w`) wirft die Waffe in deiner Hand samt geladenem Magazin
+  ab, wie beim normalen Abwurf beim Tod.
+* `nade` (`n`, `g`) wirft <<cvar.vg_fun_drop_nades>> Granaten hin.
+* `clip` (`c`, `ammo`) wirft <<cvar.vg_fun_drop_clips>> Magazine der
+  Waffe in deiner Hand ab, aus deiner Reserve.
+* Ohne Argument: Granaten, wenn du eine Granate in der Hand hast, sonst
+  die Waffe.
+
+Leg es auf eine Taste:
+
+[source,console]
+----
+bind g "vg_drop nade"
+----
+
+Du musst leben, in einem Team sein und deine Waffe bereit haben (nicht
+beim Feuern, Nachladen, Waffenwechsel, an einem MG oder mit einer
+gezogenen Granate). Messer, Werkzeuge und Klassen-Items bleiben bei
+dir. Wird der Abwurf verweigert, sagt dir die Konsole, warum, zum Beispiel
+`Du hast keine Ersatzmunition für diese Waffe.` oder
+`Warte 1,2 s, bevor du wieder etwas abwirfst.`
+
+[[vg_drop-see-also]]
+==== Siehe auch
+
+* <<fun-mode-drop>>
+* <<cvar.vg_fun_drop>>
+* <<cvar.vg_fun_drop_weapons>>

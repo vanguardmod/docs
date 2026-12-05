@@ -15,6 +15,16 @@ the release workflow uses it as the GitHub Release description.
 
 ### Added
 
+- Chapter 5 "Items and classes", both editions, for mod v0.13.0 (fun
+  group A): dropping and giving items (`/vg_drop`), any class picks up
+  any weapon, throwing packs further, medics share adrenaline, taking
+  over a dead teammate's class, stealing a uniform from behind, and
+  the server log lines; 35 new rows in the locked sub-cvar table.
+- 35 cvar pages (`cvar/` and `cvar-de/`) for `vg_fun_drop*`,
+  `vg_fun_pickany*`, `vg_fun_packthrow*`, `vg_fun_adrenshare*`,
+  `vg_fun_classsteal*` and `vg_fun_livesteal*`, listed in chapter 6,
+  and command pages for `vg_drop` and `vg_adrenother` (`cmd/` and
+  `cmd-de/`), listed in chapter 7.
 - Chapter 5 "Explosives and projectiles", both editions, for mod
   v0.13.0 (fun group B): kicking grenades away, party panzer and
   medpack panzer, rocket speed / gravity / guided / homing rockets,

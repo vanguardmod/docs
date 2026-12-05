@@ -1,0 +1,44 @@
+// Source: vanguard fun group A, items & classes (v0.13.0):
+// src/game/g_vg_fun_a.c (vg_FunA_RegisterCvars registration,
+// vg_FunA_Refresh clamps), src/game/g_vg_fun_pickany.c (behaviour) and
+// docs/VG_FUN_MODE.md "Fun mode: items & classes".
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_pickany_weapons]]
+=== vg_fun_pickany_weapons
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert | `15`
+| Typ          | int (bitmask)
+| Flags        | `CVAR_ARCHIVE`
+| Herkunft     | {vg-name}
+| Im Cup-Mode  | ignoriert; die Funktion ist aus, solange <<cvar.vg_fun>> `0` ist
+| Wertebereich | `1` – `15` (Bitmaske)
+| Seit         | v0.13.0
+| Bereich      | Server
+|===
+
+Jede Waffe für jede Klasse: Waffengruppen, die aufgehoben werden können.
+
+Bits addieren (mindestens eins):
+
+* `1` – MPs und Gewehre
+* `2` – Gewehre mit Gewehrgranate
+* `4` – Gewehre mit Zielfernrohr
+* `8` – Schwere Waffen (Panzerfaust, MG, Mörser, Flammenwerfer)
+
+Mehr dazu in <<fun-mode-pickany>>.
+
+[[vg_fun_pickany_weapons-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun_pickany_weapons 8
+----
+
+[[vg_fun_pickany_weapons-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_pickany>>

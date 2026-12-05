@@ -1,0 +1,51 @@
+// Source: vanguard fun group A, items & classes (v0.13.0):
+// src/game/g_vg_fun_drop.c (vg_FunDrop_Cmd, refusal rules) and
+// src/game/g_cmds_ext.c (command table row: not during the
+// intermission, flood-protected).
+[[cmd.vg_drop]]
+=== vg_drop
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Privilege     | every player
+| Source        | client console (sent to the server)
+| Since         | v0.13.0
+| Scope         | client to server
+|===
+
+Drops an item for your teammates. Only works on a fun server with
+<<cvar.vg_fun_drop>> on (each item type has its own bit).
+
+[source,console]
+----
+vg_drop [weapon|nade|clip]
+----
+
+* `weapon` (`w`) drops the weapon in your hands with its loaded clip,
+  like the stock drop on death.
+* `nade` (`n`, `g`) tosses <<cvar.vg_fun_drop_nades>> grenades.
+* `clip` (`c`, `ammo`) drops <<cvar.vg_fun_drop_clips>> magazines of
+  the weapon in your hands, taken from your reserve.
+* Without an argument: grenades if a grenade is in your hand, else the
+  weapon.
+
+Bind it to a key:
+
+[source,console]
+----
+bind g "vg_drop nade"
+----
+
+You must be alive, on a team and have your weapon ready (not while
+firing, reloading, switching, on a mounted MG or with a cooked
+grenade). Knife, tools and class items stay with you. When the drop is
+refused, the console tells you why, for example
+`You have no spare ammo for this weapon.` or
+`Wait 1.2 s before dropping again.`
+
+[[vg_drop-see-also]]
+==== See also
+
+* <<fun-mode-drop>>
+* <<cvar.vg_fun_drop>>
+* <<cvar.vg_fun_drop_weapons>>

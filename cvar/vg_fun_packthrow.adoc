@@ -1,0 +1,35 @@
+// Source: vanguard fun group A, items & classes (v0.13.0):
+// src/game/g_vg_fun_a.c (vg_FunA_RegisterCvars registration,
+// vg_FunA_Refresh clamps), src/game/g_vg_fun_packthrow.c (behaviour) and
+// docs/VG_FUN_MODE.md "Fun mode: items & classes".
+[[cvar.vg_fun_packthrow]]
+=== vg_fun_packthrow
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default     | `1.0`
+| Type        | float
+| Flags       | `CVAR_ARCHIVE`
+| Origin      | {vg-name}
+| In cup mode | ignored; the feature is off while <<cvar.vg_fun>> is `0`
+| Range       | `0.5` – `10` (clamped)
+| Since       | v0.13.0
+| Scope       | server
+|===
+
+Pack throwing: multiplier of the throw speed along the view (`1.0` = stock).
+
+More in <<fun-mode-packthrow>>.
+
+[[vg_fun_packthrow-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun_packthrow 2
+----
+
+[[vg_fun_packthrow-see-also]]
+==== See also
+
+* <<cvar.vg_fun>>

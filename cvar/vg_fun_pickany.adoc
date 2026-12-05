@@ -1,0 +1,35 @@
+// Source: vanguard fun group A, items & classes (v0.13.0):
+// src/game/g_vg_fun_a.c (vg_FunA_RegisterCvars registration,
+// vg_FunA_Refresh clamps), src/game/g_vg_fun_pickany.c (behaviour) and
+// docs/VG_FUN_MODE.md "Fun mode: items & classes".
+[[cvar.vg_fun_pickany]]
+=== vg_fun_pickany
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default     | `0`
+| Type        | bool
+| Flags       | `CVAR_ARCHIVE`
+| Origin      | {vg-name}
+| In cup mode | ignored; the feature is off while <<cvar.vg_fun>> is `0`
+| Range       | `0` / `1`
+| Since       | v0.13.0
+| Scope       | server
+|===
+
+Any class picks up any primary weapon (within the allowed classes and weapon groups).
+
+More in <<fun-mode-pickany>>.
+
+[[vg_fun_pickany-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun_pickany 1
+----
+
+[[vg_fun_pickany-see-also]]
+==== See also
+
+* <<cvar.vg_fun>>
