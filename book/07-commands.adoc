@@ -23,7 +23,8 @@ the admin system. Two
 {vg-name} commands can also be typed by players in their own console:
 `/wg_status` (everyone) and `/wg_players` (logged-in referees only),
 `vg_throwknife` and `/vg_funinfo` are player commands for fun servers,
-and `/vg_link` links a player to a website account.
+`/vg_link` links a player to a website account, and admins open the
+in-game admin menu with `/vg_adminmenu` (<<cmd.vg_adminmenu>>).
 
 Client commands (`/ready`, `/callvote`, `/ref`, `/team`, …) and engine
 commands (`map`, `map_restart`, `status`, `serverinfo`, …) are
@@ -42,6 +43,8 @@ layout as the cvar pages in <<cvars>>.
 include::../cmd/vg_adm.adoc[]
 
 include::../cmd/vg_admin_setlevel.adoc[]
+
+include::../cmd/vg_adminmenu.adoc[]
 
 include::../cmd/vg_funinfo.adoc[]
 
