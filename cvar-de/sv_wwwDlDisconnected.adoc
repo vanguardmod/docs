@@ -17,6 +17,17 @@ sobald die Datei angekommen ist. Das gibt den Spielerplatz des Servers für die
 Dauer des Downloads frei — nützlich auf einem vollen Public-Server, auf dem ein
 langsamer Client sonst minutenlang einen Platz belegt.
 
+// Recommendation since mod v0.16.0 / Pterodactyl egg v1.3.0 (vanguard
+// RELEASE_NOTES, PR #116): measured drops with 0 and a 20+ MB pk3.
+**Empfohlen für {vg-name}-Server: `1`.** Mit `0` bleibt der
+herunterladende Client verbunden, bekommt keine Pakete, und der Server
+sammelt jeden zuverlässigen Befehl für ihn. Während die über 20 MB große
+Mod-PK3 auf einem Server mit Bots oder vielen Spielern lädt, stauen sich
+mehr als 256 Befehle, und der Client fliegt raus ("CL_GetServerCommand:
+a reliable command was cycled out", "Server command overflow" oder
+"Server connection timed out"). Mit `1` trennt der Client die
+Verbindung, lädt herunter und verbindet sich von selbst neu.
+
 Wirkt nur, wenn <<cvar.sv_wwwDownload>> = `1` ist.
 
 [[_examples_25]]

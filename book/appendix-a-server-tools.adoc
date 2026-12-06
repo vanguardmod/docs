@@ -611,9 +611,11 @@ cannot be replaced at all. Instead of `cd` you can pass
 `--etl-dir /path/to/etlegacy-server` or set the environment variable
 `VANGUARD_ETL_DIR`.
 
-The installed version is read from the PK3 name
-(`vanguard/vanguard_vX.Y.Z.pk3`). Release tags with three or four numbers
-(`v0.7.4`, `v0.7.2.3`) are supported.
+The installed version is read from the PK3 name: the zero-padded name of
+v0.16.0 and later (`vanguard/vanguard_v000.016.000.pk3`, see
+<<upgrading-to-0.16.0>>) and the plain name of older releases
+(`vanguard/vanguard_v0.15.0.pk3`) both work. Release tags with three or
+four numbers (`v0.7.4`, `v0.7.2.3`) are supported.
 
 [cols="1,3",options="header",frame=all]
 |===
@@ -656,7 +658,8 @@ The installed version is read from the PK3 name
 
 Inside `vanguard/` the updater manages only the files the mod ships:
 
-* the versioned mod PK3 `vanguard_vX.Y.Z.pk3` (other PK3s, such as your
+* the versioned mod PK3 (`vanguard_v000.016.000.pk3`, before v0.16.0
+  `vanguard_v0.15.0.pk3`; other PK3s, such as your
   own `vanguard_maps.pk3`, are left alone);
 * the game modules `+qagame*+` and `+tvgame*+` for all platforms, and the
   loose `+cgame*+`/`+ui*+` modules of releases before v0.8.0;
@@ -670,7 +673,8 @@ telemetry, your own waypoints -- is never written, moved or deleted, even
 if a release archive contained such a file.
 
 Files the new release no longer ships are removed into the backup: older
-`+vanguard_v*.pk3+` files and stale modules. On the way to v0.8.0 that
+`+vanguard_v*.pk3+` files (with the old or the zero-padded name) and stale
+modules, so exactly one mod PK3 is left. On the way to v0.8.0 that
 removes the loose `cgame`/`ui` modules (see <<upgrading-to-0.8.0>>). If you
 deleted the modules of platforms you do not run, an update brings them
 back; that is harmless.

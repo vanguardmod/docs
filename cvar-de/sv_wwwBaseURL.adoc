@@ -17,7 +17,9 @@ es von dort zu holen. Damit das wirkt, muss <<cvar.sv_wwwDownload>> = `1` sein.
 
 Der HTTP-Server, auf den du hier verweist, sollte dasselbe `vanguard/`-Layout
 spiegeln (und alle eigenen `etmain/`-Inhalte, die du anbietest), damit eine Anfrage
-nach `vanguard/vanguard_vX.Y.Z.pk3` auf eine echte Datei zeigt, genau so
+nach `vanguard/vanguard_v000.016.000.pk3` (die Mod-PK3 von v0.16.0; bis
+v0.15.0 waren die Namen nicht aufgefüllt, z.{nbsp}B. `vanguard_v0.15.0.pk3`,
+siehe <<upgrading-to-0.16.0>>) auf eine echte Datei zeigt, genau so
 geschrieben wie die Datei auf dem Gameserver (Groß-/Kleinschreibung zählt).
 Die URL ohne abschließendes `/` schreiben; die Engine hängt es an. HTTPS
 funktioniert. Anleitung: <<fastdl>>. Einfaches
