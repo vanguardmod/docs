@@ -1,0 +1,37 @@
+// Source: vanguard v0.14.0 fun cameras: src/game/g_vanguard.c
+// (vg_Fun_Init registration, cup default), src/game/g_vg_fun_cams.c
+// (server side) and src/cgame/cg_vg_funcams.c (client side).
+[[cvar.vg_fun_killercam]]
+=== vg_fun_killercam
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `0`
+| Type          | bool
+| Flags         | `CVAR_ARCHIVE`
+| Origin        | {vg-name}
+| In cup mode   | ignored; the feature is off while <<cvar.vg_fun>> is `0`
+| Range         | `0` / `1`
+| Since         | v0.14.0
+| Scope         | server
+|===
+
+Killer cam: `1` = after a player is killed by another player, his view follows the killer from behind and slightly above for <<cvar.vg_fun_killercam_time>> seconds, with the banner "KILLER CAM: name". It ends early on a revive, in limbo or when he starts following someone. The server sends the killer's surroundings for that time, so the killer is visible behind walls. If the killer is not in the snapshot anyway (disconnected, older server), the normal death view stays and the banner only says "Killed by name". Each player can switch it off with <<cvar.cg_vgKillerCam>>.
+
+More in <<fun-mode-killer-cam>>.
+
+[[vg_fun_killercam-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun_killercam 1
+----
+
+[[vg_fun_killercam-see-also]]
+==== See also
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_killercam_time>>
+* <<cvar.cg_vgKillerCam>>
+* <<cvar.vg_fun_killerhp>>

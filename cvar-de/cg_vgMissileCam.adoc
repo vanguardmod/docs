@@ -1,0 +1,25 @@
+// Source: vanguard v0.14.0 fun cameras: src/cgame/cg_cvars.c
+// (registration) and src/cgame/cg_vg_funcams.c (behaviour).
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.cg_vgMissileCam]]
+=== cg_vgMissileCam
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `3`
+| Typ           | int (Bitmaske)
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name} (Client-Spielmodul)
+| Seit          | v0.14.0
+| Bereich       | Client
+|===
+
+Der eigene Schalter des Spielers für die Geschoss-Kamera, mit denselben Bits wie <<cvar.vg_fun_missilecam>>: `1` Rakete, `2` Mörsergranate, `3` *(Standard)* beides, `0` nie. Die Kamera erscheint nur für die Typen, die der Server und diese Cvar beide erlauben; ein Spieler kann also ausschalten, was der Server anbietet, aber nie mehr einschalten. Auf einem Cup-Server bewirkt sie nichts.
+
+Mehr dazu in <<fun-mode-missile-cam>>.
+
+[[cg_vgMissileCam-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun_missilecam>>
+* <<cvar.cg_vgKillerCam>>

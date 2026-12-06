@@ -1,0 +1,37 @@
+// Source: vanguard v0.14.0 fun cameras: src/game/g_vanguard.c
+// (vg_Fun_Init registration, cup default), src/game/g_vg_fun_cams.c
+// (server side) and src/cgame/cg_vg_funcams.c (client side).
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_missilecam]]
+=== vg_fun_missilecam
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `0`
+| Typ           | int (Bitmaske)
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name}
+| Im Cup-Mode   | ignoriert; die Funktion ist aus, solange <<cvar.vg_fun>> `0` ist
+| Wertebereich  | `0` – `3`
+| Seit          | v0.14.0
+| Bereich       | Server
+|===
+
+Geschoss-Kamera: Solange das eigene Geschoss eines Spielers fliegt, folgt ihm ein kleines Bild im Bild. `1` Rakete (Panzerfaust / Bazooka), `2` Mörsergranate, `3` beides, `0` *(Standard)* = aus. Es ist die eigene HUD-Komponente *missile camera* von {etl-name} (Position und Größe im HUD-Editor), die {etl-name} sonst nur mit `sv_cheats 1` oder in Demos zeigt. Solange das Geschoss fliegt, hält der Server es im Snapshot des Schützen, das Bild wird also nicht schwarz. Jeder Spieler kann sie mit <<cvar.cg_vgMissileCam>> ausschalten.
+
+Mehr dazu in <<fun-mode-missile-cam>>.
+
+[[vg_fun_missilecam-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun_missilecam 3
+----
+
+[[vg_fun_missilecam-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun>>
+* <<cvar.cg_vgMissileCam>>
+* <<cvar.vg_fun_rocket_guided>>

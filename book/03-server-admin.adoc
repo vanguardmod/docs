@@ -331,6 +331,8 @@ one-letter alias.
 | `pop` | `O` | `!pop` (fun mode only, <<fun-mode-admin-commands>>)
 | `burn` | `U` | `!burn` (fun mode only, <<fun-mode-admin-commands>>)
 | `lol` | `D` | `!lol` (fun mode only, <<fun-mode-admin-commands>>)
+| `war` | `X` | `!war` (since v0.14.0, fun mode only, <<fun-mode-war-insanity>>)
+| `insanity` | `N` | `!insanity` (since v0.14.0, fun mode only, <<fun-mode-war-insanity>>)
 | `immune` | `!` | cannot be targeted by anyone except the console
 |===
 
@@ -448,6 +450,8 @@ Rules worth knowing:
 | `!ac` | `<message>` | Admin chat: goes to every player whose level has `adminchat`, and to the server console. Also `/ac <message>`.
 | `!report` | `<player> <reason>` | Reports a player to the online admins (everybody with `adminchat`) and the admin log. Works on admins too; not on yourself; one report per 30 seconds.
 | `!slap`, `!fling`, `!throw`, `!launch`, `!pip`, `!pop`, `!burn`, `!lol` | `<player\|all>` | Fun-mode toys, only with <<cvar.vg_fun_tyranny>> `1`; see <<fun-mode-admin-commands>>.
+| `!war` | `[mode\|off]` | Shows or sets the weapon war (since v0.14.0, fun mode only); see <<fun-mode-war-insanity>>.
+| `!insanity` | `[name] [0\|1]` | Lists, shows or switches the insanity settings (since v0.14.0, fun mode only); see <<fun-mode-war-insanity>>.
 |===
 
 Notes:

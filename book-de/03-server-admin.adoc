@@ -339,6 +339,8 @@ Kürzel.
 | `pop` | `O` | `!pop` (nur Fun-Mode, <<fun-mode-admin-commands>>)
 | `burn` | `U` | `!burn` (nur Fun-Mode, <<fun-mode-admin-commands>>)
 | `lol` | `D` | `!lol` (nur Fun-Mode, <<fun-mode-admin-commands>>)
+| `war` | `X` | `!war` (seit v0.14.0, nur Fun-Mode, <<fun-mode-war-insanity>>)
+| `insanity` | `N` | `!insanity` (seit v0.14.0, nur Fun-Mode, <<fun-mode-war-insanity>>)
 | `immune` | `!` | kann von niemandem außer der Konsole ausgewählt werden
 |===
 
@@ -458,6 +460,8 @@ Gut zu wissen:
 | `!ac` | `<message>` | Admin-Chat: geht an jeden Spieler, dessen Level `adminchat` hat, und an die Serverkonsole. Auch als `/ac <message>`.
 | `!report` | `<player> <reason>` | Meldet einen Spieler an die anwesenden Admins (alle mit `adminchat`) und ins Admin-Log. Geht auch gegen Admins; nicht gegen dich selbst; eine Meldung pro 30 Sekunden.
 | `!slap`, `!fling`, `!throw`, `!launch`, `!pip`, `!pop`, `!burn`, `!lol` | `<player\|all>` | Spaßbefehle für den Fun-Mode, nur mit <<cvar.vg_fun_tyranny>> `1`; siehe <<fun-mode-admin-commands>>.
+| `!war` | `[mode\|off]` | Zeigt oder setzt den Waffenkrieg (seit v0.14.0, nur Fun-Mode); siehe <<fun-mode-war-insanity>>.
+| `!insanity` | `[name] [0\|1]` | Listet, zeigt oder schaltet die Insanity-Einstellungen (seit v0.14.0, nur Fun-Mode); siehe <<fun-mode-war-insanity>>.
 |===
 
 Hinweise:

@@ -1,0 +1,37 @@
+// Source: vanguard v0.14.0 weapon wars: src/game/g_vanguard.c
+// (vg_Fun_Init registration, cup default), src/game/g_vg_funmods.c
+// (vg_FunMods_Refresh clamps) and src/game/bg_vg_funwar.c (mode table).
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_weaponwar_charge]]
+=== vg_fun_weaponwar_charge
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `0`
+| Typ           | float (Faktor)
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name}
+| Im Cup-Mode   | ignoriert; die Funktion ist aus, solange <<cvar.vg_fun>> `0` ist
+| Wertebereich  | `0`, `0.05` – `1.0` (begrenzt)
+| Seit          | v0.14.0
+| Bereich       | Server
+|===
+
+Faktor für die Ladezeit des Klassen-Ladebalkens, solange ein Waffenkrieg läuft: `0.25` = der Balken füllt sich 4x so schnell, `1.0` = Standard. Er gilt für jedes Klassenwerkzeug, ein Sanitäter im Fernglas-Krieg bekommt also auch seine Medipacks schneller zurück. `0` *(Standard)* = der Standard des Modus: `binoculars` 0.25, `smoke` 0.5, jeder andere Modus 1.0. Ohne Krieg wirkt die Cvar nicht.
+
+Mehr dazu in <<fun-mode-weapon-wars-v014>>.
+
+[[vg_fun_weaponwar_charge-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun_weaponwar_charge 0.5
+----
+
+[[vg_fun_weaponwar_charge-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_weaponwar>>
+* <<cvar.vg_fun_nocharge>>

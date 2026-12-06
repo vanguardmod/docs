@@ -1,0 +1,36 @@
+// Source: vanguard v0.14.0 weapon wars: src/game/g_vanguard.c
+// (vg_Fun_Init registration, cup default), src/game/g_vg_funmods.c
+// (vg_FunMods_Refresh clamps) and src/game/bg_vg_funwar.c (mode table).
+[[cvar.vg_fun_weaponwar_pliers_damage]]
+=== vg_fun_weaponwar_pliers_damage
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `25`
+| Type          | int
+| Flags         | `CVAR_ARCHIVE`
+| Origin        | {vg-name}
+| In cup mode   | ignored; the feature is off while <<cvar.vg_fun>> is `0`
+| Range         | `1` – `200` (clamped)
+| Since         | v0.14.0
+| Scope         | server
+|===
+
+Pliers war (<<cvar.vg_fun_weaponwar>> `pliers`): damage of one pliers hit on an enemy. Hits come at most every <<cvar.vg_fun_weaponwar_pliers_rate>> ms while the fire button is held; <<cvar.vg_fun_weaponwar_damage>> scales the hit as well. A pliers kill counts as a knife kill ("was stabbed by"). Building, defusing and repairing work as usual.
+
+More in <<fun-mode-weapon-wars-v014>>.
+
+[[vg_fun_weaponwar_pliers_damage-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun_weaponwar_pliers_damage 40
+----
+
+[[vg_fun_weaponwar_pliers_damage-see-also]]
+==== See also
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_weaponwar>>
+* <<cvar.vg_fun_weaponwar_pliers_rate>>

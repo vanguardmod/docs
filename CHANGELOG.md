@@ -20,9 +20,28 @@ the release workflow uses it as the GitHub Release description.
   release); the HTML shows the GIF, the PDF a still frame with a note.
 - Chapter 5 (both editions): infinite-ammo GIF re-cut with the ammo
   counter inset on the bottom left (media#17); captions say so.
+- Chapter 5 (both editions): the eleven weapon-war modes of mod v0.14.0
+  (`grenade`, `riflenade`, `flamethrower`, `poison`, `smoke`,
+  `binoculars`, `pliers`, `mortar`, `smg`, `mg`, `pistol`) with a
+  mode/weapon/rules table, aliases, charge and refill rules; new sections
+  for the missile cam (rocket and mortar), the killer cam (with its
+  "Killed by" fallback) and the `!war` / `!insanity` admin commands
+  (command and switch tables). Locked sub-cvar table extended.
+- Cvar pages (both editions): `vg_fun_weaponwar_charge`,
+  `vg_fun_weaponwar_pliers_damage`, `vg_fun_weaponwar_pliers_rate`,
+  `vg_fun_weaponwar_smoke_damage`, `vg_fun_missilecam`,
+  `vg_fun_killercam`, `vg_fun_killercam_time` and the client cvars
+  `cg_vgKillerCam` and `cg_vgMissileCam` (since mod v0.14.0).
+- Chapter 3 (both editions): permissions `war` (`X`) and `insanity`
+  (`N`) and the `!war` / `!insanity` rows of the command table.
 
 ### Changed
 
+- Cvar pages (both editions): `vg_fun_weaponwar` lists the new modes and
+  aliases; `vg_fun_weaponwar_ammo_regen` now takes `-1` (never) and `0`
+  means the mode's default (mod v0.14.0).
+- Chapter 6 (both editions): the client-cvar group is titled
+  "C (cg_vanguard*, cg_vg*, client)"; its id is unchanged.
 - Chapter 3 (both editions): ESC menu and admin menu screenshots re-shot
   with the mod v0.13.1 release build (media#15): the complete logo under
   the ESC menu, no line above ADMIN, and long answers in LAST RESULTS

@@ -1,0 +1,37 @@
+// Source: vanguard v0.14.0 weapon wars: src/game/g_vanguard.c
+// (vg_Fun_Init registration, cup default), src/game/g_vg_funmods.c
+// (vg_FunMods_Refresh clamps) and src/game/bg_vg_funwar.c (mode table).
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_weaponwar_pliers_damage]]
+=== vg_fun_weaponwar_pliers_damage
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `25`
+| Typ           | int
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name}
+| Im Cup-Mode   | ignoriert; die Funktion ist aus, solange <<cvar.vg_fun>> `0` ist
+| Wertebereich  | `1` – `200` (begrenzt)
+| Seit          | v0.14.0
+| Bereich       | Server
+|===
+
+Zangenkrieg (<<cvar.vg_fun_weaponwar>> `pliers`): Schaden eines Zangentreffers an einem Gegner. Treffer kommen höchstens alle <<cvar.vg_fun_weaponwar_pliers_rate>> ms, solange die Feuertaste gedrückt ist; <<cvar.vg_fun_weaponwar_damage>> skaliert den Treffer zusätzlich. Ein Zangen-Kill zählt als Messer-Kill („was stabbed by“). Bauen, Entschärfen und Reparieren funktionieren wie immer.
+
+Mehr dazu in <<fun-mode-weapon-wars-v014>>.
+
+[[vg_fun_weaponwar_pliers_damage-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun_weaponwar_pliers_damage 40
+----
+
+[[vg_fun_weaponwar_pliers_damage-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_weaponwar>>
+* <<cvar.vg_fun_weaponwar_pliers_rate>>

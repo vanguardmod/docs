@@ -1,0 +1,24 @@
+// Source: vanguard v0.14.0 fun cameras: src/cgame/cg_cvars.c
+// (registration) and src/cgame/cg_vg_funcams.c (behaviour).
+[[cvar.cg_vgMissileCam]]
+=== cg_vgMissileCam
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `3`
+| Type          | int (bitmask)
+| Flags         | `CVAR_ARCHIVE`
+| Origin        | {vg-name} (client game module)
+| Since         | v0.14.0
+| Scope         | client
+|===
+
+The player's own switch for the missile cam, with the same bits as <<cvar.vg_fun_missilecam>>: `1` rocket, `2` mortar shell, `3` *(default)* both, `0` never. The cam appears only for the types that both the server and this cvar allow, so a player can switch off what the server offers but never switch on more. On a cup server it does nothing.
+
+More in <<fun-mode-missile-cam>>.
+
+[[cg_vgMissileCam-see-also]]
+==== See also
+
+* <<cvar.vg_fun_missilecam>>
+* <<cvar.cg_vgKillerCam>>
