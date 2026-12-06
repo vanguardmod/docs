@@ -15,6 +15,12 @@ the release workflow uses it as the GitHub Release description.
 
 ### Added
 
+- Chapter 5 (both editions): dog tags and `/vg_drop clip` describe
+  VanguardMod's own models by wahke (team-coloured dog tag that hovers,
+  spins and bobs, with a pickup sound; flat MP40/Thompson-style
+  magazines); new close-up stills of both teams' tags and clips and a
+  new GIF of a dropped clip changing hands; the dog tags and drop items
+  GIFs re-recorded with the new models (media#19).
 - Chapter 5 (both editions): GIFs for infinite ammo, XP for damage and
   shootable projectiles (media#16, recorded with the mod v0.13.0
   release); the HTML shows the GIF, the PDF a still frame with a note.
