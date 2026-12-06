@@ -43,6 +43,12 @@ the release workflow uses it as the GitHub Release description.
 
 ### Changed
 
+- Chapter 5 (both editions), "Trip mines" / "Stolperdraht-Minen": the
+  mine stands straight on the wall since mod v0.16.0 (base flush, fuse
+  out, wire from the fuse; vanguard#120). Re-shot images from the media
+  repository: `images/fun-modes-trip-mine.png`,
+  `images/fun-modes-trip-mine-hud{,-de}.png`,
+  `images/fun-modes-trip-mine-switch{,-de}.gif` (+ stills).
 - PK3 file name of mod v0.16.0 (both editions): new section "Upgrading
   to v0.16.0: the new PK3 file name" (`upgrading-to-0.16.0`) explains
   the zero-padded name `vanguard_v000.016.000.pk3` (sorts after every

@@ -2208,9 +2208,16 @@ entschärfen. Kills lauten "X stolperte über Ys Stolperdraht-Mine"
 allgemeine Idee einer Wandmine mit Stolperdraht ist übernommen; Zahlen,
 Regeln und die Waffendatei sind {vg-name}s eigene.
 
+Seit v0.16.0 steht die Mine *gerade an der Wand*: Ihr Boden liegt plan
+auf der Fläche (auch an schrägen Wänden), der Zünder zeigt von der Wand
+weg, und der Draht geht vom Zünder aus. Der Draht, den du siehst, ist
+genau der Draht, der die Mine auslöst. (Vor v0.16.0 lag die Mine auf der
+Seite, halb in der Wand.)
+
 // Still from https://github.com/vanguardmod/media (fun-modes/fun-modes-trip-mine.png).
 // No text in the image, so EN and DE share it. The mine body is the stock
 // landmine stand-in; the rope wires are the owner's delivered textures.
+// Re-shot 2026-12-06 with the alignment fix (vanguard#120): mine flush, wire from the fuse.
 .Scharfe Stolperdraht-Minen mit Draht: von einem Pionier der Achse (links, rot) und der Alliierten (rechts, blau) angebracht
 image::fun-modes-trip-mine.png[Scharfe Stolperdraht-Mine mit Draht,pdfwidth=80%]
 
