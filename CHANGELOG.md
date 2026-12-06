@@ -13,6 +13,15 @@ the release workflow uses it as the GitHub Release description.
 
 ## [Unreleased]
 
+### Changed
+
+- Chapter 5 and the cvar pages (both editions), mod v0.13.0 QA fixes:
+  `vg_fun_kick` has a new bit `64` for armed dynamite (range `0` –
+  `127`, `16` = unarmed dynamite only); a kick ends the plant and sends
+  the "defused" message. The dog tag now stands upright (new still from
+  media#13), and the victim himself may deny his own tag after his
+  respawn (`vg_fun_dogtags_deny`).
+
 ### Added
 
 - Chapter 5 (both editions), mod v0.13.0: GIFs for fear, instant spawn,

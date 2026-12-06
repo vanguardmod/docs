@@ -916,10 +916,12 @@ endif::[]
 === Dog tags
 
 With <<cvar.vg_fun_dogtags>>, a player killed by an enemy drops a dog
-tag where he fell: the stock mine marker of his team, spinning on the
-floor. An enemy who walks over it collects it ("kill confirmed", one
-point on his tally and a little XP); a team mate of the victim can take
-it away first ("denied"). Tags vanish after
+tag where he fell: the stock mine marker of his team, standing upright
+and spinning. An enemy who walks over it collects it ("kill confirmed",
+one point on his tally and a little XP); a team mate of the victim can
+take it away first ("denied"). The victim himself counts like a team
+mate: after his respawn he can deny his own tag by walking back to it.
+Tags vanish after
 <<cvar.vg_fun_dogtags_lifetime>> seconds and when the player is
 revived. <<cmd.vg_dogtags,`/vg_dogtags`>> shows the tally of the map;
 at the intermission everybody sees the top three.
@@ -950,7 +952,7 @@ image::fun-modes-dog-tags.gif[Dog tags]
 endif::[]
 
 // Still from https://github.com/vanguardmod/media (fun-modes/fun-modes-dog-tag-model.png).
-.The tag on the floor: the stock mine marker of the victim's team (here Allied), spinning flat
+.The tag on the floor: the stock mine marker of the victim's team (here Allied), standing upright and spinning
 image::fun-modes-dog-tag-model.png[Dog tag on the floor,pdfwidth=60%]
 
 [[fun-mode-pack-hurtspeed]]
@@ -1068,8 +1070,9 @@ With <<cvar.vg_fun_kick>> a player walks up to a grenade, smoke can,
 airstrike canister, dynamite or satchel and presses `+activate` to kick
 it away. The cvar is a bitmask of what can be kicked: `1` hand
 grenades, `2` rifle grenades, `4` smoke grenades, `8` airstrike
-canisters, `16` dynamite, `32` satchels (`15` = everything except
-dynamite and satchels).
+canisters, `16` dynamite that is not armed, `32` satchels, `64` armed
+dynamite (`15` = everything except dynamite and satchels, `63` =
+everything except armed dynamite).
 
 * *Reach:* the projectile must be within <<cvar.vg_fun_kick_range>>
   units of the player's body, inside ±<<cvar.vg_fun_kick_angle>>
@@ -1082,8 +1085,13 @@ dynamite and satchels).
   the normal shove. A player standing closer in front is shoved
   instead, so <<cvar.vg_fun_shove>> still works next to a grenade.
 * *Fuses keep running:* a kicked grenade explodes on time, kicked armed
-  dynamite keeps ticking. Dynamite kicked away from an objective no
-  longer destroys it.
+  dynamite keeps ticking.
+* *Armed dynamite (`64`, since v0.13.0):* off unless the server sets
+  this bit, because moving armed dynamite can bypass the objective
+  announcements. A kick ends the plant: if the dynamite was armed on an
+  objective, everybody gets the same "defused" message as after a
+  defuse (without XP), and the kicked dynamite can no longer destroy any
+  objective wherever it lands. It still explodes and hurts players.
 * *Kills:* <<cvar.vg_fun_kick_owner>> `0` leaves them with the thrower,
   `1` gives them to the kicker, `2` only when he kicks an enemy's
   projectile back. Dynamite and satchels never change owner.

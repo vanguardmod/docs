@@ -938,10 +938,12 @@ endif::[]
 
 Mit <<cvar.vg_fun_dogtags>> verliert ein von einem Gegner getöteter
 Spieler dort, wo er fiel, eine Hundemarke: die normale Minenmarkierung
-seines Teams, die sich am Boden dreht. Ein Gegner, der darüber läuft,
-sammelt sie ein ("Kill bestätigt", ein Punkt in seiner Zählung und etwas
-XP); ein Teamkamerad des Opfers kann sie vorher wegnehmen
-("verhindert"). Marken verschwinden nach
+seines Teams, die aufrecht steht und sich dreht. Ein Gegner, der darüber
+läuft, sammelt sie ein ("Kill bestätigt", ein Punkt in seiner Zählung
+und etwas XP); ein Teamkamerad des Opfers kann sie vorher wegnehmen
+("verhindert"). Das Opfer selbst zählt wie ein Teamkamerad: Nach dem
+Respawn kann es seine eigene Marke verhindern, indem es zu ihr
+zurückläuft. Marken verschwinden nach
 <<cvar.vg_fun_dogtags_lifetime>> Sekunden und wenn der Spieler
 wiederbelebt wird. <<cmd.vg_dogtags,`/vg_dogtags`>> zeigt die Zählung
 der Map; in der Intermission sieht jeder die besten drei.
@@ -972,7 +974,7 @@ image::fun-modes-dog-tags.gif[Erkennungsmarken]
 endif::[]
 
 // Still from https://github.com/vanguardmod/media (fun-modes/fun-modes-dog-tag-model.png).
-.Die Marke am Boden: der Standard-Minenmarker des Teams des Opfers (hier Alliierte), flach rotierend
+.Die Marke am Boden: der Standard-Minenmarker des Teams des Opfers (hier Alliierte), aufrecht stehend und rotierend
 image::fun-modes-dog-tag-model.png[Erkennungsmarke am Boden,pdfwidth=60%]
 
 [[fun-mode-pack-hurtspeed]]
@@ -1092,8 +1094,9 @@ Mit <<cvar.vg_fun_kick>> geht ein Spieler zu einer Granate, Rauchgranate,
 einem Luftschlag-Kanister, Dynamit oder einer Satchel und kickt sie mit
 `+activate` weg. Die Cvar ist eine Bitmaske dessen, was gekickt werden
 kann: `1` Handgranaten, `2` Gewehrgranaten, `4` Rauchgranaten, `8`
-Luftschlag-Kanister, `16` Dynamit, `32` Satchels (`15` = alles außer
-Dynamit und Satchels).
+Luftschlag-Kanister, `16` unscharfes Dynamit, `32` Satchels, `64`
+scharfes Dynamit (`15` = alles außer Dynamit und Satchels, `63` = alles
+außer scharfem Dynamit).
 
 * *Reichweite:* Das Projektil muss höchstens
   <<cvar.vg_fun_kick_range>> Einheiten vom Körper entfernt sein,
@@ -1108,8 +1111,14 @@ Dynamit und Satchels).
   geschubst, <<cvar.vg_fun_shove>> funktioniert also auch neben einer
   Granate.
 * *Zünder laufen weiter:* Eine gekickte Granate explodiert pünktlich,
-  gekicktes scharfes Dynamit tickt weiter. Dynamit, das vom Objective
-  weggekickt wurde, zerstört es nicht mehr.
+  gekicktes scharfes Dynamit tickt weiter.
+* *Scharfes Dynamit (`64`, seit v0.13.0):* aus, solange der Server
+  dieses Bit nicht setzt, weil verschobenes scharfes Dynamit die
+  Objective-Ansagen umgehen kann. Ein Kick beendet das Legen: War das
+  Dynamit an einem Objective scharf gemacht, sehen alle dieselbe
+  "entschärft"-Meldung wie nach einem Entschärfen (ohne XP), und das
+  gekickte Dynamit kann kein Objective mehr zerstören, egal wo es
+  landet. Es explodiert trotzdem und verletzt Spieler.
 * *Kills:* <<cvar.vg_fun_kick_owner>> `0` lässt sie beim Werfer, `1`
   gibt sie dem Kicker, `2` nur, wenn er ein gegnerisches Projektil
   zurückkickt. Dynamit und Satchels wechseln nie den Besitzer.
