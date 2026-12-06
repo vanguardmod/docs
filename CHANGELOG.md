@@ -18,6 +18,9 @@ the release workflow uses it as the GitHub Release description.
 - Images: the ESC menu screenshot of the admin chapter (`images/menus-esc-admin-{en,de}.png`)
   re-shot with the released mod v0.14.0, so the version label under the
   logo matches (it still showed v0.13.1).
+- Official servers (EN + DE): the website's home page now shows the
+  official servers as cards (map, players incl. bots, mode, version,
+  online state, rounds, top players, Connect button and copyable address).
 
 ## [0.10.0] — 2026-12-06
 

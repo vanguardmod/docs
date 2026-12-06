@@ -160,7 +160,12 @@ immediately; bans and match history keep their reference to it.
 The {vg-name} project runs three servers of its own. The server list on
 {vg-website}/en/servers shows them with an *Official* badge, sorts them
 before every community server and can show them alone with the filter
-*Official only* (`?filter=official`).
+*Official only* (`?filter=official`). The home page of {vg-website}
+shows each of them as a card with the current map, players (with the
+number of bots), mode, mod version, online state, rounds played, the
+week's top players and a *Connect* button that starts ET and joins the
+server; the address next to it can be copied for `/connect` in the
+console.
 
 [cols="2,1,4",options="header",frame=all]
 |===
