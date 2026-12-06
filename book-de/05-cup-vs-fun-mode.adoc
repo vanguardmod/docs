@@ -2237,6 +2237,11 @@ rcon ein und aus.
   (<<cvar.vg_fun_tripmines>> `0` oder `!insanity tripmines 0` entfernt
   jede angebrachte Mine) oder wenn die Map endet.
 
+// Still from https://github.com/vanguardmod/media (fun-modes/fun-modes-trip-mine-killfeed-de.png,
+// media PR #33), mod v0.15.0 release build, German client.
+.Ein Kill durch eine Stolperdraht-Mine: Der Kill-Feed (unten links) zeigt das Minen-Symbol zwischen Schütze und Opfer
+image::fun-modes-trip-mine-killfeed-de.png[Kill durch eine Stolperdraht-Mine im Kill-Feed,pdfwidth=80%]
+
 [[fun-mode-tripmines-settings]]
 ==== Einstellungen
 

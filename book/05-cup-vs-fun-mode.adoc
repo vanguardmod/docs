@@ -2161,6 +2161,11 @@ example `trip mines (2 per player, 6 per team)`. The `!insanity` switch
   off (<<cvar.vg_fun_tripmines>> `0` or `!insanity tripmines 0`
   removes every placed mine) or the map ends.
 
+// Still from https://github.com/vanguardmod/media (fun-modes/fun-modes-trip-mine-killfeed.png,
+// media PR #33), mod v0.15.0 release build; the German edition uses the -de variant.
+.A trip mine kill: the kill feed (bottom left) shows the trip mine icon between killer and victim
+image::fun-modes-trip-mine-killfeed.png[Trip mine kill in the kill feed,pdfwidth=80%]
+
 [[fun-mode-tripmines-settings]]
 ==== Settings
 

@@ -13,8 +13,26 @@ the release workflow uses it as the GitHub Release description.
 
 ## [Unreleased]
 
+## [0.11.0] — 2026-12-06
+
+Describes mod v0.15.0 (key bindings page for every VanguardMod command,
+XP save, prestige, skill rating and Lua scripts in the release builds with
+the own database `vg_progress.db`, dog tags in the scoreboard, +stats and
+the Soul Collector award, trip mines for engineers, `!insanity` / `!war`
+messages in the player's language).
+Bundled in the v0.15.0 server download.
+
 ### Added
 
+- Chapter 2 (both editions), "Prestige and skill rating": how players
+  see both in the scoreboard (double-TAB: Skill Rating and Prestige
+  views), that collecting a prestige point also resets the XP kept by XP
+  save (mod v0.15.0 fix), and two screenshots per edition from the media
+  repository (`progress-skill-rating{,-de}.png`,
+  `progress-prestige{,-de}.png`, mod v0.15.0 release build).
+- Chapter 5 (both editions), "Wire, blast and defusing": screenshot of a
+  trip mine kill with its kill feed icon
+  (`fun-modes-trip-mine-killfeed{,-de}.png`).
 - Appendix A (both editions): new section "Match stats: stats-shipper"
   (`stats-shipper`, with `stats-shipper-key`, `stats-shipper-pterodactyl`,
   `stats-shipper-systemd`, `stats-shipper-privacy`,
@@ -1019,7 +1037,8 @@ First manual skeleton (released as a draft only).
 - Build: `Makefile` (`make pdf`, `make html`), PDF theme, `bin/setup`,
   CI that builds the PDF on every push, tag-triggered release workflow.
 
-[Unreleased]: https://github.com/vanguardmod/docs/compare/v0.10.0...HEAD
+[Unreleased]: https://github.com/vanguardmod/docs/compare/v0.11.0...HEAD
+[0.11.0]: https://github.com/vanguardmod/docs/compare/v0.10.0...v0.11.0
 [0.10.0]: https://github.com/vanguardmod/docs/compare/v0.9.0...v0.10.0
 [0.9.0]: https://github.com/vanguardmod/docs/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/vanguardmod/docs/compare/v0.7.1...v0.8.0

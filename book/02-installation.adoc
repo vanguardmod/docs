@@ -681,6 +681,22 @@ Standing.
 by match results, `2` (default) also takes the map's side bias into
 account. It is skipped in Stopwatch and Last Man Standing.
 
+Players see both in the scoreboard: a quick double-TAB switches between
+the normal view, the *Skill Rating* view (column `SR`, each team's win
+chance in percent and the map bias of its side) and the *Prestige* view
+(prestige points per player). Collecting a prestige point also resets
+the XP that XP save keeps for the player (since mod v0.15.0; before, the
+next map gave the old XP back).
+
+// Stills from https://github.com/vanguardmod/media (progress/progress-skill-rating.png,
+// progress/progress-prestige.png, media PR #33), taken with the mod v0.15.0 release build;
+// the German edition uses the -de variants taken with the German client.
+.Scoreboard, Skill Rating view: `SR` per player, win chance and map bias per team
+image::progress-skill-rating.png[Scoreboard with the SR column,pdfwidth=90%]
+
+.Scoreboard, Prestige view: VGTester after collecting one prestige point
+image::progress-prestige.png[Scoreboard with the prestige column,pdfwidth=90%]
+
 [[progress-config]]
 === Example configuration
 

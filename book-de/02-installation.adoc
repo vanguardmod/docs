@@ -701,6 +701,23 @@ Spieler nach den Match-Ergebnissen, `2` (Standard) berücksichtigt
 zusätzlich, welche Seite auf der Map im Vorteil ist. In Stopwatch und
 Last Man Standing wird nicht gewertet.
 
+Spieler sehen beides im Scoreboard: Ein schnelles Doppel-TAB wechselt
+zwischen der normalen Ansicht, der Ansicht *Skill Rating* (Spalte `SR`,
+die Siegchance jedes Teams in Prozent und der Map-Vorteil seiner Seite)
+und der Ansicht *Prestige* (Prestige-Punkte je Spieler). Wer einen
+Prestige-Punkt einsammelt, verliert auch die XP, die XP speichern für
+ihn aufhebt (seit Mod v0.15.0; vorher gab die nächste Map die alten XP
+zurück).
+
+// Stills from https://github.com/vanguardmod/media (progress/progress-skill-rating-de.png,
+// progress/progress-prestige-de.png, media PR #33), taken with the mod v0.15.0 release build
+// and the German client. The hint line at the bottom of the scoreboard is untranslated in ETLegacy.
+.Scoreboard, Ansicht Skill Rating: `SR` je Spieler, Siegchance und Map-Vorteil je Team
+image::progress-skill-rating-de.png[Scoreboard mit der Spalte SR,pdfwidth=90%]
+
+.Scoreboard, Ansicht Prestige: VGTester nach dem ersten eingesammelten Prestige-Punkt
+image::progress-prestige-de.png[Scoreboard mit der Prestige-Spalte,pdfwidth=90%]
+
 [[progress-config]]
 === Beispiel-Config
 
