@@ -439,7 +439,7 @@ Gut zu wissen:
 | `!mute` | `<player> [duration] [reason]` | Schaltet Chat und Voice-Chat stumm. Ohne Dauer bis `!unmute`. Bleibt bestehen, wenn der Spieler neu verbindet.
 | `!unmute` | `<player>` | Hebt ein Mute auf.
 | `!warn` | `<player> <reason>` | Verwarnt den Spieler (Einblendung in der Bildschirmmitte) und zeigt die Zahl der Verwarnungen; mit <<cvar.vg_admin_warnlimit>> fliegt er beim Limit raus.
-| `!put` | `<player> <r\|b\|s>` | Schiebt den Spieler zu Axis, Allies oder den Zuschauern.
+| `!put` | `<player> <r\|b\|s>` | Schiebt den Spieler zu Axis, Allies oder den Zuschauern. Bots nur zu Axis oder Allies: `!put <bot> s` (und ZU ZUSCHAUERN bei einem Bot) wird abgelehnt, weil Omni-bot einen Bot nicht bei den Zuschauern halten kann (es würde den Bot entfernen und einen anderen hinzufügen). Für weniger Bots senkst du `bot maxbots`.
 | `!spec999` | | Schiebt alle Spieler mit Ping 999 zu den Zuschauern.
 | `!setlevel` | `<player> <level>` | Setzt das Level eines verbundenen Spielers (`0` entfernt den Admin-Eintrag).
 | `!levlist` | | Die definierten Levels und wie viele Admins jedes hat.

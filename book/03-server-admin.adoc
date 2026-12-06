@@ -429,7 +429,7 @@ Rules worth knowing:
 | `!mute` | `<player> [duration] [reason]` | Mutes chat and voice chat. Without a duration until `!unmute`. Stays when the player reconnects.
 | `!unmute` | `<player>` | Lifts a mute.
 | `!warn` | `<player> <reason>` | Warns the player (center print) and shows the warning count; with <<cvar.vg_admin_warnlimit>> the player is kicked at the limit.
-| `!put` | `<player> <r\|b\|s>` | Moves the player to Axis, Allies or the spectators.
+| `!put` | `<player> <r\|b\|s>` | Moves the player to Axis, Allies or the spectators. Bots only go to Axis or Allies: `!put <bot> s` (and PUT SPEC on a bot) is refused, because stock Omni-bot cannot keep a bot in the spectators (it would drop the bot and add another one). Lower `bot maxbots` to have fewer bots.
 | `!spec999` | | Moves every player with ping 999 to the spectators.
 | `!setlevel` | `<player> <level>` | Sets a connected player's level (`0` removes the admin record).
 | `!levlist` | | The defined levels and how many admins each has.
