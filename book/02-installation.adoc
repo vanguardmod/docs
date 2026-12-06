@@ -286,7 +286,8 @@ lives in <<verifying-the-installation>>.
 
 If you run a https://pterodactyl.io[Pterodactyl] panel, you do not need the
 manual steps above: the {vg-name} egg installs {etl-name}, the stock ET
-assets, the mod and an official server profile for you, and a reinstall
+assets, the mod and an official server profile (the configuration of the
+project's own servers, <<official-servers>>) for you, and a reinstall
 updates everything. The egg, the Docker image `ghcr.io/vanguardmod/gameserver`
 (x86_64 and ARM64) and the full documentation are in the repository
 https://github.com/vanguardmod/pterodactyl; the egg file itself is

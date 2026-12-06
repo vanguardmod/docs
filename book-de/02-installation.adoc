@@ -287,7 +287,8 @@ findest du in <<verifying-the-installation>>.
 
 Wenn du ein https://pterodactyl.io[Pterodactyl]-Panel betreibst, brauchst du
 die Schritte oben nicht: das {vg-name}-Egg installiert {etl-name}, die
-originalen ET-Dateien, den Mod und ein offizielles Serverprofil für dich,
+originalen ET-Dateien, den Mod und ein offizielles Serverprofil (die
+Konfiguration der projekteigenen Server, <<official-servers>>) für dich,
 und eine Neuinstallation aktualisiert alles. Egg, Docker-Image
 `ghcr.io/vanguardmod/gameserver` (x86_64 und ARM64) und die vollständige
 Dokumentation liegen im Repository https://github.com/vanguardmod/pterodactyl;
@@ -317,7 +318,9 @@ Versionen lassen sich festlegen.
 | `custom` | Deine eigenen Configs; der Installer fasst sie nie an | nach Bedarf
 |===
 . **Variablen setzen** im Tab *Startup* des Servers: `RCON_PASSWORD`
-  (Pflicht, mindestens 8 Zeichen) und `SERVER_NAME`. `ETL_VERSION` und
+  (Pflicht, mindestens 8 Zeichen) und `SERVER_NAME`; bei `cup` auch
+  `REFEREE_PASSWORD` und `PRIVATE_PASSWORD` (das Profil reserviert zwei
+  private Slots). `ETL_VERSION` und
   `VG_VERSION` auf `latest` lassen, außer du willst sie festlegen. Bitte
   nenne deinen Server nicht "Official"; der Name ist den eigenen Servern
   des Projekts vorbehalten.
