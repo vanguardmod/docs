@@ -499,7 +499,8 @@ everybody else gets "You have no admin level on this server".
   servers).
 * **Last results** (since mod v0.12.0): under the fields, the latest
   answers of the server to your commands, so you see the result of a
-  button at once.
+  button at once. Since mod v0.13.1 a long answer continues on the
+  next row instead of being cut off at the right edge.
 * **Match buttons:** RESTART THIS MAP, LOAD NEXT MAP, LOCK BOTH TEAMS,
   UNLOCK BOTH TEAMS, SHUFFLE TEAMS, SWAP SIDES, CANCEL VOTE, PASS VOTE,
   SPEC 999, and the MAP LIST of installed maps with CHANGE MAP.
