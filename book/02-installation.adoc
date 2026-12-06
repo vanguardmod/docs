@@ -341,6 +341,36 @@ admin database, the {wg-name} files and the logs are kept. To switch the
 profile, change `SERVER_PROFILE` and reinstall. Variables, file ownership and
 troubleshooting are described in the repository's README.
 
+// AUTO_UPDATE: egg v1.1.0 (vanguardmod/pterodactyl, README "Updating").
+[[pterodactyl-auto-update]]
+==== Automatic updates on restart
+
+Since egg v1.1.0 a reinstall is no longer needed for a new {vg-name}
+release. With `AUTO_UPDATE=1` (the default) and `VG_VERSION=latest`, every
+start of the server first asks GitHub for the latest release:
+
+* A newer release is downloaded, checked against the SHA-256 checksum
+  GitHub publishes for the release file, and swapped in (mod pk3,
+  game modules, Omni-bot runtime). The console says
+  `auto-update: update v0.13.1 -> v0.14.0` or `... is up to date`.
+* The replaced files are moved to `.vg-previous/` in the server folder,
+  one version deep, for a manual rollback. They leave `vanguard/` on
+  purpose: an old pk3 there would stay on the pure server's search path.
+* The official profile files (`cup`, `fun`, `insanity`, never `custom`)
+  are refreshed when the profile repository has a new commit.
+* `local.cfg`, the passwords, the admin database and the Omni-bot
+  settings are never touched. Any failure (GitHub down, bad checksum,
+  full disk) only prints a warning and the server starts with the
+  installed version; the check gives up after a few seconds.
+* A pinned `VG_VERSION` never updates. `AUTO_UPDATE=0` restores the old
+  behaviour (updates only on reinstall). The {etl-name} engine itself is
+  still updated by a reinstall only.
+
+A daily restart from the panel's *Schedules* keeps a server current. With
+FastDL (<<fastdl>>), the previous mod versions stay on the web space for a
+while, so players on a server that has not restarted yet still get the
+version it runs.
+
 [[fastdl]]
 == FastDL: fast downloads from a web space
 
