@@ -941,6 +941,10 @@ affected. `all` as target needs <<cvar.vg_fun_tyranny_all>>;
 <<cvar.vg_fun_tyranny_cooldown>> keeps admins from spamming. While the
 switch is on, `/vg_funinfo` lists "admin fun commands".
 
+Since mod v0.13.0 the admin menu has buttons for them: FUN ... opens the
+<<admin-fun-panel>>, where each command is one button for the selected
+player (or for everybody, if <<cvar.vg_fun_tyranny_all>> is on).
+
 // Still frame of https://github.com/vanguardmod/media (gifs/fun-modes-admin-fun.gif); the GIF
 // itself is only linked to keep the embedded GIF weight per edition small.
 .`!pop` knocks the helmet off, `!launch` sends the player flying. https://github.com/vanguardmod/media/blob/main/gifs/fun-modes-admin-fun.gif[Animation]
