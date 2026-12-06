@@ -21,18 +21,6 @@ the release workflow uses it as the GitHub Release description.
   screenshots per edition (media#11); chapter 5 points to it. The admin
   menu screenshots show the new button. The old line "there are no joke
   commands" now points to the fun commands.
-
-### Changed
-
-- Moving hitbox comparison GIF (+ PDF still) re-cut to 16:9 (media#9).
-- Hitbox images (chapter 4, both editions) re-shot with the v0.12.0 overlay:
-  standing front, prone side and the moving comparison GIF (+ PDF still);
-  a sentence says so. Chapter 3: screenshot of the ESC menu with the ADMIN
-  entry per edition. Changelog (chapter 2) and `/wg_status` (chapter 8)
-  screenshots refreshed from the v0.12.0 release build (media#8).
-
-### Added
-
 - Chapter 5 "Items and classes" (both editions): one GIF per feature
   (drop, pick up any weapon, pack throw, adrenaline sharing, class
   takeover, uniform steal), a still frame in the PDF (media#10).
@@ -89,6 +77,15 @@ the release workflow uses it as the GitHub Release description.
   (`vg_fun_playdead*`, `vg_fun_poison*`, `vg_fun_dogtags*`,
   `vg_fun_hurtspeed*`, EN + DE, chapter 6) and the player commands
   `vg_playdead` and `vg_dogtags` (EN + DE, chapter 7).
+
+### Changed
+
+- Moving hitbox comparison GIF (+ PDF still) re-cut to 16:9 (media#9).
+- Hitbox images (chapter 4, both editions) re-shot with the v0.12.0 overlay:
+  standing front, prone side and the moving comparison GIF (+ PDF still);
+  a sentence says so. Chapter 3: screenshot of the ESC menu with the ADMIN
+  entry per edition. Changelog (chapter 2) and `/wg_status` (chapter 8)
+  screenshots refreshed from the v0.12.0 release build (media#8).
 
 ## [0.8.0] — 2026-12-05
 
