@@ -20,9 +20,14 @@
 | Scope       | server
 |===
 
-Which classes get a trip mine. `0` means all classes; otherwise add up the bits: `1` soldier, `2` medic, `4` engineer, `8` field ops, `16` covert ops (the same bits as <<cvar.vg_fun_doublejump_classes>>). The default `4` is engineers only, because only engineers carry the pliers that take a mine back or defuse an enemy one.
+*Deprecated since v0.16.0 and ignored.* The trip mine is engineer-only: it shares the landmine's weapon key, it is shown in the engineer's limbo loadout, and only engineers carry the pliers that take a mine back or defuse an enemy one. The cvar is still registered with its old default and range, so existing configs and map settings files that set it keep loading without errors; its value changes nothing. When it is set to anything but `4` while trip mines are on, the server logs once per map:
 
-A map can set this value (<<fun-mode-map-settings>>).
+[source,console]
+----
+VG_Tripmine: vg_fun_tripmines_classes 0 is deprecated and ignored - trip mines are engineer-only
+----
+
+Remove it from your configs. In v0.15.0 it was the class bitmask (`0` all classes; `1` soldier, `2` medic, `4` engineer, `8` field ops, `16` covert ops; default `4`).
 
 More in <<fun-mode-tripmines>>.
 
@@ -31,7 +36,8 @@ More in <<fun-mode-tripmines>>.
 
 [source,console]
 ----
-set vg_fun_tripmines_classes 20   // engineer + covert ops
+// nothing to set: delete this line from old configs
+// set vg_fun_tripmines_classes 4
 ----
 
 [[vg_fun_tripmines_classes-see-also]]

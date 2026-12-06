@@ -31,6 +31,22 @@ the release workflow uses it as the GitHub Release description.
 
 ### Changed
 
+- Trip mines (mod v0.16.0), EN + DE: engineer-only (section
+  "Placing a trip mine", cvar tables, `vg_fun_tripmines`), the class mask
+  `vg_fun_tripmines_classes` marked deprecated and ignored (with the
+  server's log line), the trip mine shares weapon bank 7 (the landmine
+  key) with the landmine - the old text said "weapon bank 6", which was
+  wrong already in v0.15.0 - and the new `+ TRIP MINE` tag on the
+  engineer's limbo weapon card with screenshots
+  `images/fun-modes-trip-mine-limbo{,-de}.png` (media repo). `vg_tripmine`
+  page: new reply "only engineers carry trip mines". Key bindings table:
+  the landmine key cycles to the trip mine. New "In the HUD" paragraph
+  (the count of mines you may still place) with
+  `images/fun-modes-trip-mine-hud{,-de}.png`, and the animation
+  `images/fun-modes-trip-mine-switch{,-de}.gif` (key 7 landmine -> trip
+  mine, placing, arming, a bot tripping it; still frame in the PDF), all
+  from media#38. Cycling text: the key returns to the mine last held.
+
 - Images: the ESC menu screenshot of the admin chapter (`images/menus-esc-admin-{en,de}.png`)
   re-shot with the published mod v0.15.0, so the version label under the
   logo matches (it showed v0.14.0); same frame as media#35.

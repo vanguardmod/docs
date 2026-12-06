@@ -21,7 +21,7 @@
 | Bereich      | Server
 |===
 
-Hauptschalter der Stolperdraht-Minen: `1` gibt jedem lebenden Spieler der Klassen aus <<cvar.vg_fun_tripmines_classes>> (Standard: Pioniere) eine Stolperdraht-Mine in Waffenfach 6. Er bringt sie an einer Wand an, ein Draht spannt sich quer über den Gang bis zur gegenüberliegenden Wand, und ein Gegner, der den Draht berührt, löst sie aus. Braucht <<cvar.vg_fun>> `1`; nicht während eines Waffenkriegs. Der `!insanity`-Schalter `tripmines` (Aliase `tripmine`, `mines`) stellt sie auf `1`. Ausschalten (`0` oder `!insanity tripmines 0`) entfernt sofort jede angebrachte Mine.
+Hauptschalter der Stolperdraht-Minen: `1` gibt jedem lebenden Pionier eine Stolperdraht-Mine in Waffenfach 7, zusammen mit der Landmine (noch einmal die Landminen-Taste drücken wechselt zu ihr). Seit v0.16.0 bekommen sie nur Pioniere (<<cvar.vg_fun_tripmines_classes>> ist veraltet), und das Limbo-Menü zeigt sie auf der Waffenkarte des Pioniers. Er bringt sie an einer Wand an, ein Draht spannt sich quer über den Gang bis zur gegenüberliegenden Wand, und ein Gegner, der den Draht berührt, löst sie aus. Braucht <<cvar.vg_fun>> `1`; nicht während eines Waffenkriegs. Der `!insanity`-Schalter `tripmines` (Aliase `tripmine`, `mines`) stellt sie auf `1`. Ausschalten (`0` oder `!insanity tripmines 0`) entfernt sofort jede angebrachte Mine.
 
 Eine Map kann diesen Wert setzen (<<fun-mode-map-settings>>).
 
