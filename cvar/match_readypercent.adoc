@@ -1,4 +1,4 @@
-[[cvar.match_readypercent]]
+[[cvar.match_readypercent,`match_readypercent`]]
 === match_readypercent
 
 [cols="1h,4",frame=all,grid=rows]

@@ -1,4 +1,4 @@
-[[cvar.wg_telemetry]]
+[[cvar.wg_telemetry,`wg_telemetry`]]
 === wg_telemetry
 
 [cols="1h,4",frame=all,grid=rows]

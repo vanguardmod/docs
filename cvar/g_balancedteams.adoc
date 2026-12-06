@@ -1,4 +1,4 @@
-[[cvar.g_balancedteams]]
+[[cvar.g_balancedteams,`g_balancedteams`]]
 === g_balancedteams
 
 [cols="1h,4",frame=all,grid=rows]

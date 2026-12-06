@@ -2,7 +2,7 @@
 // src/game/g_vg_funmods.c (vg_FunInfo_Cmd, vg_FunMods_ClientBegin,
 // vg_FM_BuildActiveList) and src/game/g_cmds_ext.c (command table row).
 // German counterpart of cmd/vg_funinfo.adoc; keep the ids equal.
-[[cmd.vg_funinfo]]
+[[cmd.vg_funinfo,`vg_funinfo`]]
 === vg_funinfo
 
 [cols="1h,4",frame=all,grid=rows]

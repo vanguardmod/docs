@@ -1,4 +1,4 @@
-[[cvar.g_inactivity]]
+[[cvar.g_inactivity,`g_inactivity`]]
 === g_inactivity
 
 [cols="1h,4",frame=all,grid=rows]

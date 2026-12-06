@@ -2,7 +2,7 @@
 // wg_banlist_game.c (wg_BlgPublish; registered CVAR_SERVERINFO |
 // CVAR_ROM). Documented like wg_agent: a read-only serverinfo key that
 // happens to be a cvar.
-[[cvar.wg_bl]]
+[[cvar.wg_bl,`wg_bl`]]
 === wg_bl
 
 [cols="1h,4",frame=all,grid=rows]

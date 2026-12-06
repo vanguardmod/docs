@@ -1090,6 +1090,16 @@ Opfer erfährt, wer es vergiftet hat. Teamkameraden und Körper bekommen
 die normale Spritze (Wiederbelebung). Tötet das Gift, bekommt der
 Sanitäter den Kill.
 
+Solange das Gift wirkt, sieht das Opfer einen grünen Rand rund um den
+Bildschirm (die Gift-Vignette). Sie blendet in einer Fünftelsekunde
+ein und aus, pulsiert leicht, liegt unter dem HUD, damit Gesundheit
+und Munition lesbar bleiben, und füllt auf Breitbild-Monitoren den
+ganzen Bildschirm. Zuschauer, die dem Opfer folgen, sehen sie auch;
+Limbo-Menü, Intermission und die freie Demo-Kamera zeigen
+sie nie. Jeder Spieler kann sie mit der Client-Cvar
+<<cvar.cg_vg_poisonVignette>> abschwächen oder abschalten. Im
+Cup-Modus erscheint sie nie.
+
 [cols="3,1,2",options="header"]
 |===
 | Cvar | Standard | Bereich
@@ -1107,14 +1117,14 @@ Sanitäter den Kill.
 |===
 
 // Animation from https://github.com/vanguardmod/media (gifs/fun-modes-poison.gif); how it was
-// recorded is in gifs/INDEX.md (rig C, bots only). The PDF cannot animate, so it shows a still frame
+// recorded is in gifs/INDEX.md (rig P, bots only, re-recorded for the poison vignette). The PDF cannot animate, so it shows a still frame
 // of the GIF (fun-modes-poison-still.png) with a note pointing to the HTML/online version.
 ifdef::backend-pdf[]
-.Aus Sicht des Opfers: von einem Bot-Sanitäter vergiftet, bei jedem Tick ein Schmerzblitz und ein Popup, von 110 auf 75 HP, bis das Gift nachlässt Animation in der HTML-/Online-Version.
+.Aus Sicht des Opfers: von einem Bot-Sanitäter vergiftet, die grüne Gift-Vignette blendet ein und pulsiert, bei jedem Tick ein Schmerzblitz, von 110 auf 85 HP, bis das Gift nachlässt und die Vignette ausblendet Animation in der HTML-/Online-Version.
 image::fun-modes-poison-still.png[Giftspritzen,pdfwidth=80%]
 endif::[]
 ifndef::backend-pdf[]
-.Aus Sicht des Opfers: von einem Bot-Sanitäter vergiftet, bei jedem Tick ein Schmerzblitz und ein Popup, von 110 auf 75 HP, bis das Gift nachlässt
+.Aus Sicht des Opfers: von einem Bot-Sanitäter vergiftet, die grüne Gift-Vignette blendet ein und pulsiert, bei jedem Tick ein Schmerzblitz, von 110 auf 85 HP, bis das Gift nachlässt und die Vignette ausblendet
 image::fun-modes-poison.gif[Giftspritzen]
 endif::[]
 
@@ -1122,10 +1132,13 @@ endif::[]
 === Hundemarken
 
 Mit <<cvar.vg_fun_dogtags>> verliert ein von einem Gegner getöteter
-Spieler dort, wo er fiel, eine Hundemarke: die normale Minenmarkierung
-seines Teams, die aufrecht steht und sich dreht. Ein Gegner, der darüber
-läuft, sammelt sie ein ("Kill bestätigt", ein Punkt in seiner Zählung
-und etwas XP); ein Teamkamerad des Opfers kann sie vorher wegnehmen
+Spieler dort, wo er fiel, eine Hundemarke: VanguardMods eigenes
+Hundemarken-Modell (von wahke) in der Optik seines Teams, grau mit
+rotem AXIS-Schild oder oliv mit blauem ALLIED-Schild. Sie schwebt
+aufrecht über dem Boden, dreht sich und wippt leicht, damit man sie gut
+sieht. Ein Gegner, der darüber läuft, sammelt sie ein ("Kill
+bestätigt", ein Punkt in seiner Zählung und etwas XP, mit einem kurzen
+Aufhebe-Sound); ein Teamkamerad des Opfers kann sie vorher wegnehmen
 ("verhindert"). Das Opfer selbst zählt wie ein Teamkamerad: Nach dem
 Respawn kann es seine eigene Marke verhindern, indem es zu ihr
 zurückläuft. Marken verschwinden nach
@@ -1147,20 +1160,20 @@ der Map; in der Intermission sieht jeder die besten drei.
 |===
 
 // Animation from https://github.com/vanguardmod/media (gifs/fun-modes-dog-tags.gif); how it was
-// recorded is in gifs/INDEX.md (rig C, bots only). The PDF cannot animate, so it shows a still frame
-// of the GIF (fun-modes-dog-tags-still.png) with a note pointing to the HTML/online version.
+// recorded is in gifs/INDEX.md (rig DT, own dog tag model, bots kicked after the kill). The PDF cannot
+// animate, so it shows a still frame of the GIF (fun-modes-dog-tags-still.png) with a note pointing to the HTML/online version.
 ifdef::backend-pdf[]
-.Einen Gegner erledigen, über die Leiche laufen: „Kill confirmed: [BOT]Halfwit's dog tag“ Animation in der HTML-/Online-Version.
+.Über die Marke des Gegners laufen: „Kill confirmed: dog tag collected (2 total).“ Animation in der HTML-/Online-Version.
 image::fun-modes-dog-tags-still.png[Erkennungsmarken,pdfwidth=80%]
 endif::[]
 ifndef::backend-pdf[]
-.Einen Gegner erledigen, über die Leiche laufen: „Kill confirmed: [BOT]Halfwit's dog tag“
+.Über die Marke des Gegners laufen: „Kill confirmed: dog tag collected (2 total).“
 image::fun-modes-dog-tags.gif[Erkennungsmarken]
 endif::[]
 
 // Still from https://github.com/vanguardmod/media (fun-modes/fun-modes-dog-tag-model.png).
-.Die Marke am Boden: der Standard-Minenmarker des Teams des Opfers (hier Alliierte), aufrecht stehend und rotierend
-image::fun-modes-dog-tag-model.png[Erkennungsmarke am Boden,pdfwidth=60%]
+.Die beiden Hundemarken im Spiel: Achse (links) und Alliierte (rechts), aufrecht schwebend
+image::fun-modes-dog-tag-model.png[Hundemarke der Achse und der Alliierten,pdfwidth=80%]
 
 [[fun-mode-pack-hurtspeed]]
 === Verwundete sind langsamer
@@ -1567,8 +1580,10 @@ Magazine (`7` = alles).
   Primärwaffen, Pistolen oder beides.
 * `/vg_drop nade` wirft <<cvar.vg_fun_drop_nades>> Granaten hin,
   `/vg_drop clip` wirft <<cvar.vg_fun_drop_clips>> Magazine der Waffe
-  in deiner Hand ab (aus deiner Reserve, sichtbar als normales
-  Munitionspaket). Ohne Argument: Granaten, wenn du eine Granate in der
+  in deiner Hand ab (aus deiner Reserve). Das Magazin liegt flach am
+  Boden, als VanguardMods eigenes Magazin-Modell (von wahke) in der
+  Optik des Teams des Werfers: ein MP40-Magazin für die Achse, ein
+  Thompson-Magazin für die Alliierten. Ohne Argument: Granaten, wenn du eine Granate in der
   Hand hast, sonst die Waffe. Kurzformen: `w`, `n`/`g`, `c`/`ammo`. Leg
   es auf eine Taste, zum Beispiel `bind g "vg_drop nade"`.
 * *Regeln:* am Leben, in einem Team, Waffe bereit (nicht beim Feuern,
@@ -1600,16 +1615,31 @@ Magazine (`7` = alles).
 |===
 
 // Animation from https://github.com/vanguardmod/media (gifs/fun-modes-drop-items.gif); how it was
-// recorded is in gifs/INDEX.md (rig C, bots only). The PDF cannot animate, so it shows a still frame
-// of the GIF (fun-modes-drop-items-still.png) with a note pointing to the HTML/online version.
+// recorded is in gifs/INDEX.md (rig DT, no bots on the server). The PDF cannot animate, so it shows a
+// still frame of the GIF (fun-modes-drop-items-still.png) with a note pointing to the HTML/online version.
 ifdef::backend-pdf[]
-.Ein Soldat lässt eine Granate, ein Magazin und seine MP40 fallen Animation in der HTML-/Online-Version.
+.Ein alliierter Soldat lässt eine Granate, ein Magazin und seine Thompson fallen Animation in der HTML-/Online-Version.
 image::fun-modes-drop-items-still.png[Gegenstände fallen lassen,pdfwidth=100%]
 endif::[]
 ifndef::backend-pdf[]
-.Ein Soldat lässt eine Granate, ein Magazin und seine MP40 fallen
+.Ein alliierter Soldat lässt eine Granate, ein Magazin und seine Thompson fallen
 image::fun-modes-drop-items.gif[Gegenstände fallen lassen]
 endif::[]
+
+// Animation from https://github.com/vanguardmod/media (gifs/fun-modes-clip-pickup.gif); recorded with a
+// second test client as the Axis player (rig DT, see gifs/INDEX.md). PDF: still frame plus note.
+ifdef::backend-pdf[]
+.Ein Spieler der Achse wirft ein Magazin ab, ein Alliierter läuft darüber: „Picked up an Ammo Pack“, Reserve 60 auf 90 Animation in der HTML-/Online-Version.
+image::fun-modes-clip-pickup-still.png[Magazin wechselt den Besitzer,pdfwidth=100%]
+endif::[]
+ifndef::backend-pdf[]
+.Ein Spieler der Achse wirft ein Magazin ab, ein Alliierter läuft darüber: „Picked up an Ammo Pack“, Reserve 60 auf 90
+image::fun-modes-clip-pickup.gif[Magazin wechselt den Besitzer]
+endif::[]
+
+// Still from https://github.com/vanguardmod/media (fun-modes/fun-modes-clip-model.png).
+.Die beiden Magazin-Modelle am Boden: Achse (links) und Alliierte (rechts)
+image::fun-modes-clip-model.png[Magazin der Achse und der Alliierten,pdfwidth=80%]
 
 [[fun-mode-pickany]]
 ==== Jede Klasse hebt jede Waffe auf

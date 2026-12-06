@@ -1,4 +1,4 @@
-[[cvar.sv_minPing]]
+[[cvar.sv_minPing,`sv_minPing`]]
 === sv_minPing
 
 [cols="1h,4",frame=all,grid=rows]

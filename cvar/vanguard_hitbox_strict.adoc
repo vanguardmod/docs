@@ -1,4 +1,4 @@
-[[cvar.vanguard_hitbox_strict]]
+[[cvar.vanguard_hitbox_strict,`vanguard_hitbox_strict`]]
 === vanguard_hitbox_strict
 
 [cols="1h,4",frame=all,grid=rows]

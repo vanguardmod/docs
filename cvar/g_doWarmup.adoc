@@ -1,4 +1,4 @@
-[[cvar.g_doWarmup]]
+[[cvar.g_doWarmup,`g_doWarmup`]]
 === g_doWarmup
 
 [cols="1h,4",frame=all,grid=rows]

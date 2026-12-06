@@ -1,4 +1,4 @@
-[[cvar.vg_fun_fastreload_multiplier]]
+[[cvar.vg_fun_fastreload_multiplier,`vg_fun_fastreload_multiplier`]]
 === vg_fun_fastreload_multiplier
 
 [cols="1h,4",frame=all,grid=rows]

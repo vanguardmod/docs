@@ -3,7 +3,7 @@
 // (WG_TXT_ANNOUNCE_*). The agent's per-verdict flags can switch the line
 // on or off, but never against an admin's 0 -- that rule is in
 // wg_HostAnnounce and is the reason for the "0 always wins" sentence.
-[[cvar.wg_announce]]
+[[cvar.wg_announce,`wg_announce`]]
 === wg_announce
 
 [cols="1h,4",frame=all,grid=rows]

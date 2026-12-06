@@ -4,7 +4,7 @@
 // v0.14.0 modes: src/game/bg_vg_funwar.c (one mode table for server,
 // pmove and !war) and docs/VG_FUN_MODE.md "Weapon wars v0.14.0".
 // German counterpart of cvar/<same name>; keep the ids equal.
-[[cvar.vg_fun_weaponwar]]
+[[cvar.vg_fun_weaponwar,`vg_fun_weaponwar`]]
 === vg_fun_weaponwar
 
 [cols="1h,4",frame=all,grid=rows]

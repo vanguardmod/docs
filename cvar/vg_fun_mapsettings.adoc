@@ -2,7 +2,7 @@
 // src/game/g_cvars.c (gameCvarTable row, default 1, CVAR_ARCHIVE, not
 // latched) and src/game/g_vg_funmap.c (vg_FunMap_Lookup checks it on
 // every read; not on the map whitelist in g_vg_funmap_core.c).
-[[cvar.vg_fun_mapsettings]]
+[[cvar.vg_fun_mapsettings,`vg_fun_mapsettings`]]
 === vg_fun_mapsettings
 
 [cols="1h,4",frame=all,grid=rows]

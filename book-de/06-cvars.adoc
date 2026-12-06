@@ -31,8 +31,9 @@ stammt:
 
 // Client-side cvars of the cgame module. They sit in their own group because
 // they are set by each player, not by the server admin: the filters for the
-// vanguard_dev overlay (cg_vanguard*) and, since mod v0.14.0, the opt-outs for
-// the fun cameras (cg_vg*). The id stays _c_cg_vanguard_client (public URL).
+// vanguard_dev overlay (cg_vanguard*), the strength of the fun mode's poison
+// vignette and, since mod v0.14.0, the opt-outs for the fun cameras (cg_vg*).
+// The id stays _c_cg_vanguard_client (public URL).
 [[_c_cg_vanguard_client]]
 == C (cg_vanguard*, cg_vg*, Client)
 
@@ -45,6 +46,8 @@ include::../cvar-de/cg_vanguardDevMultibox.adoc[]
 include::../cvar-de/cg_vgKillerCam.adoc[]
 
 include::../cvar-de/cg_vgMissileCam.adoc[]
+
+include::../cvar-de/cg_vg_poisonVignette.adoc[]
 
 [[_i_v_vanguard]]
 == I-V (vanguard_*)

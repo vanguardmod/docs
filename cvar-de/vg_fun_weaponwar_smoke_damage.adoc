@@ -2,7 +2,7 @@
 // (vg_Fun_Init registration, cup default), src/game/g_vg_funmods.c
 // (vg_FunMods_Refresh clamps) and src/game/bg_vg_funwar.c (mode table).
 // German counterpart of cvar/<same name>; keep the ids equal.
-[[cvar.vg_fun_weaponwar_smoke_damage]]
+[[cvar.vg_fun_weaponwar_smoke_damage,`vg_fun_weaponwar_smoke_damage`]]
 === vg_fun_weaponwar_smoke_damage
 
 [cols="1h,4",frame=all,grid=rows]

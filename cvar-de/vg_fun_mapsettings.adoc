@@ -3,7 +3,7 @@
 // latched) and src/game/g_vg_funmap.c (vg_FunMap_Lookup checks it on
 // every read; not on the map whitelist in g_vg_funmap_core.c).
 // German counterpart of cvar/<same name>; keep the ids equal.
-[[cvar.vg_fun_mapsettings]]
+[[cvar.vg_fun_mapsettings,`vg_fun_mapsettings`]]
 === vg_fun_mapsettings
 
 [cols="1h,4",frame=all,grid=rows]

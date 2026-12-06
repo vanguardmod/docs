@@ -2,7 +2,7 @@
 // (vg_Fun_Init registration, cup default), src/game/g_vg_fun_cams.c
 // (server side) and src/cgame/cg_vg_funcams.c (client side).
 // German counterpart of cvar/<same name>; keep the ids equal.
-[[cvar.vg_fun_killercam]]
+[[cvar.vg_fun_killercam,`vg_fun_killercam`]]
 === vg_fun_killercam
 
 [cols="1h,4",frame=all,grid=rows]

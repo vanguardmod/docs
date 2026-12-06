@@ -1,4 +1,4 @@
-[[cvar.g_log]]
+[[cvar.g_log,`g_log`]]
 === g_log
 
 [cols="1h,4",frame=all,grid=rows]

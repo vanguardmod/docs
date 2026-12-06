@@ -3,7 +3,7 @@
 // (vg_Admin_HistoryOn, retention in vg_admin_loadAll) and
 // src/game/g_vg_admin_core.c (vg_AdminDB_PruneHistory); design in
 // docs/ADMIN.md "Name history".
-[[cvar.vg_admin_historyexpire]]
+[[cvar.vg_admin_historyexpire,`vg_admin_historyexpire`]]
 === vg_admin_historyexpire
 
 [cols="1h,4",frame=all,grid=rows]

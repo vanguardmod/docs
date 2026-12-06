@@ -3,7 +3,7 @@
 // "wg_cvarrules_apply end <name>"; WG_Cvr_ApplyCmd ignores every call it
 // did not queue itself). Documented only because it shows up in the
 // server's command list and in Appendix B; admins never need to type it.
-[[cmd.wg_cvarrules_apply]]
+[[cmd.wg_cvarrules_apply,`wg_cvarrules_apply`]]
 === wg_cvarrules_apply
 
 [cols="1h,4",frame=all,grid=rows]

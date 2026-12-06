@@ -1,6 +1,6 @@
 // Source: vanguard v0.14.0 fun cameras: src/cgame/cg_cvars.c
 // (registration) and src/cgame/cg_vg_funcams.c (behaviour).
-[[cvar.cg_vgMissileCam]]
+[[cvar.cg_vgMissileCam,`cg_vgMissileCam`]]
 === cg_vgMissileCam
 
 [cols="1h,4",frame=all,grid=rows]

@@ -1,7 +1,7 @@
 // Source: vanguard fun group D (v0.13.0): src/game/g_vg_fun_d.c
 // (vg_FunD_RegisterCvars defaults, vg_FunD_Refresh clamps) and
 // src/game/g_vg_fun_{playdead,poison,dogtags,hurtspeed}.c (behaviour).
-[[cvar.vg_fun_playdead_maxtime]]
+[[cvar.vg_fun_playdead_maxtime,`vg_fun_playdead_maxtime`]]
 === vg_fun_playdead_maxtime
 
 [cols="1h,4",frame=all,grid=rows]

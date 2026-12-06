@@ -1,4 +1,4 @@
-[[cvar.vanguard_dmg_gut]]
+[[cvar.vanguard_dmg_gut,`vanguard_dmg_gut`]]
 === vanguard_dmg_gut
 
 [cols="1h,4",frame=all,grid=rows]

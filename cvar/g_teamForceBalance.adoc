@@ -1,4 +1,4 @@
-[[cvar.g_teamForceBalance]]
+[[cvar.g_teamForceBalance,`g_teamForceBalance`]]
 === g_teamForceBalance
 
 [cols="1h,4",frame=all,grid=rows]

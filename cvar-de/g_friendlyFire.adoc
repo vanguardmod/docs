@@ -1,4 +1,4 @@
-[[cvar.g_friendlyFire]]
+[[cvar.g_friendlyFire,`g_friendlyFire`]]
 === g_friendlyFire
 
 [cols="1h,4",frame=all,grid=rows]

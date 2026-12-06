@@ -1,7 +1,7 @@
 // Source: vanguard v0.14.0 fun cameras: src/game/g_vanguard.c
 // (vg_Fun_Init registration, cup default), src/game/g_vg_fun_cams.c
 // (server side) and src/cgame/cg_vg_funcams.c (client side).
-[[cvar.vg_fun_missilecam]]
+[[cvar.vg_fun_missilecam,`vg_fun_missilecam`]]
 === vg_fun_missilecam
 
 [cols="1h,4",frame=all,grid=rows]

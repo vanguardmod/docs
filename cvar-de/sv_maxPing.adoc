@@ -1,4 +1,4 @@
-[[cvar.sv_maxPing]]
+[[cvar.sv_maxPing,`sv_maxPing`]]
 === sv_maxPing
 
 [cols="1h,4",frame=all,grid=rows]

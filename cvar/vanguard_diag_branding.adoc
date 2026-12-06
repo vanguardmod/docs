@@ -1,4 +1,4 @@
-[[cvar.vanguard_diag_branding]]
+[[cvar.vanguard_diag_branding,`vanguard_diag_branding`]]
 === vanguard_diag_branding
 
 [cols="1h,4",frame=all,grid=rows]

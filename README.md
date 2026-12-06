@@ -17,9 +17,11 @@ and **German** (`book-de/`, a full translation). See [Editions](#editions).
 
 ## Status
 
-- **Latest release: [v0.7.1](https://github.com/vanguardmod/docs/releases/tag/v0.7.1)**
-  (2026-12-05), English and German: `vanguardmod-manual-v0.7.1.pdf`/`.html`
-  and `vanguardmod-manual-v0.7.1-de.pdf`/`-de.html` (plus web bundles).
+<!-- Update with every release: it showed v0.7.1 until v0.9.0. -->
+- **Latest release: [v0.9.0](https://github.com/vanguardmod/docs/releases/tag/v0.9.0)**
+  (2026-12-06, describes mod v0.13.x), English and German:
+  `vanguardmod-manual-v0.9.0.pdf`/`.html` and
+  `vanguardmod-manual-v0.9.0-de.pdf`/`-de.html` (plus web bundles).
 - Changes since then: see `[Unreleased]` in [`CHANGELOG.md`](CHANGELOG.md).
 - Cross-repo plan and progress: [`ROADMAP.md`](ROADMAP.md).
 
@@ -30,8 +32,9 @@ Download the PDF or HTML from
 <!-- Since vanguard PR #41 the mod's SERVER zip bundles the English PDF
      under manual/ (version pinned in vanguard/docs/MANUAL_VERSION); the
      client zip does not. -->
-The mod's server zip bundles the PDF (under `manual/`); otherwise get it
-here or from the downloads page on [vanguardmod.com](https://vanguardmod.com).
+The mod's server zip bundles the PDF, English and German (under `manual/`);
+otherwise get it here or, once it is live, from the downloads page on
+[vanguardmod.com](https://vanguardmod.com) (the site still shows "coming soon").
 
 ## Building locally
 
@@ -110,8 +113,9 @@ parallel edition. Rules:
 - `tools/check_editions.py` (`make check`, first step of CI and the
   release) fails when a file exists in only one tree (`book`/`book-de`,
   `cvar`/`cvar-de`, `cmd`/`cmd-de`), when the explicit ids of a file pair
-  differ, when a heading has no explicit id, or when the Appendix C rows
-  of the two editions differ (cvar or default).
+  differ, when a heading has no explicit id, when the Appendix C rows
+  of the two editions differ (cvar or default), or when a reference
+  anchor lacks its name as reftext (see below).
 - German style: du-form; cvar/command names, code, console output, file
   names and URLs unchanged; ET terms like Map, Spawn, Warmup, Cup,
   Fun-Mode stay. `.adoc` comments stay English.
@@ -160,6 +164,17 @@ check fails otherwise). Copying the old auto style would collide, so
 name sub-section ids after the page: `[[vg_fun_goomba-examples]]`,
 `[[vg_fun_goomba-see-also]]`. Do not start them with `cvar.`/`cmd.`:
 `tools/gen_reference.py` reads every `[[cvar.NAME` as a page anchor.
+
+**Reference anchors carry their name as reftext:** the page anchor is
+``[[cvar.NAME,`NAME`]]`` (``[[cmd.NAME,`NAME`]]`` for commands), an
+Appendix C row starts ``| [[etl-cvar.NAME,`NAME`]]`NAME` |``. The books
+set `:xrefstyle: short`, so without the reftext a bare `<<cvar.NAME>>`
+renders as "Section 6.3.117" / "Abschnitt 6.3.117" (and a bare
+`<<etl-cvar.NAME>>` as `[etl-cvar.NAME]`). With it, write references
+bare, `<<cvar.NAME>>`: they show the name in monospace in every output
+and both languages, also in the generated Appendix B. Chapter and
+section xrefs keep the numbered short style. `make check` fails on an
+anchor without the reftext.
 
 ## Generated reference (Appendix B)
 
@@ -294,10 +309,31 @@ What changed: [`CHANGELOG.md`](CHANGELOG.md). In short:
   and the same place in `book-de/`.
 - Every chapter change in `book/` gets the German counterpart in
   `book-de/` in the same PR (see [Editions](#editions)).
-- Cross-references: `<<anchor-id,Display Text>>`.
+- Cross-references: `<<anchor-id,Display Text>>`; references to a cvar or
+  command page stay bare, `<<cvar.NAME>>` / `<<cmd.NAME>>`, because the
+  page anchor carries the name as reftext (see [Editions](#editions)).
 - Never hardcode the mod name, version or URLs; use the attributes from
   `book/attributes.adoc` (e.g. `{vg-name}`, `{vg-website}`).
+
+## Project repositories
+
+<!-- Keep this table identical in every public VanguardMod README
+     (vanguard, docs, server-tools, media, pterodactyl, org profile);
+     only public repositories, the website and the manual. -->
+
+| Repo | What |
+|---|---|
+| [vanguardmod/vanguard](https://github.com/vanguardmod/vanguard) | The mod. GPL-3.0-or-later. Releases: <https://github.com/vanguardmod/vanguard/releases> |
+| [vanguardmod/docs](https://github.com/vanguardmod/docs) | The manual, English and German (this repository). Releases: <https://github.com/vanguardmod/docs/releases> |
+| [vanguardmod/server-tools](https://github.com/vanguardmod/server-tools) | Tools for server operators: the config builder (GUI + CLI for `server.cfg`) and the updater `vanguard-update` |
+| [vanguardmod/pterodactyl](https://github.com/vanguardmod/pterodactyl) | Pterodactyl egg and Docker image (`ghcr.io/vanguardmod/gameserver`) for VanguardMod game servers (in preparation). MIT |
+| [vanguardmod/media](https://github.com/vanguardmod/media) | Screenshots and GIFs used by the manual and the website. All rights reserved |
+| [vanguardmod.com](https://vanguardmod.com) | Website. Downloads, online manual, public server list and WolfGuard ban list are being rolled out (the live site still shows "coming soon") |
 
 ## License
 
 GPL-3.0-or-later, same as the mod. See [`LICENSE`](LICENSE).
+The screenshots and GIFs in `images/` come from
+[vanguardmod/media](https://github.com/vanguardmod/media): © VanguardMod,
+all rights reserved, not covered by the GPL (see
+[`images/README.md`](images/README.md)).

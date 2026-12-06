@@ -1,7 +1,7 @@
 // Source: vanguard v0.14.0 fun cameras: src/cgame/cg_cvars.c
 // (registration) and src/cgame/cg_vg_funcams.c (behaviour).
 // German counterpart of cvar/<same name>; keep the ids equal.
-[[cvar.cg_vgKillerCam]]
+[[cvar.cg_vgKillerCam,`cg_vgKillerCam`]]
 === cg_vgKillerCam
 
 [cols="1h,4",frame=all,grid=rows]

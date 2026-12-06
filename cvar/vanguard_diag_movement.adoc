@@ -1,4 +1,4 @@
-[[cvar.vanguard_diag_movement]]
+[[cvar.vanguard_diag_movement,`vanguard_diag_movement`]]
 === vanguard_diag_movement
 
 [cols="1h,4",frame=all,grid=rows]

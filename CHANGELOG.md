@@ -15,6 +15,26 @@ the release workflow uses it as the GitHub Release description.
 
 ### Added
 
+- Appendix A (both editions): new section "Finding a cvar"
+  (`config-builder-search`) on the config builder's always-visible search
+  (Ctrl+F, all tabs, Enter jumps to the field, Esc clears) with two new
+  screenshots; profile files from the editor (Save profile... / Load
+  profile file...); the admin permission `bot (I)`; greyed fields with
+  "needs X=V" that stay editable.
+- Chapter 6 (both editions): cvar page `cg_vg_poisonVignette`, the client
+  cvar that scales or switches off the new poison vignette (mod
+  vanguard#89); the client cvar group now covers `cg_vg_*` too.
+- Chapter 5 (both editions): dog tags and `/vg_drop clip` describe
+  VanguardMod's own models by wahke (team-coloured dog tag that hovers,
+  spins and bobs, with a pickup sound; flat MP40/Thompson-style
+  magazines); new close-up stills of both teams' tags and clips and a
+  new GIF of a dropped clip changing hands; the dog tags and drop items
+  GIFs re-recorded with the new models (media#19).
+- Chapter 3 (both editions): bot control for admins (mod v0.14.0):
+  the `!bot` command with its subcommands, the new permission `bot`
+  (letter `I`, by default only levels 4 and 5) with an upgrade note,
+  the BOTS ... button of the admin menu and the new BOTS panel section
+  with screenshots (media `menus/menus-adminbots-*`).
 - Chapter 5 (both editions): GIFs for infinite ammo, XP for damage and
   shootable projectiles (media#16, recorded with the mod v0.13.0
   release); the HTML shows the GIF, the PDF a still frame with a note.
@@ -42,6 +62,24 @@ the release workflow uses it as the GitHub Release description.
   means the mode's default (mod v0.14.0).
 - Chapter 6 (both editions): the client-cvar group is titled
   "C (cg_vanguard*, cg_vg*, client)"; its id is unchanged.
+- Appendix A (both editions), config builder: describes
+  `config-builder-v0.10.0`, the native Go program (fast start, nothing to
+  install, command line unchanged). The download table gets an "Editor
+  (GUI)" column: `linux-x86`, `linux-armv7` and `windows-arm64` are
+  command line only (exit code 3 without a subcommand); the Linux editor
+  needs glibc 2.35+ and the OpenGL/X11/Wayland client libraries; the
+  Windows folder zip is gone; other systems build from source with Go
+  instead of running Python. Screenshots re-taken with v0.10.0 (start
+  page, admin levels, cup profile with a validation warning; media
+  `config-builder/`); the GIFs of the former Python editor (language
+  switch, admin levels, export, profile and validation) are replaced by
+  these stills or dropped.
+- Chapter 5 (both editions), poison syringes: describes the green poison
+  vignette a poisoned player sees (fade, pulse, under the HUD, widescreen,
+  spectators, never in cup mode) and links `cg_vg_poisonVignette`; the GIF
+  and its PDF still are re-recorded with the vignette (media#18).
+- Chapter 3 (both editions): admin menu screenshots re-shot for mod
+  v0.14.0 (BOTS ... button in the MATCH column).
 - Chapter 3 (both editions): ESC menu and admin menu screenshots re-shot
   with the mod v0.13.1 release build (media#15): the complete logo under
   the ESC menu, no line above ADMIN, and long answers in LAST RESULTS
@@ -52,6 +90,21 @@ the release workflow uses it as the GitHub Release description.
 - Chapter 3 (both editions): admin menu and FUN panel screenshots re-shot
   with the mod v0.13.0 release build (media#14); no chat line, kill feed
   or name shows through the menu window any more.
+- Build: `make check` also fails when a `[[cvar.*]]`, `[[cmd.*]]` or
+  `[[etl-cvar.*]]` anchor lacks its name as reftext
+  (``[[cvar.NAME,`NAME`]]``), with unit tests; README, CONTRIBUTING and
+  CLAUDE.md describe the form.
+
+### Fixed
+
+- All outputs, both editions: a cross-reference to a cvar or command
+  showed the section number ("Section 6.3.117" / "Abschnitt 6.3.117")
+  instead of the name, in every cvar table, the chapters and Appendix B;
+  a reference to an Appendix C row showed `[etl-cvar.NAME]`, one to the
+  release-build note `[etl-server-cvars-release-builds]`. The anchors
+  now carry the name (or a title) as link text, so references show the
+  cvar or command name in monospace. Anchor ids and URLs are unchanged;
+  chapter and section references keep their numbers.
 
 ## [0.9.0] — 2026-12-06
 
