@@ -29,6 +29,12 @@ the release workflow uses it as the GitHub Release description.
 - Chapter 3: `!hns` in the permission and command tables, the
   HIDE+SEEK / VERSTECK button of the FUN panel.
 
+### Changed
+
+- Images: the ESC menu screenshot of the admin chapter (`images/menus-esc-admin-{en,de}.png`)
+  re-shot with the published mod v0.15.0, so the version label under the
+  logo matches (it showed v0.14.0); same frame as media#35.
+
 ## [0.11.0] — 2026-12-06
 
 Describes mod v0.15.0 (key bindings page for every VanguardMod command,
