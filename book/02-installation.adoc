@@ -110,8 +110,9 @@ The release has two archives:
 
 * `vanguard-vX.Y.Z-server.zip` -- for servers. Unpacks a `vanguard/`
   folder with the loose `qagame`/`tvgame` modules for all seven
-  platforms, the PK3 `vanguard_vX.Y.Z.pk3`, `description.txt` and the
-  Omni-bot runtime under `omni-bot/`.
+  platforms, the PK3 (`vanguard_v000.016.000.pk3` for v0.16.0, see
+  <<upgrading-to-0.16.0>>), `description.txt` and the Omni-bot runtime under
+  `omni-bot/`.
 * `vanguard-vX.Y.Z-client.zip` -- only the PK3 and `description.txt`,
   for players who want the mod before they connect. Players do not need
   it on a server with auto-download.
@@ -156,7 +157,9 @@ mechanism; on a pure server (`sv_pure 1`) it is the only way clients get
 the client modules, because {etl-name} never downloads loose `.so`/`.dll`
 files. The first time a player connects to a {vg-name} server, the client
 downloads the mod PK3 into its own `vanguard/` folder; subsequent connects use
-the cached copy.
+the cached copy. Old PK3s stay in that folder; if the main menu shows an
+old {vg-name} version, delete the old `+vanguard_v0.*.pk3+` files there
+(see <<upgrading-to-0.16.0>>).
 
 The mod's release notes are built in: *CHANGELOG* in the main menu (and in
 the in-game menu) shows every {vg-name} release, newest first. NEWER and
@@ -292,7 +295,7 @@ $ cd ~/etlserver
 $ unzip ~/vanguard-vX.Y.Z-server.zip
 $ ls vanguard/
 description.txt  omni-bot/  qagame.mp.x86_64.so  tvgame.mp.x86_64.so
-vanguard_vX.Y.Z.pk3  ...   # plus the modules of the other six platforms
+vanguard_v000.016.000.pk3  ...   # plus the modules of the other six platforms
 ----
 +
 // Since v0.8.0 the PK3 has only cgame/ui; a server needs the loose
@@ -472,14 +475,17 @@ Mirror the server's folders below one base URL:
 
 [source]
 ----
-https://dl.example.org/vanguard/vanguard_vX.Y.Z.pk3   the mod PK3 (and zzz_vanguard_modules_vX.Y.Z.pk3 if the release has it)
+https://dl.example.org/vanguard/vanguard_v000.016.000.pk3   the mod PK3 (and zzz_vanguard_modules_v000.016.000.pk3 if the release has it)
 https://dl.example.org/etmain/mymap.pk3               custom maps
 https://dl.example.org/etmain/maps.txt                optional: manifest for the Pterodactyl map sync
 ----
 
 Keep the mod PK3s of the previous releases for a while: a server you have
 not updated yet still offers the old version, and its players must still
-be able to fetch it. HTTPS is recommended; an HTTP-to-HTTPS redirect on
+be able to fetch it. Releases up to v0.15.0 keep their old file names
+(`vanguard_v0.15.0.pk3`); from v0.16.0 the name is zero-padded
+(<<upgrading-to-0.16.0>>). The web space file must be named exactly like the
+one on the game server. HTTPS is recommended; an HTTP-to-HTTPS redirect on
 the web space does no harm, because the client follows redirects.
 
 [[fastdl-cvars]]
@@ -490,17 +496,25 @@ the web space does no harm, because the client follows redirects.
 set sv_allowDownload     "1"                        // required, see below
 set sv_wwwDownload       "1"                        // redirect downloads to the web space
 set sv_wwwBaseURL        "https://dl.example.org"   // no trailing slash
-set sv_wwwDlDisconnected "0"                        // keep the slot while downloading
+set sv_wwwDlDisconnected "1"                        // disconnect while downloading (see below)
 ----
 
 * <<cvar.sv_allowDownload>> `1` is required: without it the server refuses
   every download before it even looks at <<cvar.sv_wwwDownload>>.
 * <<cvar.sv_wwwBaseURL>> without a trailing `/`; the engine inserts the
   slash itself, and a double slash in the path breaks some web servers.
-* <<cvar.sv_wwwDlDisconnected>> `0` keeps the client connected, so nobody
-  takes its slot during the download. The server waits up to
-  `sv_dl_timeout` (300 seconds) for it. `1` frees the slot and lets the
-  client reconnect afterwards.
+// Changed from "0" in mod v0.16.0 / Pterodactyl egg v1.3.0: with 0 players
+// were dropped after long pk3 downloads (vanguard RELEASE_NOTES, PR #116).
+* <<cvar.sv_wwwDlDisconnected>> `1` is recommended: the client disconnects,
+  downloads the files and reconnects by itself. With `0` the downloading
+  player stays connected, and the server queues every reliable command
+  (broadcasts, player updates) for him while he receives no packets.
+  During a download of the 20+ MB mod PK3 on a busy server more than the
+  engine's 256 buffered commands pile up, and the player is dropped with
+  "CL_GetServerCommand: a reliable command was cycled out", "Server
+  command overflow" or "Server connection timed out". The Pterodactyl
+  egg (v1.3.0 and later) and the official server configs set `1`. The
+  price is that the slot is free during the download.
 * Leave `sv_wwwFallbackURL` empty. When set, a client whose HTTP download
   failed is sent to that web page and its game quits; without it the
   client falls back to the normal UDP download from the server.
@@ -1310,8 +1324,10 @@ The manual procedure:
   files, your own side-PK3s).
 . Remove the old {vg-name} files from `vanguard/`: the old
   `+vanguard_v*.pk3+` and the old modules (`+qagame*+`, `+tvgame*+`, and from
-  v0.7.x also `+cgame*+` and `+ui*+`). The PK3 is versioned in its filename;
-  an old one left in place is still offered to clients.
+  v0.7.x also `+cgame*+` and `+ui*+`). The PK3 is versioned in its filename
+  (`vanguard_v0.15.0.pk3`, from v0.16.0 `vanguard_v000.016.000.pk3`, see
+  <<upgrading-to-0.16.0>>); an old one left in place is still offered to
+  clients. Keep exactly one mod PK3 in `vanguard/`.
 . Unpack the new `vanguard-vX.Y.Z-server.zip` in the server directory
   (it unpacks into `vanguard/`).
 . Restart. Clients download the new PK3 on their next connect.
@@ -1397,6 +1413,38 @@ Never edit a release PK3. If you need to ship per-server overrides
 (e.g. a custom welcome message), use a separate side-pak in the
 `vanguard/` folder, not a hand-edited copy of the release PK3.
 ====
+
+// RELEASE_NOTES v0.16.0 "Newest pk3 always wins" (vanguard PR #116,
+// scripts/ci/pk3-name.sh). Explains the file name change once; the other
+// sections link here instead of repeating it.
+[[upgrading-to-0.16.0]]
+=== Upgrading to v0.16.0: the new PK3 file name
+
+From v0.16.0 the numbers in the mod PK3's file name are zero-padded to
+three digits: v0.16.0 is `vanguard_v000.016.000.pk3` (up to v0.15.0 it
+was `vanguard_v0.15.0.pk3`), the optional macOS backfill PK3 is
+`zzz_vanguard_modules_v000.016.000.pk3`. The version shown in the game
+and on the release stays `v0.16.0`, and so do the archive names
+(`vanguard-v0.16.0-server.zip`).
+
+Why: {etl-name} loads every PK3 of the `vanguard/` folder sorted by name,
+and the one that sorts last wins for every file they share (menus, client
+modules). Players keep every PK3 they ever downloaded, and with plain
+numbers `vanguard_v0.8.0.pk3` sorts after `vanguard_v0.15.0.pk3`. Outside
+a pure server -- in the main menu -- such an old download replaced the
+current menus and showed e.g. "v0.8.0" in the corner. The padded name
+sorts after every old name and in version order from now on.
+
+* **Servers:** replace the files as described above and keep only one mod
+  PK3 in `vanguard/` (`vanguard-update` does this for you). Pterodactyl
+  servers need **egg v1.3.0** (import it and reinstall the server once):
+  older start scripts look for the old file name, warn and keep the old
+  release. On a FastDL web space, upload the new PK3 under exactly the new
+  name; keep the old ones for servers that are not updated yet.
+* **Players:** nothing to do on a pure server. If the main menu still
+  shows an old version, delete the old `+vanguard_v0.*.pk3+` files from
+  the `vanguard/` folder of your {etl-name} homepath; the client downloads
+  the current PK3 again on the next connect.
 
 [[stats-endpoints]]
 == Stats endpoints

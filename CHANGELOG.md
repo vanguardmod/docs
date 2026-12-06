@@ -43,6 +43,20 @@ the release workflow uses it as the GitHub Release description.
 
 ### Changed
 
+- PK3 file name of mod v0.16.0 (both editions): new section "Upgrading
+  to v0.16.0: the new PK3 file name" (`upgrading-to-0.16.0`) explains
+  the zero-padded name `vanguard_v000.016.000.pk3` (sorts after every
+  older name, so an old download no longer replaces the current menus;
+  the version shown in game stays v0.16.0; egg v1.3.0 for Pterodactyl;
+  players may delete old `vanguard_v0.*.pk3` files). Archive layout,
+  server install listing, FastDL web space layout, the manual upgrade
+  steps, client requirements, Appendix A (`vanguard-update` reads both
+  names) and the `sv_wwwBaseURL` page use the new name.
+- FastDL (both editions): `sv_wwwDlDisconnected "1"` is now recommended
+  instead of `"0"` (section "Server settings" and the cvar page): with
+  `0` a player downloading the 20+ MB PK3 was dropped with "reliable
+  command was cycled out" once more than 256 server commands had queued
+  up for him.
 - Chapter 3 (both editions): permissions `banner` (`d`) and `leveledit`
   (`C`, not part of `*`) in the permission table; default levels 4 and 5
   (`*` without `leveledit`, `* immune leveledit`) with an "Upgrading to

@@ -602,9 +602,11 @@ Server behält den alten Spielcode geladen, und unter Windows lässt sich eine g
 `--etl-dir /path/to/etlegacy-server` angeben oder die Umgebungsvariable
 `VANGUARD_ETL_DIR` setzen.
 
-Die installierte Version wird aus dem PK3-Namen gelesen
-(`vanguard/vanguard_vX.Y.Z.pk3`). Release-Tags mit drei oder vier Zahlen
-(`v0.7.4`, `v0.7.2.3`) werden unterstützt.
+Die installierte Version wird aus dem PK3-Namen gelesen: Der mit Nullen
+aufgefüllte Name ab v0.16.0 (`vanguard/vanguard_v000.016.000.pk3`, siehe
+<<upgrading-to-0.16.0>>) und der einfache Name älterer Releases
+(`vanguard/vanguard_v0.15.0.pk3`) funktionieren beide. Release-Tags mit
+drei oder vier Zahlen (`v0.7.4`, `v0.7.2.3`) werden unterstützt.
 
 [cols="1,3",options="header",frame=all]
 |===
@@ -647,7 +649,8 @@ Die installierte Version wird aus dem PK3-Namen gelesen
 
 Innerhalb von `vanguard/` verwaltet der Updater nur die Dateien, die die Mod mitliefert:
 
-* die versionierte Mod-PK3 `vanguard_vX.Y.Z.pk3` (andere PK3s, etwa deine
+* die versionierte Mod-PK3 (`vanguard_v000.016.000.pk3`, vor v0.16.0
+  `vanguard_v0.15.0.pk3`; andere PK3s, etwa deine
   eigene `vanguard_maps.pk3`, bleiben unberührt);
 * die Spielmodule `+qagame*+` und `+tvgame*+` für alle Plattformen sowie die
   losen Module `+cgame*+`/`+ui*+` von Releases vor v0.8.0;
@@ -661,7 +664,8 @@ deine eigenen Waypoints -- wird nie geschrieben, verschoben oder gelöscht, selb
 wenn ein Release-Archiv eine solche Datei enthielte.
 
 Dateien, die das neue Release nicht mehr mitliefert, werden ins Backup verschoben: ältere
-`+vanguard_v*.pk3+`-Dateien und veraltete Module. Auf dem Weg zu v0.8.0
+`+vanguard_v*.pk3+`-Dateien (mit altem oder aufgefülltem Namen) und veraltete
+Module, sodass genau eine Mod-PK3 übrig bleibt. Auf dem Weg zu v0.8.0
 entfernt das die losen Module `cgame`/`ui` (siehe <<upgrading-to-0.8.0>>). Wenn du
 die Module von Plattformen gelöscht hast, die du nicht nutzt, bringt ein Update sie
 zurück; das ist harmlos.

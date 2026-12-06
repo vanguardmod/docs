@@ -17,6 +17,16 @@ when the file lands. This frees the server's player slot for the
 duration of the download — useful on a busy public server where a
 slow client otherwise occupies a slot for minutes.
 
+// Recommendation since mod v0.16.0 / Pterodactyl egg v1.3.0 (vanguard
+// RELEASE_NOTES, PR #116): measured drops with 0 and a 20+ MB pk3.
+**Recommended for {vg-name} servers: `1`.** With `0` the downloading
+client stays connected, receives no packets, and the server queues every
+reliable command for it. While the 20+ MB mod PK3 downloads on a server
+with bots or many players, more than 256 commands pile up and the client
+is dropped ("CL_GetServerCommand: a reliable command was cycled out",
+"Server command overflow" or "Server connection timed out"). With `1`
+the client disconnects, downloads and reconnects by itself.
+
 Has no effect unless <<cvar.sv_wwwDownload>> = `1`.
 
 [[_examples_25]]
