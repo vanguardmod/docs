@@ -95,14 +95,14 @@ work: `## Unreleased` in
 | `!bot` command and BOTS panel in the admin menu (Omni-bot control, permission `bot` / letter `I`) | ✅ | vanguard#90, docs#89, server-tools#45, media#20 |
 | Green poison vignette (`cg_vg_poisonVignette`) | ✅ | vanguard#89, docs#90, media#18 |
 | Own dog tag and clip models | ✅ | vanguard#91, docs#91, media#19 |
-| Brighter allied dog tag; own tag after a team switch counts as a deny | ✅ mod and media, 🚧 manual | vanguard#95, media#23, docs#96 (open) |
+| Brighter allied dog tag; own tag after a team switch counts as a deny | ✅ | vanguard#95, media#23, docs#96 |
 | ESC menu version label centred again | ✅ | vanguard#88 |
 | Weapon wars (grenade, riflenade, flamethrower, poison, smoke, binoculars, pliers, …), missile cam for mortar and rockets, killer cam, `!war` / `!insanity` | 🚧 draft | vanguard#92 (draft), docs#92 (open), server-tools#43 (merged) |
 | Venom rotary gun: code only, off until its assets are present | 🚧 draft, ⏳ models and sounds by wahke | vanguard#93 (draft), docs#93 (open), server-tools#48 (open) |
-| Config builder v0.10.0 in Go (native GUI and CLI, with the cvar search) | 🚧 release PR open | server-tools#41, #42, #44, #46, #47 (merged), #49 (open); docs#95, media#21 (merged) |
-| Official servers (Cup, Fun, Insanity/War) | 🚧 | server-tools#50 (open) |
+| Config builder v0.10.0 in Go (native GUI and CLI, with the cvar search) | ✅ merged, 🚧 release drafted, not published yet | server-tools#41, #42, #44, #46, #47, #49; docs#95, media#21 |
+| Official servers (Cup, Fun, Insanity/War): server package | ✅ merged, ⬜ not deployed yet | server-tools#50 |
 | "Official" flag on the website's server list | ✅ (staging) | website |
-| Pterodactyl egg and Docker image `ghcr.io/vanguardmod/gameserver` | 🚧 being built, no PR yet | [pterodactyl](https://github.com/vanguardmod/pterodactyl) |
+| Pterodactyl egg and Docker image `ghcr.io/vanguardmod/gameserver` | 🚧 | pterodactyl#1 (open), docs#100 (open) |
 | Egg download on the website | ⬜ | website |
 | Manual: cvar and command names as link text | ✅ | docs#94 |
 
@@ -154,7 +154,7 @@ work: `## Unreleased` in
 ### Server tools
 
 - ⬜ First tagged release of the updater `vanguard-update`.
-- ⬜ Deploy the official servers once their package is merged.
+- ⬜ Deploy the official servers (the package is merged, see above).
 
 ### Manual
 
