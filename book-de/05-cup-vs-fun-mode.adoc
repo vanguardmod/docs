@@ -397,6 +397,28 @@ Doppelsprung v0.7.4 oder neuer.
 
 | <<cvar.vg_fun_sprees_step,`vg_fun_sprees_step`>> | `5` | eine Killing-Spree-Meldung alle N Kills (v0.13.0)
 
+| <<cvar.vg_fun_tripmines,`vg_fun_tripmines`>> | `0` | Stolperdraht-Minen: `1` Pioniere (standardmäßig) bringen eine Mine an einer Wand an, ein Draht spannt sich über den Gang, Gegner lösen sie aus (v0.15.0)
+
+| <<cvar.vg_fun_tripmines_arm,`vg_fun_tripmines_arm`>> | `2000` | Stolperdraht-Minen: ms vom Anbringen bis scharf (v0.15.0)
+
+| <<cvar.vg_fun_tripmines_charge,`vg_fun_tripmines_charge`>> | `50` | Stolperdraht-Minen: Prozent des Klassen-Ladebalkens, den eine Mine kostet (v0.15.0)
+
+| <<cvar.vg_fun_tripmines_classes,`vg_fun_tripmines_classes`>> | `4` | Stolperdraht-Minen: Klassen, die eine bekommen (Bitmaske, `0` = alle) (v0.15.0)
+
+| <<cvar.vg_fun_tripmines_damage,`vg_fun_tripmines_damage`>> | `250` | Stolperdraht-Minen: Explosionsschaden (v0.15.0)
+
+| <<cvar.vg_fun_tripmines_delay,`vg_fun_tripmines_delay`>> | `500` | Stolperdraht-Minen: ms vom Klick bis zur Explosion (v0.15.0)
+
+| <<cvar.vg_fun_tripmines_per_player,`vg_fun_tripmines_per_player`>> | `2` | Stolperdraht-Minen: aktive Minen pro Spieler (v0.15.0)
+
+| <<cvar.vg_fun_tripmines_per_team,`vg_fun_tripmines_per_team`>> | `6` | Stolperdraht-Minen: aktive Minen pro Team (v0.15.0)
+
+| <<cvar.vg_fun_tripmines_radius,`vg_fun_tripmines_radius`>> | `250` | Stolperdraht-Minen: Explosionsradius (v0.15.0)
+
+| <<cvar.vg_fun_tripmines_wire,`vg_fun_tripmines_wire`>> | `512` | Stolperdraht-Minen: längster Draht in Einheiten (v0.15.0)
+
+| <<cvar.vg_fun_tripmines_wire_visible,`vg_fun_tripmines_wire_visible`>> | `1` | Stolperdraht-Minen: `1` Gegner sehen den Draht (v0.15.0)
+
 | <<cvar.vg_fun_tyranny,`vg_fun_tyranny`>> | `0` | `1` erlaubt die Admin-Spaßbefehle (v0.13.0)
 
 | <<cvar.vg_fun_tyranny_all,`vg_fun_tyranny_all`>> | `0` | `all` als Ziel erlauben (v0.13.0)
@@ -722,6 +744,8 @@ auf ihrer Flugbahn.
 * Jeder Spieler kann sie mit <<cvar.cg_vgMissileCam>> ausschalten
   (dieselben Bits, Standard `3`). Sie kann nur ausschalten, was der
   Server erlaubt, nie mehr einschalten.
+  Seit v0.15.0 schaltet <<cmd.vg_missilecam,`vg_missilecam`>> sie per
+  Taste um (<<key-bindings>>).
 * Solange das Geschoss fliegt, hält der Server es und seine Umgebung in
   deinem Snapshot (mit dem eigenen Portal-Mechanismus der Engine, den
   auch die Limbo-Kameras nutzen). Das Bild wird also nicht schwarz,
@@ -752,7 +776,9 @@ du wiederbelebt wirst, ins Limbo gehst oder jemandem zuschaust.
   und hat kein Portal), wäre ein eingefrorenes Bild davon, wo er eben
   noch war, ein falsches Bild. Deshalb bleibt die normale Todesansicht,
   und das Banner sagt nur *Getötet von Name*.
-* Jeder Spieler kann sie mit <<cvar.cg_vgKillerCam>> `0` ausschalten.
+* Jeder Spieler kann sie mit <<cvar.cg_vgKillerCam>> `0` ausschalten,
+  seit v0.15.0 auch per Taste mit <<cmd.vg_killercam,`vg_killercam`>>
+  (<<key-bindings>>).
 * Nur im Fun-Mode: Ein toter Spieler sieht ein paar Sekunden lang, was
   sein Killer um sich herum sieht. Genau darum geht es bei einer
   Killer-Cam, und in einem Cup-Match hat das nichts zu suchen.
@@ -1217,6 +1243,58 @@ endif::[]
 .Die beiden Hundemarken im Spiel: Achse (links) und Alliierte (rechts), aufrecht schwebend
 image::fun-modes-dog-tag-model.png[Hundemarke der Achse und der Alliierten,pdfwidth=80%]
 
+// Source: vanguard feat/dogtag-stats (mod v0.15.0): the server sends the
+// per-map counts in an extra server command and an optional configstring
+// key, and only while vg_fun and vg_fun_dogtags are both 1; the cgame adds
+// the scoreboard column, the stats line and the award from that data.
+// Nothing of this exists in cup mode, so cup scoreboards stay stock.
+// German counterpart of the English subsection; keep the id equal.
+[[fun-mode-pack-dogtags-stats]]
+==== Hundemarken in der Spielerstatistik
+
+Seit Mod v0.15.0 tauchen die eingesammelten Marken auch dort auf, wo
+Spieler ihre Statistik ansehen. All das erscheint nur, solange
+<<cvar.vg_fun>> und <<cvar.vg_fun_dogtags>> beide `1` sind; ist die
+Funktion aus, ändert sich nichts und der Server sendet keine
+zusätzlichen Daten. Gezählt wird pro Map, wie bei
+<<cmd.vg_dogtags,`/vg_dogtags`>>.
+
+* **Scoreboard (kbd:[TAB]):** Eine neue Spalte *Marken* steht zwischen
+  den Klassen-/Rang-Symbolen und XP und zeigt, wie viele gegnerische
+  Marken jeder Spieler auf dieser Map eingesammelt hat. Solange die
+  Spalte sichtbar ist, wird die Namensspalte etwas schmaler.
+* **Waffenstatistik** (die `+stats`-Taste, die Statistik am Rundenende
+  und die Konsolenausgabe von `/wstats` und `/statsall`): eine Zeile
+  unter Rang und XP,
++
+[source,console]
+----
+Hundemarken: 7   Verhindert: 1
+----
+* **Auszeichnungen am Matchende:** Der Intermission-Bildschirm
+  (Debriefing) bekommt nach den normalen Auszeichnungen die
+  Auszeichnung *Seelensammler* für den Spieler mit den meisten
+  eingesammelten Marken. Bei Gleichstand gewinnt, wer mehr Marken
+  verhindert hat, danach die niedrigere Client-Nummer. Hat niemand eine
+  Marke eingesammelt, gibt es keine Auszeichnung.
+
+Die Zeile `VG_DogTag: ranking ...` mit den besten drei in der
+Intermission und <<cmd.vg_dogtags,`/vg_dogtags`>> bleiben, wie sie
+sind. Für Serveradmins und Statistik-Tools bekommt das Game-Log am
+Matchende eine Zeile pro Spieler (<<stats-endpoints-dogtag-log>>).
+
+// Stills from https://github.com/vanguardmod/media (fun-modes/fun-modes-dogtag-*.png,
+// media PR #29); the German edition uses the -de variants taken with the German client.
+// The scoreboard shot is wide and flat, so it gets the full page width in the PDF.
+.Scoreboard mit der Hundemarken-Spalte *Marken* zwischen den Klassen-/Rang-Symbolen und XP
+image::fun-modes-dogtag-scoreboard-de.png[Scoreboard mit der Spalte Marken,pdfwidth=100%]
+
+.Waffenstatistik (`+stats`): die Zeile „Hundemarken: 3   Verhindert: 0“ unter Rang und XP
+image::fun-modes-dogtag-stats-de.png[Waffenstatistik mit der Hundemarken-Zeile,pdfwidth=60%]
+
+.Auszeichnungen am Matchende: *Seelensammler* ist die letzte Zeile der Ehrenliste
+image::fun-modes-dogtag-award-de.png[Ehrenliste mit der Auszeichnung Seelensammler,pdfwidth=70%]
+
 [[fun-mode-pack-hurtspeed]]
 === Verwundete sind langsamer
 
@@ -1343,6 +1421,7 @@ Die Schalter von `!insanity` (Aliase in Klammern) und was sie setzen:
 | `kick` (`kickdynamite`) | <<cvar.vg_fun_kick>> | Bits `16` + `64` (unscharfes und scharfes Dynamit; die anderen Kick-Bits bleiben)
 | `killercam` | <<cvar.vg_fun_killercam>> | `1`
 | `venom` | <<cvar.vg_fun_venom>> | `1` (das mobile MG der Soldaten wird zur Venom); abgelehnt, solange die Waffen-Assets nicht installiert sind (<<fun-mode-venom>>)
+| `tripmines` (`tripmine`, `mines`) | <<cvar.vg_fun_tripmines>> | `1` (Pioniere bekommen Stolperdraht-Minen, <<fun-mode-tripmines>>); Ausschalten entfernt jede angebrachte Mine (seit v0.15.0)
 |===
 
 * *Whitelist:* Die beiden Befehle können nur die Cvars dieser zwei
@@ -1355,6 +1434,11 @@ Die Schalter von `!insanity` (Aliase in Klammern) und was sie setzen:
   nicht während der Intermission.
 * Jede Änderung wird allen Spielern angesagt und ins Admin-Log
   geschrieben (`war smoke`, `insanity ammo 1 (vg_fun_infiniteammo 0 -> 3)`).
+  Seit Mod v0.15.0 nennt die Ansage den Schalter in der Sprache jedes
+  Spielers („Insanity: wahke hat eingeschaltet: Killerkamera“; englische
+  Spieler lesen „killer cam“), ebenso die Antworten von `!war`
+  („weapon war: smg“ wird zu „Waffenkrieg: MP“). Im Log steht weiter das
+  Befehlswort.
 * *Map-Einstellungen:* Eine Änderung während der Map ersetzt normalerweise
   den Wert der Map (<<fun-mode-map-settings>>). Entscheidet die Map
   trotzdem weiter, weil der Admin den Wert geschrieben hat, den die Cvar
@@ -2036,6 +2120,182 @@ Optionale Dateien (genutzt, wenn vorhanden): rotierende Laufmodelle
 `v_venom_barrel.md3` und `venom_barrel.md3` sowie die Sounds
 `venom_fire_far.wav` (Fern-Schleife) und `venom_empty.wav` (Leer-Klick).
 
+// Source: vanguard fun mode, trip mines (v0.15.0):
+// src/game/bg_vg_tripmine.c (settings table, gate, wall and wire
+// verdicts, limits, who triggers and who may defuse, charge cost, asset
+// list), src/game/g_vg_fun_tripmine.c (registration, placement, trigger,
+// defuse, removal, /vg_tripmine replies), src/cgame/cg_vg_tripmine.c
+// (drawing, sounds, per-piece stand-ins) and docs/VG_FUN_MODE.md
+// "Trip mines (v0.15.0)". Unlike the Venom the feature needs no asset
+// gate: every piece falls back to stock artwork, so it works on every
+// install and the section has no "available once" warning.
+// Netcode details of VG_FUN_MODE.md are left out on purpose (operator
+// manual); the diagnostic log lines are kept for operators.
+// German terms: "Stolperdraht-Mine" and the quoted messages are the
+// msgstr of assets/locale/de.po, so the manual matches the game.
+// German counterpart of the English section; keep the ids equal.
+[[fun-mode-tripmines]]
+=== Stolperdraht-Minen
+
+Seit Mod v0.15.0 kann ein Pionier eine kleine Mine *an einer Wand*
+anbringen. Nach einer kurzen Zeit, in der sie scharf wird, spannt sich
+ein dünner *Draht* von der Mine quer über den Gang bis zur
+gegenüberliegenden Wand. Ein *Gegner*, der den Draht berührt, hört ein
+kurzes *Klicken*, und eine halbe Sekunde später *explodiert* die Mine
+wie eine Landmine. Teamkameraden lösen sie nie aus. Der Besitzer kann
+sie wieder einsammeln, ein gegnerischer Pionier kann sie mit der Zange
+entschärfen. Kills lauten "X stolperte über Ys Stolperdraht-Mine"
+(englische Spieler lesen "X tripped over Y's trip mine"). Nur die
+allgemeine Idee einer Wandmine mit Stolperdraht ist übernommen; Zahlen,
+Regeln und die Waffendatei sind {vg-name}s eigene.
+
+// Still from https://github.com/vanguardmod/media (fun-modes/fun-modes-trip-mine.png).
+// No text in the image, so EN and DE share it. The mine body is the stock
+// landmine stand-in; the rope wires are the owner's delivered textures.
+.Scharfe Stolperdraht-Minen mit Draht: von einem Pionier der Achse (links, rot) und der Alliierten (rechts, blau) angebracht
+image::fun-modes-trip-mine.png[Scharfe Stolperdraht-Mine mit Draht,pdfwidth=80%]
+
+[[fun-mode-tripmines-place]]
+==== Eine Stolperdraht-Mine anbringen
+
+*Wer sie bekommt:* lebende Spieler in einem Team, deren Klasse in
+<<cvar.vg_fun_tripmines_classes>> steht (Standard `4`, nur Pioniere),
+auf einem Fun-Server mit <<cvar.vg_fun_tripmines>> `1`. Während eines
+Waffenkriegs bekommt sie niemand, auf einem Cup-Server
+(<<cvar.vg_fun>> `0`) nie, und Bots nie (Omni-bot kennt die Mine nicht
+und ignoriert sie).
+
+*So bringst du sie an:* Die Stolperdraht-Mine liegt in *Waffenfach 6*
+neben der Landmine; <<cmd.vg_tripmine,`/vg_tripmine`>> wählt sie direkt
+(belegbar, <<key-bindings>>). Ziele auf eine Wand in Reichweite (72
+Einheiten) und feuere. Der Klassen-Ladebalken bezahlt sie
+(<<cvar.vg_fun_tripmines_charge>> Prozent eines vollen Balkens,
+Standard 50; die Pionier-Fertigkeit Stufe 2 macht sie billiger, wie bei
+der Landmine).
+
+*Wo sie hält:* nur an Wänden der Map selbst, nicht an Boden, Decke oder
+steilen Schrägen, nicht am Himmel, an Türen, Aufzügen oder anderen
+beweglichen Teilen. Gerade von der Wand weg muss eine gegenüberliegende
+Wand mindestens 16 und höchstens <<cvar.vg_fun_tripmines_wire>>
+Einheiten entfernt sein (Standard 512).
+
+Ein abgelehntes Anbringen kostet nichts und sagt, warum:
+
+* `Ziele auf eine nahe Wand, um die Stolperdraht-Mine anzubringen.`
+* `Stolperdraht-Minen gehen nur an Wände, nicht an Boden oder Decke.`
+* `Die Stolperdraht-Mine kann hier nicht angebracht werden.` (Himmel,
+  Tür oder anderes bewegliches Teil)
+* `Keine gegenüberliegende Wand innerhalb von 512 Einheiten für den Draht.`
+* `Hier ist nicht genug Platz für den Draht.` (gegenüberliegende Wand
+  näher als 16 Einheiten)
+* `Du hast schon 2 Stolperdraht-Minen (das Limit).` und
+  `Dein Team hat schon 6 Stolperdraht-Minen (das Limit).`
+  (<<cvar.vg_fun_tripmines_per_player>>, <<cvar.vg_fun_tripmines_per_team>>)
+
+[source,console]
+----
+set vg_fun 1                    // dann map_restart (vg_fun ist latched)
+set vg_fun_tripmines 1          // Pioniere bekommen eine Stolperdraht-Mine
+set vg_fun_tripmines_per_team 4 // etwas weniger Minen
+----
+
+<<cmd.vg_funinfo,`/vg_funinfo`>> nennt das Feature mit seinen Limits,
+zum Beispiel `Stolperdraht-Minen (2 pro Spieler, 6 pro Team)`. Der
+`!insanity`-Schalter `tripmines` und der Knopf *STOLPERMINEN* im
+Spaß-Panel des Admin-Menüs (<<admin-fun-panel-war>>) schalten es ohne
+rcon ein und aus.
+
+[[fun-mode-tripmines-trigger]]
+==== Draht, Explosion und Entschärfen
+
+* *Scharf machen.* Die Mine piept <<cvar.vg_fun_tripmines_arm>> ms lang
+  (Standard 2 s); erst dann erscheint der Draht und reagiert.
+* *Auslösen.* Ein Gegner, der den scharfen Draht berührt, hört ein
+  Klicken; nach <<cvar.vg_fun_tripmines_delay>> ms (Standard 0,5 s)
+  explodiert die Mine. Teamkameraden lösen sie nie aus.
+* *Explosion.* Sie sitzt an der Mine, 4 Einheiten vor der Wand, mit
+  <<cvar.vg_fun_tripmines_damage>> und <<cvar.vg_fun_tripmines_radius>>
+  (Standard 250 / 250, die Werte der Landmine). Wer einen langen Draht
+  weit weg von der Mine berührt, bekommt nur einen Teil ab; Deckung
+  zwischen ihm und der Mine (eine Kiste, eine Säule) hält sie auf wie
+  bei jeder Explosion.
+* *Einsammeln und Entschärfen.* Der Besitzer sammelt seine Mine wieder
+  ein, ein gegnerischer Pionier entschärft sie, beide mit der Zange (der
+  normale Entschärf-Cursor und Fortschrittsbalken); der Gegner bekommt
+  die 4 XP der Landmine. Eine schon ausgelöste Mine lässt sich nicht
+  mehr entschärfen.
+* *Den Draht sehen.* Das eigene Team und Zuschauer sehen den Draht einer
+  scharfen Mine immer; Gegner nur mit
+  <<cvar.vg_fun_tripmines_wire_visible>> `1` (Standard). Bei `0` müssen
+  sie die Mine an der Wand entdecken.
+* *Türen.* Der Draht wird viermal pro Sekunde neu verfolgt, eine
+  schließende Tür verkürzt ihn also.
+* *Pause.* Eine pausierte Partie hält das Scharfmachen und eine
+  laufende Auslöseverzögerung an; der Rest läuft nach der Pause weiter.
+* *Weg ist sie,* wenn der Besitzer den Server verlässt oder das Team
+  wechselt, wenn das Feature ausgeschaltet wird
+  (<<cvar.vg_fun_tripmines>> `0` oder `!insanity tripmines 0` entfernt
+  jede angebrachte Mine) oder wenn die Map endet.
+
+[[fun-mode-tripmines-settings]]
+==== Einstellungen
+
+Jeder Wert wird auf seinen Bereich begrenzt und kann von einer Map
+gesetzt werden (<<fun-mode-map-settings>>).
+
+[cols="3,1,2,4",options="header"]
+|===
+| Cvar | Standard | Bereich | Was
+| <<cvar.vg_fun_tripmines>> | `0` | `0` – `1` | Hauptschalter (braucht <<cvar.vg_fun>> `1`); `!insanity tripmines`
+| <<cvar.vg_fun_tripmines_classes>> | `4` | `0` – `31` | Klassen, die eine Stolperdraht-Mine bekommen (Bitmaske: `1` Soldat, `2` Sanitäter, `4` Pionier, `8` Field Ops, `16` Covert Ops; `0` = alle)
+| <<cvar.vg_fun_tripmines_arm>> | `2000` | `0` – `10000` | ms vom Anbringen bis scharf (piept so lange)
+| <<cvar.vg_fun_tripmines_wire>> | `512` | `16` – `2048` | längster Draht in Einheiten (die gegenüberliegende Wand muss näher sein)
+| <<cvar.vg_fun_tripmines_damage>> | `250` | `1` – `1000` | Explosionsschaden an der Mine (Landmine: 250)
+| <<cvar.vg_fun_tripmines_radius>> | `250` | `16` – `1000` | Explosionsradius (Landmine: 250)
+| <<cvar.vg_fun_tripmines_delay>> | `500` | `0` – `5000` | ms vom Klicken bis zur Explosion
+| <<cvar.vg_fun_tripmines_per_player>> | `2` | `1` – `20` | aktive Minen pro Spieler
+| <<cvar.vg_fun_tripmines_per_team>> | `6` | `1` – `64` | aktive Minen pro Team
+| <<cvar.vg_fun_tripmines_wire_visible>> | `1` | `0` – `1` | Gegner sehen den Draht (eigenes Team und Zuschauer immer)
+| <<cvar.vg_fun_tripmines_charge>> | `50` | `0` – `100` | Prozent des Klassen-Ladebalkens, den eine Mine kostet (`0` = kostenlos)
+| <<cvar.vg_fun_tripmines_assets>> | schreibgeschützt | Text | eigene Asset-Dateien, die beim Mapstart gefunden wurden, `vorhanden/gesamt` der benötigten
+|===
+
+Warum diese Standardwerte: 2 s bis scharf lassen dem Pionier Zeit
+wegzugehen und trotzdem auf dem Rückzug eine Falle hinter sich zu
+stellen; 512 Einheiten decken einen breiten Gang oder einen Türrahmen
+ab, keinen ganzen Hof; 250 / 250 ist die Standard-Landmine; das Klicken
+0,5 s vorher warnt einen aufmerksamen Spieler; zwei Minen pro Spieler
+reichen für eine Vorder- und eine Hintertür, sechs pro Team (genug für
+drei Pioniere) reichen nicht, um eine Map zu verriegeln; ein halber
+Ladebalken ist das, was die Landmine kostet.
+
+[[fun-mode-tripmines-assets]]
+==== Asset-Dateien und Ersatz
+
+Jedes Teil hat seinen eigenen Ersatz, Stolperdraht-Minen funktionieren
+also schon heute auf jeder Installation und sehen Stück für Stück
+besser aus, sobald eigene Dateien dazukommen. Server und Client prüfen
+die Dateien getrennt beim Mapstart; <<cvar.vg_fun_tripmines_assets>>
+zeigt, wie viele der benötigten der Server gefunden hat.
+
+[cols="2,4,3",options="header"]
+|===
+| Teil | Eigene Datei | Ersatz, solange sie fehlt
+| Weltmodell | `models/vanguard/tripmine/tripmine.md3` (+ `tripmine.tga`, optional `tripmine_led.tga`) | Standard-Landminenmodell, an der Wand stehend
+| Ego-Modell | `models/vanguard/tripmine/v_tripmine.md3` (optional) | Standard-Landmine in den Landminen-Händen
+| Draht | `gfx/vanguard/tripwire.tga` (ein neutraler Draht) | das teamfarbene Seilpaar `tripwire_axis.tga` / `tripwire_allies.tga` (kommt mit v0.15.0), sonst der dünne Standard-Strahl in Stahlgrau
+| Sounds | `sound/vanguard/tripmine/tripmine_place.wav`, `tripmine_arm.wav`, `tripmine_trigger.wav`, optional `tripmine_defuse.wav` | Standard-W:ET-Sounds: Türschloss-Klacken, Granaten-Timer-Ticken, Leer-Klick, Item-Aufnahme
+| HUD- und Kill-Feed-Icon | `icons/iconw_tripmine.tga` | das Auswahl-Icon, sonst das Landminen-Icon
+| Auswahl-Icon | `icons/iconw_tripmine_1_select.tga` (kommt mit v0.15.0) | Landminen-Auswahl-Icon
+| Explosion | keine geplant | Standard-Landminenexplosion
+|===
+
+Mit `developer 1` loggt der Server Anbringen, Ablehnungen und das Leben
+jeder Mine (`VG_Tripmine: place ...`, `refuse client=N reason=R`,
+`trigger`, `explode`, `defuse`, `remove`) und einmal pro Map die
+Asset-Zusammenfassung; der Client loggt, welche eigenen Teile er
+gefunden hat.
+
 [[fun-mode-pack-info]]
 === Welche Features sind an?
 
@@ -2122,7 +2382,10 @@ Ein Party-Panzer-Muster (<<fun-mode-party-panzer>>) schreibst du mit
 `+` zwischen den Zeilen, weil `/` in einem Wert nicht erlaubt ist:
 `vg_fun_partypanzer_pattern 010+111+010`.
 Auch die Venom-Einstellungen (<<fun-mode-venom-settings>>) sind
-Map-Keys; die schreibgeschützte <<cvar.vg_fun_venom_available>> nicht.
+Map-Keys; die schreibgeschützte <<cvar.vg_fun_venom_available>> nicht. Dasselbe
+gilt für die Einstellungen der Stolperdraht-Minen
+(<<fun-mode-tripmines-settings>>, seit v0.15.0): Map-Keys, außer der
+schreibgeschützten <<cvar.vg_fun_tripmines_assets>>.
 
 Eine Map kann *nie* <<cvar.vg_fun>> selbst setzen (sie kann keinen
 Cup-Server zum Fun-Server machen), auch nicht

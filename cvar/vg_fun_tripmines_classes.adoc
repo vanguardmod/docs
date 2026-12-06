@@ -1,0 +1,41 @@
+// Source: vanguard fun mode, trip mines (v0.15.0):
+// src/game/bg_vg_tripmine.c (vg_tm_settings: names, defaults, clamps;
+// gate, wall and wire verdicts, limits, asset list),
+// src/game/g_vg_fun_tripmine.c (registration: CVAR_ARCHIVE through the
+// fun registry, placement, trigger, defuse) and docs/VG_FUN_MODE.md
+// "Trip mines (v0.15.0)". Defaults and ranges are copied from the
+// settings table, which is the only place the game reads them from.
+[[cvar.vg_fun_tripmines_classes,`vg_fun_tripmines_classes`]]
+=== vg_fun_tripmines_classes
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default     | `4`
+| Type        | int (bitmask)
+| Flags       | `CVAR_ARCHIVE`
+| Origin      | {vg-name}
+| In cup mode | ignored; trip mines are off while <<cvar.vg_fun>> is `0`
+| Range       | `0` – `31` (clamped)
+| Since       | v0.15.0
+| Scope       | server
+|===
+
+Which classes get a trip mine. `0` means all classes; otherwise add up the bits: `1` soldier, `2` medic, `4` engineer, `8` field ops, `16` covert ops (the same bits as <<cvar.vg_fun_doublejump_classes>>). The default `4` is engineers only, because only engineers carry the pliers that take a mine back or defuse an enemy one.
+
+A map can set this value (<<fun-mode-map-settings>>).
+
+More in <<fun-mode-tripmines>>.
+
+[[vg_fun_tripmines_classes-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun_tripmines_classes 20   // engineer + covert ops
+----
+
+[[vg_fun_tripmines_classes-see-also]]
+==== See also
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_tripmines>>

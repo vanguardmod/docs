@@ -1,6 +1,7 @@
 // Source: vanguard fun group D (v0.13.0): src/game/g_vg_fun_dogtags.c
 // (vg_DogTags_Cmd, vg_DT_PrintRanking) and src/game/g_cmds_ext.c
 // (command table row).
+// v0.15.0 (feat/dogtag-stats): cross-reference to the stats/log additions.
 // German counterpart of cmd/vg_dogtags.adoc; keep the ids equal.
 [[cmd.vg_dogtags,`vg_dogtags`]]
 === vg_dogtags
@@ -31,8 +32,16 @@ bekommt jeder Spieler zusätzlich eine Zeile mit den besten drei, und das
 Game-Log erhält `VG_DogTag: confirm|deny|ranking ...`-Zeilen für
 Statistik-Tools.
 
+Seit Mod v0.15.0 erscheinen dieselben Zählungen auch im Scoreboard, in
+der Waffenstatistik und bei den Auszeichnungen am Matchende
+(<<fun-mode-pack-dogtags-stats>>), und das Game-Log bekommt am Matchende
+einen Block `VG_DogTag: stats ...` (<<stats-endpoints-dogtag-log>>).
+Dieser Befehl bleibt unverändert.
+
 [[vg_dogtags-see-also]]
 ==== Siehe auch
 
 * <<fun-mode-pack-dogtags>>
 * <<cvar.vg_fun_dogtags>>
+* <<fun-mode-pack-dogtags-stats>>
+* <<stats-endpoints-dogtag-log>>

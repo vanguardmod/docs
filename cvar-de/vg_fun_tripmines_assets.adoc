@@ -1,0 +1,57 @@
+// Source: vanguard fun mode, trip mines (v0.15.0):
+// src/game/g_vg_fun_tripmine.c (vg_FunTripmine_RegisterCvars registers it
+// CVAR_ROM outside the fun registry; vg_FunTripmine_Init writes it once per
+// map from vg_TM_AssetsSummary) and src/game/bg_vg_tripmine.c (vg_tm_assets:
+// which files count as required). Read-only status value, documented like
+// vg_fun_venom_available. Unlike that flag it gates nothing: every trip
+// mine piece has its own stock stand-in in cgame, so the count only tells
+// the operator how much of the own artwork is installed.
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_tripmines_assets,`vg_fun_tripmines_assets`]]
+=== vg_fun_tripmines_assets
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert | `0/0`; vom Server bei jedem Mapstart gesetzt
+| Typ          | string (`vorhanden/gesamt`), schreibgeschützt
+| Flags        | `CVAR_ROM`
+| Herkunft     | {vg-name}
+| Im Cup-Mode  | wird trotzdem beim Mapstart gesetzt; Stolperdraht-Minen bleiben aus, solange <<cvar.vg_fun>> `0` ist
+| Seit         | v0.15.0
+| Bereich      | Server
+|===
+
+Schreibgeschützt, vom Server gesetzt: wie viele der benötigten eigenen
+Dateien für die Stolperdraht-Mine der Server beim Mapstart gefunden
+hat, geschrieben als `vorhanden/gesamt`, zum Beispiel `1/8`. Die Liste
+steht in <<fun-mode-tripmines-assets>>.
+
+Anders als <<cvar.vg_fun_venom_available>> schaltet dieser Wert nichts:
+Für jedes fehlende Teil gibt es einen Ersatz aus dem Standardspiel,
+Stolperdraht-Minen funktionieren also auf jeder Installation und sehen
+Stück für Stück besser aus, sobald eigene Dateien dazukommen. Es ist
+keine Einstellung: `set vg_fun_tripmines_assets 8/8` schlägt mit
+`vg_fun_tripmines_assets is read only` fehl, und eine Map kann den Wert
+nicht setzen.
+
+Auf einem Fun-Server mit `developer 1` loggt der Server außerdem einmal
+pro Map die Zahl der benötigten und der optionalen Dateien:
+
+[source,console]
+----
+VG_Tripmine: own assets 1/8 required, 2/5 optional (missing pieces use stock ET stand-ins)
+----
+
+[[vg_fun_tripmines_assets-example]]
+==== Beispiel
+
+[source,console]
+----
+vg_fun_tripmines_assets
+----
+
+[[vg_fun_tripmines_assets-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun_tripmines>>
+* <<fun-mode-tripmines-assets>>

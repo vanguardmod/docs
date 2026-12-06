@@ -1,0 +1,41 @@
+// Source: vanguard fun mode, trip mines (v0.15.0):
+// src/game/bg_vg_tripmine.c (vg_tm_settings: names, defaults, clamps;
+// gate, wall and wire verdicts, limits, asset list),
+// src/game/g_vg_fun_tripmine.c (registration: CVAR_ARCHIVE through the
+// fun registry, placement, trigger, defuse) and docs/VG_FUN_MODE.md
+// "Trip mines (v0.15.0)". Defaults and ranges are copied from the
+// settings table, which is the only place the game reads them from.
+[[cvar.vg_fun_tripmines_wire,`vg_fun_tripmines_wire`]]
+=== vg_fun_tripmines_wire
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default     | `512`
+| Type        | int (units)
+| Flags       | `CVAR_ARCHIVE`
+| Origin      | {vg-name}
+| In cup mode | ignored; trip mines are off while <<cvar.vg_fun>> is `0`
+| Range       | `16` – `2048` (clamped)
+| Since       | v0.15.0
+| Scope       | server
+|===
+
+Longest wire in units. When the mine is placed, the wire is traced from the mine straight out from the wall across to the opposite wall; that wall must be at least 16 units and at most this many units away, otherwise the placement is refused ("No opposite wall within 512 units for the wire.") and costs nothing. The wire is traced again four times a second, so a closing door shortens it.
+
+A map can set this value (<<fun-mode-map-settings>>).
+
+More in <<fun-mode-tripmines>>.
+
+[[vg_fun_tripmines_wire-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun_tripmines_wire 768   // also wide courtyard passages
+----
+
+[[vg_fun_tripmines_wire-see-also]]
+==== See also
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_tripmines>>

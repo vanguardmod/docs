@@ -1,0 +1,51 @@
+// Source: vanguard fun mode, trip mines (v0.15.0):
+// src/cgame/cg_vg_tripmine.c (vg_CG_Tripmine_f: selects the mine or
+// switches back, otherwise forwards to the server), src/cgame/
+// cg_consolecmds.c (command list), src/game/g_vg_fun_tripmine.c
+// (vg_FunTripmine_Cmd: the server only ever answers with a reason) and
+// src/game/g_cmds_ext.c (command table row: not during the
+// intermission). Two halves on purpose: selecting a weapon is a cgame
+// job, but only the server knows why a player has no mine. The German
+// replies are the msgstr of assets/locale/de.po.
+// German counterpart of cmd/vg_tripmine.adoc; keep the ids equal.
+[[cmd.vg_tripmine,`vg_tripmine`]]
+=== vg_tripmine
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Berechtigung  | jeder Spieler
+| Aufruf        | Client-Konsole oder eine Tastenbelegung (vom cgame erledigt; nur an den Server gesendet, wenn du keine Stolperdraht-Mine trägst)
+| Seit          | v0.15.0
+| Bereich       | Client, Client an Server
+|===
+
+Wählt deine Stolperdraht-Mine (<<fun-mode-tripmines>>); drückst du
+erneut, während du sie hältst, wechselst du zurück zu deiner vorigen
+Waffe. Der Befehl hat keine Argumente. Die Stolperdraht-Mine liegt auch
+in Waffenfach 6 neben der Landmine, die Fach-Taste erreicht sie also
+ebenfalls; der Befehl ist für eine eigene Taste gedacht. In *Optionen →
+Steuerung → VANGUARDMOD* (<<key-bindings>>) ist es die Zeile
+*Stolperdraht-Mine*, ohne vorgeschlagene Taste, oder du belegst sie in
+der Konsole:
+
+[source,console]
+----
+bind x vg_tripmine
+----
+
+Trägst du keine Stolperdraht-Mine, sagt dir der Server in deiner
+Sprache, warum:
+
+* `Stolperdraht-Mine: nur im Fun-Modus verfügbar (vg_fun 1).`
+* `Stolperdraht-Mine: Stolperdraht-Minen sind auf diesem Server aus (vg_fun_tripmines 0).`
+* `Stolperdraht-Mine: während eines Waffenkriegs nicht verfügbar.`
+* `Stolperdraht-Mine: deine Klasse darf auf diesem Server keine Stolperdraht-Minen tragen.`
+  (<<cvar.vg_fun_tripmines_classes>>)
+* `Stolperdraht-Mine: du bekommst sie, sobald du lebend in einem Team bist.`
+
+[[vg_tripmine-see-also]]
+==== Siehe auch
+
+* <<fun-mode-tripmines>>
+* <<cvar.vg_fun_tripmines>>
+* <<key-bindings>>

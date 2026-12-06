@@ -1,0 +1,42 @@
+// Source: vanguard fun mode, trip mines (v0.15.0):
+// src/game/bg_vg_tripmine.c (vg_tm_settings: names, defaults, clamps;
+// gate, wall and wire verdicts, limits, asset list),
+// src/game/g_vg_fun_tripmine.c (registration: CVAR_ARCHIVE through the
+// fun registry, placement, trigger, defuse) and docs/VG_FUN_MODE.md
+// "Trip mines (v0.15.0)". Defaults and ranges are copied from the
+// settings table, which is the only place the game reads them from.
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_tripmines_wire,`vg_fun_tripmines_wire`]]
+=== vg_fun_tripmines_wire
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert | `512`
+| Typ          | int (Einheiten)
+| Flags        | `CVAR_ARCHIVE`
+| Herkunft     | {vg-name}
+| Im Cup-Mode  | ignoriert; Stolperdraht-Minen sind aus, solange <<cvar.vg_fun>> `0` ist
+| Wertebereich | `16` – `2048` (begrenzt)
+| Seit         | v0.15.0
+| Bereich      | Server
+|===
+
+Längster Draht in Einheiten. Beim Anbringen wird der Draht von der Mine aus gerade von der Wand weg bis zur gegenüberliegenden Wand verfolgt; diese Wand muss mindestens 16 und höchstens so viele Einheiten entfernt sein, sonst wird das Anbringen abgelehnt ("Keine gegenüberliegende Wand innerhalb von 512 Einheiten für den Draht.") und kostet nichts. Der Draht wird viermal pro Sekunde neu verfolgt, eine schließende Tür verkürzt ihn also.
+
+Eine Map kann diesen Wert setzen (<<fun-mode-map-settings>>).
+
+Mehr dazu in <<fun-mode-tripmines>>.
+
+[[vg_fun_tripmines_wire-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun_tripmines_wire 768   // also wide courtyard passages
+----
+
+[[vg_fun_tripmines_wire-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_tripmines>>

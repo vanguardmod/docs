@@ -199,6 +199,68 @@ stays English. Some texts always stay English: kick and ban reasons in the
 WolfGuard ban messages, and texts that a server admin writes (greetings,
 reasons).
 
+[[key-bindings]]
+=== Key bindings
+
+// Mod side (v0.15.0, vanguard#99): etmain/ui/options_controls_vanguard.menu,
+// g_bindings in src/ui/ui_shared.c, docs/INSTALL_CLIENT.md "Key bindings"
+// (the same table, kept honest by tests/keybinds/test_keybinds.py).
+// Keep this section in sync with book-de.
+Since v0.15.0 every {vg-name} command a player may want on a key has
+its own page in the Controls menu: *ESC → Options → Controls →
+VANGUARDMOD* (keyboard: `O`, `C`, `V`). It works like the stock Controls
+menu: click a line, or select it with the arrow keys or TAB and press
+ENTER, then press the key. BACKSPACE clears the line, ESC cancels. A key
+that already belongs to another command moves to the new one, exactly as
+for the stock keys.
+
+// Screenshots from https://github.com/vanguardmod/media (menus/); see its INDEX.md.
+.Options → Controls has a fourth button, VANGUARDMOD
+image::menus-controls-vanguardmod-button-en.png[Controls menu,pdfwidth=85%]
+
+.The VANGUARDMOD key bindings page with the suggested keys bound
+image::menus-controls-vanguardmod-en.png[Key bindings,pdfwidth=85%]
+
+*Nothing is bound by default.* {vg-name} never takes a key away from you,
+and the DEFAULT button of the Controls menu leaves these lines unbound.
+The suggested keys below are free in both stock layouts (right- and
+left-handed), so they never collide with a stock key:
+
+[cols="3,3,2,3",options=header]
+|===
+| Menu line | Command | Suggested key | Works when
+
+| Drop Ammo (Magazine) | <<cmd.vg_drop,`vg_drop`>> `clip` | `MOUSE5` | the server allows clips (<<cvar.vg_fun_drop>> bit 4)
+| Drop Weapon | <<cmd.vg_drop,`vg_drop`>> `weapon` | `KP_DEL` | <<cvar.vg_fun_drop>> bit 1
+| Drop Grenade | <<cmd.vg_drop,`vg_drop`>> `nade` | `KP_PGUP` | <<cvar.vg_fun_drop>> bit 2
+| Give Adrenaline | <<cmd.vg_adrenother,`vg_adrenother`>> | `KP_STAR` | <<cvar.vg_fun_adrenshare>> bit 2, as a medic
+| Throw Knife | <<cmd.vg_throwknife,`vg_throwknife`>> | `MOUSE4` | <<cvar.vg_fun_throwknives>>
+| Play Dead | <<cmd.vg_playdead,`vg_playdead`>> | `KP_SLASH` | <<cvar.vg_fun_playdead>>
+| Trip Mine | <<cmd.vg_tripmine,`vg_tripmine`>> | - | <<cvar.vg_fun_tripmines>> (engineers by default)
+| Use (Activate) | `+activate` (stock) | stock `F` | always
+| Active Fun Features | <<cmd.vg_funinfo,`vg_funinfo`>> | `F5` | always
+| Dog Tags | <<cmd.vg_dogtags,`vg_dogtags`>> | `F6` | <<cvar.vg_fun_dogtags>>
+| Killer Cam On/Off | <<cmd.vg_killercam,`vg_killercam`>> | - | your own switch
+| Missile Cam On/Off | <<cmd.vg_missilecam,`vg_missilecam`>> | - | your own switch
+| Admin Menu | <<cmd.vg_adminmenu,`vg_adminmenu`>> | `F8` | admins only
+| Admin Fun Panel | <<cmd.vg_adminmenu,`vg_adminmenu`>> `fun` | - | admins only
+| Admin Results | <<cmd.vg_adminpanel,`vg_adminpanel`>> | - | admins only
+| Admin Chat | <<cmd.vg_adminpanel,`vg_adminpanel`>> `chat` | - | admins only
+|===
+
+* *Drop ammo* is `vg_drop clip`: it drops spare magazines of the weapon
+  in your hand as a pickup for teammates (see <<cmd.vg_drop>>).
+* The fun-mode keys are bindable everywhere. On a server that has the
+  feature off, the server answers with a "... is disabled on this
+  server" line in your language instead of doing nothing.
+* Shove, grenade kicking, dragging bodies and stealing uniforms have no
+  command of their own: they use the stock Use (Activate) key, which the
+  page repeats for convenience.
+* The admin lines open the menus only for players with an admin level;
+  for everybody else nothing opens.
+* You can still bind by hand in the console, for example
+  `/bind MOUSE5 "vg_drop clip"`; the page shows such binds too.
+
 [[_quick_install]]
 == Quick install
 
@@ -1378,6 +1440,46 @@ enabled  = 0
 The first-party endpoint at {vg-website} is the canonical sink for cup
 stats. Server admins running fun-mode-only servers may additionally point
 at any number of third-party endpoints.
+
+// Source: vanguard feat/dogtag-stats (mod v0.15.0), src/game/g_vg_fun_dogtags.c:
+// the block is written with G_LogPrintf at the start of the intermission,
+// so it is plain games.log output that works today, independent of the
+// stats dispatcher designed above. It sits here because this section is
+// where the manual documents log lines meant for stats tools.
+[[stats-endpoints-dogtag-log]]
+=== Dog tag stats in the game log
+
+On a fun server with <<cvar.vg_fun_dogtags>> on (mod v0.15.0 and
+later), the game log (<<cvar.g_log>>) gets a dog tag block at the end of
+every match, at the start of the intermission: one line per player on
+Axis or Allies, then a trailer. Each line starts with the usual log
+timestamp, which is omitted here:
+
+[source]
+----
+VG_DogTag: stats client=<clientNum> team=<axis|allies> collected=<n> denied=<n> guid=<guid> mode=fun name=<player name>
+VG_DogTag: stats end players=<number of stats lines>
+----
+
+* `collected` and `denied` count this map only: a map load or
+  `map_restart` resets them, and both are clamped to `0` – `9999`.
+  A player who left before the end is not listed; spectators are not
+  listed either.
+* `guid` is the 64-character hex `guid_sha256`, the same key {wg-name}
+  and <<cmd.vg_link,`/vg_link`>> use; `bot` for bots, `-` for a player
+  without a valid `cl_guid`.
+* `name` is the last field and runs to the end of the line, so a name
+  with blanks needs no quoting.
+* `players` in the trailer is the number of stats lines before it, so a
+  parser can tell a complete block from a cut-off log.
+
+The lines exist only while <<cvar.vg_fun>> and
+<<cvar.vg_fun_dogtags>> are `1`. The `VG_DogTag: confirm|deny|ranking
+...` lines (<<cmd.vg_dogtags>>) stay unchanged. The fun leaderboard on
+the website can list dog tags from these lines. In-game, the counts reach
+the clients in an extra server command and an optional configstring key,
+again only while the feature is on; older client modules ignore both
+(<<fun-mode-pack-dogtags-stats>>).
 
 [[_wolfguard_server_registration]]
 == WolfGuard server registration

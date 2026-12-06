@@ -1,0 +1,45 @@
+// Source: vanguard fun mode, trip mines (v0.15.0):
+// src/game/bg_vg_tripmine.c (vg_tm_settings: names, defaults, clamps;
+// gate, wall and wire verdicts, limits, asset list),
+// src/game/g_vg_fun_tripmine.c (registration: CVAR_ARCHIVE through the
+// fun registry, placement, trigger, defuse) and docs/VG_FUN_MODE.md
+// "Trip mines (v0.15.0)". Defaults and ranges are copied from the
+// settings table, which is the only place the game reads them from.
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_tripmines,`vg_fun_tripmines`]]
+=== vg_fun_tripmines
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert | `0`
+| Typ          | int
+| Flags        | `CVAR_ARCHIVE`
+| Herkunft     | {vg-name}
+| Im Cup-Mode  | ignoriert; Stolperdraht-Minen sind aus, solange <<cvar.vg_fun>> `0` ist
+| Wertebereich | `0` – `1` (begrenzt)
+| Seit         | v0.15.0
+| Bereich      | Server
+|===
+
+Hauptschalter der Stolperdraht-Minen: `1` gibt jedem lebenden Spieler der Klassen aus <<cvar.vg_fun_tripmines_classes>> (Standard: Pioniere) eine Stolperdraht-Mine in Waffenfach 6. Er bringt sie an einer Wand an, ein Draht spannt sich quer über den Gang bis zur gegenüberliegenden Wand, und ein Gegner, der den Draht berührt, löst sie aus. Braucht <<cvar.vg_fun>> `1`; nicht während eines Waffenkriegs. Der `!insanity`-Schalter `tripmines` (Aliase `tripmine`, `mines`) stellt sie auf `1`. Ausschalten (`0` oder `!insanity tripmines 0`) entfernt sofort jede angebrachte Mine.
+
+Eine Map kann diesen Wert setzen (<<fun-mode-map-settings>>).
+
+Mehr dazu in <<fun-mode-tripmines>>.
+
+[[vg_fun_tripmines-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun 1               // then map_restart (vg_fun is latched)
+set vg_fun_tripmines 1
+----
+
+[[vg_fun_tripmines-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_tripmines_classes>>
+* <<cvar.vg_fun_tripmines_assets>>
+* <<cmd.vg_tripmine>>

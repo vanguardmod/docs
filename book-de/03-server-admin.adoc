@@ -662,6 +662,8 @@ image::menus-adminfun-l3-de.png[Spaß-Panel mit zwei Befehlen,pdfwidth=100%]
 // (WEAPON WAR / INSANITY rows), src/ui/ui_vg_admin.c (vgadm_war state),
 // docs/ADMIN.md "FUN panel rows". Screenshot from
 // https://github.com/vanguardmod/media (menus/menus-adminfun-war-*).
+// v0.15.0: TRIP MINES button in the free 7th slot of insanity row 2
+// (vg_adminfun.menu, `!insanity tripmines`); the screenshot predates it.
 [[admin-fun-panel-war]]
 ==== Waffenkrieg- und Insanity-Zeilen (seit v0.14.0)
 
@@ -674,7 +676,8 @@ Seit Mod v0.14.0 hat das Spaß-Panel zwei weitere Zeilen für
 * **INSANITY (Klick schaltet ein/aus):** ein Knopf pro Schalter
   (SOFORT-SPAWN, MUNITION, OHNE LADEN, MÖRSERKAMERA, RAKETENKAMERA,
   GELENKT, ZIELSUCHE, HUNDEMARKEN, GIFTSPRITZE, KILLER-HP, KICK,
-  KILLERKAMERA). Ein Klick sendet je nach Zustand
+  KILLERKAMERA; seit v0.15.0 auch STOLPERMINEN). Ein Klick sendet je
+  nach Zustand
   `!insanity <name> on` oder `off`; eingeschaltete Schalter sind grün
   umrahmt.
 

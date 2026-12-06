@@ -27,6 +27,43 @@ the release workflow uses it as the GitHub Release description.
   `lua_allowedModules`, trust warning for `io`/`os`.
 - New cvar page `vg_progressdb` (`cvar/`, `cvar-de/`), mod v0.15.0.
 
+- Chapter 5, 6 and 7 (both editions): trip mines of Fun Mode (mod
+  v0.15.0): new section "Trip mines" (`fun-mode-tripmines`, with
+  `-place`, `-trigger`, `-settings`, `-assets`) on placing, wire, blast,
+  defusing, settings with defaults and the per-piece asset stand-ins;
+  twelve cvar pages `vg_fun_tripmines*` (eleven settings and the
+  read-only `vg_fun_tripmines_assets`), the command page `vg_tripmine`
+  (`cmd.vg_tripmine`), the rows in the locked sub-cvars table, the
+  `!insanity` switch `tripmines`, the map-settings key note, the
+  key-bindings line "Trip Mine" (chapter 2) and the TRIP MINES button
+  of the admin FUN panel (chapter 3). One screenshot from the media
+  repository (`fun-modes-trip-mine.png`, shared by both editions).
+
+- Chapter 2 and 5, cvar `vg_fun_dogtags`, command `/vg_dogtags` (both
+  editions): dog tags in the player stats (mod v0.15.0). New subsection
+  "Dog tags in the player stats" (`fun-mode-pack-dogtags-stats`): the
+  scoreboard column *Tags*, the `Dog tags: <n>   Denied: <n>` line in the
+  weapon stats and the end-of-match award *Soul Collector* (tie rules, no
+  award without a collected tag), all only while `vg_fun` and
+  `vg_fun_dogtags` are on. New subsection "Dog tag stats in the game log"
+  (`stats-endpoints-dogtag-log`) with the `VG_DogTag: stats ...` block
+  written at the intermission (fields, per-map counts, guid, trailer) and
+  a note on network compatibility. Three new screenshots per edition
+  (scoreboard, weapon stats, roll of honor; German client for the German
+  edition).
+
+- Chapter 2 (both editions): new subsection "Key bindings"
+  (`key-bindings`) for players, mod v0.15.0 (vanguard#99): the
+  Options → Controls → VANGUARDMOD page, how binding works (mouse and
+  keyboard, BACKSPACE, ESC, conflicts), no default binds, a table of
+  every bindable command with suggested keys free in both stock layouts
+  and the condition each needs; two screenshots per edition from the
+  media repository (`menus-controls-vanguardmod{,-button}-{en,de}.png`).
+
+- Chapter 7 (both editions): command pages `vg_killercam` and
+  `vg_missilecam` (`cmd.vg_killercam`, `cmd.vg_missilecam`), the new
+  client commands that switch the player's own fun cameras.
+
 ### Changed
 
 - Mod v0.15.0 builds XP save, prestige, skill rating and Lua: Appendix C
@@ -42,6 +79,21 @@ the release workflow uses it as the GitHub Release description.
   unguarded stub keep "no effect"); `db_mode`/`db_uri` stay "no effect"
   with the reason "own database (vg_progressdb)" when the mod registers
   `vg_progressdb`. Two new unit tests.
+
+- Chapter 5 (both editions), "Weapon war and insanity commands": the
+  `!insanity` announcement and the `!war` replies name the switch / mode
+  in the player's language since mod v0.15.0 (vanguard#103); before,
+  players saw the raw command word (`killercam`).
+
+- Chapter 5 (both editions): the missile cam and killer cam sections
+  point to the new key-bindable switches `vg_missilecam` / `vg_killercam`.
+
+- Images: the ESC menu screenshot of the admin chapter (`images/menus-esc-admin-{en,de}.png`)
+  re-shot with the released mod v0.14.0, so the version label under the
+  logo matches (it still showed v0.13.1).
+- Official servers (EN + DE): the website's home page now shows the
+  official servers as cards (map, players incl. bots, mode, version,
+  online state, rounds, top players, Connect button and copyable address).
 
 ## [0.10.0] — 2026-12-06
 
@@ -194,6 +246,8 @@ server download.
 
 ### Fixed
 
+- Cvar `vg_fun_dogtags` (both editions): the tag is VanguardMod's own
+  dog tag model by wahke, not the stock mine marker.
 - Cvar pages `sv_wwwDownload` and `sv_wwwBaseURL` (both editions): HTTPS
   works (not only plain HTTP); a failed HTTP download falls back to the UDP
   download (the old text tied that to `sv_wwwDlDisconnected`, which it is

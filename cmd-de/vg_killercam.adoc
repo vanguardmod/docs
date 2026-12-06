@@ -1,0 +1,40 @@
+// Source: vanguard v0.15.0 (vanguard#99): src/cgame/cg_vg_funcams.c
+// (CG_VG_Killercam_f, CG_VG_CamSwitch), src/game/bg_vg_funwar.c
+// (vg_CAM_ToggleValue) and src/cgame/cg_consolecmds.c (command table).
+// German counterpart of cmd/vg_killercam.adoc; keep the ids equal.
+[[cmd.vg_killercam,`vg_killercam`]]
+=== vg_killercam
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Berechtigung  | jeder Spieler
+| Aufruf        | Client-Konsole oder eine Taste (Optionen → Steuerung → VANGUARDMOD)
+| Seit          | v0.15.0
+| Bereich       | nur Client
+| Syntax        | `vg_killercam [on\|off]`
+|===
+
+Schaltet deine eigene Killerkamera an oder aus, indem er <<cvar.cg_vgKillerCam>> setzt. Ohne Argument
+wechselt er zwischen aus (`0`) und an (`1`); `on`/`off`, `1`/`0`
+und `an`/`aus` setzen den Zustand. Es gibt ihn, damit der Schalter auf
+eine Taste gelegt werden kann (<<key-bindings>>); die Cvar merkt sich
+die Wahl für den nächsten Start.
+
+Der Befehl zeigt das Ergebnis an. Hat der Server die Kamera aus
+(<<cvar.vg_fun_killercam>>), wird "an" trotzdem gespeichert, und die Zeile sagt,
+dass dieser Server sie ausgeschaltet hat.
+
+[source,console]
+----
+] /vg_killercam
+Killerkamera: aus
+] /vg_killercam
+Killerkamera: an
+----
+
+[[vg_killercam-see-also]]
+==== Siehe auch
+
+* <<fun-mode-killer-cam>>
+* <<cvar.cg_vgKillerCam>>
+* <<key-bindings>>

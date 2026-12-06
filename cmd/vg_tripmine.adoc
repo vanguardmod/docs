@@ -1,0 +1,46 @@
+// Source: vanguard fun mode, trip mines (v0.15.0):
+// src/cgame/cg_vg_tripmine.c (vg_CG_Tripmine_f: selects the mine or
+// switches back, otherwise forwards to the server), src/cgame/
+// cg_consolecmds.c (command list), src/game/g_vg_fun_tripmine.c
+// (vg_FunTripmine_Cmd: the server only ever answers with a reason) and
+// src/game/g_cmds_ext.c (command table row: not during the
+// intermission). Two halves on purpose: selecting a weapon is a cgame
+// job, but only the server knows why a player has no mine.
+[[cmd.vg_tripmine,`vg_tripmine`]]
+=== vg_tripmine
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Privilege     | every player
+| Source        | client console or a key bind (handled by the cgame; sent to the server only when you carry no trip mine)
+| Since         | v0.15.0
+| Scope         | client, client to server
+|===
+
+Selects your trip mine (<<fun-mode-tripmines>>); pressed again while
+you hold it, it switches back to your previous weapon. It takes no
+arguments. The trip mine also sits in weapon bank 6 next to the
+landmine, so the bank key reaches it too; the command is for a key of
+its own. In *Options → Controls → VANGUARDMOD* (<<key-bindings>>) it is
+the line *Trip Mine*, with no suggested key, or bind it in the console:
+
+[source,console]
+----
+bind x vg_tripmine
+----
+
+If you carry no trip mine, the server answers why, in your language:
+
+* `Trip mine: only available in fun mode (vg_fun 1).`
+* `Trip mine: trip mines are switched off on this server (vg_fun_tripmines 0).`
+* `Trip mine: not available during a weapon war.`
+* `Trip mine: your class cannot carry trip mines on this server.`
+  (<<cvar.vg_fun_tripmines_classes>>)
+* `Trip mine: you get it as soon as you are alive in a team.`
+
+[[vg_tripmine-see-also]]
+==== See also
+
+* <<fun-mode-tripmines>>
+* <<cvar.vg_fun_tripmines>>
+* <<key-bindings>>
