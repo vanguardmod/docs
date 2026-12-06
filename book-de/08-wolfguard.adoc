@@ -160,7 +160,12 @@ widerrufen; Banns und Match-Historie behalten ihren Verweis auf ihn.
 Das {vg-name}-Projekt betreibt drei eigene Server. Die Serverliste auf
 {vg-website}/de/servers zeigt sie mit dem Abzeichen *Offiziell*,
 sortiert sie vor alle Community-Server und kann sie mit dem Filter *Nur
-offizielle* (`?filter=official`) allein anzeigen.
+offizielle* (`?filter=official`) allein anzeigen. Die Startseite von
+{vg-website} zeigt jeden von ihnen als Karte mit aktueller Karte,
+Spielern (mit Anzahl der Bots), Modus, Mod-Version, Online-Status,
+gespielten Runden, den Top-Spielern der Woche und einem Knopf
+*Verbinden*, der ET startet und dem Server beitritt; die Adresse daneben
+lässt sich für `/connect` in der Konsole kopieren.
 
 [cols="2,1,4",options="header",frame=all]
 |===
