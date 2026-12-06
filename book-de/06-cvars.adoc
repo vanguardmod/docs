@@ -503,6 +503,34 @@ include::../cvar-de/vg_fun_livesteal_notify.adoc[]
 
 include::../cvar-de/vg_fun_livesteal_xp.adoc[]
 
+// Fun mode: the Venom rotary gun (mod v0.14.0). Same order as the
+// settings table in VG_FUN_MODE.md; the read-only asset flag last.
+include::../cvar-de/vg_fun_venom.adoc[]
+
+include::../cvar-de/vg_fun_venom_spinup.adoc[]
+
+include::../cvar-de/vg_fun_venom_spindown.adoc[]
+
+include::../cvar-de/vg_fun_venom_firerate.adoc[]
+
+include::../cvar-de/vg_fun_venom_damage.adoc[]
+
+include::../cvar-de/vg_fun_venom_spread.adoc[]
+
+include::../cvar-de/vg_fun_venom_clip.adoc[]
+
+include::../cvar-de/vg_fun_venom_ammo.adoc[]
+
+include::../cvar-de/vg_fun_venom_heat.adoc[]
+
+include::../cvar-de/vg_fun_venom_heat_time.adoc[]
+
+include::../cvar-de/vg_fun_venom_cooldown.adoc[]
+
+include::../cvar-de/vg_fun_venom_heat_recovery.adoc[]
+
+include::../cvar-de/vg_fun_venom_available.adoc[]
+
 include::../cvar-de/vg_link.adoc[]
 
 include::../cvar-de/vg_link_enable.adoc[]

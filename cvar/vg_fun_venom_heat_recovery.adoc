@@ -1,0 +1,42 @@
+// Source: vanguard fun mode, the Venom rotary gun (v0.14.0):
+// src/game/bg_vg_venom.c (vg_venom_settings: names, defaults, clamps;
+// spin, sound states, packing), src/game/g_vg_fun_venom.c (registration,
+// asset check, hand-out) and docs/VG_FUN_MODE.md
+// "Fun mode: the Venom rotary gun (v0.14.0)".
+[[cvar.vg_fun_venom_heat_recovery]]
+=== vg_fun_venom_heat_recovery
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default     | `2500`
+| Type        | int
+| Flags       | `CVAR_ARCHIVE`
+| Origin      | {vg-name}
+| In cup mode | ignored; the Venom is off while <<cvar.vg_fun>> is `0`
+| Range       | `500` – `10000` (clamped)
+| Since       | v0.14.0
+| Scope       | server
+|===
+
+Venom: ms the overheated gun stays locked (the MG42 has 2000).
+
+The Venom is available once the weapon assets are installed; until then the server refuses it ("Venom assets not installed") and <<cvar.vg_fun_venom_available>> is `0`. A map can set this value (<<fun-mode-map-settings>>).
+
+More in <<fun-mode-venom>>.
+
+[[vg_fun_venom_heat_recovery-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun_venom_heat_recovery 2000
+----
+
+[[vg_fun_venom_heat_recovery-see-also]]
+==== See also
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_venom>>
+* <<cvar.vg_fun_venom_heat>>
+* <<cvar.vg_fun_venom_heat_time>>
+* <<cvar.vg_fun_venom_cooldown>>

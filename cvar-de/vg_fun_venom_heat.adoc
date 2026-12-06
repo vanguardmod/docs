@@ -1,0 +1,43 @@
+// Source: vanguard fun mode, the Venom rotary gun (v0.14.0):
+// src/game/bg_vg_venom.c (vg_venom_settings: names, defaults, clamps;
+// spin, sound states, packing), src/game/g_vg_fun_venom.c (registration,
+// asset check, hand-out) and docs/VG_FUN_MODE.md
+// "Fun mode: the Venom rotary gun (v0.14.0)".
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_venom_heat]]
+=== vg_fun_venom_heat
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert | `1`
+| Typ          | int
+| Flags        | `CVAR_ARCHIVE`
+| Herkunft     | {vg-name}
+| Im Cup-Mode  | ignoriert; die Venom ist aus, solange <<cvar.vg_fun>> `0` ist
+| Wertebereich | `0` oder `1`
+| Seit         | v0.14.0
+| Bereich      | Server
+|===
+
+Venom: `1` die Waffe überhitzt wie das mobile MG42 (Standard-Hitzecode und HUD-Balken mit den eigenen Werten der Venom), `0` sie überhitzt nie.
+
+Die Venom ist verfügbar, sobald die Waffen-Assets installiert sind; bis dahin lehnt der Server sie ab (im Spiel: "Venom-Assets nicht installiert") und <<cvar.vg_fun_venom_available>> ist `0`. Eine Map kann diesen Wert setzen (<<fun-mode-map-settings>>).
+
+Mehr dazu in <<fun-mode-venom>>.
+
+[[vg_fun_venom_heat-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun_venom_heat 0
+----
+
+[[vg_fun_venom_heat-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_venom>>
+* <<cvar.vg_fun_venom_heat_time>>
+* <<cvar.vg_fun_venom_cooldown>>
+* <<cvar.vg_fun_venom_heat_recovery>>

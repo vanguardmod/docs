@@ -407,6 +407,30 @@ Doppelsprung v0.7.4 oder neuer.
 
 | <<cvar.vg_fun_tyranny_slap_kill,`vg_fun_tyranny_slap_kill`>> | `0` | `!slap` darf töten (v0.13.0)
 
+| <<cvar.vg_fun_venom,`vg_fun_venom`>> | `0` | Venom-Drehlaufwaffe: `0` aus, `1` das mobile MG der Soldaten wird zur Venom, `2` jeder bekommt sie; verfügbar, sobald die Waffen-Assets installiert sind (v0.14.0)
+
+| <<cvar.vg_fun_venom_ammo,`vg_fun_venom_ammo`>> | `300` | Venom: Reservemunition beim Spawn und Maximum (v0.14.0)
+
+| <<cvar.vg_fun_venom_clip,`vg_fun_venom_clip`>> | `150` | Venom: Schuss pro Gurt (v0.14.0)
+
+| <<cvar.vg_fun_venom_cooldown,`vg_fun_venom_cooldown`>> | `800` | Venom: ms Hitze, die pro Sekunde abkühlen (v0.14.0)
+
+| <<cvar.vg_fun_venom_damage,`vg_fun_venom_damage`>> | `14` | Venom: Schaden pro Kugel (v0.14.0)
+
+| <<cvar.vg_fun_venom_firerate,`vg_fun_venom_firerate`>> | `40` | Venom: ms zwischen Schüssen bei voller Drehzahl (v0.14.0)
+
+| <<cvar.vg_fun_venom_heat,`vg_fun_venom_heat`>> | `1` | Venom: `1` die Waffe kann überhitzen (v0.14.0)
+
+| <<cvar.vg_fun_venom_heat_recovery,`vg_fun_venom_heat_recovery`>> | `2500` | Venom: ms, die die überhitzte Waffe gesperrt bleibt (v0.14.0)
+
+| <<cvar.vg_fun_venom_heat_time,`vg_fun_venom_heat_time`>> | `4000` | Venom: ms Dauerfeuer bis zum Überhitzen (v0.14.0)
+
+| <<cvar.vg_fun_venom_spindown,`vg_fun_venom_spindown`>> | `1000` | Venom: ms von voller Drehzahl bis zum Stillstand (v0.14.0)
+
+| <<cvar.vg_fun_venom_spinup,`vg_fun_venom_spinup`>> | `600` | Venom: ms vom Stillstand bis zur vollen Drehzahl, `0` = feuert sofort (v0.14.0)
+
+| <<cvar.vg_fun_venom_spread,`vg_fun_venom_spread`>> | `900` | Venom: Streuung (v0.14.0)
+
 | <<cvar.vg_fun_weaponwar,`vg_fun_weaponwar`>> | empty | `panzer`, `sniper`, `rifle` oder `knife` = Waffenkrieg (seit v0.10.0); `off` = keiner (seit v0.11.0)
 
 | <<cvar.vg_fun_weaponwar_ammo_regen,`vg_fun_weaponwar_ammo_regen`>> | `0` | Sekunden zwischen Gratis-Magazinen der Kriegswaffe (seit v0.10.0)
@@ -1643,6 +1667,136 @@ VG_FunA: livesteal thief=0 victim=2 class=2
 VG_FunA: pickany spawnfix client=0 weapon=5 -> 3
 ----
 
+// Source: vanguard fun mode, the Venom rotary gun (v0.14.0):
+// src/game/bg_vg_venom.c (settings table, clamps, spin, sound states,
+// asset contract), src/game/g_vg_fun_venom.c (registration, asset check,
+// hand-out) and docs/VG_FUN_MODE.md "Fun mode: the Venom rotary gun
+// (v0.14.0)". The mod ships no Venom model/texture/sound yet, so every
+// part of this section says the gun is only available once the weapon
+// assets are installed; no screenshots exist until then.
+// German counterpart of the English section; keep the ids equal.
+[[fun-mode-venom]]
+=== Die Venom-Drehlaufwaffe
+
+[IMPORTANT]
+====
+*Verfügbar, sobald die Waffen-Assets installiert sind.* Der Code ist in
+der Mod (seit v0.14.0), aber {vg-name} liefert noch kein Modell, keine
+Textur und keinen Sound für die Venom mit. Bis sie installiert sind,
+ist <<cvar.vg_fun_venom_available>> `0`, und der Server lehnt jeden
+Weg ab, die Waffe zu verteilen: "Venom assets not installed" (im
+Spiel: "Venom-Assets nicht installiert").
+====
+
+Die Venom ist eine schwere Waffe mit rotierenden Läufen. Hältst du
+Feuer gedrückt, *drehen die Läufe erst hoch* (noch kein Schuss), dann
+*feuert sie ununterbrochen*, solange die Läufe auf voller Drehzahl
+bleiben; lässt du los, *laufen sie aus*. Feuerst du während des
+Auslaufens wieder, startet sie bei der aktuellen Drehzahl, kurze Pausen
+kosten also wenig. Auf Wunsch *überhitzt* sie wie das mobile MG42. Nur
+die Idee einer Drehlaufwaffe ist übernommen; alle Zahlen sind
+{vg-name}s eigene.
+
+[[fun-mode-venom-get]]
+==== So bekommen Spieler sie
+
+* Der Waffenkrieg `venom` (<<cvar.vg_fun_weaponwar>> `venom` oder der
+  Admin-Befehl `!war venom`) gibt sie jedem als einzige Schusswaffe.
+* <<cvar.vg_fun_venom>> (auch die `!insanity`-Flag `venom`, die es auf
+  `1` stellt): `1` ersetzt das mobile MG des Soldaten durch die Venom,
+  `2` gibt sie jedem (Soldaten mit MG bekommen sie statt des MG, alle
+  anderen zusätzlich, in der Hand).
+
+Die Venom steht in keiner Klassentabelle: Sie erscheint nie im
+Limbo-Menü, hat kein Map-Item, wird nie fallen gelassen und kann nicht
+aufgehoben werden. Sie liegt auf Waffentaste 9. Auf einem Cup-Server
+(<<cvar.vg_fun>> `0`) verteilt nichts sie, und wer sie noch hält (zum
+Beispiel nach einem Moduswechsel), verliert sie sofort.
+
+[source,console]
+----
+set vg_fun 1                    // dann map_restart (vg_fun ist latched)
+set vg_fun_venom 1              // Soldaten: Venom statt mobilem MG
+set vg_fun_venom_spinup 400     // etwas schneller am Abzug
+----
+
+[[fun-mode-venom-settings]]
+==== Einstellungen
+
+Jeder Wert wird auf seinen Bereich begrenzt, wirkt innerhalb einer
+Viertelsekunde (auch in der Vorhersage der Spieler) und kann von einer
+Map gesetzt werden (<<fun-mode-map-settings>>).
+
+[cols="3,1,2,4",options="header"]
+|===
+| Cvar | Standard | Bereich | Was
+| <<cvar.vg_fun_venom>> | `0` | `0` – `2` | 0 aus, 1 das mobile MG der Soldaten wird zur Venom, 2 jeder bekommt sie
+| <<cvar.vg_fun_venom_spinup>> | `600` | `0` – `3000` | ms vom Stillstand bis zur vollen Drehzahl (`0` = feuert sofort)
+| <<cvar.vg_fun_venom_spindown>> | `1000` | `100` – `5000` | ms von voller Drehzahl bis zum Stillstand
+| <<cvar.vg_fun_venom_firerate>> | `40` | `25` – `200` | ms zwischen Schüssen bei voller Drehzahl (`40` = 1500 Schuss/min; MG42: 50)
+| <<cvar.vg_fun_venom_damage>> | `14` | `1` – `100` | Schaden pro Kugel (MG42: 18), nimmt mit der Entfernung ab wie bei einer MP
+| <<cvar.vg_fun_venom_spread>> | `900` | `0` – `4000` | Streuung (MP etwa 400, nicht aufgestelltes MG42 2500)
+| <<cvar.vg_fun_venom_clip>> | `150` | `10` – `500` | Schuss pro Gurt
+| <<cvar.vg_fun_venom_ammo>> | `300` | `0` – `999` | Reservemunition beim Spawn und Maximum (mindestens ein Gurt)
+| <<cvar.vg_fun_venom_heat>> | `1` | `0` – `1` | Überhitzen an
+| <<cvar.vg_fun_venom_heat_time>> | `4000` | `500` – `20000` | ms Dauerfeuer bis zum Überhitzen (MG42: 1500)
+| <<cvar.vg_fun_venom_cooldown>> | `800` | `100` – `10000` | ms Hitze, die pro Sekunde abkühlen (nach 5 s ganz kalt)
+| <<cvar.vg_fun_venom_heat_recovery>> | `2500` | `500` – `10000` | ms, die die überhitzte Waffe gesperrt bleibt (MG42: 2000)
+| <<cvar.vg_fun_venom_available>> | schreibgeschützt | `0` – `1` | `1`, wenn die Asset-Prüfung beim Mapstart jede benötigte Datei gefunden hat
+|===
+
+Warum diese Standardwerte: 14 Schaden alle 40 ms sind 350 Schaden pro
+Sekunde, knapp unter den 360 des MG42, bezahlt mit 0,6 s Hochdrehen
+(das MG42 feuert beim ersten Klick) und dafür ohne Aufstellen. Nur
+Körpertreffer zählen, wie beim mobilen MG (kein Kopfschussbonus). Kills
+lauten "was shredded by X's Venom" und bringen Schwere-Waffen-XP; die
+Waffenstatistik zählt die Venom beim MG42 mit, weil das Stats-Protokoll
+eine feste Waffenliste hat.
+
+[[fun-mode-venom-behaviour]]
+==== Sound, Hitze und Bots
+
+* *Sound.* Die Läufe spielen einmal einen Hochdreh-Sound, die
+  Feuerschleife, solange Kugeln die Waffe verlassen (nicht überhitzt
+  oder leer), und beim Loslassen einen Auslauf-Sound; erneutes Drücken
+  bricht das Auslaufen ab. Andere Spieler hören dasselbe, und aus der
+  Ferne ersetzt eine Fern-Schleife die nahe, wenn diese Datei
+  installiert ist.
+* *Hochdrehen.* Während die Läufe hochdrehen, verbraucht die Waffe
+  keine Munition, und du kannst noch die Waffe wechseln (Wechseln
+  stoppt die Läufe). Eine leere Waffe dreht nicht hoch: Sie klickt und
+  lädt sofort nach.
+* *Hitze.* Mit <<cvar.vg_fun_venom_heat>> `1` füllt sich bei Dauerfeuer
+  der normale MG-Hitzebalken; die überhitzte Waffe bleibt
+  <<cvar.vg_fun_venom_heat_recovery>> ms gesperrt.
+* *Bots.* Omni-bot sieht die Venom als Thompson, weil das MP-Verhalten
+  der Bots (Feuer auf dem Ziel halten, bei knappem Gurt nachladen) zur
+  Venom passt; ihr Verhalten für das mobile MG nicht (es wartet auf ein
+  aufgestelltes MG). Bots halten und feuern sie in einem
+  Venom-Waffenkrieg und mit <<cvar.vg_fun_venom>>; ein Bot, der eine
+  echte Thompson und die Venom trägt, nimmt weiter die Thompson.
+
+[[fun-mode-venom-assets]]
+==== Benötigte Asset-Dateien
+
+Der Server prüft diese Liste einmal pro Mapstart (im Mod-pk3, das jeder
+Client ebenfalls herunterlädt). Fehlt eine Datei, bleibt die Venom aus
+und <<cvar.vg_fun_venom_available>> ist `0`; mit `developer 1` nennt das
+Log die erste fehlende Datei
+(`VG_Fun: Venom disabled, assets not installed (first missing: ...)`).
+
+* `weapons/venom.weap` (Waffendefinition, kommt mit dem Code)
+* `models/weapons2/venom/v_venom.md3` (Ego-Modell) und
+  `models/weapons2/venom/venom.md3` (Weltmodell)
+* `sound/weapons/venom/venom_spinup.wav`, `venom_fire.wav` (nahtlose
+  Schleife), `venom_spindown.wav` und `venom_reload.wav`
+* `icons/iconw_venom.tga` (HUD und Kill-Feed) und
+  `icons/iconw_venom_1_select.tga` (Waffenauswahl)
+
+Optionale Dateien (genutzt, wenn vorhanden): rotierende Laufmodelle
+`v_venom_barrel.md3` und `venom_barrel.md3` sowie die Sounds
+`venom_fire_far.wav` (Fern-Schleife) und `venom_empty.wav` (Leer-Klick).
+
 [[fun-mode-pack-info]]
 === Welche Features sind an?
 
@@ -1728,6 +1882,8 @@ werden abgelehnt.
 Ein Party-Panzer-Muster (<<fun-mode-party-panzer>>) schreibst du mit
 `+` zwischen den Zeilen, weil `/` in einem Wert nicht erlaubt ist:
 `vg_fun_partypanzer_pattern 010+111+010`.
+Auch die Venom-Einstellungen (<<fun-mode-venom-settings>>) sind
+Map-Keys; die schreibgeschützte <<cvar.vg_fun_venom_available>> nicht.
 
 Eine Map kann *nie* <<cvar.vg_fun>> selbst setzen (sie kann keinen
 Cup-Server zum Fun-Server machen), auch nicht

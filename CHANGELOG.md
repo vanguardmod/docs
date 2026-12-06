@@ -15,6 +15,13 @@ the release workflow uses it as the GitHub Release description.
 
 ### Added
 
+- Chapter 5 and 6 (both editions): the Venom rotary gun of Fun Mode (mod
+  v0.14.0): new section "The Venom rotary gun" (how players get it,
+  settings, sound/heat/bots, required asset files), the twelve
+  `vg_fun_venom*` settings in the locked sub-cvars table, a note in the
+  map keys, and cvar pages for the twelve settings plus the read-only
+  `vg_fun_venom_available`. The gun is available once the weapon assets
+  are installed; the mod does not ship them yet.
 - Chapter 6 (both editions): cvar page `cg_vg_poisonVignette`, the client
   cvar that scales or switches off the new poison vignette (mod
   vanguard#89); the client cvar group now covers `cg_vg_*` too.
