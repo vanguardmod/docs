@@ -13,6 +13,15 @@ the release workflow uses it as the GitHub Release description.
 
 ## [Unreleased]
 
+### Added
+
+- Chapter 3 "FUN panel" / "Spaß-Panel" (mod v0.13.0, vanguard#76): the
+  admin menu's FUN ... button and its panel for the admin fun commands
+  (target, "All players", which buttons are active, last results), with
+  screenshots per edition (media#11); chapter 5 points to it. The admin
+  menu screenshots show the new button. The old line "there are no joke
+  commands" now points to the fun commands.
+
 ### Changed
 
 - Moving hitbox comparison GIF (+ PDF still) re-cut to 16:9 (media#9).

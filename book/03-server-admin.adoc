@@ -458,7 +458,8 @@ Notes:
 * Warnings are counted for <<cvar.vg_admin_warnexpire>> (default one day).
   Players without an identity (bots) get a counter for the current
   connection only.
-* There are no joke commands (`!slap`, `!gib`, ...) on purpose.
+* Joke commands (`!slap`, `!lol`, ...) exist only for fun servers and are
+  off by default: <<fun-mode-admin-commands>>.
 * `!report` tells the player how many admins received it, or that no
   admin is online and the report was logged for later.
 
@@ -493,7 +494,9 @@ everybody else gets "You have no admin level on this server".
   the next value, right-click for the previous one.
 * **Player buttons:** FINGER, KICK, BAN, MUTE CHAT, UNMUTE CHAT, WARN,
   PUT AXIS, PUT ALLIES, PUT SPEC, RENAME, REPORT, INFO PANEL (opens the
-  <<admin-panel>>), REFRESH, LIST PLAYERS, SHOW BANS.
+  <<admin-panel>>), REFRESH, LIST PLAYERS, SHOW BANS, and since mod
+  v0.13.0 FUN ... (opens the <<admin-fun-panel>>; active only on fun
+  servers).
 * **Last results** (since mod v0.12.0): under the fields, the latest
   answers of the server to your commands, so you see the result of a
   button at once.
@@ -528,6 +531,42 @@ team or class menu; fixed in v0.11.1.)
 
 The menu labels follow the game language (`cl_lang`), like the rest of
 the {vg-name} menus.
+
+// Source: vanguard PR #76 (mod v0.13.0): etmain/ui/vg_adminfun.menu,
+// src/ui/ui_vg_admin.c; docs/ADMIN.md "FUN panel". Screenshots from
+// https://github.com/vanguardmod/media (menus/menus-adminfun*).
+[[admin-fun-panel]]
+=== FUN panel
+
+Since mod v0.13.0 the admin menu has a FUN ... button for the
+<<fun-mode-admin-commands>>. It opens a panel in place of the admin
+menu with one button per command: SLAP, FLING, THROW, LAUNCH, PIP, POP,
+BURN and LOL. BACK or ESC return to the admin menu; the selected player
+stays selected.
+
+* **Target:** the player selected in the admin menu. The buttons send
+  `!slap 3` and so on, with the slot number.
+* **All players:** a tick box, shown only when the server allows `all`
+  (<<cvar.vg_fun_tyranny_all>>). Ticked, the buttons send `!slap all`.
+  Otherwise the line reads "Sending to all players is off on this
+  server."
+* **Active buttons:** a button is active only if your level has the
+  command *and* the server runs <<cvar.vg_fun>> and
+  <<cvar.vg_fun_tyranny>>. Otherwise it is greyed out; pressing it tells
+  you which of the two is missing. The FUN ... button itself is greyed
+  out on cup servers and for levels without any of the eight commands.
+* **Last results:** every button writes the command it sent
+  (`> !slap 2`). A successful command is announced to everybody in the
+  chat; a refusal (wait time, protected player) appears right below.
+
+The menu asks the server again each time it opens, so switching
+<<cvar.vg_fun_tyranny>> during a game needs no reconnect.
+
+.The FUN panel at level 5, "All players" ticked
+image::menus-adminfun-en.png[FUN panel,pdfwidth=100%]
+
+.A level with only `pip` and `pop`, `all` off on the server
+image::menus-adminfun-l3-en.png[FUN panel with two commands,pdfwidth=100%]
 
 [[admin-panel]]
 === Admin panel

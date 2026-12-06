@@ -468,7 +468,8 @@ Hinweise:
 * Verwarnungen zählen <<cvar.vg_admin_warnexpire>> lang (Standard: ein
   Tag). Spieler ohne Identität (Bots) bekommen nur einen Zähler für die
   laufende Verbindung.
-* Spaßbefehle (`!slap`, `!gib`, ...) gibt es absichtlich nicht.
+* Spaßbefehle (`!slap`, `!lol`, ...) gibt es nur für Fun-Server, und sie
+  sind standardmäßig aus: <<fun-mode-admin-commands>>.
 * `!report` sagt dem Spieler, wie viele Admins die Meldung bekommen
   haben, oder dass kein Admin da ist und die Meldung für später geloggt
   wurde.
@@ -509,7 +510,8 @@ meldet; alle anderen bekommen „You have no admin level on this server“.
   AXIS), ZU ALLIES (PUT ALLIES), ZU ZUSCHAUERN (PUT SPEC), UMBENENNEN
   (RENAME), MELDEN (REPORT), INFO-PANEL (INFO PANEL, öffnet das
   <<admin-panel>>), AKTUALISIEREN (REFRESH), SPIELER AUFLISTEN (LIST
-  PLAYERS), BANNS ZEIGEN (SHOW BANS).
+  PLAYERS), BANNS ZEIGEN (SHOW BANS) und seit Mod v0.13.0 SPASS ...
+  (FUN ..., öffnet das <<admin-fun-panel>>; nur auf Fun-Servern aktiv).
 * **Letzte Ergebnisse** (seit Mod v0.12.0): unter den Feldern die
   neuesten Antworten des Servers auf deine Befehle, so siehst du das
   Ergebnis eines Knopfs sofort.
@@ -547,6 +549,43 @@ Team- oder Klassenmenü geöffnet wurde; behoben in v0.11.1.)
 
 Die Beschriftungen folgen der Spielsprache (`cl_lang`), wie die übrigen
 {vg-name}-Menüs.
+
+// Source: vanguard PR #76 (mod v0.13.0): etmain/ui/vg_adminfun.menu,
+// src/ui/ui_vg_admin.c; docs/ADMIN.md "FUN panel". Screenshots from
+// https://github.com/vanguardmod/media (menus/menus-adminfun*).
+[[admin-fun-panel]]
+=== Spaß-Panel
+
+Seit Mod v0.13.0 hat das Admin-Menü einen Knopf SPASS ... (FUN ...) für
+die <<fun-mode-admin-commands>>. Er öffnet anstelle des Admin-Menüs ein
+Panel mit einem Knopf pro Befehl: OHRFEIGE (SLAP), SCHLEUDERN (FLING),
+WERFEN (THROW), HOCHSCHIESSEN (LAUNCH), FUNKEN (PIP), HELM AB (POP),
+ANZÜNDEN (BURN) und GRANATENRING (LOL). ZURÜCK oder ESC führen zurück
+ins Admin-Menü; der ausgewählte Spieler bleibt ausgewählt.
+
+* **Ziel:** der im Admin-Menü ausgewählte Spieler. Die Knöpfe senden
+  `!slap 3` usw. mit der Slot-Nummer.
+* **Alle Spieler:** ein Kästchen, nur sichtbar, wenn der Server `all`
+  erlaubt (<<cvar.vg_fun_tyranny_all>>). Angehakt senden die Knöpfe
+  `!slap all`. Sonst steht dort „Befehle an alle Spieler sind auf diesem
+  Server aus.“
+* **Aktive Knöpfe:** Ein Knopf ist nur aktiv, wenn dein Level den Befehl
+  hat *und* der Server <<cvar.vg_fun>> und <<cvar.vg_fun_tyranny>>
+  eingeschaltet hat. Sonst ist er ausgegraut; drückst du ihn, steht da,
+  was fehlt. Der Knopf SPASS ... selbst ist auf Cup-Servern und für
+  Level ohne einen der acht Befehle ausgegraut.
+* **Letzte Ergebnisse:** Jeder Knopf schreibt den gesendeten Befehl
+  (`> !slap 2`). Ein erfolgreicher Befehl wird allen im Chat angesagt;
+  eine Ablehnung (Wartezeit, geschützter Spieler) steht direkt darunter.
+
+Das Menü fragt den Server bei jedem Öffnen neu, ein Umschalten von
+<<cvar.vg_fun_tyranny>> während des Spiels braucht also kein Reconnect.
+
+.Das Spaß-Panel auf Level 5, „Alle Spieler“ angehakt
+image::menus-adminfun-de.png[Spaß-Panel,pdfwidth=100%]
+
+.Ein Level nur mit `pip` und `pop`, `all` auf dem Server aus
+image::menus-adminfun-l3-de.png[Spaß-Panel mit zwei Befehlen,pdfwidth=100%]
 
 [[admin-panel]]
 === Admin-Panel
