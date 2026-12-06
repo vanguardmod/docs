@@ -1,4 +1,4 @@
-[[cvar.g_motd]]
+[[cvar.g_motd,`g_motd`]]
 === g_motd
 
 [cols="1h,4",frame=all,grid=rows]

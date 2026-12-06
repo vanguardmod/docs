@@ -2,7 +2,7 @@
 // src/game/g_vanguard.c (vg_Fun_Init registration, cup default) and
 // src/game/g_vg_funmods.c (vg_FunMods_Refresh clamps, behaviour).
 // German counterpart of cvar/<same name>; keep the ids equal.
-[[cvar.vg_fun_shove_cooldown]]
+[[cvar.vg_fun_shove_cooldown,`vg_fun_shove_cooldown`]]
 === vg_fun_shove_cooldown
 
 [cols="1h,4",frame=all,grid=rows]

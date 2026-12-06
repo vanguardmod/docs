@@ -4,7 +4,7 @@
 // docs/CVAR_RULES.md "Turning it on and off". Since v0.9.0 this module is
 // the only place that execs a rule set; g_vanguard.c no longer does, so
 // the v0.8.1 "VG_Netcode: applying cup client cvar rules" line is gone.
-[[cvar.wg_cvarrules]]
+[[cvar.wg_cvarrules,`wg_cvarrules`]]
 === wg_cvarrules
 
 [cols="1h,4",frame=all,grid=rows]

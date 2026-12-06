@@ -2,7 +2,7 @@
 // src/ui/ui_vg_admin.c (UI_VgAdmin_OpenMenu_f, registered in ui_atoms.c),
 // etmain/ui/vg_admin.menu, src/cgame/cg_vg_admin.c (level from the
 // server's vgadm_perms); design in docs/ADMIN.md "In-game admin menu".
-[[cmd.vg_adminmenu]]
+[[cmd.vg_adminmenu,`vg_adminmenu`]]
 === vg_adminmenu
 
 [cols="1h,4",frame=all,grid=rows]

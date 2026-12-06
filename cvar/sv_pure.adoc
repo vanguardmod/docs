@@ -1,4 +1,4 @@
-[[cvar.sv_pure]]
+[[cvar.sv_pure,`sv_pure`]]
 === sv_pure
 
 [cols="1h,4",frame=all,grid=rows]

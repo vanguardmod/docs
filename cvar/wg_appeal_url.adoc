@@ -3,7 +3,7 @@
 // wg_messages.c / wg_messages.h (WG_Msg_ValidAppealBase, WG_MSG_APPEAL_MAX
 // = 64, the {url}/{site} placeholders). CVAR_INIT so an rcon user cannot
 // send banned players to another site.
-[[cvar.wg_appeal_url]]
+[[cvar.wg_appeal_url,`wg_appeal_url`]]
 === wg_appeal_url
 
 [cols="1h,4",frame=all,grid=rows]

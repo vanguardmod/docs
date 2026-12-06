@@ -2,7 +2,7 @@
 // (vg_PlayDead_Cmd, vg_PD_Refusal, vg_FunPD_PreMove) and
 // src/game/g_cmds_ext.c (command table row: not during the
 // intermission, flood-protected).
-[[cmd.vg_playdead]]
+[[cmd.vg_playdead,`vg_playdead`]]
 === vg_playdead
 
 [cols="1h,4",frame=all,grid=rows]

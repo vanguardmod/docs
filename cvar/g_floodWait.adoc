@@ -1,4 +1,4 @@
-[[cvar.g_floodWait]]
+[[cvar.g_floodWait,`g_floodWait`]]
 === g_floodWait
 
 [cols="1h,4",frame=all,grid=rows]

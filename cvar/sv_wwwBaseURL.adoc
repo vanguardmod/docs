@@ -1,4 +1,4 @@
-[[cvar.sv_wwwBaseURL]]
+[[cvar.sv_wwwBaseURL,`sv_wwwBaseURL`]]
 === sv_wwwBaseURL
 
 [cols="1h,4",frame=all,grid=rows]

@@ -1,4 +1,4 @@
-[[cvar.vg_fun_falldmg_kb_25]]
+[[cvar.vg_fun_falldmg_kb_25,`vg_fun_falldmg_kb_25`]]
 === vg_fun_falldmg_kb_25
 
 [cols="1h,4",frame=all,grid=rows]

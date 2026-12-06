@@ -1,4 +1,4 @@
-[[cvar.vanguard_hitbox_debug]]
+[[cvar.vanguard_hitbox_debug,`vanguard_hitbox_debug`]]
 === vanguard_hitbox_debug
 
 [cols="1h,4",frame=all,grid=rows]

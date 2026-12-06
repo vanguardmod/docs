@@ -1,7 +1,7 @@
 // Source: vanguard fun group B, explosives & projectiles (v0.13.0):
 // src/game/g_vg_fun_explosives.c (vg_FunB_RegisterCvars registration,
 // vg_FunB_Refresh clamps, behaviour) and docs/VG_FUN_MODE.md.
-[[cvar.vg_fun_panzer_medpack_speed]]
+[[cvar.vg_fun_panzer_medpack_speed,`vg_fun_panzer_medpack_speed`]]
 === vg_fun_panzer_medpack_speed
 
 [cols="1h,4",frame=all,grid=rows]

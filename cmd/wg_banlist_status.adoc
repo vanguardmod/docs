@@ -2,7 +2,7 @@
 // wg_banlist_game.c (WG_BlG_PrintStatus) and src/game/g_svcmds.c. A
 // command named wg_banlist cannot exist next to the cvar wg_banlist:
 // the engine resolves cvars before game commands.
-[[cmd.wg_banlist_status]]
+[[cmd.wg_banlist_status,`wg_banlist_status`]]
 === wg_banlist_status
 
 [cols="1h,4",frame=all,grid=rows]

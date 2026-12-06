@@ -1,7 +1,7 @@
 // Source: vanguard PR #68 (mod v0.13.0, fun-mode group C):
 // src/game/g_vg_fun_insanity.c (vg_FunC_RegisterCvars, cup default,
 // vg_FunC_Refresh clamps, behaviour)
-[[cvar.vg_fun_nocharge_classes]]
+[[cvar.vg_fun_nocharge_classes,`vg_fun_nocharge_classes`]]
 === vg_fun_nocharge_classes
 
 [cols="1h,4",frame=all,grid=rows]

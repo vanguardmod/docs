@@ -3,7 +3,7 @@
 // G_LogPrintf, so no name reaches games.log) and docs/WOLFGUARD.md
 // "Per-player status: wg_players". The example table is the one from
 // WOLFGUARD.md; names and hashes are made up.
-[[cmd.wg_players]]
+[[cmd.wg_players,`wg_players`]]
 === wg_players
 
 [cols="1h,4",frame=all,grid=rows]

@@ -1,4 +1,4 @@
-[[cvar.sv_maxRate]]
+[[cvar.sv_maxRate,`sv_maxRate`]]
 === sv_maxRate
 
 [cols="1h,4",frame=all,grid=rows]

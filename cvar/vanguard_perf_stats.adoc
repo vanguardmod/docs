@@ -1,4 +1,4 @@
-[[cvar.vanguard_perf_stats]]
+[[cvar.vanguard_perf_stats,`vanguard_perf_stats`]]
 === vanguard_perf_stats
 
 [cols="1h,4",frame=all,grid=rows]

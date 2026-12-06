@@ -1,4 +1,4 @@
-[[cvar.sv_allowDownload]]
+[[cvar.sv_allowDownload,`sv_allowDownload`]]
 === sv_allowDownload
 
 [cols="1h,4",frame=all,grid=rows]

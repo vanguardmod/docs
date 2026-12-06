@@ -1,4 +1,4 @@
-[[cvar.vanguard_dmg_knee_r]]
+[[cvar.vanguard_dmg_knee_r,`vanguard_dmg_knee_r`]]
 === vanguard_dmg_knee_r
 
 [cols="1h,4",frame=all,grid=rows]

@@ -1,4 +1,4 @@
-[[cvar.vg_fun]]
+[[cvar.vg_fun,`vg_fun`]]
 === vg_fun
 
 [cols="1h,4",frame=all,grid=rows]

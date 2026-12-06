@@ -1,4 +1,4 @@
-[[cvar.sv_wwwDlDisconnected]]
+[[cvar.sv_wwwDlDisconnected,`sv_wwwDlDisconnected`]]
 === sv_wwwDlDisconnected
 
 [cols="1h,4",frame=all,grid=rows]

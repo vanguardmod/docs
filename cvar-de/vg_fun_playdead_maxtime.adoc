@@ -2,7 +2,7 @@
 // (vg_FunD_RegisterCvars defaults, vg_FunD_Refresh clamps) and
 // src/game/g_vg_fun_{playdead,poison,dogtags,hurtspeed}.c (behaviour).
 // German counterpart of cvar/<same name>; keep the ids equal.
-[[cvar.vg_fun_playdead_maxtime]]
+[[cvar.vg_fun_playdead_maxtime,`vg_fun_playdead_maxtime`]]
 === vg_fun_playdead_maxtime
 
 [cols="1h,4",frame=all,grid=rows]

@@ -1,6 +1,6 @@
 // Source: vanguard v0.10.0: src/game/g_vg_admin.c
 // (vg_Admin_ConsoleCommand) and src/game/g_svcmds.c (ConsoleCommand).
-[[cmd.vg_adm]]
+[[cmd.vg_adm,`vg_adm`]]
 === vg_adm
 
 [cols="1h,4",frame=all,grid=rows]

@@ -4,7 +4,7 @@
 // with wg_bridge "" the bridge is inert and the engine answers "unknown
 // command". The list rounds the ban end up to the minute since the rc1
 // fix, like the player message (WG_Msg_FormatUtcCeil).
-[[cmd.wg_denycache]]
+[[cmd.wg_denycache,`wg_denycache`]]
 === wg_denycache
 
 [cols="1h,4",frame=all,grid=rows]

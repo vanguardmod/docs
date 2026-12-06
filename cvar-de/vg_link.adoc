@@ -4,7 +4,7 @@
 // CVAR_SERVERINFO | CVAR_ROM without a vmCvar, life time, space check).
 // Documented like wg_agent: a read-only serverinfo key that happens to
 // be a cvar.
-[[cvar.vg_link]]
+[[cvar.vg_link,`vg_link`]]
 === vg_link
 
 [cols="1h,4",frame=all,grid=rows]

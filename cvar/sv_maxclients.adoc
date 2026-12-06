@@ -1,4 +1,4 @@
-[[cvar.sv_maxclients]]
+[[cvar.sv_maxclients,`sv_maxclients`]]
 === sv_maxclients
 
 [cols="1h,4",frame=all,grid=rows]

@@ -1,4 +1,4 @@
-[[cvar.vanguard_hitbox_mode]]
+[[cvar.vanguard_hitbox_mode,`vanguard_hitbox_mode`]]
 === vanguard_hitbox_mode
 
 [cols="1h,4",frame=all,grid=rows]

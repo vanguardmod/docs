@@ -4,7 +4,7 @@
 // (CG_AltWeapon_f sends the command for weapalt with the knife). The
 // tunables are documented on the vg_fun_throwknives* cvar pages (docs
 // PR #32); this page only covers the command.
-[[cmd.vg_throwknife]]
+[[cmd.vg_throwknife,`vg_throwknife`]]
 === vg_throwknife
 
 [cols="1h,4",frame=all,grid=rows]

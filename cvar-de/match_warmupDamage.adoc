@@ -1,4 +1,4 @@
-[[cvar.match_warmupDamage]]
+[[cvar.match_warmupDamage,`match_warmupDamage`]]
 === match_warmupDamage
 
 [cols="1h,4",frame=all,grid=rows]
