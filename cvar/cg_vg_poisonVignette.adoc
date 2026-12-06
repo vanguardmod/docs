@@ -1,7 +1,7 @@
 // Source: vanguard src/cgame/cg_cvars.c (registration), src/cgame/cg_vg_poison.c
 // (drawing) and src/cgame/cg_vg_poison_core.c (gate, fade, clamp). Added after
 // mod v0.13.1 with the owner's poison vignette artwork.
-[[cvar.cg_vg_poisonVignette]]
+[[cvar.cg_vg_poisonVignette,`cg_vg_poisonVignette`]]
 === cg_vg_poisonVignette
 
 [cols="1h,4",frame=all,grid=rows]

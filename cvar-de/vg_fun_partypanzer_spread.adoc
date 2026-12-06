@@ -2,7 +2,7 @@
 // src/game/g_vg_fun_explosives.c (vg_FunB_RegisterCvars registration,
 // vg_FunB_Refresh clamps, behaviour) and docs/VG_FUN_MODE.md.
 // German counterpart of cvar/<same name>; keep the ids equal.
-[[cvar.vg_fun_partypanzer_spread]]
+[[cvar.vg_fun_partypanzer_spread,`vg_fun_partypanzer_spread`]]
 === vg_fun_partypanzer_spread
 
 [cols="1h,4",frame=all,grid=rows]

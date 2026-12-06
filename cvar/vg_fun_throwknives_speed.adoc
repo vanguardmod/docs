@@ -1,4 +1,4 @@
-[[cvar.vg_fun_throwknives_speed]]
+[[cvar.vg_fun_throwknives_speed,`vg_fun_throwknives_speed`]]
 === vg_fun_throwknives_speed
 
 [cols="1h,4",frame=all,grid=rows]

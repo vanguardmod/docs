@@ -1,4 +1,4 @@
-[[cmd.vg_status]]
+[[cmd.vg_status,`vg_status`]]
 === vg_status
 
 [cols="1h,4",frame=all,grid=rows]

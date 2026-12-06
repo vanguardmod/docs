@@ -1,4 +1,4 @@
-[[cvar.sv_minRate]]
+[[cvar.sv_minRate,`sv_minRate`]]
 === sv_minRate
 
 [cols="1h,4",frame=all,grid=rows]

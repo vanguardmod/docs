@@ -1,4 +1,4 @@
-[[cvar.vg_fun_doublejump_height]]
+[[cvar.vg_fun_doublejump_height,`vg_fun_doublejump_height`]]
 === vg_fun_doublejump_height
 
 [cols="1h,4",frame=all,grid=rows]

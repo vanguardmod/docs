@@ -1,4 +1,4 @@
-[[cvar.sv_hostname]]
+[[cvar.sv_hostname,`sv_hostname`]]
 === sv_hostname
 
 [cols="1h,4",frame=all,grid=rows]

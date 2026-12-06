@@ -1,4 +1,4 @@
-[[cvar.fs_game]]
+[[cvar.fs_game,`fs_game`]]
 === fs_game
 
 [cols="1h,4",frame=all,grid=rows]

@@ -2,7 +2,7 @@
 // wg_banlist_game.c (CVAR_INIT, default URL) and wg_banlist_io.c
 // (http:// only, no redirects, 15 s timeout, 4 MiB cap). CVAR_INIT for
 // the same reason as wg_bridge and wg_appeal_url.
-[[cvar.wg_banlist_url]]
+[[cvar.wg_banlist_url,`wg_banlist_url`]]
 === wg_banlist_url
 
 [cols="1h,4",frame=all,grid=rows]

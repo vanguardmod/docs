@@ -1,4 +1,4 @@
-[[cvar.match_minplayers]]
+[[cvar.match_minplayers,`match_minplayers`]]
 === match_minplayers
 
 [cols="1h,4",frame=all,grid=rows]

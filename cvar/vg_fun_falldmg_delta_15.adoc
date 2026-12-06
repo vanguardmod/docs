@@ -1,4 +1,4 @@
-[[cvar.vg_fun_falldmg_delta_15]]
+[[cvar.vg_fun_falldmg_delta_15,`vg_fun_falldmg_delta_15`]]
 === vg_fun_falldmg_delta_15
 
 [cols="1h,4",frame=all,grid=rows]

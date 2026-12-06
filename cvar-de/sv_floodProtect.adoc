@@ -1,4 +1,4 @@
-[[cvar.sv_floodProtect]]
+[[cvar.sv_floodProtect,`sv_floodProtect`]]
 === sv_floodProtect
 
 [cols="1h,4",frame=all,grid=rows]

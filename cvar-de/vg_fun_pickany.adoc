@@ -3,7 +3,7 @@
 // vg_FunA_Refresh clamps), src/game/g_vg_fun_pickany.c (behaviour) and
 // docs/VG_FUN_MODE.md "Fun mode: items & classes".
 // German counterpart of cvar/<same name>; keep the ids equal.
-[[cvar.vg_fun_pickany]]
+[[cvar.vg_fun_pickany,`vg_fun_pickany`]]
 === vg_fun_pickany
 
 [cols="1h,4",frame=all,grid=rows]

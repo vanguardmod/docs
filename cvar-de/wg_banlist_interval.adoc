@@ -1,7 +1,7 @@
 // Source: vanguard v0.10.0, src/game/wolfguard/
 // wg_banlist_game.c (default 300, clamped to at least 60, time of the
 // last check kept across map changes in a hidden cvar).
-[[cvar.wg_banlist_interval]]
+[[cvar.wg_banlist_interval,`wg_banlist_interval`]]
 === wg_banlist_interval
 
 [cols="1h,4",frame=all,grid=rows]

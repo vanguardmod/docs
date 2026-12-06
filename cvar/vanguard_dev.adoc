@@ -1,4 +1,4 @@
-[[cvar.vanguard_dev]]
+[[cvar.vanguard_dev,`vanguard_dev`]]
 === vanguard_dev
 
 [cols="1h,4",frame=all,grid=rows]

@@ -1,6 +1,6 @@
 // Source: vanguard v0.10.0: src/game/g_cvars.c (gameCvarTable,
 // CVAR_ARCHIVE) and src/game/g_vg_admin.c; design in docs/ADMIN.md.
-[[cvar.vg_adminlog]]
+[[cvar.vg_adminlog,`vg_adminlog`]]
 === vg_adminlog
 
 [cols="1h,4",frame=all,grid=rows]

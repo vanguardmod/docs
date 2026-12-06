@@ -1,7 +1,7 @@
 // Source: vanguard PR #67 (admin panel, v0.12.0):
 // src/ui/ui_vg_admin.c (UI_VgAdmin_OpenPanel_f, registered in ui_atoms.c),
 // etmain/ui/vg_adminpanel.menu; protocol in docs/ADMIN.md "Admin panel".
-[[cmd.vg_adminpanel]]
+[[cmd.vg_adminpanel,`vg_adminpanel`]]
 === vg_adminpanel
 
 [cols="1h,4",frame=all,grid=rows]

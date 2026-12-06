@@ -1,4 +1,4 @@
-[[cvar.vg_fun_doublejump_classes]]
+[[cvar.vg_fun_doublejump_classes,`vg_fun_doublejump_classes`]]
 === vg_fun_doublejump_classes
 
 [cols="1h,4",frame=all,grid=rows]

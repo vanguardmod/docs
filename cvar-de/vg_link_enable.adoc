@@ -2,7 +2,7 @@
 // src/game/g_cvars.c (gameCvarTable row, CVAR_ARCHIVE, deliberately not
 // serverinfo) and src/game/g_vg_link.c (vg_Link_Cmd refusal,
 // vg_Link_Frame withdraws pending requests).
-[[cvar.vg_link_enable]]
+[[cvar.vg_link_enable,`vg_link_enable`]]
 === vg_link_enable
 
 [cols="1h,4",frame=all,grid=rows]

@@ -1,4 +1,4 @@
-[[cvar.vanguard_netcode_profile]]
+[[cvar.vanguard_netcode_profile,`vanguard_netcode_profile`]]
 === vanguard_netcode_profile
 
 [cols="1h,4",frame=all,grid=rows]

@@ -1,7 +1,7 @@
 // Source: vanguard v0.10.0, src/game/wolfguard/
 // wg_banlist_game.c (wg_BlgRefresh; also reached through the cvar value
 // "refresh") and src/game/g_svcmds.c.
-[[cmd.wg_banlist_refresh]]
+[[cmd.wg_banlist_refresh,`wg_banlist_refresh`]]
 === wg_banlist_refresh
 
 [cols="1h,4",frame=all,grid=rows]

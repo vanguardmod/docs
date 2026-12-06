@@ -1,4 +1,4 @@
-[[cvar.g_floodProtection]]
+[[cvar.g_floodProtection,`g_floodProtection`]]
 === g_floodProtection
 
 [cols="1h,4",frame=all,grid=rows]

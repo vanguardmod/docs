@@ -4,7 +4,7 @@
 // src/game/g_cmds_ext.c (command table row, flood protected) and
 // src/cgame/cg_consolecmds.c (tab completion). The website side is the
 // getstatus poller, which only trusts verified servers.
-[[cmd.vg_link]]
+[[cmd.vg_link,`vg_link`]]
 === vg_link
 
 [cols="1h,4",frame=all,grid=rows]

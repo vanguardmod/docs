@@ -1,4 +1,4 @@
-[[cvar.wg_checks]]
+[[cvar.wg_checks,`wg_checks`]]
 === wg_checks
 
 [cols="1h,4",frame=all,grid=rows]

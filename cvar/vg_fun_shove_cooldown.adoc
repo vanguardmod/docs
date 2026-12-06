@@ -1,7 +1,7 @@
 // Source: vanguard fun-mode feature pack (v0.10.0):
 // src/game/g_vanguard.c (vg_Fun_Init registration, cup default) and
 // src/game/g_vg_funmods.c (vg_FunMods_Refresh clamps, behaviour).
-[[cvar.vg_fun_shove_cooldown]]
+[[cvar.vg_fun_shove_cooldown,`vg_fun_shove_cooldown`]]
 === vg_fun_shove_cooldown
 
 [cols="1h,4",frame=all,grid=rows]

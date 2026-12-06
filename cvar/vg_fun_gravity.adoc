@@ -2,7 +2,7 @@
 // src/game/g_vanguard.c (vg_Fun_Init registration, cup default 0),
 // src/game/g_vg_funmods.c (vg_FunMods_Refresh clamp 100..1600,
 // vg_FunGravity_Base) and src/game/g_active.c (ps.gravity = base x lowgrav).
-[[cvar.vg_fun_gravity]]
+[[cvar.vg_fun_gravity,`vg_fun_gravity`]]
 === vg_fun_gravity
 
 [cols="1h,4",frame=all,grid=rows]

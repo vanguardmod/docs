@@ -1,4 +1,4 @@
-[[cvar.vanguard_dmg_default]]
+[[cvar.vanguard_dmg_default,`vanguard_dmg_default`]]
 === vanguard_dmg_default
 
 [cols="1h,4",frame=all,grid=rows]

@@ -2,7 +2,7 @@
 // src/game/g_vg_fun_drop.c (vg_FunDrop_Cmd, refusal rules) and
 // src/game/g_cmds_ext.c (command table row: not during the
 // intermission, flood-protected).
-[[cmd.vg_drop]]
+[[cmd.vg_drop,`vg_drop`]]
 === vg_drop
 
 [cols="1h,4",frame=all,grid=rows]

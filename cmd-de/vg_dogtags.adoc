@@ -2,7 +2,7 @@
 // (vg_DogTags_Cmd, vg_DT_PrintRanking) and src/game/g_cmds_ext.c
 // (command table row).
 // German counterpart of cmd/vg_dogtags.adoc; keep the ids equal.
-[[cmd.vg_dogtags]]
+[[cmd.vg_dogtags,`vg_dogtags`]]
 === vg_dogtags
 
 [cols="1h,4",frame=all,grid=rows]

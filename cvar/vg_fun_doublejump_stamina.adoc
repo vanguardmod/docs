@@ -1,4 +1,4 @@
-[[cvar.vg_fun_doublejump_stamina]]
+[[cvar.vg_fun_doublejump_stamina,`vg_fun_doublejump_stamina`]]
 === vg_fun_doublejump_stamina
 
 [cols="1h,4",frame=all,grid=rows]

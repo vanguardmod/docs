@@ -1,4 +1,4 @@
-[[cvar.nextmap]]
+[[cvar.nextmap,`nextmap`]]
 === nextmap
 
 [cols="1h,4",frame=all,grid=rows]

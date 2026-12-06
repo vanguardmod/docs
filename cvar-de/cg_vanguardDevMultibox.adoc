@@ -1,4 +1,4 @@
-[[cvar.cg_vanguardDevMultibox]]
+[[cvar.cg_vanguardDevMultibox,`cg_vanguardDevMultibox`]]
 === cg_vanguardDevMultibox
 
 [cols="1h,4",frame=all,grid=rows]

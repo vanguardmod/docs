@@ -1,4 +1,4 @@
-[[cvar.sv_privateClients]]
+[[cvar.sv_privateClients,`sv_privateClients`]]
 === sv_privateClients
 
 [cols="1h,4",frame=all,grid=rows]

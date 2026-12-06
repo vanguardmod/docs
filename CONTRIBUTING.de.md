@@ -41,6 +41,11 @@ Request aus.
 - **Abschnitts-IDs sind URLs** auf vanguardmod.com. Jede Überschrift
   hat eine explizite ID; benenne bestehende IDs nicht ohne Grund um
   (und vermerke es im Changelog).
+- **Referenz-Anker tragen den Namen:** eine Cvar-Seite beginnt mit
+  ``[[cvar.NAME,`NAME`]]`` (Befehle: ``[[cmd.NAME,`NAME`]]``). Verlinke
+  sie ohne eigenen Text, `<<cvar.NAME>>`: der Link zeigt dann den Namen
+  statt „Abschnitt 6.3.117“. `make check` schlägt bei einem Anker ohne
+  ihn fehl.
 - Ein Cvar = eine Datei in `cvar/`, ein Befehl = eine Datei in `cmd/`,
   eingebunden in `book/06-cvars.adoc` / `book/07-commands.adoc` und an
   derselben Stelle in `book-de/`.

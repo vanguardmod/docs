@@ -1,4 +1,4 @@
-[[cvar.sv_wwwDownload]]
+[[cvar.sv_wwwDownload,`sv_wwwDownload`]]
 === sv_wwwDownload
 
 [cols="1h,4",frame=all,grid=rows]
