@@ -15,6 +15,10 @@ the release workflow uses it as the GitHub Release description.
 
 ### Added
 
+- Appendix A (both editions): colour-code preview of config-builder
+  v0.10.2 (`config-builder-color-preview`), the admin rights `war (X)`
+  and `insanity (N)` in the levels editor; config builder screenshot
+  re-shot with v0.10.2 (from the media repo).
 - Chapter 8 (both editions): new section "Official servers"
   (`official-servers`): the three servers the project runs (Official
   Cup, Fun, Insanity/War, ports 27960-27962), the *Official* badge,
