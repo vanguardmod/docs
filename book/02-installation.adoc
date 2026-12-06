@@ -279,6 +279,68 @@ A `VG_FUN STATE` block in the reply confirms that rcon works and that
 the {vg-name} game module is loaded. The full verification checklist
 lives in <<verifying-the-installation>>.
 
+// Added for the Pterodactyl egg (vanguardmod/pterodactyl). Keep the variable
+// names and file roles in sync with that repository's README.
+[[pterodactyl]]
+== Hosting with Pterodactyl
+
+If you run a https://pterodactyl.io[Pterodactyl] panel, you do not need the
+manual steps above: the {vg-name} egg installs {etl-name}, the stock ET
+assets, the mod and an official server profile (the configuration of the
+project's own servers, <<official-servers>>) for you, and a reinstall
+updates everything. The egg, the Docker image `ghcr.io/vanguardmod/gameserver`
+(x86_64 and ARM64) and the full documentation are in the repository
+https://github.com/vanguardmod/pterodactyl; the egg file itself is
+`egg-vanguardmod.json` on its release page,
+https://github.com/vanguardmod/pterodactyl/releases/latest.
+
+By default the egg installs the *latest* {etl-name} and the *latest*
+{vg-name} release. The repository's CI installs exactly that combination
+every week and boots every profile, so a new {etl-name} release that breaks
+the mod is noticed there first. You can pin both versions.
+
+[[pterodactyl-servers]]
+=== Creating cup, fun and insanity servers
+
+. **Import the egg:** panel *Admin → Nests → Import Egg*, choose
+  `egg-vanguardmod.json`.
+. **Create one server per profile** with one UDP port each (ET uses UDP
+  only). The variable `SERVER_PROFILE` picks the official profile:
++
+[cols="1,3,2",options="header"]
+|===
+| Profile | What it is | Suggested limits
+| `cup` | Competitive 6v6 stopwatch, cup cvar rules, no fun mode, no bots | 100 % CPU, 512 MB RAM, 2 GB disk
+| `fun` | Fun mode with Omni-bots | 150 % CPU, 768 MB RAM, 2 GB disk
+| `insanity` | Fun mode turned up, a different weapon war on every map, bots | 150 % CPU, 768 MB RAM, 2 GB disk
+| `custom` | Your own configs; the installer never touches them | as needed
+|===
+. **Set the variables** in the server's *Startup* tab: `RCON_PASSWORD`
+  (required, at least 8 characters) and `SERVER_NAME`; for `cup` also
+  `REFEREE_PASSWORD` and `PRIVATE_PASSWORD` (the profile reserves two
+  private slots). Leave
+  `ETL_VERSION` and `VG_VERSION` at `latest` unless you want to pin them.
+  Please do not call your server "Official"; that name is reserved for
+  the project's own servers.
+. **Start the server.** The panel shows it as running once the console
+  prints `Opening IP socket`. Then check it as described in
+  <<verifying-the-installation>>.
+
+Your own settings go into `vanguard/local.cfg`. It runs after the profile
+and the panel values, so it wins over both, and no reinstall overwrites it.
+The passwords from the panel are written to `vanguard/secrets.cfg` at every
+start and never appear in the console.
+
+[[pterodactyl-update]]
+=== Updating and pinning versions
+
+*Settings → Reinstall Server* updates {etl-name}, the mod and the profile
+files to the versions in `ETL_VERSION` and `VG_VERSION` (`latest` or a
+pinned number such as `2.86.2` and `0.13.1`). `vanguard/local.cfg`, the
+admin database, the {wg-name} files and the logs are kept. To switch the
+profile, change `SERVER_PROFILE` and reinstall. Variables, file ownership and
+troubleshooting are described in the repository's README.
+
 [[config-walkthrough]]
 == Annotated `server.cfg` walkthrough
 

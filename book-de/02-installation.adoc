@@ -280,6 +280,70 @@ Ein `VG_FUN STATE`-Block in der Antwort bestätigt, dass rcon funktioniert und
 das Spielmodul von {vg-name} geladen ist. Die vollständige Checkliste zur Prüfung
 findest du in <<verifying-the-installation>>.
 
+// Added for the Pterodactyl egg (vanguardmod/pterodactyl). Keep the variable
+// names and file roles in sync with that repository's README.
+[[pterodactyl]]
+== Hosting mit Pterodactyl
+
+Wenn du ein https://pterodactyl.io[Pterodactyl]-Panel betreibst, brauchst du
+die Schritte oben nicht: das {vg-name}-Egg installiert {etl-name}, die
+originalen ET-Dateien, den Mod und ein offizielles Serverprofil (die
+Konfiguration der projekteigenen Server, <<official-servers>>) für dich,
+und eine Neuinstallation aktualisiert alles. Egg, Docker-Image
+`ghcr.io/vanguardmod/gameserver` (x86_64 und ARM64) und die vollständige
+Dokumentation liegen im Repository https://github.com/vanguardmod/pterodactyl;
+die Egg-Datei selbst ist `egg-vanguardmod.json` auf der Release-Seite,
+https://github.com/vanguardmod/pterodactyl/releases/latest.
+
+Standardmäßig installiert das Egg das *neueste* {etl-name}- und das
+*neueste* {vg-name}-Release. Die CI des Repositorys installiert genau diese
+Kombination jede Woche und startet jedes Profil; ein neues
+{etl-name}-Release, das den Mod bricht, fällt dort zuerst auf. Beide
+Versionen lassen sich festlegen.
+
+[[pterodactyl-servers]]
+=== Cup-, Fun- und Insanity-Server anlegen
+
+. **Egg importieren:** im Panel *Admin → Nests → Import Egg*,
+  `egg-vanguardmod.json` wählen.
+. **Pro Profil einen Server anlegen**, jeweils mit einem UDP-Port (ET nutzt
+  nur UDP). Die Variable `SERVER_PROFILE` wählt das offizielle Profil:
++
+[cols="1,3,2",options="header"]
+|===
+| Profil | Was es ist | Empfohlene Limits
+| `cup` | Kompetitiv 6v6 Stopwatch, Cup-Cvar-Regeln, kein Fun-Modus, keine Bots | 100 % CPU, 512 MB RAM, 2 GB Speicher
+| `fun` | Fun-Modus mit Omni-Bots | 150 % CPU, 768 MB RAM, 2 GB Speicher
+| `insanity` | Fun-Modus aufgedreht, auf jeder Map ein anderer Weapon War, Bots | 150 % CPU, 768 MB RAM, 2 GB Speicher
+| `custom` | Deine eigenen Configs; der Installer fasst sie nie an | nach Bedarf
+|===
+. **Variablen setzen** im Tab *Startup* des Servers: `RCON_PASSWORD`
+  (Pflicht, mindestens 8 Zeichen) und `SERVER_NAME`; bei `cup` auch
+  `REFEREE_PASSWORD` und `PRIVATE_PASSWORD` (das Profil reserviert zwei
+  private Slots). `ETL_VERSION` und
+  `VG_VERSION` auf `latest` lassen, außer du willst sie festlegen. Bitte
+  nenne deinen Server nicht "Official"; der Name ist den eigenen Servern
+  des Projekts vorbehalten.
+. **Server starten.** Das Panel zeigt ihn als laufend, sobald die Konsole
+  `Opening IP socket` ausgibt. Danach wie in <<verifying-the-installation>>
+  prüfen.
+
+Deine eigenen Einstellungen gehören in `vanguard/local.cfg`. Sie läuft nach
+dem Profil und den Panel-Werten, gewinnt also gegen beide, und keine
+Neuinstallation überschreibt sie. Die Passwörter aus dem Panel landen bei
+jedem Start in `vanguard/secrets.cfg` und erscheinen nie in der Konsole.
+
+[[pterodactyl-update]]
+=== Aktualisieren und Versionen festlegen
+
+*Settings → Reinstall Server* bringt {etl-name}, den Mod und die
+Profildateien auf die Versionen aus `ETL_VERSION` und `VG_VERSION`
+(`latest` oder eine feste Nummer wie `2.86.2` und `0.13.1`).
+`vanguard/local.cfg`, die Admin-Datenbank, die {wg-name}-Dateien und die
+Logs bleiben erhalten. Zum Profilwechsel `SERVER_PROFILE` ändern und neu
+installieren. Variablen, Dateizuständigkeiten und Fehlersuche beschreibt das
+README des Repositorys.
+
 [[config-walkthrough]]
 == Kommentierte `server.cfg` Schritt für Schritt
 
