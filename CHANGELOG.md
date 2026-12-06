@@ -13,6 +13,12 @@ the release workflow uses it as the GitHub Release description.
 
 ## [Unreleased]
 
+### Added
+
+- Chapter 5 (both editions): GIFs for infinite ammo, XP for damage and
+  shootable projectiles (media#16, recorded with the mod v0.13.0
+  release); the HTML shows the GIF, the PDF a still frame with a note.
+
 ### Changed
 
 - Chapter 3 (both editions): ESC menu and admin menu screenshots re-shot
