@@ -15,6 +15,15 @@ the release workflow uses it as the GitHub Release description.
 
 ### Added
 
+- Appendix A (both editions): new section "Match stats: stats-shipper"
+  (`stats-shipper`, with `stats-shipper-key`, `stats-shipper-pterodactyl`,
+  `stats-shipper-systemd`, `stats-shipper-privacy`,
+  `stats-shipper-troubleshooting`): how a server admin gets a stats key
+  on the website (ability `matches.submit`, verified server), the egg
+  variable `STATS_KEY` (egg-v1.2.0), the systemd unit
+  `vanguard-stats@<instance>`, what is sent (GUID hash only, never the
+  raw cl_guid or an IP) and the log lines. Chapter 3 "Logging and
+  privacy": the new `VG_Player` games.log line of mod v0.15.0.
 - Chapter 2 (both editions): new sections "XP save, prestige and skill
   rating" (`progress`, with `progress-db`, `progress-engine-db`,
   `progress-xpsave`, `progress-prestige-rating`, `progress-config`,

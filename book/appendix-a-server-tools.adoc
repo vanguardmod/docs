@@ -17,8 +17,9 @@ The {vg-name} project ships helper programs for server administrators
 that are not part of the mod itself. They live in their own repository,
 {vg-tools-repo}, and have their own version numbers and releases. The mod
 never needs a tool to run: the config builder helps you write and check
-configuration, and the updater (<<vanguard-update>>) installs and updates
-the mod files.
+configuration, the updater (<<vanguard-update>>) installs and updates
+the mod files, and the stats-shipper (<<stats-shipper>>) sends finished
+matches to the website.
 
 [[config-builder]]
 == Config builder
@@ -763,3 +764,146 @@ The panel's dashboard has a tile that counts your servers with an update
 available. For the {vg-name} team, the server list in the staff area
 (`/admin`) has a mod-version column and an *outdated* filter. The public
 server list shows only the version, never an update hint.
+
+// Source of truth: stats-shipper/README.md in the server-tools repository
+// (tool), the website's App\Http\Controllers\Api\V1\MatchesController
+// (API contract, website repo staging branch), the pterodactyl repo
+// (egg variable STATS_KEY, egg-v1.2.0) and official-servers/systemd/
+// vanguard-stats@.service. The VG_Player / VG_Match log lines are the
+// mod's contract in docs/VG_FUN_MODE.md of the vanguard repository.
+[[stats-shipper]]
+== Match stats: stats-shipper
+
+The *stats-shipper* (`vanguard-stats-shipper`) sends every finished match
+of your server to {vg-website}. The matches then appear on the fun
+leaderboard, on the player profiles and, for official servers, on the
+server cards of the home page. Without it the website shows no match
+statistics for your server.
+
+It is a small companion program next to the server. It only reads
+`games.log`; the mod itself never talks to the network and holds no
+secrets. It is one static file for Linux x86_64 and aarch64 with no
+dependencies.
+
+How it works, in short:
+
+* It follows `games.log` (log rotation and restarts are handled) and
+  puts each match together from map start to map end. Only a match that
+  really ended counts: warmup, `map_restart` and a map vote in the middle
+  of a map send nothing.
+* A finished match is written to a local spool first and sent from
+  there. If the website cannot be reached, the shipper retries later
+  with growing pauses. A website outage or a server restart loses no
+  match, and a match is never counted twice.
+
+[[stats-shipper-key]]
+=== Getting a stats key
+
+. Register your server on {vg-website} and get it *verified*
+  (<<wolfguard-operator-panel>>). The website refuses stats from
+  unverified servers, because they would land on public leaderboards.
+. In the server admin panel, {vg-website}/server-admin, open your server,
+  then *API keys* -> *Create key*. Tick the ability *`matches.submit`*
+  ("send match stats").
+. Copy the key (`vgm_...`). It is shown only once. Treat it like a
+  password: whoever has it can send matches in your server's name. If it
+  leaks, revoke it in the same list and create a new one.
+
+[[stats-shipper-pterodactyl]]
+=== Pterodactyl panel
+
+Since egg-v1.2.0 the program is part of the `ghcr.io/vanguardmod/gameserver`
+image. Paste the key into the startup variable *Stats key* (`STATS_KEY`)
+and restart the server. The console then shows:
+
+[source]
+----
+[vanguard-start] stats: sending finished matches to https://vanguardmod.com (log: stats-shipper.log)
+----
+
+The shipper runs in the background next to `etlded` and stops together
+with the server. Its own log is `stats-shipper.log` in the server
+directory. Leave `STATS_KEY` empty to switch it off. Problems with the
+key or the website never stop the game server; they only show up in
+that log.
+
+[[stats-shipper-systemd]]
+=== systemd servers
+
+For servers set up with the official-servers package (systemd units),
+install the binary from the server-tools releases (`stats-shipper-v*`,
+check it against `SHA256SUMS`) as `/usr/local/bin/vanguard-stats-shipper`,
+store the key root-only and enable the unit of the instance:
+
+[source,console]
+----
+$ sudo install -d -m 0755 /etc/vanguard-official
+$ sudo sh -c 'umask 077; cat > /etc/vanguard-official/fun.stats-key'
+$ sudo systemctl enable --now vanguard-stats@fun
+$ journalctl -u vanguard-stats@fun -f
+----
+
+`vanguard-stats@<instance>` starts after `vanguard-official@<instance>`,
+stops when the server stops and restarts with it. Without the key file it
+does not start. Any other setup runs the program by hand:
+
+[source,console]
+----
+$ export STATS_KEY=vgm_...
+$ vanguard-stats-shipper -log /path/to/server/vanguard/games.log
+----
+
+The server must write `games.log` (`set g_log "games.log"`; the official
+profiles and the egg do).
+
+[[stats-shipper-privacy]]
+=== What is sent
+
+Per finished match: map, mode (cup or fun), gametype, start and end time,
+duration, team scores, winner and the exit reason. Per player: the GUID
+*hash*, name, team, kills, deaths, XP, time played, shots, hits,
+headshots, damage and, on servers with dog tags, collected and denied
+tags. Bots are marked as bots; the website does not store them.
+
+* The GUID hash is the `guid_sha256` the mod writes into `games.log`
+  (the line `VG_Player: client=<n> guid=<hash> team=<team>`, since mod
+  v0.15.0). It is the same value `/vg_link` (<<website-player-link>>) and
+  {wg-name} use. The raw `cl_guid` is never logged and never sent.
+* No IP addresses are sent, not even the server's own (the website knows
+  the server from its key).
+* A player without a hash (older mod version, client without a valid
+  GUID) is not stored on the website: the match still counts as a round,
+  that player does not.
+* The data is public on the website: leaderboards and profiles show the
+  name and the numbers, never the hash. Tell your players, for example in
+  the MOTD or your server rules, that match stats go to {vg-website}.
+
+[[stats-shipper-troubleshooting]]
+=== Troubleshooting
+
+[cols="2,3",options="header"]
+|===
+| Log line | Meaning
+
+| `HTTP 401 ... check STATS_KEY`
+| The key is wrong, revoked or expired, or lacks `matches.submit`.
+
+| `HTTP 403 ... server is verified`
+| The server is not verified on the website yet. The matches wait in the
+  spool and are sent once it is.
+
+| `rejected ... (moved to rejected/)`
+| The website refused one match as invalid; the `.reason` file next to it
+  says why. Other matches are not affected.
+
+| `match finished: ... 0 with GUID hash`
+| The server runs a mod without the `VG_Player` line (before v0.15.0):
+  rounds count, players do not. Update the mod.
+
+| nothing after `following ...`
+| `games.log` is not written (check `g_log`) or no match has ended yet.
+|===
+
+The full reference (all options, the exact data format, the files it
+writes) is in the README of the tool:
+{vg-tools-repo}/tree/main/stats-shipper.

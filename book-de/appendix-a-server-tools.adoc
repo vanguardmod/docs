@@ -17,8 +17,9 @@ Das {vg-name}-Projekt liefert Hilfsprogramme für Serveradmins mit,
 die nicht Teil der Mod selbst sind. Sie liegen in einem eigenen Repository,
 {vg-tools-repo}, und haben eigene Versionsnummern und Releases. Die Mod
 braucht zum Laufen nie ein Tool: Der Config-Builder hilft dir, die
-Konfiguration zu schreiben und zu prüfen, und der Updater (<<vanguard-update>>) installiert und aktualisiert
-die Dateien der Mod.
+Konfiguration zu schreiben und zu prüfen, der Updater (<<vanguard-update>>) installiert und aktualisiert
+die Dateien der Mod, und der Stats-Shipper (<<stats-shipper>>) schickt
+beendete Matches an die Website.
 
 [[config-builder]]
 == Config-Builder
@@ -754,3 +755,155 @@ Das Dashboard des Panels hat eine Kachel, die deine Server mit verfügbarem Upda
 zählt. Für das {vg-name}-Team hat die Serverliste im Staff-Bereich
 (`/admin`) eine Spalte für die Mod-Version und einen Filter *outdated*. Die öffentliche
 Serverliste zeigt nur die Version, nie einen Update-Hinweis.
+
+// Source of truth: stats-shipper/README.md in the server-tools repository
+// (tool), the website's App\Http\Controllers\Api\V1\MatchesController
+// (API contract, website repo staging branch), the pterodactyl repo
+// (egg variable STATS_KEY, egg-v1.2.0) and official-servers/systemd/
+// vanguard-stats@.service. The VG_Player / VG_Match log lines are the
+// mod's contract in docs/VG_FUN_MODE.md of the vanguard repository.
+[[stats-shipper]]
+== Match-Statistiken: Stats-Shipper
+
+Der *Stats-Shipper* (`vanguard-stats-shipper`) schickt jedes beendete
+Match deines Servers an {vg-website}. Die Matches erscheinen dann in der
+Fun-Rangliste, in den Spielerprofilen und, bei offiziellen Servern, auf
+den Serverkarten der Startseite. Ohne ihn zeigt die Website keine
+Match-Statistiken für deinen Server.
+
+Es ist ein kleines Begleitprogramm neben dem Server. Es liest nur
+`games.log`; die Mod selbst spricht nie mit dem Netz und kennt keine
+Geheimnisse. Es ist eine einzige statische Datei für Linux x86_64 und
+aarch64 ohne Abhängigkeiten.
+
+So arbeitet es, kurz gesagt:
+
+* Es verfolgt `games.log` (Log-Rotation und Neustarts sind kein Problem)
+  und setzt jedes Match vom Map-Start bis zum Map-Ende zusammen. Nur ein
+  Match, das wirklich zu Ende ging, zählt: Warmup, `map_restart` und eine
+  Map-Abstimmung mitten in der Map senden nichts.
+* Ein beendetes Match wird zuerst in einen lokalen Spool geschrieben und
+  von dort gesendet. Ist die Website nicht erreichbar, versucht es der
+  Shipper später mit wachsenden Pausen noch einmal. Ein Ausfall der
+  Website oder ein Neustart des Servers kostet kein Match, und kein Match
+  wird doppelt gezählt.
+
+[[stats-shipper-key]]
+=== Stats-Schlüssel holen
+
+. Trag deinen Server auf {vg-website} ein und lass ihn *verifizieren*
+  (<<wolfguard-operator-panel>>). Die Website lehnt Statistiken nicht
+  verifizierter Server ab, weil sie in öffentlichen Ranglisten landen
+  würden.
+. Öffne im Server-Admin-Bereich, {vg-website}/server-admin, deinen
+  Server, dann *API-Schlüssel* -> *Schlüssel erstellen*. Hak die Fähigkeit
+  *`matches.submit`* („Match-Statistiken senden“) an.
+. Kopier den Schlüssel (`vgm_...`). Er wird nur einmal angezeigt.
+  Behandle ihn wie ein Passwort: Wer ihn hat, kann im Namen deines Servers
+  Matches senden. Ist er durchgesickert, widerruf ihn in derselben Liste
+  und erstell einen neuen.
+
+[[stats-shipper-pterodactyl]]
+=== Pterodactyl-Panel
+
+Seit egg-v1.2.0 ist das Programm Teil des Images
+`ghcr.io/vanguardmod/gameserver`. Füg den Schlüssel in die
+Startvariable *Stats key* (`STATS_KEY`) ein und starte den Server neu. Die
+Konsole zeigt dann:
+
+[source]
+----
+[vanguard-start] stats: sending finished matches to https://vanguardmod.com (log: stats-shipper.log)
+----
+
+Der Shipper läuft im Hintergrund neben `etlded` und stoppt zusammen mit
+dem Server. Sein eigenes Log ist `stats-shipper.log` im Serverordner. Mit
+leerem `STATS_KEY` ist er aus. Probleme mit dem Schlüssel oder der
+Website halten den Spielserver nie an; sie stehen nur in diesem Log.
+
+[[stats-shipper-systemd]]
+=== systemd-Server
+
+Für Server, die mit dem official-servers-Paket (systemd-Units)
+eingerichtet sind: Installier das Programm aus den server-tools-Releases
+(`stats-shipper-v*`, gegen `SHA256SUMS` prüfen) als
+`/usr/local/bin/vanguard-stats-shipper`, leg den Schlüssel nur für root
+lesbar ab und schalt die Unit der Instanz ein:
+
+[source,console]
+----
+$ sudo install -d -m 0755 /etc/vanguard-official
+$ sudo sh -c 'umask 077; cat > /etc/vanguard-official/fun.stats-key'
+$ sudo systemctl enable --now vanguard-stats@fun
+$ journalctl -u vanguard-stats@fun -f
+----
+
+`vanguard-stats@<instanz>` startet nach `vanguard-official@<instanz>`,
+stoppt, wenn der Server stoppt, und startet mit ihm neu. Ohne
+Schlüsseldatei startet die Unit nicht. Jede andere Installation startet
+das Programm von Hand:
+
+[source,console]
+----
+$ export STATS_KEY=vgm_...
+$ vanguard-stats-shipper -log /pfad/zum/server/vanguard/games.log
+----
+
+Der Server muss `games.log` schreiben (`set g_log "games.log"`; die
+offiziellen Profile und das Egg tun das).
+
+[[stats-shipper-privacy]]
+=== Was gesendet wird
+
+Pro beendetem Match: Map, Modus (Cup oder Fun), Spieltyp, Start- und
+Endzeit, Dauer, Teampunkte, Gewinner und der Grund für das Map-Ende. Pro
+Spieler: der GUID-*Hash*, Name, Team, Kills, Tode, XP, Spielzeit,
+Schüsse, Treffer, Kopftreffer, Schaden und, auf Servern mit Hundemarken,
+eingesammelte und verhinderte Marken. Bots sind als Bots markiert; die
+Website speichert sie nicht.
+
+* Der GUID-Hash ist die `guid_sha256`, die die Mod in `games.log`
+  schreibt (die Zeile `VG_Player: client=<n> guid=<hash> team=<team>`,
+  seit Mod v0.15.0). Es ist derselbe Wert, den `/vg_link`
+  (<<website-player-link>>) und {wg-name} verwenden. Die rohe `cl_guid`
+  wird nie geloggt und nie gesendet.
+* Es werden keine IP-Adressen gesendet, nicht einmal die des Servers (die
+  Website erkennt den Server an seinem Schlüssel).
+* Ein Spieler ohne Hash (ältere Mod-Version, Client ohne gültige GUID)
+  wird auf der Website nicht gespeichert: Das Match zählt trotzdem als
+  Runde, dieser Spieler nicht.
+* Die Daten sind auf der Website öffentlich: Ranglisten und Profile zeigen
+  Name und Zahlen, nie den Hash. Sag deinen Spielern, etwa in der MOTD
+  oder in den Serverregeln, dass Match-Statistiken an {vg-website} gehen.
+
+[[stats-shipper-troubleshooting]]
+=== Fehlersuche
+
+[cols="2,3",options="header"]
+|===
+| Log-Zeile | Bedeutung
+
+| `HTTP 401 ... check STATS_KEY`
+| Der Schlüssel ist falsch, widerrufen oder abgelaufen, oder ihm fehlt
+  `matches.submit`.
+
+| `HTTP 403 ... server is verified`
+| Der Server ist auf der Website noch nicht verifiziert. Die Matches
+  warten im Spool und werden gesendet, sobald er es ist.
+
+| `rejected ... (moved to rejected/)`
+| Die Website hat ein Match als ungültig abgelehnt; die `.reason`-Datei
+  daneben sagt, warum. Andere Matches sind nicht betroffen.
+
+| `match finished: ... 0 with GUID hash`
+| Der Server hat eine Mod ohne die `VG_Player`-Zeile (vor v0.15.0):
+  Runden zählen, Spieler nicht. Aktualisier die Mod.
+
+| nach `following ...` passiert nichts
+| `games.log` wird nicht geschrieben (`g_log` prüfen) oder es ist noch
+  kein Match zu Ende.
+|===
+
+Die vollständige Referenz (alle Optionen, das genaue Datenformat, die
+geschriebenen Dateien) steht im README des Tools:
+{vg-tools-repo}/tree/main/stats-shipper.
