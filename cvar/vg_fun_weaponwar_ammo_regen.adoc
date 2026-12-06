@@ -11,12 +11,16 @@
 | Flags         | `CVAR_ARCHIVE`
 | Origin        | {vg-name}
 | In cup mode   | ignored; the feature is off while <<cvar.vg_fun>> is `0`
-| Range         | `0` – `300` (clamped)
-| Since         | v0.10.0
+| Range         | `-1` – `300` (clamped)
+| Since         | v0.10.0 (`-1` and the mode defaults: since v0.14.0)
 | Scope         | server
 |===
 
-During a weapon war, every this many seconds each player gets one clip of the war weapon (one rocket in a panzer war), up to the normal maximum. `0` *(default)* = off. While a war runs, this replaces <<cvar.vg_fun_regen_ammo>>.
+During a weapon war, every this many seconds each player gets one clip of the war weapon (one rocket in a panzer war, one grenade in a grenade war), up to the normal maximum. While a war runs, this replaces <<cvar.vg_fun_regen_ammo>>.
+
+`0` *(default)*:: the mode's default. Since v0.14.0 that is off for the firearm modes and every 5 seconds for `grenade`, `riflenade` and `poison`; up to v0.13.x `0` meant off for every mode.
+`-1`:: never refill, also in the modes with a default refill (since v0.14.0).
+`1` – `300`:: seconds between two refills.
 
 [[vg_fun_weaponwar_ammo_regen-example]]
 ==== Example
@@ -32,3 +36,4 @@ set vg_fun_weaponwar_ammo_regen 10
 * <<cvar.vg_fun>>
 * <<cvar.vg_fun_weaponwar>>
 * <<cvar.vg_fun_regen_ammo>>
+* <<fun-mode-weapon-wars-v014>>

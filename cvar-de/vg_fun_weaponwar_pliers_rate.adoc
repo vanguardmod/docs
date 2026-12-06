@@ -1,0 +1,37 @@
+// Source: vanguard v0.14.0 weapon wars: src/game/g_vanguard.c
+// (vg_Fun_Init registration, cup default), src/game/g_vg_funmods.c
+// (vg_FunMods_Refresh clamps) and src/game/bg_vg_funwar.c (mode table).
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_weaponwar_pliers_rate,`vg_fun_weaponwar_pliers_rate`]]
+=== vg_fun_weaponwar_pliers_rate
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `500`
+| Typ           | int (Millisekunden)
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name}
+| Im Cup-Mode   | ignoriert; die Funktion ist aus, solange <<cvar.vg_fun>> `0` ist
+| Wertebereich  | `100` – `2000` (begrenzt)
+| Seit          | v0.14.0
+| Bereich       | Server
+|===
+
+Zangenkrieg: Millisekunden zwischen zwei Zangentreffern an einem Gegner. Die Zange „feuert“ in jedem Frame, solange die Taste gedrückt ist; ohne diese Pause würde sie 20-mal pro Sekunde treffen.
+
+Mehr dazu in <<fun-mode-weapon-wars-v014>>.
+
+[[vg_fun_weaponwar_pliers_rate-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun_weaponwar_pliers_rate 750
+----
+
+[[vg_fun_weaponwar_pliers_rate-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_weaponwar>>
+* <<cvar.vg_fun_weaponwar_pliers_damage>>

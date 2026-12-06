@@ -1,0 +1,36 @@
+// Source: vanguard v0.14.0 weapon wars: src/game/g_vanguard.c
+// (vg_Fun_Init registration, cup default), src/game/g_vg_funmods.c
+// (vg_FunMods_Refresh clamps) and src/game/bg_vg_funwar.c (mode table).
+[[cvar.vg_fun_weaponwar_charge,`vg_fun_weaponwar_charge`]]
+=== vg_fun_weaponwar_charge
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `0`
+| Type          | float (factor)
+| Flags         | `CVAR_ARCHIVE`
+| Origin        | {vg-name}
+| In cup mode   | ignored; the feature is off while <<cvar.vg_fun>> is `0`
+| Range         | `0`, `0.05` – `1.0` (clamped)
+| Since         | v0.14.0
+| Scope         | server
+|===
+
+Charge-time multiplier of the class charge bar while a weapon war runs: `0.25` = the bar fills 4x faster, `1.0` = stock. It applies to every class tool, so a medic in a binocular war gets his med packs back faster too. `0` *(default)* = the mode's default: `binoculars` 0.25, `smoke` 0.5, every other mode 1.0. Without a war it does nothing.
+
+More in <<fun-mode-weapon-wars-v014>>.
+
+[[vg_fun_weaponwar_charge-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun_weaponwar_charge 0.5
+----
+
+[[vg_fun_weaponwar_charge-see-also]]
+==== See also
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_weaponwar>>
+* <<cvar.vg_fun_nocharge>>

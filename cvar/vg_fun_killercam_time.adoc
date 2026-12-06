@@ -1,0 +1,35 @@
+// Source: vanguard v0.14.0 fun cameras: src/game/g_vanguard.c
+// (vg_Fun_Init registration, cup default), src/game/g_vg_fun_cams.c
+// (server side) and src/cgame/cg_vg_funcams.c (client side).
+[[cvar.vg_fun_killercam_time,`vg_fun_killercam_time`]]
+=== vg_fun_killercam_time
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `3`
+| Type          | int (seconds)
+| Flags         | `CVAR_ARCHIVE`
+| Origin        | {vg-name}
+| In cup mode   | ignored; the feature is off while <<cvar.vg_fun>> is `0`
+| Range         | `1` – `10` (clamped)
+| Since         | v0.14.0
+| Scope         | server
+|===
+
+Killer cam: how many seconds the view follows the killer after a death. Only used while <<cvar.vg_fun_killercam>> is `1`.
+
+More in <<fun-mode-killer-cam>>.
+
+[[vg_fun_killercam_time-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun_killercam_time 5
+----
+
+[[vg_fun_killercam_time-see-also]]
+==== See also
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_killercam>>
