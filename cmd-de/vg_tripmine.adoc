@@ -21,9 +21,11 @@
 
 Wählt deine Stolperdraht-Mine (<<fun-mode-tripmines>>); drückst du
 erneut, während du sie hältst, wechselst du zurück zu deiner vorigen
-Waffe. Der Befehl hat keine Argumente. Die Stolperdraht-Mine liegt auch
-in Waffenfach 6 neben der Landmine, die Fach-Taste erreicht sie also
-ebenfalls; der Befehl ist für eine eigene Taste gedacht. In *Optionen →
+Waffe. Der Befehl hat keine Argumente. Die Stolperdraht-Mine teilt sich
+außerdem Waffenfach 7 mit der Landmine, die Landminen-Taste (`7`)
+erreicht sie also ebenfalls: noch einmal drücken wechselt Landmine <->
+Stolperdraht-Mine. Der Befehl ist eine direkte Abkürzung auf einer
+eigenen Taste. In *Optionen →
 Steuerung → VANGUARDMOD* (<<key-bindings>>) ist es die Zeile
 *Stolperdraht-Mine*, ohne vorgeschlagene Taste, oder du belegst sie in
 der Konsole:
@@ -39,8 +41,8 @@ Sprache, warum:
 * `Stolperdraht-Mine: nur im Fun-Modus verfügbar (vg_fun 1).`
 * `Stolperdraht-Mine: Stolperdraht-Minen sind auf diesem Server aus (vg_fun_tripmines 0).`
 * `Stolperdraht-Mine: während eines Waffenkriegs nicht verfügbar.`
-* `Stolperdraht-Mine: deine Klasse darf auf diesem Server keine Stolperdraht-Minen tragen.`
-  (<<cvar.vg_fun_tripmines_classes>>)
+* `Stolperdraht-Mine: nur Pioniere tragen Stolperdraht-Minen.` (seit
+  v0.16.0 nur für Pioniere)
 * `Stolperdraht-Mine: du bekommst sie, sobald du lebend in einem Team bist.`
 
 [[vg_tripmine-see-also]]

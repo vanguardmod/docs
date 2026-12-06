@@ -443,13 +443,13 @@ was effectively unreachable, so use v0.7.4 or later for double-jump too.
 
 | <<cvar.vg_fun_sprees_step,`vg_fun_sprees_step`>> | `5` | a killing-spree line every N kills (v0.13.0)
 
-| <<cvar.vg_fun_tripmines,`vg_fun_tripmines`>> | `0` | trip mines: `1` engineers (by default) mount a mine on a wall, a wire spans the corridor, enemies set it off (v0.15.0)
+| <<cvar.vg_fun_tripmines,`vg_fun_tripmines`>> | `0` | trip mines: `1` engineers (only engineers since v0.16.0) mount a mine on a wall, a wire spans the corridor, enemies set it off (v0.15.0)
 
 | <<cvar.vg_fun_tripmines_arm,`vg_fun_tripmines_arm`>> | `2000` | trip mines: ms from placing to armed (v0.15.0)
 
 | <<cvar.vg_fun_tripmines_charge,`vg_fun_tripmines_charge`>> | `50` | trip mines: percent of the class charge bar one mine costs (v0.15.0)
 
-| <<cvar.vg_fun_tripmines_classes,`vg_fun_tripmines_classes`>> | `4` | trip mines: classes that get one (bitmask, `0` = all) (v0.15.0)
+| <<cvar.vg_fun_tripmines_classes,`vg_fun_tripmines_classes`>> | `4` | deprecated since v0.16.0 and ignored (trip mines are engineer-only); was: classes that get one (v0.15.0)
 
 | <<cvar.vg_fun_tripmines_damage,`vg_fun_tripmines_damage`>> | `250` | trip mines: blast damage (v0.15.0)
 
@@ -2149,15 +2149,61 @@ image::fun-modes-trip-mine.png[Armed trip mine with its wire,pdfwidth=80%]
 [[fun-mode-tripmines-place]]
 ==== Placing a trip mine
 
-*Who gets it:* living players in a team whose class is in
-<<cvar.vg_fun_tripmines_classes>> (default `4`, engineers only), on a
-fun server with <<cvar.vg_fun_tripmines>> `1`. Nobody gets it during a
+*Who gets it:* living *engineers* in a team, on a fun server with
+<<cvar.vg_fun_tripmines>> `1`. Since v0.16.0 the trip mine is
+engineer-only: it is an engineer explosive like the landmine, and only
+engineers carry the pliers that take it back. The old class mask
+<<cvar.vg_fun_tripmines_classes>> is deprecated and ignored (a server
+that still sets it to anything but `4` logs one warning per map). Nobody gets it during a
 weapon war, never on a cup server (<<cvar.vg_fun>> `0`), and bots never
 get it (Omni-bot does not know the mine and ignores it).
 
-*How to place it:* the trip mine sits in *weapon bank 6* next to the
-landmine; <<cmd.vg_tripmine,`/vg_tripmine`>> selects it directly
-(bindable, <<key-bindings>>). Aim at a wall within reach (72 units) and
+*How to select it:* the trip mine shares *weapon bank 7*, the
+landmine key (`7` by default), with the landmine: both are engineer
+mines. Coming from another weapon, the key brings up the mine you
+held last in that bank (the landmine the first time); press it again
+to switch landmine <-> trip mine. Next / previous weapon (mouse wheel)
+passes landmine -> trip mine in that order. <<cmd.vg_tripmine,`/vg_tripmine`>>
+jumps to it directly (bindable, <<key-bindings>>).
+
+*In the limbo panel:* since v0.16.0 the engineer's weapon card shows a
+small *+ TRIP MINE* tag with the trip mine icon while the server hands
+it out (fun mode, <<cvar.vg_fun_tripmines>> `1`, no weapon war). There
+is nothing to choose, every engineer gets it; the tag only tells you
+that it is part of the loadout. Other classes, spectators, cup servers
+and servers with trip mines off show the stock card.
+
+// Screenshot from https://github.com/vanguardmod/media
+// (fun-modes/fun-modes-trip-mine-limbo.png, German edition: the -de
+// variant), mod v0.16.0 development build, rig with bots only.
+.The engineer's weapon card in the limbo panel with the + TRIP MINE tag
+image::fun-modes-trip-mine-limbo.png[Engineer weapon card with the trip mine tag,pdfwidth=45%]
+
+*In the HUD:* with the trip mine in hand the HUD shows its icon and,
+like the landmine's count, a number: how many more trip mines you may
+place right now (the smaller of what the player and the team limit
+leave, <<cvar.vg_fun_tripmines_per_player>> and
+<<cvar.vg_fun_tripmines_per_team>>).
+
+// Screenshot from https://github.com/vanguardmod/media
+// (fun-modes/fun-modes-trip-mine-hud.png), mod v0.16.0 development
+// build, rig with bots only.
+.An armed trip mine and its wire; bottom right the trip mine icon with the count (1 more)
+image::fun-modes-trip-mine-hud.png[Trip mine in the HUD with its count,pdfwidth=85%]
+
+// Animation from https://github.com/vanguardmod/media
+// (gifs/fun-modes-trip-mine-switch.gif); how it was recorded is in
+// gifs/INDEX.md. The PDF cannot animate, so it shows the still frame.
+ifdef::backend-pdf[]
+.Key 7: landmine, again: trip mine, fire on the wall, the wire arms, an enemy bot walks into it. Animation in the HTML/online version.
+image::fun-modes-trip-mine-switch-still.png[Trip mine switch and placement,pdfwidth=100%]
+endif::[]
+ifndef::backend-pdf[]
+.Key 7: landmine, again: trip mine, fire on the wall, the wire arms, an enemy bot walks into it
+image::fun-modes-trip-mine-switch.gif[Trip mine switch and placement]
+endif::[]
+
+*How to place it:* Aim at a wall within reach (72 units) and
 fire. The class charge bar pays for it
 (<<cvar.vg_fun_tripmines_charge>> percent of a full bar, default 50;
 the engineer's level-2 skill makes it cheaper, as for the landmine).
@@ -2235,7 +2281,7 @@ Every value is clamped to its range and can be set by a map
 |===
 | Cvar | Default | Range | What
 | <<cvar.vg_fun_tripmines>> | `0` | `0` – `1` | master switch (needs <<cvar.vg_fun>> `1`); `!insanity tripmines`
-| <<cvar.vg_fun_tripmines_classes>> | `4` | `0` – `31` | classes that get a trip mine (bitmask: `1` soldier, `2` medic, `4` engineer, `8` field ops, `16` covert ops; `0` = all)
+| <<cvar.vg_fun_tripmines_classes>> | `4` | `0` – `31` | *deprecated since v0.16.0, ignored*: trip mines are engineer-only (was a class bitmask)
 | <<cvar.vg_fun_tripmines_arm>> | `2000` | `0` – `10000` | ms from placing to armed (beeping meanwhile)
 | <<cvar.vg_fun_tripmines_wire>> | `512` | `16` – `2048` | longest wire in units (the opposite wall must be closer)
 | <<cvar.vg_fun_tripmines_damage>> | `250` | `1` – `1000` | blast damage at the mine (landmine: 250)

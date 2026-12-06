@@ -20,7 +20,7 @@
 | Scope       | server
 |===
 
-Master switch of the trip mines: `1` gives every living player of the classes in <<cvar.vg_fun_tripmines_classes>> (default: engineers) a trip mine in weapon bank 6. He mounts it on a wall, a wire spans the corridor to the opposite wall, and an enemy who touches the wire sets it off. Needs <<cvar.vg_fun>> `1`; not during a weapon war. The `!insanity` switch `tripmines` (aliases `tripmine`, `mines`) sets it to `1`. Switching it off (`0` or `!insanity tripmines 0`) removes every placed mine at once.
+Master switch of the trip mines: `1` gives every living engineer a trip mine in weapon bank 7, together with the landmine (press the landmine key again to switch to it). Since v0.16.0 only engineers get it (<<cvar.vg_fun_tripmines_classes>> is deprecated), and the limbo panel shows it on the engineer's weapon card. He mounts it on a wall, a wire spans the corridor to the opposite wall, and an enemy who touches the wire sets it off. Needs <<cvar.vg_fun>> `1`; not during a weapon war. The `!insanity` switch `tripmines` (aliases `tripmine`, `mines`) sets it to `1`. Switching it off (`0` or `!insanity tripmines 0`) removes every placed mine at once.
 
 A map can set this value (<<fun-mode-map-settings>>).
 

@@ -455,13 +455,13 @@ Doppelsprung v0.7.4 oder neuer.
 
 | <<cvar.vg_fun_sprees_step,`vg_fun_sprees_step`>> | `5` | eine Killing-Spree-Meldung alle N Kills (v0.13.0)
 
-| <<cvar.vg_fun_tripmines,`vg_fun_tripmines`>> | `0` | Stolperdraht-Minen: `1` Pioniere (standardmäßig) bringen eine Mine an einer Wand an, ein Draht spannt sich über den Gang, Gegner lösen sie aus (v0.15.0)
+| <<cvar.vg_fun_tripmines,`vg_fun_tripmines`>> | `0` | Stolperdraht-Minen: `1` Pioniere (seit v0.16.0 nur Pioniere) bringen eine Mine an einer Wand an, ein Draht spannt sich über den Gang, Gegner lösen sie aus (v0.15.0)
 
 | <<cvar.vg_fun_tripmines_arm,`vg_fun_tripmines_arm`>> | `2000` | Stolperdraht-Minen: ms vom Anbringen bis scharf (v0.15.0)
 
 | <<cvar.vg_fun_tripmines_charge,`vg_fun_tripmines_charge`>> | `50` | Stolperdraht-Minen: Prozent des Klassen-Ladebalkens, den eine Mine kostet (v0.15.0)
 
-| <<cvar.vg_fun_tripmines_classes,`vg_fun_tripmines_classes`>> | `4` | Stolperdraht-Minen: Klassen, die eine bekommen (Bitmaske, `0` = alle) (v0.15.0)
+| <<cvar.vg_fun_tripmines_classes,`vg_fun_tripmines_classes`>> | `4` | seit v0.16.0 veraltet und ohne Wirkung (Stolperdraht-Minen nur für Pioniere); früher: Klassen, die eine bekommen (v0.15.0)
 
 | <<cvar.vg_fun_tripmines_damage,`vg_fun_tripmines_damage`>> | `250` | Stolperdraht-Minen: Explosionsschaden (v0.15.0)
 
@@ -2217,16 +2217,66 @@ image::fun-modes-trip-mine.png[Scharfe Stolperdraht-Mine mit Draht,pdfwidth=80%]
 [[fun-mode-tripmines-place]]
 ==== Eine Stolperdraht-Mine anbringen
 
-*Wer sie bekommt:* lebende Spieler in einem Team, deren Klasse in
-<<cvar.vg_fun_tripmines_classes>> steht (Standard `4`, nur Pioniere),
-auf einem Fun-Server mit <<cvar.vg_fun_tripmines>> `1`. Während eines
+*Wer sie bekommt:* lebende *Pioniere* in einem Team, auf einem
+Fun-Server mit <<cvar.vg_fun_tripmines>> `1`. Seit v0.16.0 gibt es die
+Stolperdraht-Mine nur für Pioniere: Sie ist ein Pionier-Sprengsatz wie
+die Landmine, und nur Pioniere tragen die Zange, mit der man sie wieder
+einsammelt. Die alte Klassenmaske <<cvar.vg_fun_tripmines_classes>> ist
+veraltet und ohne Wirkung (ein Server, der sie noch auf etwas anderes
+als `4` setzt, schreibt pro Map eine Warnung ins Log). Während eines
 Waffenkriegs bekommt sie niemand, auf einem Cup-Server
 (<<cvar.vg_fun>> `0`) nie, und Bots nie (Omni-bot kennt die Mine nicht
 und ignoriert sie).
 
-*So bringst du sie an:* Die Stolperdraht-Mine liegt in *Waffenfach 6*
-neben der Landmine; <<cmd.vg_tripmine,`/vg_tripmine`>> wählt sie direkt
-(belegbar, <<key-bindings>>). Ziele auf eine Wand in Reichweite (72
+*So wählst du sie:* Die Stolperdraht-Mine teilt sich *Waffenfach 7*,
+die Landminen-Taste (standardmäßig `7`), mit der Landmine: Beides sind
+Pionier-Minen. Von einer anderen Waffe aus holt die Taste die Mine,
+die du in diesem Fach zuletzt in der Hand hattest (beim ersten Mal die
+Landmine); noch einmal drücken wechselt Landmine <-> Stolperdraht-Mine.
+Nächste / vorige Waffe (Mausrad) kommt in der Reihenfolge Landmine ->
+Stolperdraht-Mine an ihr vorbei.
+<<cmd.vg_tripmine,`/vg_tripmine`>> springt direkt zu ihr (belegbar,
+<<key-bindings>>).
+
+*Im Limbo-Menü:* Seit v0.16.0 zeigt die Waffenkarte des Pioniers ein
+kleines Schild *+ STOLPERDRAHT-MINE* mit dem Symbol der Mine, solange der
+Server sie verteilt (Fun-Modus, <<cvar.vg_fun_tripmines>> `1`, kein
+Waffenkrieg). Auswählen musst du nichts, jeder Pionier bekommt sie; das
+Schild zeigt nur, dass sie zur Ausrüstung gehört. Andere Klassen,
+Zuschauer, Cup-Server und Server mit ausgeschalteten
+Stolperdraht-Minen zeigen die normale Karte.
+
+// Screenshot from https://github.com/vanguardmod/media
+// (fun-modes/fun-modes-trip-mine-limbo-de.png), mod v0.16.0 development
+// build, rig with bots only.
+.Die Waffenkarte des Pioniers im Limbo-Menü mit dem Schild + STOLPERDRAHT-MINE
+image::fun-modes-trip-mine-limbo-de.png[Waffenkarte des Pioniers mit dem Stolperdraht-Minen-Schild,pdfwidth=45%]
+
+*Im HUD:* Mit der Stolperdraht-Mine in der Hand zeigt das HUD ihr
+Symbol und, wie bei der Landmine, eine Zahl: wie viele Stolperdraht-Minen
+du gerade noch legen darfst (das Kleinere von dem, was Spieler- und
+Teamgrenze übrig lassen, <<cvar.vg_fun_tripmines_per_player>> und
+<<cvar.vg_fun_tripmines_per_team>>).
+
+// Screenshot from https://github.com/vanguardmod/media
+// (fun-modes/fun-modes-trip-mine-hud-de.png), mod v0.16.0 development
+// build, rig with bots only.
+.Eine scharfe Stolperdraht-Mine mit Draht; unten rechts das Symbol mit der Zahl (noch 1)
+image::fun-modes-trip-mine-hud-de.png[Stolperdraht-Mine im HUD mit Zahl,pdfwidth=85%]
+
+// Animation from https://github.com/vanguardmod/media
+// (gifs/fun-modes-trip-mine-switch-de.gif); how it was recorded is in
+// gifs/INDEX.md. The PDF cannot animate, so it shows the still frame.
+ifdef::backend-pdf[]
+.Taste 7: Landmine, noch einmal: Stolperdraht-Mine, an die Wand feuern, der Draht wird scharf, ein gegnerischer Bot läuft hinein. Animation in der HTML-/Online-Version.
+image::fun-modes-trip-mine-switch-de-still.png[Stolperdraht-Mine wählen und legen,pdfwidth=100%]
+endif::[]
+ifndef::backend-pdf[]
+.Taste 7: Landmine, noch einmal: Stolperdraht-Mine, an die Wand feuern, der Draht wird scharf, ein gegnerischer Bot läuft hinein
+image::fun-modes-trip-mine-switch-de.gif[Stolperdraht-Mine wählen und legen]
+endif::[]
+
+*So bringst du sie an:* Ziele auf eine Wand in Reichweite (72
 Einheiten) und feuere. Der Klassen-Ladebalken bezahlt sie
 (<<cvar.vg_fun_tripmines_charge>> Prozent eines vollen Balkens,
 Standard 50; die Pionier-Fertigkeit Stufe 2 macht sie billiger, wie bei
@@ -2311,7 +2361,7 @@ gesetzt werden (<<fun-mode-map-settings>>).
 |===
 | Cvar | Standard | Bereich | Was
 | <<cvar.vg_fun_tripmines>> | `0` | `0` – `1` | Hauptschalter (braucht <<cvar.vg_fun>> `1`); `!insanity tripmines`
-| <<cvar.vg_fun_tripmines_classes>> | `4` | `0` – `31` | Klassen, die eine Stolperdraht-Mine bekommen (Bitmaske: `1` Soldat, `2` Sanitäter, `4` Pionier, `8` Field Ops, `16` Covert Ops; `0` = alle)
+| <<cvar.vg_fun_tripmines_classes>> | `4` | `0` – `31` | *seit v0.16.0 veraltet, ohne Wirkung*: Stolperdraht-Minen gibt es nur für Pioniere (früher eine Klassen-Bitmaske)
 | <<cvar.vg_fun_tripmines_arm>> | `2000` | `0` – `10000` | ms vom Anbringen bis scharf (piept so lange)
 | <<cvar.vg_fun_tripmines_wire>> | `512` | `16` – `2048` | längster Draht in Einheiten (die gegenüberliegende Wand muss näher sein)
 | <<cvar.vg_fun_tripmines_damage>> | `250` | `1` – `1000` | Explosionsschaden an der Mine (Landmine: 250)

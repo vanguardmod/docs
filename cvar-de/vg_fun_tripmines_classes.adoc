@@ -21,9 +21,14 @@
 | Bereich      | Server
 |===
 
-Welche Klassen eine Stolperdraht-Mine bekommen. `0` heißt alle Klassen; sonst die Bits addieren: `1` Soldat, `2` Sanitäter, `4` Pionier, `8` Field Ops, `16` Covert Ops (dieselben Bits wie bei <<cvar.vg_fun_doublejump_classes>>). Der Standard `4` heißt nur Pioniere, weil nur Pioniere die Zange tragen, mit der man eine Mine wieder einsammelt oder eine gegnerische entschärft.
+*Seit v0.16.0 veraltet und ohne Wirkung.* Die Stolperdraht-Mine gibt es nur für Pioniere: Sie liegt auf der Landminen-Taste, das Limbo-Menü zeigt sie in der Ausrüstung des Pioniers, und nur Pioniere tragen die Zange, mit der man eine Mine wieder einsammelt oder eine gegnerische entschärft. Die Cvar ist weiter mit altem Standardwert und Wertebereich registriert, damit vorhandene Configs und Map-Einstellungsdateien, die sie setzen, ohne Fehler laden; ihr Wert ändert nichts. Steht sie bei eingeschalteten Stolperdraht-Minen auf etwas anderem als `4`, schreibt der Server einmal pro Map ins Log:
 
-Eine Map kann diesen Wert setzen (<<fun-mode-map-settings>>).
+[source,console]
+----
+VG_Tripmine: vg_fun_tripmines_classes 0 is deprecated and ignored - trip mines are engineer-only
+----
+
+Entferne sie aus deinen Configs. In v0.15.0 war sie die Klassen-Bitmaske (`0` alle Klassen; `1` Soldat, `2` Sanitäter, `4` Pionier, `8` Field Ops, `16` Covert Ops; Standard `4`).
 
 Mehr dazu in <<fun-mode-tripmines>>.
 
@@ -32,7 +37,8 @@ Mehr dazu in <<fun-mode-tripmines>>.
 
 [source,console]
 ----
-set vg_fun_tripmines_classes 20   // engineer + covert ops
+// nothing to set: delete this line from old configs
+// set vg_fun_tripmines_classes 4
 ----
 
 [[vg_fun_tripmines_classes-see-also]]
