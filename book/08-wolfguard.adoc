@@ -154,6 +154,50 @@ To retire a server, delete it in *My Servers*. It disappears from your
 panel and from the public list, and all its API keys are revoked
 immediately; bans and match history keep their reference to it.
 
+[[official-servers]]
+=== Official servers
+
+The {vg-name} project runs three servers of its own. The server list on
+{vg-website}/en/servers shows them with an *Official* badge, sorts them
+before every community server and can show them alone with the filter
+*Official only* (`?filter=official`).
+
+[cols="2,1,4",options="header",frame=all]
+|===
+| Server | Port (UDP) | What it is
+
+| Official Cup
+| 27960
+| 6v6 stopwatch with cup rules (`vg_fun 0`), no bots. Matches count for
+  the cup leaderboard.
+
+| Official Fun
+| 27961
+| Fun mode with the popular features (double jump, throwing knives, dog
+  tags, kill sprees and more), Omni-bots fill up to 12 players. Fun
+  leaderboard.
+
+| Official Insanity/War
+| 27962
+| Fun mode with a different weapon war and insanity switches on every
+  map, set by map settings files (<<cvar.vg_fun_mapsettings>>),
+  Omni-bots fill up to 10 players. Fun leaderboard.
+|===
+
+Their complete configuration is public in the server-tools repository,
+folder
+https://github.com/vanguardmod/server-tools/tree/main/official-servers[`official-servers/`]:
+profiles, map rotations, the per-map settings files, Omni-bot settings, admin levels
+and systemd units. Server operators may copy any of it.
+
+*Marking a server official* is reserved for site administrators (role
+`site-admin`); moderators and server operators cannot do it, not even
+for their own server. The server must be registered and verified first.
+In {vg-website}/admin, open *Servers*, click the star button *Mark
+official* in the server's row and confirm. The grey star *Remove
+official* takes the badge away again. Both actions are written to the
+audit log.
+
 [[wolfguard-server-keys]]
 === Server API keys
 

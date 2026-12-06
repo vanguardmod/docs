@@ -154,6 +154,52 @@ Um einen Server stillzulegen, löschst du ihn in *My Servers*. Er verschwindet a
 Panel und von der öffentlichen Liste, und alle seine API-Schlüssel werden sofort
 widerrufen; Banns und Match-Historie behalten ihren Verweis auf ihn.
 
+[[official-servers]]
+=== Offizielle Server
+
+Das {vg-name}-Projekt betreibt drei eigene Server. Die Serverliste auf
+{vg-website}/de/servers zeigt sie mit dem Abzeichen *Offiziell*,
+sortiert sie vor alle Community-Server und kann sie mit dem Filter *Nur
+offizielle* (`?filter=official`) allein anzeigen.
+
+[cols="2,1,4",options="header",frame=all]
+|===
+| Server | Port (UDP) | Was er ist
+
+| Official Cup
+| 27960
+| 6v6 Stopwatch mit Cup-Regeln (`vg_fun 0`), keine Bots. Matches zählen
+  für die Cup-Rangliste.
+
+| Official Fun
+| 27961
+| Fun-Mode mit den beliebten Features (Doppelsprung, Wurfmesser, Dog
+  Tags, Kill-Serien und mehr), Omni-bots füllen bis 12 Spieler auf.
+  Fun-Rangliste.
+
+| Official Insanity/War
+| 27962
+| Fun-Mode mit einem anderen Waffenkrieg und anderen Insanity-Schaltern
+  auf jeder Map, gesetzt über Map-Einstellungsdateien
+  (<<cvar.vg_fun_mapsettings>>), Omni-bots füllen bis 10 Spieler auf.
+  Fun-Rangliste.
+|===
+
+Ihre komplette Konfiguration ist im server-tools-Repository öffentlich,
+Ordner
+https://github.com/vanguardmod/server-tools/tree/main/official-servers[`official-servers/`]:
+Profile, Map-Rotationen, die Einstellungsdateien pro Map, Omni-bot-Einstellungen,
+Admin-Level und systemd-Units. Server-Betreiber dürfen davon alles
+übernehmen.
+
+*Einen Server als offiziell markieren* dürfen nur Site-Admins (Rolle
+`site-admin`); Moderatoren und Server-Betreiber können es nicht, auch
+nicht für den eigenen Server. Der Server muss vorher registriert und
+verifiziert sein. Öffne in {vg-website}/admin den Punkt *Server*, klicke
+in der Zeile des Servers auf den Stern-Knopf *Als offiziell markieren*
+und bestätige. Der graue Stern *Offiziell entfernen* nimmt das Abzeichen
+wieder weg. Beide Aktionen landen im Audit-Log.
+
 [[wolfguard-server-keys]]
 === Server-API-Schlüssel
 
