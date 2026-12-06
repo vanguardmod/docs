@@ -340,7 +340,7 @@ one-letter alias.
 | `burn` | `U` | `!burn` (fun mode only, <<fun-mode-admin-commands>>)
 | `lol` | `D` | `!lol` (fun mode only, <<fun-mode-admin-commands>>)
 | `war` | `X` | `!war` (since v0.14.0, fun mode only, <<fun-mode-war-insanity>>)
-| `insanity` | `N` | `!insanity` (since v0.14.0, fun mode only, <<fun-mode-war-insanity>>)
+| `insanity` | `N` | `!insanity` (since v0.14.0, fun mode only, <<fun-mode-war-insanity>>); `!hns` (since v0.16.0, <<fun-mode-hns-admin>>)
 | `bot` | `I` | `!bot`, the Omni-bot control (<<admin-bot-control>>; since mod v0.14.0)
 | `banner` | `d` | `!banner` and the BANNERS page of the admin menu (<<admin-banners>>; since mod v0.16.0)
 | `leveledit` | `C` | `!level` and editing on the LEVELS page of the admin menu (<<admin-level-editor>>; since mod v0.16.0). **Not** part of `*`
@@ -565,6 +565,7 @@ still has them.
 | `!slap`, `!fling`, `!throw`, `!launch`, `!pip`, `!pop`, `!burn`, `!lol` | `<player\|all>` | Fun-mode toys, only with <<cvar.vg_fun_tyranny>> `1`; see <<fun-mode-admin-commands>>.
 | `!war` | `[mode\|off]` | Shows or sets the weapon war (since v0.14.0, fun mode only); see <<fun-mode-war-insanity>>.
 | `!insanity` | `[name] [0\|1]` | Lists, shows or switches the insanity settings (since v0.14.0, fun mode only); see <<fun-mode-war-insanity>>.
+| `!hns` | `[on\|off\|restart]` | Shows Hide 'n Seek's state, switches it or restarts the round (since v0.16.0, fun mode only); see <<fun-mode-hns-admin>>.
 | `!bot` | `[subcommand] ...` | Controls the Omni-bots: status, add, kick, minbots, maxbots, difficulty and more; see <<admin-bot-control>>. Since mod v0.14.0.
 | `!banner` | `[subcommand] ...` | Lists, adds, edits, deletes, moves and tests the server banners; switches the rotation; see <<admin-banners-commands>>. Since mod v0.16.0.
 | `!level` | `<subcommand> <level> ...` | Lists, adds, deletes, renames levels and changes their greeting and permissions; see <<admin-level-editor>>. Needs `leveledit` (`!level list`: `levlist`). Since mod v0.16.0.
@@ -909,6 +910,10 @@ Since mod v0.14.0 the FUN panel has two more rows for
   TRIP MINES). A click sends
   `!insanity <name> on` or `off`, depending on its state; switches that
   are on are framed in green.
+* **HIDE+SEEK** (since v0.16.0, last button of the war row): switches
+  Hide 'n Seek (<<fun-mode-hns>>) on and off like `!insanity hns`; it
+  needs the `insanity` permission and is framed in green while the mode
+  is on.
 
 The rows need the `war` or `insanity` permission (`X` / `N` in the
 admin levels) and a server with <<cvar.vg_fun>> 1; otherwise their

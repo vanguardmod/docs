@@ -582,6 +582,66 @@ include::../cvar/vg_fun_tripmines_charge.adoc[]
 
 include::../cvar/vg_fun_tripmines_assets.adoc[]
 
+// Fun mode: Hide 'n Seek (mod v0.16.0). Same order as the settings
+// table in VG_FUN_MODE.md.
+include::../cvar/vg_fun_hns.adoc[]
+
+include::../cvar/vg_fun_hns_hidetime.adoc[]
+
+include::../cvar/vg_fun_hns_seektime.adoc[]
+
+include::../cvar/vg_fun_hns_endtime.adoc[]
+
+include::../cvar/vg_fun_hns_maxrounds.adoc[]
+
+include::../cvar/vg_fun_hns_minplayers.adoc[]
+
+include::../cvar/vg_fun_hns_seekers.adoc[]
+
+include::../cvar/vg_fun_hns_seekerteam.adoc[]
+
+include::../cvar/vg_fun_hns_swap.adoc[]
+
+include::../cvar/vg_fun_hns_infect.adoc[]
+
+include::../cvar/vg_fun_hns_found_delay.adoc[]
+
+include::../cvar/vg_fun_hns_seeker_respawn.adoc[]
+
+include::../cvar/vg_fun_hns_blind.adoc[]
+
+include::../cvar/vg_fun_hns_hider_speed.adoc[]
+
+include::../cvar/vg_fun_hns_seeker_speed.adoc[]
+
+include::../cvar/vg_fun_hns_hider_tools.adoc[]
+
+include::../cvar/vg_fun_hns_hider_weapon.adoc[]
+
+include::../cvar/vg_fun_hns_seeker_weapon.adoc[]
+
+include::../cvar/vg_fun_hns_taunt.adoc[]
+
+include::../cvar/vg_fun_hns_taunt_interval.adoc[]
+
+include::../cvar/vg_fun_hns_taunt_start.adoc[]
+
+include::../cvar/vg_fun_hns_taunt_sound.adoc[]
+
+include::../cvar/vg_fun_hns_ping_time.adoc[]
+
+include::../cvar/vg_fun_hns_xp_find.adoc[]
+
+include::../cvar/vg_fun_hns_xp_survive.adoc[]
+
+include::../cvar/vg_fun_hns_survive_interval.adoc[]
+
+include::../cvar/vg_fun_hns_xp_round.adoc[]
+
+include::../cvar/vg_fun_hns_xp_seekwin.adoc[]
+
+include::../cvar/vg_fun_hns_bots.adoc[]
+
 include::../cvar/vg_link.adoc[]
 
 include::../cvar/vg_link_enable.adoc[]

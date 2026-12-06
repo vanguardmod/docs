@@ -1,0 +1,42 @@
+// Source: vanguard fun mode Hide 'n Seek (v0.16.0):
+// src/game/bg_vg_hns.c (settings table: names, defaults, clamps; round
+// state machine, team assignment, respawn / damage rules, XP ticks),
+// src/game/g_vg_fun_hns.c (registration: CVAR_ARCHIVE through the fun
+// registry; rounds, infection, taunts, bots) and docs/VG_FUN_MODE.md
+// "Hide 'n Seek (v0.16.0)". Defaults and ranges are copied from the
+// settings table, which is the only place the game reads them from.
+[[cvar.vg_fun_hns_infect,`vg_fun_hns_infect`]]
+=== vg_fun_hns_infect
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default     | `1`
+| Type        | int
+| Flags       | `CVAR_ARCHIVE`
+| Origin      | {vg-name}
+| In cup mode | ignored; Hide 'n Seek is off while <<cvar.vg_fun>> is `0`
+| Range       | `0` – `1` (clamped)
+| Since       | v0.16.0
+| Scope       | server
+|===
+
+`1` (infection): a found hider joins the seeking team and respawns after <<cvar.vg_fun_hns_seeker_respawn>> ms. `0`: he stays in limbo (spectating his team) until the round ends.
+
+A map can set this value (<<fun-mode-map-settings>>).
+
+More in <<fun-mode-hns>>.
+
+[[vg_fun_hns_infect-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun_hns_infect 0
+----
+
+[[vg_fun_hns_infect-see-also]]
+==== See also
+
+* <<cvar.vg_fun_hns>>
+* <<cvar.vg_fun_hns_found_delay>>
+* <<cvar.vg_fun_hns_seeker_respawn>>

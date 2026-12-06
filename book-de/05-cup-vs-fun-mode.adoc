@@ -325,6 +325,64 @@ Doppelsprung v0.7.4 oder neuer.
 
 | <<cvar.vg_fun_headshotonly,`vg_fun_headshotonly`>> | `0` | `1` = nur Kopftreffer verletzen Spieler (seit v0.10.0)
 
+| <<cvar.vg_fun_hns,`vg_fun_hns`>> | `0` | Verstecken: `1` Runden aus Verstecken und Suchen (v0.16.0)
+
+| <<cvar.vg_fun_hns_blind,`vg_fun_hns_blind`>> | `1` | Verstecken: Sucher sehen nichts, solange sich die anderen verstecken (v0.16.0)
+
+| <<cvar.vg_fun_hns_bots,`vg_fun_hns_bots`>> | `1` | Verstecken: Omni-Bots `0` gekickt, `1` Sucher, `2` beide (v0.16.0)
+
+| <<cvar.vg_fun_hns_endtime,`vg_fun_hns_endtime`>> | `8` | Verstecken: Sekunden zwischen zwei Runden (v0.16.0)
+
+| <<cvar.vg_fun_hns_found_delay,`vg_fun_hns_found_delay`>> | `2000` | Verstecken: ms vom Tod eines Versteckten bis "gefunden" (v0.16.0)
+
+| <<cvar.vg_fun_hns_hider_speed,`vg_fun_hns_hider_speed`>> | `110` | Verstecken: Tempo der Versteckten in Prozent (v0.16.0)
+
+| <<cvar.vg_fun_hns_hider_tools,`vg_fun_hns_hider_tools`>> | `0` | Verstecken: Versteckte behalten ihre Klassen-Werkzeuge (v0.16.0)
+
+| <<cvar.vg_fun_hns_hider_weapon,`vg_fun_hns_hider_weapon`>> | `"knife"` | Verstecken: Ausrüstung der Versteckten (v0.16.0)
+
+| <<cvar.vg_fun_hns_hidetime,`vg_fun_hns_hidetime`>> | `60` | Verstecken: Sekunden der Versteckphase (v0.16.0)
+
+| <<cvar.vg_fun_hns_infect,`vg_fun_hns_infect`>> | `1` | Verstecken: gefundene Versteckte werden zu Suchern (v0.16.0)
+
+| <<cvar.vg_fun_hns_maxrounds,`vg_fun_hns_maxrounds`>> | `0` | Verstecken: Map nach N Runden beenden, `0` = nur Zeitlimit (v0.16.0)
+
+| <<cvar.vg_fun_hns_minplayers,`vg_fun_hns_minplayers`>> | `2` | Verstecken: Spieler, die für eine Runde nötig sind (v0.16.0)
+
+| <<cvar.vg_fun_hns_ping_time,`vg_fun_hns_ping_time`>> | `3000` | Verstecken: ms, die ein Radar-Ping sichtbar bleibt (v0.16.0)
+
+| <<cvar.vg_fun_hns_seeker_respawn,`vg_fun_hns_seeker_respawn`>> | `3000` | Verstecken: ms, die ein toter Sucher wartet (v0.16.0)
+
+| <<cvar.vg_fun_hns_seeker_speed,`vg_fun_hns_seeker_speed`>> | `100` | Verstecken: Tempo der Sucher in Prozent (v0.16.0)
+
+| <<cvar.vg_fun_hns_seeker_weapon,`vg_fun_hns_seeker_weapon`>> | `"class"` | Verstecken: Ausrüstung der Sucher (v0.16.0)
+
+| <<cvar.vg_fun_hns_seekers,`vg_fun_hns_seekers`>> | `2` | Verstecken: Sucher pro Runde (Auswahl-Modus), `0` = Team-Modus (v0.16.0)
+
+| <<cvar.vg_fun_hns_seekerteam,`vg_fun_hns_seekerteam`>> | `1` | Verstecken: Team, das zuerst sucht (v0.16.0)
+
+| <<cvar.vg_fun_hns_seektime,`vg_fun_hns_seektime`>> | `300` | Verstecken: Sekunden der Suchphase (v0.16.0)
+
+| <<cvar.vg_fun_hns_survive_interval,`vg_fun_hns_survive_interval`>> | `30` | Verstecken: Sekunden pro Überlebensintervall (v0.16.0)
+
+| <<cvar.vg_fun_hns_swap,`vg_fun_hns_swap`>> | `1` | Verstecken: das suchende Team wechselt jede Runde (v0.16.0)
+
+| <<cvar.vg_fun_hns_taunt,`vg_fun_hns_taunt`>> | `1` | Verstecken: Lockrufe, Bit 1 Sound, Bit 2 Radar-Ping (v0.16.0)
+
+| <<cvar.vg_fun_hns_taunt_interval,`vg_fun_hns_taunt_interval`>> | `30` | Verstecken: Sekunden zwischen zwei Lockrufen (v0.16.0)
+
+| <<cvar.vg_fun_hns_taunt_sound,`vg_fun_hns_taunt_sound`>> | `"sound/world/rooster.wav"` | Verstecken: Lockruf-Sound (v0.16.0)
+
+| <<cvar.vg_fun_hns_taunt_start,`vg_fun_hns_taunt_start`>> | `60` | Verstecken: Sekunden Suche vor dem ersten Lockruf (v0.16.0)
+
+| <<cvar.vg_fun_hns_xp_find,`vg_fun_hns_xp_find`>> | `5` | Verstecken: XP pro gefundenem Versteckten (v0.16.0)
+
+| <<cvar.vg_fun_hns_xp_round,`vg_fun_hns_xp_round`>> | `10` | Verstecken: XP für jeden überlebenden Versteckten einer gewonnenen Runde (v0.16.0)
+
+| <<cvar.vg_fun_hns_xp_seekwin,`vg_fun_hns_xp_seekwin`>> | `2` | Verstecken: XP für jeden Sucher, wenn alle gefunden sind (v0.16.0)
+
+| <<cvar.vg_fun_hns_xp_survive,`vg_fun_hns_xp_survive`>> | `1` | Verstecken: XP pro überlebtem Intervall (v0.16.0)
+
 | <<cvar.vg_fun_infiniteammo,`vg_fun_infiniteammo`>> | `0` | unendliche Reserve (`1`) und/oder Magazin (`2`) (v0.13.0)
 
 | <<cvar.vg_fun_infiniteammo_explosives,`vg_fun_infiniteammo_explosives`>> | `0` | `1` schließt Granaten ein (v0.13.0)
@@ -397,13 +455,13 @@ Doppelsprung v0.7.4 oder neuer.
 
 | <<cvar.vg_fun_sprees_step,`vg_fun_sprees_step`>> | `5` | eine Killing-Spree-Meldung alle N Kills (v0.13.0)
 
-| <<cvar.vg_fun_tripmines,`vg_fun_tripmines`>> | `0` | Stolperdraht-Minen: `1` Pioniere (standardmäßig) bringen eine Mine an einer Wand an, ein Draht spannt sich über den Gang, Gegner lösen sie aus (v0.15.0)
+| <<cvar.vg_fun_tripmines,`vg_fun_tripmines`>> | `0` | Stolperdraht-Minen: `1` Pioniere (seit v0.16.0 nur Pioniere) bringen eine Mine an einer Wand an, ein Draht spannt sich über den Gang, Gegner lösen sie aus (v0.15.0)
 
 | <<cvar.vg_fun_tripmines_arm,`vg_fun_tripmines_arm`>> | `2000` | Stolperdraht-Minen: ms vom Anbringen bis scharf (v0.15.0)
 
 | <<cvar.vg_fun_tripmines_charge,`vg_fun_tripmines_charge`>> | `50` | Stolperdraht-Minen: Prozent des Klassen-Ladebalkens, den eine Mine kostet (v0.15.0)
 
-| <<cvar.vg_fun_tripmines_classes,`vg_fun_tripmines_classes`>> | `4` | Stolperdraht-Minen: Klassen, die eine bekommen (Bitmaske, `0` = alle) (v0.15.0)
+| <<cvar.vg_fun_tripmines_classes,`vg_fun_tripmines_classes`>> | `4` | seit v0.16.0 veraltet und ohne Wirkung (Stolperdraht-Minen nur für Pioniere); früher: Klassen, die eine bekommen (v0.15.0)
 
 | <<cvar.vg_fun_tripmines_damage,`vg_fun_tripmines_damage`>> | `250` | Stolperdraht-Minen: Explosionsschaden (v0.15.0)
 
@@ -1422,6 +1480,7 @@ Die Schalter von `!insanity` (Aliase in Klammern) und was sie setzen:
 | `killercam` | <<cvar.vg_fun_killercam>> | `1`
 | `venom` | <<cvar.vg_fun_venom>> | `1` (das mobile MG der Soldaten wird zur Venom); abgelehnt, solange die Waffen-Assets nicht installiert sind (<<fun-mode-venom>>)
 | `tripmines` (`tripmine`, `mines`) | <<cvar.vg_fun_tripmines>> | `1` (Pioniere bekommen Stolperdraht-Minen, <<fun-mode-tripmines>>); Ausschalten entfernt jede angebrachte Mine (seit v0.15.0)
+| `hns` (`hideandseek`, `hidenseek`) | <<cvar.vg_fun_hns>> | `1` (Runden Verstecken, <<fun-mode-hns>>; auch `!hns on\|off`); Ausschalten bricht die Runde ab und stellt die Teams wieder her (seit v0.16.0)
 |===
 
 * *Whitelist:* Die beiden Befehle können nur die Cvars dieser zwei
@@ -2158,16 +2217,66 @@ image::fun-modes-trip-mine.png[Scharfe Stolperdraht-Mine mit Draht,pdfwidth=80%]
 [[fun-mode-tripmines-place]]
 ==== Eine Stolperdraht-Mine anbringen
 
-*Wer sie bekommt:* lebende Spieler in einem Team, deren Klasse in
-<<cvar.vg_fun_tripmines_classes>> steht (Standard `4`, nur Pioniere),
-auf einem Fun-Server mit <<cvar.vg_fun_tripmines>> `1`. Während eines
+*Wer sie bekommt:* lebende *Pioniere* in einem Team, auf einem
+Fun-Server mit <<cvar.vg_fun_tripmines>> `1`. Seit v0.16.0 gibt es die
+Stolperdraht-Mine nur für Pioniere: Sie ist ein Pionier-Sprengsatz wie
+die Landmine, und nur Pioniere tragen die Zange, mit der man sie wieder
+einsammelt. Die alte Klassenmaske <<cvar.vg_fun_tripmines_classes>> ist
+veraltet und ohne Wirkung (ein Server, der sie noch auf etwas anderes
+als `4` setzt, schreibt pro Map eine Warnung ins Log). Während eines
 Waffenkriegs bekommt sie niemand, auf einem Cup-Server
 (<<cvar.vg_fun>> `0`) nie, und Bots nie (Omni-bot kennt die Mine nicht
 und ignoriert sie).
 
-*So bringst du sie an:* Die Stolperdraht-Mine liegt in *Waffenfach 6*
-neben der Landmine; <<cmd.vg_tripmine,`/vg_tripmine`>> wählt sie direkt
-(belegbar, <<key-bindings>>). Ziele auf eine Wand in Reichweite (72
+*So wählst du sie:* Die Stolperdraht-Mine teilt sich *Waffenfach 7*,
+die Landminen-Taste (standardmäßig `7`), mit der Landmine: Beides sind
+Pionier-Minen. Von einer anderen Waffe aus holt die Taste die Mine,
+die du in diesem Fach zuletzt in der Hand hattest (beim ersten Mal die
+Landmine); noch einmal drücken wechselt Landmine <-> Stolperdraht-Mine.
+Nächste / vorige Waffe (Mausrad) kommt in der Reihenfolge Landmine ->
+Stolperdraht-Mine an ihr vorbei.
+<<cmd.vg_tripmine,`/vg_tripmine`>> springt direkt zu ihr (belegbar,
+<<key-bindings>>).
+
+*Im Limbo-Menü:* Seit v0.16.0 zeigt die Waffenkarte des Pioniers ein
+kleines Schild *+ STOLPERDRAHT-MINE* mit dem Symbol der Mine, solange der
+Server sie verteilt (Fun-Modus, <<cvar.vg_fun_tripmines>> `1`, kein
+Waffenkrieg). Auswählen musst du nichts, jeder Pionier bekommt sie; das
+Schild zeigt nur, dass sie zur Ausrüstung gehört. Andere Klassen,
+Zuschauer, Cup-Server und Server mit ausgeschalteten
+Stolperdraht-Minen zeigen die normale Karte.
+
+// Screenshot from https://github.com/vanguardmod/media
+// (fun-modes/fun-modes-trip-mine-limbo-de.png), mod v0.16.0 development
+// build, rig with bots only.
+.Die Waffenkarte des Pioniers im Limbo-Menü mit dem Schild + STOLPERDRAHT-MINE
+image::fun-modes-trip-mine-limbo-de.png[Waffenkarte des Pioniers mit dem Stolperdraht-Minen-Schild,pdfwidth=45%]
+
+*Im HUD:* Mit der Stolperdraht-Mine in der Hand zeigt das HUD ihr
+Symbol und, wie bei der Landmine, eine Zahl: wie viele Stolperdraht-Minen
+du gerade noch legen darfst (das Kleinere von dem, was Spieler- und
+Teamgrenze übrig lassen, <<cvar.vg_fun_tripmines_per_player>> und
+<<cvar.vg_fun_tripmines_per_team>>).
+
+// Screenshot from https://github.com/vanguardmod/media
+// (fun-modes/fun-modes-trip-mine-hud-de.png), mod v0.16.0 development
+// build, rig with bots only.
+.Eine scharfe Stolperdraht-Mine mit Draht; unten rechts das Symbol mit der Zahl (noch 1)
+image::fun-modes-trip-mine-hud-de.png[Stolperdraht-Mine im HUD mit Zahl,pdfwidth=85%]
+
+// Animation from https://github.com/vanguardmod/media
+// (gifs/fun-modes-trip-mine-switch-de.gif); how it was recorded is in
+// gifs/INDEX.md. The PDF cannot animate, so it shows the still frame.
+ifdef::backend-pdf[]
+.Taste 7: Landmine, noch einmal: Stolperdraht-Mine, an die Wand feuern, der Draht wird scharf, ein gegnerischer Bot läuft hinein. Animation in der HTML-/Online-Version.
+image::fun-modes-trip-mine-switch-de-still.png[Stolperdraht-Mine wählen und legen,pdfwidth=100%]
+endif::[]
+ifndef::backend-pdf[]
+.Taste 7: Landmine, noch einmal: Stolperdraht-Mine, an die Wand feuern, der Draht wird scharf, ein gegnerischer Bot läuft hinein
+image::fun-modes-trip-mine-switch-de.gif[Stolperdraht-Mine wählen und legen]
+endif::[]
+
+*So bringst du sie an:* Ziele auf eine Wand in Reichweite (72
 Einheiten) und feuere. Der Klassen-Ladebalken bezahlt sie
 (<<cvar.vg_fun_tripmines_charge>> Prozent eines vollen Balkens,
 Standard 50; die Pionier-Fertigkeit Stufe 2 macht sie billiger, wie bei
@@ -2252,7 +2361,7 @@ gesetzt werden (<<fun-mode-map-settings>>).
 |===
 | Cvar | Standard | Bereich | Was
 | <<cvar.vg_fun_tripmines>> | `0` | `0` – `1` | Hauptschalter (braucht <<cvar.vg_fun>> `1`); `!insanity tripmines`
-| <<cvar.vg_fun_tripmines_classes>> | `4` | `0` – `31` | Klassen, die eine Stolperdraht-Mine bekommen (Bitmaske: `1` Soldat, `2` Sanitäter, `4` Pionier, `8` Field Ops, `16` Covert Ops; `0` = alle)
+| <<cvar.vg_fun_tripmines_classes>> | `4` | `0` – `31` | *seit v0.16.0 veraltet, ohne Wirkung*: Stolperdraht-Minen gibt es nur für Pioniere (früher eine Klassen-Bitmaske)
 | <<cvar.vg_fun_tripmines_arm>> | `2000` | `0` – `10000` | ms vom Anbringen bis scharf (piept so lange)
 | <<cvar.vg_fun_tripmines_wire>> | `512` | `16` – `2048` | längster Draht in Einheiten (die gegenüberliegende Wand muss näher sein)
 | <<cvar.vg_fun_tripmines_damage>> | `250` | `1` – `1000` | Explosionsschaden an der Mine (Landmine: 250)
@@ -2300,6 +2409,176 @@ jeder Mine (`VG_Tripmine: place ...`, `refuse client=N reason=R`,
 `trigger`, `explode`, `defuse`, `remove`) und einmal pro Map die
 Asset-Zusammenfassung; der Client loggt, welche eigenen Teile er
 gefunden hat.
+
+// Source: vanguard fun mode Hide 'n Seek (v0.16.0, feat/fun-hns):
+// German counterpart of the English section; keep the ids equal.
+// Screenshots: the -de variants from the media repository.
+[[fun-mode-hns]]
+=== Verstecken (Hide 'n Seek)
+
+Seit Mod v0.16.0 kann ein Fun-Server *Verstecken* spielen (englisch
+"Hide 'n Seek"): ein Team versteckt sich, das andere sucht. Du schaltest
+es mit <<cvar.vg_fun_hns>> `1`, `!hns on`, `!insanity hns on` oder dem
+Knopf *VERSTECK* im FUN-Panel des Admin-Menüs ein
+(<<admin-fun-panel-war>>). Der Modus ist ein eigener von {vg-name}: kein
+Code, keine Config, kein Map-Script und kein Text des Hide 'n Seek einer
+anderen Mod wurde verwendet.
+
+[[fun-mode-hns-round]]
+==== Eine Runde
+
+. *Verstecken* (<<cvar.vg_fun_hns_hidetime>>, Standard 60 s): alle
+  spawnen neu. Die Versteckten laufen mit einem *Messer* (Standard,
+  <<cvar.vg_fun_hns_hider_weapon>>) und 10 % mehr Tempo los. Die Sucher
+  sind *eingefroren* (kein Laufen, Umsehen oder Schießen, wie bei der
+  normalen Match-Pause) und *blind*: ein schwarzer Bildschirm mit dem
+  Countdown. Der Server schickt ihnen nicht einmal die Versteckten, ein
+  veränderter Client sieht also auch niemanden. In dieser Phase kann
+  niemand jemanden verletzen.
+. *Suchen* (<<cvar.vg_fun_hns_seektime>>, Standard 300 s): die Sucher
+  jagen mit ihren Klassenwaffen. Ein Versteckter, der stirbt, ist
+  *gefunden*; mit Ansteckung (<<cvar.vg_fun_hns_infect>> `1`, Standard)
+  wechselt er zu den Suchern und spawnt nach 3 s neu, sonst wartet er
+  auf die nächste Runde. Tote Sucher spawnen nach
+  <<cvar.vg_fun_hns_seeker_respawn>> ms neu. Friendly Fire ist aus;
+  Versteckte können sich mit dem Messer wehren, aber keine Waffen
+  aufheben.
+. *Ende* (<<cvar.vg_fun_hns_endtime>>, Standard 8 s): ein Banner zeigt,
+  wer gewonnen hat. Die *Sucher* gewinnen, wenn alle Versteckten
+  gefunden sind, die *Versteckten*, wenn die Suchzeit abläuft und einer
+  von ihnen noch lebt. Die nächste Runde beginnt von selbst.
+
+.Ein Sucher in der Versteckphase: schwarzer Bildschirm, Countdown bis zur Freilassung, Zahl der Versteckten
+image::fun-modes-hns-blind-de.png[Augenbinde des Suchers mit Countdown,pdfwidth=80%]
+
+Jeder Spieler sieht oben eine Statuszeile: seine Rolle, den Countdown,
+die übrigen Versteckten. Der normale Ansager sagt "prepare" zu Beginn
+der Versteck- und "fight" zu Beginn der Suchphase; das normale Ticken
+zählt die letzten fünf Sekunden des Versteckens.
+
+[[fun-mode-hns-teams]]
+==== Wer sucht
+
+Rollen sind Teams. Das suchende Team ist zuerst
+<<cvar.vg_fun_hns_seekerteam>> (Axis) und wechselt jede Runde
+(<<cvar.vg_fun_hns_swap>>).
+
+* *Auswahl-Modus* (<<cvar.vg_fun_hns_seekers>> `N`, Standard 2): zu
+  jedem Rundenstart kommen N Spieler ins suchende Team, alle anderen
+  verstecken sich. Wer auf dieser Map am seltensten gesucht hat, ist
+  zuerst dran.
+* *Team-Modus* (<<cvar.vg_fun_hns_seekers>> `0`): jeder behält sein
+  Team. Durch Ansteckung verschobene Spieler kehren zur nächsten Runde
+  in ihr Team zurück.
+
+Eine Runde braucht <<cvar.vg_fun_hns_minplayers>> Spieler und
+mindestens einen Versteckten und einen Sucher. Während einer Runde kann
+niemand zwischen Axis und Allies wechseln (Zuschauer geht immer). Wer
+beitritt, während sich die anderen verstecken, versteckt sich mit;
+später sucht er mit (Auswahl-Modus) oder wartet auf die nächste Runde
+(ein Versteckter im Team-Modus).
+
+*Bots* können sich nicht verstecken, sie verfolgen ihre Map-Ziele, als
+Sucher tun sie aber genau das Richtige. <<cvar.vg_fun_hns_bots>> `1`
+(Standard) macht jeden Bot zum Sucher, `0` kickt sie, solange der Modus
+läuft, `2` lässt sie beide Rollen spielen. Omni-Bots Einstellungen
+werden danach wiederhergestellt.
+
+[[fun-mode-hns-taunts]]
+==== Lockrufe, XP und die Map
+
+*Lockrufe gegen Camper* (<<cvar.vg_fun_hns_taunt>>): nach
+<<cvar.vg_fun_hns_taunt_start>> Sekunden Suche und dann alle
+<<cvar.vg_fun_hns_taunt_interval>> Sekunden verrät sich jeder
+Versteckte, durch einen Sound an seiner Position (Bit `1`, der Hahn aus
+W:ET, <<cvar.vg_fun_hns_taunt_sound>>) und / oder eine rote
+Radar-Markierung mit der Entfernung auf den Bildschirmen der Sucher
+(Bit `2`, für <<cvar.vg_fun_hns_ping_time>> ms).
+
+.Ein Sucher direkt nach einem Lockruf: Radar-Pings bei den drei Versteckten
+image::fun-modes-hns-radar-ping-de.png[Radar-Pings bei den Versteckten,pdfwidth=80%]
+
+*XP* (Kampfgespür): <<cvar.vg_fun_hns_xp_find>> pro gefundenem
+Versteckten für den Sucher, <<cvar.vg_fun_hns_xp_survive>> pro
+<<cvar.vg_fun_hns_survive_interval>> Sekunden, die ein Versteckter
+überlebt, <<cvar.vg_fun_hns_xp_round>> für jeden überlebenden
+Versteckten einer gewonnenen Runde, <<cvar.vg_fun_hns_xp_seekwin>> für
+jeden Sucher, wenn alle gefunden sind.
+
+*Die Map.* Missionsziele können die Map nicht beenden, solange der
+Modus läuft. Das Zeitlimit der Map beendet sie wie gewohnt (eine dann
+laufende Suchphase zählt als Sieg der Versteckten), oder
+<<cvar.vg_fun_hns_maxrounds>>. Das Team mit mehr Rundensiegen gewinnt
+die Map; bei Gleichstand bleibt der eigene Sieger der Map. Map-Rotation
+und Kampagnen laufen wie gewohnt weiter.
+
+.Banner am Rundenende
+image::fun-modes-hns-round-end-de.png[Die Versteckten gewinnen,pdfwidth=80%]
+
+*Ausschalten* bricht die laufende Runde ab, setzt jeden Spieler in das
+Team zurück, das er vor der ersten Runde hatte, und gibt den
+Versteckten ihre Klassenwaffen zurück. Verstecken schreibt keine andere
+Cvar: Friendly Fire, Respawn-Wellen und der Sieg über Missionsziele
+werden im Code übersteuert, solange es läuft. In Last Man Standing
+nicht verfügbar.
+
+[[fun-mode-hns-admin]]
+==== Admin-Befehl und Log
+
+`!hns` (Recht `insanity`, <<privileges>>) zeigt den Zustand:
+Schalter, Runde, Phase, Restzeit, suchendes Team, übrige Versteckte,
+Rundensiege. `!hns on|off` schaltet den Modus wie `!insanity hns`,
+`!hns restart` bricht die laufende Runde ab (zum Beispiel, wenn ein
+Versteckter in einer Wand feststeckt); die nächste beginnt nach der
+kurzen Pause.
+
+`games.log` bekommt `VG_HnS:`-Zeilen mit Slots, festen Wörtern und
+Zahlen (nie ein Name): `begin`, `round=N start`, `seek`, `found
+hider=N seeker=N mod=N t=N`, `taunt`, `end winner=hiders|seekers|none
+reason=time|allfound|abort|maptime`, eine Zeile `score client=N
+role=... finds=N xp=N` pro Spieler und Runde und `stop`. Die Slots
+lassen sich über die `VG_Player:`-Zeilen GUID-Hashes zuordnen. Das
+vollständige Format steht in `docs/VG_FUN_MODE.md` der Mod.
+
+[[fun-mode-hns-settings]]
+==== Einstellungen
+
+Jeder Wert wird auf seinen Bereich begrenzt und kann, außer dem
+Lockruf-Sound, von einer Map gesetzt werden (<<fun-mode-map-settings>>).
+
+[cols="3,1,2,4",options="header"]
+|===
+| Cvar | Standard | Bereich | Was
+| <<cvar.vg_fun_hns>> | `0` | `0` – `1` | `1` Runden aus Verstecken und Suchen
+| <<cvar.vg_fun_hns_hidetime>> | `60` | `5` – `600` | Sekunden der Versteckphase
+| <<cvar.vg_fun_hns_seektime>> | `300` | `30` – `3600` | Sekunden der Suchphase
+| <<cvar.vg_fun_hns_endtime>> | `8` | `3` – `60` | Sekunden zwischen zwei Runden
+| <<cvar.vg_fun_hns_maxrounds>> | `0` | `0` – `100` | Map nach N Runden beenden, `0` = nur Zeitlimit
+| <<cvar.vg_fun_hns_minplayers>> | `2` | `2` – `64` | Spieler, die für eine Runde nötig sind
+| <<cvar.vg_fun_hns_seekers>> | `2` | `0` – `32` | Sucher pro Runde (Auswahl-Modus), `0` = Team-Modus
+| <<cvar.vg_fun_hns_seekerteam>> | `1` | `1` (Axis) oder `2` (Allies) | Team, das zuerst sucht
+| <<cvar.vg_fun_hns_swap>> | `1` | `0` – `1` | das suchende Team wechselt jede Runde
+| <<cvar.vg_fun_hns_infect>> | `1` | `0` – `1` | gefundene Versteckte werden zu Suchern
+| <<cvar.vg_fun_hns_found_delay>> | `2000` | `0` – `10000` | ms vom Tod eines Versteckten bis "gefunden"
+| <<cvar.vg_fun_hns_seeker_respawn>> | `3000` | `0` – `30000` | ms, die ein toter Sucher wartet
+| <<cvar.vg_fun_hns_blind>> | `1` | `0` – `1` | Sucher sehen nichts, solange sich die anderen verstecken
+| <<cvar.vg_fun_hns_hider_speed>> | `110` | `50` – `200` | Tempo der Versteckten in Prozent
+| <<cvar.vg_fun_hns_seeker_speed>> | `100` | `50` – `200` | Tempo der Sucher in Prozent
+| <<cvar.vg_fun_hns_hider_tools>> | `0` | `0` – `1` | Versteckte behalten ihre Klassen-Werkzeuge
+| <<cvar.vg_fun_hns_hider_weapon>> | `knife` | ein Waffenkrieg-Wort (<<cvar.vg_fun_weaponwar>>) oder `class` | Ausrüstung der Versteckten
+| <<cvar.vg_fun_hns_seeker_weapon>> | `class` | `class` oder ein Waffenkrieg-Wort (<<cvar.vg_fun_weaponwar>>) | Ausrüstung der Sucher
+| <<cvar.vg_fun_hns_taunt>> | `1` | `0` – `3` | Lockrufe, Bit 1 Sound, Bit 2 Radar-Ping
+| <<cvar.vg_fun_hns_taunt_interval>> | `30` | `5` – `300` | Sekunden zwischen zwei Lockrufen
+| <<cvar.vg_fun_hns_taunt_start>> | `60` | `0` – `3600` | Sekunden Suche vor dem ersten Lockruf
+| <<cvar.vg_fun_hns_taunt_sound>> | `sound/world/rooster.wav` | ein Pfad `sound/...wav` oder `.ogg` | Lockruf-Sound
+| <<cvar.vg_fun_hns_ping_time>> | `3000` | `500` – `10000` | ms, die ein Radar-Ping sichtbar bleibt
+| <<cvar.vg_fun_hns_xp_find>> | `5` | `0` – `100` | XP pro gefundenem Versteckten
+| <<cvar.vg_fun_hns_xp_survive>> | `1` | `0` – `100` | XP pro überlebtem Intervall
+| <<cvar.vg_fun_hns_survive_interval>> | `30` | `5` – `600` | Sekunden pro Überlebensintervall
+| <<cvar.vg_fun_hns_xp_round>> | `10` | `0` – `100` | XP für jeden überlebenden Versteckten einer gewonnenen Runde
+| <<cvar.vg_fun_hns_xp_seekwin>> | `2` | `0` – `100` | XP für jeden Sucher, wenn alle gefunden sind
+| <<cvar.vg_fun_hns_bots>> | `1` | `0` – `2` | Omni-Bots `0` gekickt, `1` Sucher, `2` beide
+|===
 
 [[fun-mode-pack-info]]
 === Welche Features sind an?
@@ -2390,7 +2669,9 @@ Auch die Venom-Einstellungen (<<fun-mode-venom-settings>>) sind
 Map-Keys; die schreibgeschützte <<cvar.vg_fun_venom_available>> nicht. Dasselbe
 gilt für die Einstellungen der Stolperdraht-Minen
 (<<fun-mode-tripmines-settings>>, seit v0.15.0): Map-Keys, außer der
-schreibgeschützten <<cvar.vg_fun_tripmines_assets>>.
+schreibgeschützten <<cvar.vg_fun_tripmines_assets>>. Auch die
+Verstecken-Einstellungen (<<fun-mode-hns-settings>>, seit v0.16.0) sind
+Map-Keys, außer <<cvar.vg_fun_hns_taunt_sound>>.
 
 Eine Map kann *nie* <<cvar.vg_fun>> selbst setzen (sie kann keinen
 Cup-Server zum Fun-Server machen), auch nicht

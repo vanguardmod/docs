@@ -1,0 +1,42 @@
+// Source: vanguard fun mode Hide 'n Seek (v0.16.0):
+// src/game/bg_vg_hns.c (settings table: names, defaults, clamps; round
+// state machine, team assignment, respawn / damage rules, XP ticks),
+// src/game/g_vg_fun_hns.c (registration: CVAR_ARCHIVE through the fun
+// registry; rounds, infection, taunts, bots) and docs/VG_FUN_MODE.md
+// "Hide 'n Seek (v0.16.0)". Defaults and ranges are copied from the
+// settings table, which is the only place the game reads them from.
+[[cvar.vg_fun_hns_seekers,`vg_fun_hns_seekers`]]
+=== vg_fun_hns_seekers
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default     | `2`
+| Type        | int
+| Flags       | `CVAR_ARCHIVE`
+| Origin      | {vg-name}
+| In cup mode | ignored; Hide 'n Seek is off while <<cvar.vg_fun>> is `0`
+| Range       | `0` – `32` (clamped)
+| Since       | v0.16.0
+| Scope       | server
+|===
+
+*Pick mode* (`1` and more): at every round start this many players are moved to the seeking team, everybody else hides. The players who sought least often on this map are picked first (random among equals); at least one hider is always kept. *Team mode* (`0`): everybody keeps his team and the seeking team seeks; players moved by infection go back to their own team for the next round.
+
+A map can set this value (<<fun-mode-map-settings>>).
+
+More in <<fun-mode-hns>>.
+
+[[vg_fun_hns_seekers-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun_hns_seekers 0   // team against team
+----
+
+[[vg_fun_hns_seekers-see-also]]
+==== See also
+
+* <<cvar.vg_fun_hns>>
+* <<cvar.vg_fun_hns_seekerteam>>
+* <<cvar.vg_fun_hns_swap>>

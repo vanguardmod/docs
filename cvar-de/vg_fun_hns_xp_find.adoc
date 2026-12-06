@@ -1,0 +1,36 @@
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_hns_xp_find,`vg_fun_hns_xp_find`]]
+=== vg_fun_hns_xp_find
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert | `5`
+| Typ          | int (XP)
+| Flags        | `CVAR_ARCHIVE`
+| Herkunft     | {vg-name}
+| Im Cup-Mode  | ignoriert; Verstecken ist aus, solange <<cvar.vg_fun>> `0` ist
+| Wertebereich | `0` – `100` (begrenzt)
+| Seit         | v0.16.0
+| Bereich      | Server
+|===
+
+XP (Kampfgespür) für den Sucher, der einen Versteckten findet. Jede Verstecken-Belohnung ist Kampfgespür, die Sucher bekommen dadurch also keine besseren Waffen. `0` = keine.
+
+Eine Map kann diesen Wert setzen (<<fun-mode-map-settings>>).
+
+Mehr dazu in <<fun-mode-hns>>.
+
+[[vg_fun_hns_xp_find-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun_hns_xp_find 10
+----
+
+[[vg_fun_hns_xp_find-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun_hns_xp_survive>>
+* <<cvar.vg_fun_hns_xp_round>>
+* <<cvar.vg_fun_hns_xp_seekwin>>

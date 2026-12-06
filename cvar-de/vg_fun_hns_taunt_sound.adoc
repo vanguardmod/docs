@@ -1,0 +1,32 @@
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_hns_taunt_sound,`vg_fun_hns_taunt_sound`]]
+=== vg_fun_hns_taunt_sound
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert | `"sound/world/rooster.wav"`
+| Typ          | string
+| Flags        | `CVAR_ARCHIVE`
+| Herkunft     | {vg-name}
+| Im Cup-Mode  | ignoriert; Verstecken ist aus, solange <<cvar.vg_fun>> `0` ist
+| Wertebereich | ein Pfad `sound/...wav` oder `.ogg`
+| Seit         | v0.16.0
+| Bereich      | Server; Maps können ihn nicht setzen
+|===
+
+Der Lockruf-Sound (Bit `1` von <<cvar.vg_fun_hns_taunt>>). Standard: der Hahn aus W:ET, den jeder Client hat. Jede `.wav`- oder `.ogg`-Datei unter `sound/`, die die Clients haben; alles andere fällt auf den Hahn zurück. Maps können ihn nicht setzen (die Sounds wählt der Betreiber).
+
+Mehr dazu in <<fun-mode-hns>>.
+
+[[vg_fun_hns_taunt_sound-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun_hns_taunt_sound sound/osp/fight.wav
+----
+
+[[vg_fun_hns_taunt_sound-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun_hns_taunt>>

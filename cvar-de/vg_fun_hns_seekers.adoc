@@ -1,0 +1,36 @@
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_hns_seekers,`vg_fun_hns_seekers`]]
+=== vg_fun_hns_seekers
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert | `2`
+| Typ          | int
+| Flags        | `CVAR_ARCHIVE`
+| Herkunft     | {vg-name}
+| Im Cup-Mode  | ignoriert; Verstecken ist aus, solange <<cvar.vg_fun>> `0` ist
+| Wertebereich | `0` – `32` (begrenzt)
+| Seit         | v0.16.0
+| Bereich      | Server
+|===
+
+*Auswahl-Modus* (`1` und mehr): zu jedem Rundenstart kommen so viele Spieler ins suchende Team, alle anderen verstecken sich. Wer auf dieser Map am seltensten gesucht hat, ist zuerst dran (bei Gleichstand zufällig); mindestens ein Versteckter bleibt immer. *Team-Modus* (`0`): jeder behält sein Team und das suchende Team sucht; durch Ansteckung verschobene Spieler kehren zur nächsten Runde in ihr Team zurück.
+
+Eine Map kann diesen Wert setzen (<<fun-mode-map-settings>>).
+
+Mehr dazu in <<fun-mode-hns>>.
+
+[[vg_fun_hns_seekers-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun_hns_seekers 0   // team against team
+----
+
+[[vg_fun_hns_seekers-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun_hns>>
+* <<cvar.vg_fun_hns_seekerteam>>
+* <<cvar.vg_fun_hns_swap>>
