@@ -13,6 +13,12 @@ the release workflow uses it as the GitHub Release description.
 
 ## [Unreleased]
 
+### Changed
+
+- Chapter 3 (both editions): admin menu and FUN panel screenshots re-shot
+  with the mod v0.13.0 release build (media#14); no chat line, kill feed
+  or name shows through the menu window any more.
+
 ## [0.9.0] — 2026-12-06
 
 Describes mod v0.13.0 (fun-mode feature groups: explosives & projectiles,
