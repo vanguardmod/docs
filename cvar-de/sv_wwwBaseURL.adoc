@@ -17,7 +17,10 @@ es von dort zu holen. Damit das wirkt, muss <<cvar.sv_wwwDownload>> = `1` sein.
 
 Der HTTP-Server, auf den du hier verweist, sollte dasselbe `vanguard/`-Layout
 spiegeln (und alle eigenen `etmain/`-Inhalte, die du anbietest), damit eine Anfrage
-nach `vanguard/vanguard-vX.Y.Z.pk3` auf eine echte Datei zeigt. Einfaches
+nach `vanguard/vanguard_vX.Y.Z.pk3` auf eine echte Datei zeigt, genau so
+geschrieben wie die Datei auf dem Gameserver (Groß-/Kleinschreibung zählt).
+Die URL ohne abschließendes `/` schreiben; die Engine hängt es an. HTTPS
+funktioniert. Anleitung: <<fastdl>>. Einfaches
 Hosting statischer Dateien (Apache, nginx, S3) genügt — ein spezielles,
 {etl-name}-fähiges Backend ist nicht nötig.
 
@@ -28,7 +31,7 @@ Hosting statischer Dateien (Apache, nginx, S3) genügt — ein spezielles,
 [source]
 ----
 set sv_wwwDownload 1
-set sv_wwwBaseURL  "http://example.org/etpaks"
+set sv_wwwBaseURL  "https://dl.example.org"
 ----
 
 [[_see_also_77]]

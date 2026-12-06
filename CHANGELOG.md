@@ -15,6 +15,15 @@ the release workflow uses it as the GitHub Release description.
 
 ### Added
 
+- Chapter 2 (both editions): new section "FastDL: fast downloads from a
+  web space" (`fastdl`) for any server admin: how the HTTP redirect works
+  (exact, case-sensitive names; the game server needs the identical
+  file), web space layout, the four server cvars with the reason for each
+  value (`sv_allowDownload 1` required, no trailing slash,
+  `sv_wwwDlDisconnected 0`, `sv_wwwFallbackURL` left empty,
+  `sv_wwwCheckPath` does not exist in ETLegacy), the custom map workflow
+  with the Pterodactyl egg's `FASTDL_URL` map sync (egg v1.1.0) and the
+  `maps.txt` manifest, and troubleshooting.
 - Chapter 5 and 6 (both editions): the Venom rotary gun of Fun Mode (mod
   v0.14.0): new section "The Venom rotary gun" (how players get it,
   settings, sound/heat/bots, required asset files), the twelve
@@ -134,6 +143,12 @@ the release workflow uses it as the GitHub Release description.
 
 ### Fixed
 
+- Cvar pages `sv_wwwDownload` and `sv_wwwBaseURL` (both editions): HTTPS
+  works (not only plain HTTP); a failed HTTP download falls back to the UDP
+  download (the old text tied that to `sv_wwwDlDisconnected`, which it is
+  not); the mod PK3 is named `vanguard_vX.Y.Z.pk3`; names are
+  case-sensitive and the URL has no trailing slash; both link to the new
+  FastDL section.
 - All outputs, both editions: a cross-reference to a cvar or command
   showed the section number ("Section 6.3.117" / "Abschnitt 6.3.117")
   instead of the name, in every cvar table, the chapters and Appendix B;
