@@ -344,6 +344,38 @@ Logs bleiben erhalten. Zum Profilwechsel `SERVER_PROFILE` ändern und neu
 installieren. Variablen, Dateizuständigkeiten und Fehlersuche beschreibt das
 README des Repositorys.
 
+// AUTO_UPDATE: Egg v1.1.0 (vanguardmod/pterodactyl, README "Aktualisieren").
+[[pterodactyl-auto-update]]
+==== Automatische Updates beim Neustart
+
+Seit Egg v1.1.0 braucht ein neues {vg-name}-Release keine Neuinstallation
+mehr. Mit `AUTO_UPDATE=1` (Standard) und `VG_VERSION=latest` fragt jeder
+Start des Servers zuerst GitHub nach dem neuesten Release:
+
+* Ein neueres Release wird heruntergeladen, gegen die SHA-256-Prüfsumme
+  geprüft, die GitHub für die Release-Datei veröffentlicht, und
+  eingetauscht (Mod-pk3, Spielmodule, Omni-bot-Laufzeit). Die Konsole
+  meldet `auto-update: update v0.13.1 -> v0.14.0` oder `... is up to date`.
+* Die ersetzten Dateien wandern nach `.vg-previous/` im Serverordner, eine
+  Version tief, für ein Zurückrollen von Hand. Sie verlassen `vanguard/`
+  absichtlich: ein altes pk3 dort bliebe im Suchpfad des Pure-Servers.
+* Die offiziellen Profildateien (`cup`, `fun`, `insanity`, nie `custom`)
+  werden aufgefrischt, wenn das Profil-Repository einen neuen Commit hat.
+* `local.cfg`, die Passwörter, die Admin-Datenbank und die
+  Omni-bot-Einstellungen werden nie angefasst. Jeder Fehler (GitHub nicht
+  erreichbar, falsche Prüfsumme, Platte voll) erzeugt nur eine Warnung,
+  und der Server startet mit der installierten Version; die Prüfung gibt
+  nach wenigen Sekunden auf.
+* Ein festgelegtes `VG_VERSION` aktualisiert nie. `AUTO_UPDATE=0` stellt
+  das alte Verhalten wieder her (Updates nur bei Neuinstallation). Die
+  {etl-name}-Engine selbst wird weiterhin nur durch eine Neuinstallation
+  aktualisiert.
+
+Ein täglicher Neustart über die *Schedules* des Panels hält einen Server
+aktuell. Mit FastDL (<<fastdl>>) bleiben die vorherigen Mod-Versionen eine
+Weile auf dem Webspace, damit Spieler auf einem noch nicht neu gestarteten
+Server weiterhin dessen Version bekommen.
+
 [[fastdl]]
 == FastDL: schnelle Downloads von einem Webspace
 
