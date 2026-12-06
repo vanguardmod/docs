@@ -787,6 +787,18 @@ gilt für Schusswaffen, Panzerfaust, Mörser und Flammenwerfer; Granaten
 nur mit <<cvar.vg_fun_infiniteammo_explosives>>. Klassenwerkzeuge wie
 Packs, Minen und Dynamit begrenzt stattdessen der Ladebalken.
 
+// Animation from https://github.com/vanguardmod/media (gifs/fun-modes-infinite-ammo.gif); how it was
+// recorded is in gifs/INDEX.md (rig F, v0.13.0 release, bots only). The PDF cannot animate, so it shows
+// a still frame of the GIF (fun-modes-infinite-ammo-still.png) with a note pointing to the HTML/online version.
+ifdef::backend-pdf[]
+.5,5 Sekunden Dauerfeuer mit `vg_fun_infiniteammo 3`: der Munitionszähler (unten links) bleibt bei 30/90, kein Nachladen Animation in der HTML-/Online-Version.
+image::fun-modes-infinite-ammo-still.png[Unendlich Munition,pdfwidth=80%]
+endif::[]
+ifndef::backend-pdf[]
+.5,5 Sekunden Dauerfeuer mit `vg_fun_infiniteammo 3`: der Munitionszähler (unten links) bleibt bei 30/90, kein Nachladen
+image::fun-modes-infinite-ammo.gif[Unendlich Munition]
+endif::[]
+
 [[fun-mode-no-charge]]
 === Keine Ladekosten
 
@@ -846,6 +858,18 @@ gibt 2 XP pro 100 Schaden an Gegnern, im Skill der Waffe.
 nutzen, sobald sie das Skill-Level hat: `1` die Splitterschutzweste,
 `2` die Gegnererkennung mit dem Fernglas, `4` die schnellere
 MG-Abkühlung.
+
+// Animation from https://github.com/vanguardmod/media (gifs/fun-modes-damage-xp.gif); how it was
+// recorded is in gifs/INDEX.md (rig F, v0.13.0 release, bots only). The PDF cannot animate, so it shows
+// a still frame of the GIF (fun-modes-damage-xp-still.png) with a note pointing to the HTML/online version.
+ifdef::backend-pdf[]
+.Mit `vg_fun_damagexp 100` bringt jeder Treffer am Gegner sofort XP (die „XP damage“-Einblendungen), der XP-Zähler unten links steigt, und die Skill-Level ziehen nach Animation in der HTML-/Online-Version.
+image::fun-modes-damage-xp-still.png[XP für Schaden,pdfwidth=80%]
+endif::[]
+ifndef::backend-pdf[]
+.Mit `vg_fun_damagexp 100` bringt jeder Treffer am Gegner sofort XP (die „XP damage“-Einblendungen), der XP-Zähler unten links steigt, und die Skill-Level ziehen nach
+image::fun-modes-damage-xp.gif[XP für Schaden]
+endif::[]
 
 // Source: vanguard fun group D (v0.13.0): src/game/g_vg_fun_d.c (cvars,
 // clamps), g_vg_fun_playdead.c, g_vg_fun_poison.c, g_vg_fun_dogtags.c,
@@ -1247,6 +1271,18 @@ Mörsergranaten.
   <<cvar.vg_fun_vulnerable_delay>> ms, mit seinem normalen Schaden.
   Scharfes Dynamit, das auf einem Objective zerschossen wird, zerstört
   das Objective; darum hat es ein eigenes Bit.
+
+// Animation from https://github.com/vanguardmod/media (gifs/fun-modes-shootable.gif); how it was
+// recorded is in gifs/INDEX.md (rig F, v0.13.0 release, bots only). The PDF cannot animate, so it shows
+// a still frame of the GIF (fun-modes-shootable-still.png) with a note pointing to the HTML/online version.
+ifdef::backend-pdf[]
+.Ein Satchel am Boden, mit der MP beschossen (Bit `16` von `vg_fun_vulnerable`): er geht ohne Zünder hoch Animation in der HTML-/Online-Version.
+image::fun-modes-shootable-still.png[Beschießbare Projektile,pdfwidth=80%]
+endif::[]
+ifndef::backend-pdf[]
+.Ein Satchel am Boden, mit der MP beschossen (Bit `16` von `vg_fun_vulnerable`): er geht ohne Zünder hoch
+image::fun-modes-shootable.gif[Beschießbare Projektile]
+endif::[]
 
 [[fun-mode-dynamite]]
 ==== Dynamit: Zündzeit und Kettenreaktionen

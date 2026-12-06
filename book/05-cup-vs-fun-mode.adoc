@@ -772,6 +772,18 @@ grenades only with <<cvar.vg_fun_infiniteammo_explosives>>. Class tools
 such as packs, mines and dynamite are limited by the charge bar
 instead.
 
+// Animation from https://github.com/vanguardmod/media (gifs/fun-modes-infinite-ammo.gif); how it was
+// recorded is in gifs/INDEX.md (rig F, v0.13.0 release, bots only). The PDF cannot animate, so it shows
+// a still frame of the GIF (fun-modes-infinite-ammo-still.png) with a note pointing to the HTML/online version.
+ifdef::backend-pdf[]
+.The trigger held for 5.5 s with `vg_fun_infiniteammo 3`: the ammo counter (bottom left) stays at 30/90, no reload Animation in the HTML/online version.
+image::fun-modes-infinite-ammo-still.png[Infinite ammo,pdfwidth=80%]
+endif::[]
+ifndef::backend-pdf[]
+.The trigger held for 5.5 s with `vg_fun_infiniteammo 3`: the ammo counter (bottom left) stays at 30/90, no reload
+image::fun-modes-infinite-ammo.gif[Infinite ammo]
+endif::[]
+
 [[fun-mode-no-charge]]
 === No charge cost
 
@@ -828,6 +840,18 @@ gives 2 XP per 100 damage to enemies, in the skill of the weapon.
 <<cvar.vg_fun_classmod_carry>> lets every class use three skill rewards
 once it has the skill level: `1` the flak jacket, `2` enemy recognition
 with binoculars, `4` the faster MG cooldown.
+
+// Animation from https://github.com/vanguardmod/media (gifs/fun-modes-damage-xp.gif); how it was
+// recorded is in gifs/INDEX.md (rig F, v0.13.0 release, bots only). The PDF cannot animate, so it shows
+// a still frame of the GIF (fun-modes-damage-xp-still.png) with a note pointing to the HTML/online version.
+ifdef::backend-pdf[]
+.Every hit on an enemy pays XP at once with `vg_fun_damagexp 100` (the "XP damage" popups), the XP counter bottom left climbs, and the skill levels follow Animation in the HTML/online version.
+image::fun-modes-damage-xp-still.png[XP for damage,pdfwidth=80%]
+endif::[]
+ifndef::backend-pdf[]
+.Every hit on an enemy pays XP at once with `vg_fun_damagexp 100` (the "XP damage" popups), the XP counter bottom left climbs, and the skill levels follow
+image::fun-modes-damage-xp.gif[XP for damage]
+endif::[]
 
 // Source: vanguard fun group D (v0.13.0): src/game/g_vg_fun_d.c (cvars,
 // clamps), g_vg_fun_playdead.c, g_vg_fun_poison.c, g_vg_fun_dogtags.c,
@@ -1214,6 +1238,18 @@ dynamite, `64` armed dynamite, `128` mortar shells.
   <<cvar.vg_fun_vulnerable_delay>> ms, with its normal damage. Armed
   dynamite blown up on an objective destroys the objective, which is
   why it has its own bit.
+
+// Animation from https://github.com/vanguardmod/media (gifs/fun-modes-shootable.gif); how it was
+// recorded is in gifs/INDEX.md (rig F, v0.13.0 release, bots only). The PDF cannot animate, so it shows
+// a still frame of the GIF (fun-modes-shootable-still.png) with a note pointing to the HTML/online version.
+ifdef::backend-pdf[]
+.A satchel charge on the floor, shot with an SMG (bit `16` of `vg_fun_vulnerable`): it blows up without the detonator Animation in the HTML/online version.
+image::fun-modes-shootable-still.png[Shootable projectiles,pdfwidth=80%]
+endif::[]
+ifndef::backend-pdf[]
+.A satchel charge on the floor, shot with an SMG (bit `16` of `vg_fun_vulnerable`): it blows up without the detonator
+image::fun-modes-shootable.gif[Shootable projectiles]
+endif::[]
 
 [[fun-mode-dynamite]]
 ==== Dynamite: fuse time and chain reactions
