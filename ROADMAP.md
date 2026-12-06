@@ -83,6 +83,7 @@ Changes per version: [`config-builder/CHANGELOG.md`](https://github.com/vanguard
 | [config-builder v0.9.1](https://github.com/vanguardmod/server-tools/releases/tag/config-builder-v0.9.1) | 2026-12-06 | Cvar search, greyed dependent cvars |
 | [config-builder v0.9.0](https://github.com/vanguardmod/server-tools/releases/tag/config-builder-v0.9.0) | 2026-12-06 | Mod v0.13.0 fun cvars, admin fun rights |
 | config-builder v0.4.0 – v0.8.1 | 2026-12-04 – 2026-12-05 | Release binaries for all platforms, all ETLegacy server cvars, English/German UI, admin system and levels file editor, fun-mode cvars, cup cvar rules |
+| [stats-shipper v0.1.0](https://github.com/vanguardmod/server-tools/releases/tag/stats-shipper-v0.1.0) | 2026-12-06 | Sends finished matches from `games.log` to vanguardmod.com (Linux x86_64/aarch64); systemd unit for the official servers |
 | `vanguard-update` | merged 2026-12-04 | Server updater, in the repository; no tagged release yet |
 
 ---
@@ -102,6 +103,8 @@ Mod **v0.15.0** and the manual / tool releases that go with it. Items are on
 | Official servers on the website home page | ✅ (staging), 🚧 manual | website#21, docs#107 |
 | Official servers (Cup, Fun, Insanity/War): server package | ✅ merged, ⬜ not deployed yet | server-tools#50, #53, #54, #55 |
 | Pterodactyl egg v1.1.0 (FastDL map sync, automatic updates) and image `ghcr.io/vanguardmod/gameserver` | ✅ released | pterodactyl#1–#4 |
+| Match stats: `VG_Player` GUID-hash line in games.log, stats-shipper, `POST /api/v1/matches`, egg v1.2.0 (`STATS_KEY`), manual section | ✅ merged / released (egg v1.2.0, stats-shipper v0.1.0; website in staging) | vanguard#107, server-tools#59, website#28, pterodactyl#5, docs#112 |
+| Match winner line `VG_Match` in games.log (exact winner for objective maps) | 🚧 | vanguard#109 |
 | FastDL upload of release pk3s and the maps manifest | ✅ | vanguard#98 |
 
 ---
