@@ -39,7 +39,7 @@ the release workflow uses it as the GitHub Release description.
 
 - Chapter 5 (both editions): dog tags - the allied tag is now described
   as light grey-green (wahke brightened its texture for visibility in
-  shadow, vanguard fix/dogtag-allied-visibility), and the own-tag rule
+  shadow, vanguard#95), and the own-tag rule
   says explicitly that it holds after a team switch too (the mod's
   pickup now checks the victim's identity before the team); the still
   `fun-modes-dog-tag-model.png` is re-shot with the new allied texture.
