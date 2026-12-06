@@ -1,0 +1,43 @@
+// Source: vanguard fun mode, trip mines (v0.15.0):
+// src/game/bg_vg_tripmine.c (vg_tm_settings: names, defaults, clamps;
+// gate, wall and wire verdicts, limits, asset list),
+// src/game/g_vg_fun_tripmine.c (registration: CVAR_ARCHIVE through the
+// fun registry, placement, trigger, defuse) and docs/VG_FUN_MODE.md
+// "Trip mines (v0.15.0)". Defaults and ranges are copied from the
+// settings table, which is the only place the game reads them from.
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_tripmines_per_player,`vg_fun_tripmines_per_player`]]
+=== vg_fun_tripmines_per_player
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert | `2`
+| Typ          | int
+| Flags        | `CVAR_ARCHIVE`
+| Herkunft     | {vg-name}
+| Im Cup-Mode  | ignoriert; Stolperdraht-Minen sind aus, solange <<cvar.vg_fun>> `0` ist
+| Wertebereich | `1` – `20` (begrenzt)
+| Seit         | v0.15.0
+| Bereich      | Server
+|===
+
+Aktive Minen pro Spieler: genug für eine Vorder- und eine Hintertür. Eine weitere wird mit "Du hast schon 2 Stolperdraht-Minen (das Limit)." abgelehnt und kostet nichts. Eine eingesammelte, entschärfte oder explodierte Mine gibt den Platz wieder frei.
+
+Eine Map kann diesen Wert setzen (<<fun-mode-map-settings>>).
+
+Mehr dazu in <<fun-mode-tripmines>>.
+
+[[vg_fun_tripmines_per_player-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun_tripmines_per_player 3
+----
+
+[[vg_fun_tripmines_per_player-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_tripmines>>
+* <<cvar.vg_fun_tripmines_per_team>>

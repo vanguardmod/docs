@@ -1,0 +1,41 @@
+// Source: vanguard fun mode, trip mines (v0.15.0):
+// src/game/bg_vg_tripmine.c (vg_tm_settings: names, defaults, clamps;
+// gate, wall and wire verdicts, limits, asset list),
+// src/game/g_vg_fun_tripmine.c (registration: CVAR_ARCHIVE through the
+// fun registry, placement, trigger, defuse) and docs/VG_FUN_MODE.md
+// "Trip mines (v0.15.0)". Defaults and ranges are copied from the
+// settings table, which is the only place the game reads them from.
+[[cvar.vg_fun_tripmines_charge,`vg_fun_tripmines_charge`]]
+=== vg_fun_tripmines_charge
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default     | `50`
+| Type        | int (percent)
+| Flags       | `CVAR_ARCHIVE`
+| Origin      | {vg-name}
+| In cup mode | ignored; trip mines are off while <<cvar.vg_fun>> is `0`
+| Range       | `0` – `100` (clamped)
+| Since       | v0.15.0
+| Scope       | server
+|===
+
+How much of the class charge bar one mine costs, in percent of a full bar (`0` = free; the default is the stock landmine's half bar). The engineer's level-2 skill makes it cheaper, as for the landmine. A refused placement costs nothing. The player's movement prediction uses the same value, so the bar on screen agrees with the server.
+
+A map can set this value (<<fun-mode-map-settings>>).
+
+More in <<fun-mode-tripmines>>.
+
+[[vg_fun_tripmines_charge-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun_tripmines_charge 25
+----
+
+[[vg_fun_tripmines_charge-see-also]]
+==== See also
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_tripmines>>

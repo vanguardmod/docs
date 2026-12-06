@@ -1,0 +1,43 @@
+// Source: vanguard fun mode, trip mines (v0.15.0):
+// src/game/bg_vg_tripmine.c (vg_tm_settings: names, defaults, clamps;
+// gate, wall and wire verdicts, limits, asset list),
+// src/game/g_vg_fun_tripmine.c (registration: CVAR_ARCHIVE through the
+// fun registry, placement, trigger, defuse) and docs/VG_FUN_MODE.md
+// "Trip mines (v0.15.0)". Defaults and ranges are copied from the
+// settings table, which is the only place the game reads them from.
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_tripmines_damage,`vg_fun_tripmines_damage`]]
+=== vg_fun_tripmines_damage
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert | `250`
+| Typ          | int
+| Flags        | `CVAR_ARCHIVE`
+| Herkunft     | {vg-name}
+| Im Cup-Mode  | ignoriert; Stolperdraht-Minen sind aus, solange <<cvar.vg_fun>> `0` ist
+| Wertebereich | `1` – `1000` (begrenzt)
+| Seit         | v0.15.0
+| Bereich      | Server
+|===
+
+Explosionsschaden an der Mine (die Standard-Landmine hat 250). Die Explosion sitzt an der Mine, 4 Einheiten vor der Wand, und nimmt bis <<cvar.vg_fun_tripmines_radius>> ab. Wer einen langen Draht weit weg von der Mine berührt, bekommt deshalb nur einen Teil ab, und Deckung zwischen ihm und der Mine (eine Kiste, eine Säule) hält sie auf wie bei jeder Explosion.
+
+Eine Map kann diesen Wert setzen (<<fun-mode-map-settings>>).
+
+Mehr dazu in <<fun-mode-tripmines>>.
+
+[[vg_fun_tripmines_damage-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun_tripmines_damage 150
+----
+
+[[vg_fun_tripmines_damage-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_tripmines>>
+* <<cvar.vg_fun_tripmines_radius>>

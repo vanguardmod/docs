@@ -640,6 +640,8 @@ image::menus-adminfun-l3-en.png[FUN panel with two commands,pdfwidth=100%]
 // (WEAPON WAR / INSANITY rows), src/ui/ui_vg_admin.c (vgadm_war state),
 // docs/ADMIN.md "FUN panel rows". Screenshot from
 // https://github.com/vanguardmod/media (menus/menus-adminfun-war-*).
+// v0.15.0: TRIP MINES button in the free 7th slot of insanity row 2
+// (vg_adminfun.menu, `!insanity tripmines`); the screenshot predates it.
 [[admin-fun-panel-war]]
 ==== Weapon war and insanity rows (since v0.14.0)
 
@@ -651,7 +653,8 @@ Since mod v0.14.0 the FUN panel has two more rows for
   that runs is framed in green.
 * **INSANITY (click to switch on/off):** one button per switch (INSTANT
   SPAWN, AMMO, NO CHARGE, MORTAR CAM, ROCKET CAM, GUIDED, HOMING, DOG
-  TAGS, POISON NEEDLE, KILLER HP, KICK, KILLER CAM). A click sends
+  TAGS, POISON NEEDLE, KILLER HP, KICK, KILLER CAM; since v0.15.0 also
+  TRIP MINES). A click sends
   `!insanity <name> on` or `off`, depending on its state; switches that
   are on are framed in green.
 

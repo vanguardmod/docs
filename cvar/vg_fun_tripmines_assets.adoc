@@ -1,0 +1,53 @@
+// Source: vanguard fun mode, trip mines (v0.15.0):
+// src/game/g_vg_fun_tripmine.c (vg_FunTripmine_RegisterCvars registers it
+// CVAR_ROM outside the fun registry; vg_FunTripmine_Init writes it once per
+// map from vg_TM_AssetsSummary) and src/game/bg_vg_tripmine.c (vg_tm_assets:
+// which files count as required). Read-only status value, documented like
+// vg_fun_venom_available. Unlike that flag it gates nothing: every trip
+// mine piece has its own stock stand-in in cgame, so the count only tells
+// the operator how much of the own artwork is installed.
+[[cvar.vg_fun_tripmines_assets,`vg_fun_tripmines_assets`]]
+=== vg_fun_tripmines_assets
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default     | `0/0`; set by the server at every map start
+| Type        | string (`have/total`), read-only
+| Flags       | `CVAR_ROM`
+| Origin      | {vg-name}
+| In cup mode | still set at map start; trip mines stay off while <<cvar.vg_fun>> is `0`
+| Since       | v0.15.0
+| Scope       | server
+|===
+
+Read-only, set by the server: how many of the required own trip mine
+files the server found at map start, written as `have/total`, for
+example `1/8`. The list is in <<fun-mode-tripmines-assets>>.
+
+Unlike <<cvar.vg_fun_venom_available>> this value switches nothing:
+every missing piece has a stand-in from the stock game, so trip mines
+work on every install, and they look nicer piece by piece as own files
+arrive. It is not a setting: `set vg_fun_tripmines_assets 8/8` fails
+with `vg_fun_tripmines_assets is read only`, and a map cannot set it.
+
+On a fun server with `developer 1` the server also logs the required
+and the optional count once per map:
+
+[source,console]
+----
+VG_Tripmine: own assets 1/8 required, 2/5 optional (missing pieces use stock ET stand-ins)
+----
+
+[[vg_fun_tripmines_assets-example]]
+==== Example
+
+[source,console]
+----
+vg_fun_tripmines_assets
+----
+
+[[vg_fun_tripmines_assets-see-also]]
+==== See also
+
+* <<cvar.vg_fun_tripmines>>
+* <<fun-mode-tripmines-assets>>

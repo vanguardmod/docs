@@ -236,6 +236,7 @@ left-handed), so they never collide with a stock key:
 | Give Adrenaline | <<cmd.vg_adrenother,`vg_adrenother`>> | `KP_STAR` | <<cvar.vg_fun_adrenshare>> bit 2, as a medic
 | Throw Knife | <<cmd.vg_throwknife,`vg_throwknife`>> | `MOUSE4` | <<cvar.vg_fun_throwknives>>
 | Play Dead | <<cmd.vg_playdead,`vg_playdead`>> | `KP_SLASH` | <<cvar.vg_fun_playdead>>
+| Trip Mine | <<cmd.vg_tripmine,`vg_tripmine`>> | - | <<cvar.vg_fun_tripmines>> (engineers by default)
 | Use (Activate) | `+activate` (stock) | stock `F` | always
 | Active Fun Features | <<cmd.vg_funinfo,`vg_funinfo`>> | `F5` | always
 | Dog Tags | <<cmd.vg_dogtags,`vg_dogtags`>> | `F6` | <<cvar.vg_fun_dogtags>>

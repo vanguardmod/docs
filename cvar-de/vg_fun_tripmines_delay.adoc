@@ -1,0 +1,43 @@
+// Source: vanguard fun mode, trip mines (v0.15.0):
+// src/game/bg_vg_tripmine.c (vg_tm_settings: names, defaults, clamps;
+// gate, wall and wire verdicts, limits, asset list),
+// src/game/g_vg_fun_tripmine.c (registration: CVAR_ARCHIVE through the
+// fun registry, placement, trigger, defuse) and docs/VG_FUN_MODE.md
+// "Trip mines (v0.15.0)". Defaults and ranges are copied from the
+// settings table, which is the only place the game reads them from.
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_tripmines_delay,`vg_fun_tripmines_delay`]]
+=== vg_fun_tripmines_delay
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert | `500`
+| Typ          | int (ms)
+| Flags        | `CVAR_ARCHIVE`
+| Herkunft     | {vg-name}
+| Im Cup-Mode  | ignoriert; Stolperdraht-Minen sind aus, solange <<cvar.vg_fun>> `0` ist
+| Wertebereich | `0` – `5000` (begrenzt)
+| Seit         | v0.15.0
+| Bereich      | Server
+|===
+
+Millisekunden vom Klick (ein Gegner hat den Draht berührt) bis zur Explosion. Eine halbe Sekunde reicht einem sprintenden Gegner für etwa einen Meter, Aufmerksamkeit lohnt sich also, ohne dass die Mine nutzlos wird. `0` explodiert sofort. Eine ausgelöste Mine lässt sich nicht mehr entschärfen. Eine pausierte Partie hält eine laufende Verzögerung an; der Rest läuft nach der Pause weiter.
+
+Eine Map kann diesen Wert setzen (<<fun-mode-map-settings>>).
+
+Mehr dazu in <<fun-mode-tripmines>>.
+
+[[vg_fun_tripmines_delay-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun_tripmines_delay 0   // no warning, instant blast
+----
+
+[[vg_fun_tripmines_delay-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_tripmines>>
+* <<cvar.vg_fun_tripmines_arm>>

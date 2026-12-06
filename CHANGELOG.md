@@ -15,6 +15,18 @@ the release workflow uses it as the GitHub Release description.
 
 ### Added
 
+- Chapter 5, 6 and 7 (both editions): trip mines of Fun Mode (mod
+  v0.15.0): new section "Trip mines" (`fun-mode-tripmines`, with
+  `-place`, `-trigger`, `-settings`, `-assets`) on placing, wire, blast,
+  defusing, settings with defaults and the per-piece asset stand-ins;
+  twelve cvar pages `vg_fun_tripmines*` (eleven settings and the
+  read-only `vg_fun_tripmines_assets`), the command page `vg_tripmine`
+  (`cmd.vg_tripmine`), the rows in the locked sub-cvars table, the
+  `!insanity` switch `tripmines`, the map-settings key note, the
+  key-bindings line "Trip Mine" (chapter 2) and the TRIP MINES button
+  of the admin FUN panel (chapter 3). The section leaves a marked slot
+  for screenshots, which follow separately.
+
 - Chapter 2 (both editions): new subsection "Key bindings"
   (`key-bindings`) for players, mod v0.15.0 (vanguard#99): the
   Options → Controls → VANGUARDMOD page, how binding works (mouse and

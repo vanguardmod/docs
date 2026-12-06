@@ -1,0 +1,41 @@
+// Source: vanguard fun mode, trip mines (v0.15.0):
+// src/game/bg_vg_tripmine.c (vg_tm_settings: names, defaults, clamps;
+// gate, wall and wire verdicts, limits, asset list),
+// src/game/g_vg_fun_tripmine.c (registration: CVAR_ARCHIVE through the
+// fun registry, placement, trigger, defuse) and docs/VG_FUN_MODE.md
+// "Trip mines (v0.15.0)". Defaults and ranges are copied from the
+// settings table, which is the only place the game reads them from.
+[[cvar.vg_fun_tripmines_wire_visible,`vg_fun_tripmines_wire_visible`]]
+=== vg_fun_tripmines_wire_visible
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default     | `1`
+| Type        | int
+| Flags       | `CVAR_ARCHIVE`
+| Origin      | {vg-name}
+| In cup mode | ignored; trip mines are off while <<cvar.vg_fun>> is `0`
+| Range       | `0` – `1` (clamped)
+| Since       | v0.15.0
+| Scope       | server
+|===
+
+Whether enemies see the wire. `1`: they see the thin wire (fair, but easy to miss); `0`: they have to spot the mine on the wall. The own team and spectators always see the wire once the mine is armed.
+
+A map can set this value (<<fun-mode-map-settings>>).
+
+More in <<fun-mode-tripmines>>.
+
+[[vg_fun_tripmines_wire_visible-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun_tripmines_wire_visible 0
+----
+
+[[vg_fun_tripmines_wire_visible-see-also]]
+==== See also
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_tripmines>>

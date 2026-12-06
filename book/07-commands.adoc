@@ -22,7 +22,7 @@ this chapter; finer-grained levels exist only for the `!` commands of
 the admin system. Two
 {vg-name} commands can also be typed by players in their own console:
 `/wg_status` (everyone) and `/wg_players` (logged-in referees only),
-`vg_throwknife`, `/vg_funinfo`, `/vg_playdead`, `/vg_dogtags`, `/vg_drop` and `/vg_adrenother` are player commands for fun servers,
+`vg_throwknife`, `/vg_funinfo`, `/vg_playdead`, `/vg_dogtags`, `/vg_drop`, `/vg_adrenother` and `/vg_tripmine` are player commands for fun servers,
 `/vg_killercam` and `/vg_missilecam` switch the player's own fun cameras (all of them can be bound in *Options → Controls → VANGUARDMOD*, <<key-bindings>>),
 `/vg_link` links a player to a website account, and admins open the
 in-game admin menu with `/vg_adminmenu` (<<cmd.vg_adminmenu>>) and the
@@ -69,6 +69,8 @@ include::../cmd/vg_playdead.adoc[]
 include::../cmd/vg_status.adoc[]
 
 include::../cmd/vg_throwknife.adoc[]
+
+include::../cmd/vg_tripmine.adoc[]
 
 include::../cmd/wg_banlist_refresh.adoc[]
 
