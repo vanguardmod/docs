@@ -1213,6 +1213,54 @@ endif::[]
 .The two dog tags in the game: Axis (left) and Allies (right), hovering upright
 image::fun-modes-dog-tag-model.png[Axis and Allied dog tag,pdfwidth=80%]
 
+// Source: vanguard feat/dogtag-stats (mod v0.15.0): the server sends the
+// per-map counts in an extra server command and an optional configstring
+// key, and only while vg_fun and vg_fun_dogtags are both 1; the cgame adds
+// the scoreboard column, the stats line and the award from that data.
+// Nothing of this exists in cup mode, so cup scoreboards stay stock.
+[[fun-mode-pack-dogtags-stats]]
+==== Dog tags in the player stats
+
+Since mod v0.15.0 the collected tags also show up where players look at
+their stats. All of it appears only while <<cvar.vg_fun>> and
+<<cvar.vg_fun_dogtags>> are both `1`; with the feature off nothing
+changes and the server sends no extra data. The counts are per map,
+like the tally of <<cmd.vg_dogtags,`/vg_dogtags`>>.
+
+* **Scoreboard (kbd:[TAB]):** a new column *Tags* sits between the
+  class/rank icons and XP and shows how many enemy tags each player has
+  collected on this map. The name column gets a little narrower while
+  the column is shown.
+* **Weapon stats** (the `+stats` key, the end-of-round stats and the
+  console text of `/wstats` and `/statsall`): a line under rank and XP,
++
+[source,console]
+----
+Dog tags: 7   Denied: 1
+----
+* **End-of-match awards:** the intermission (debriefing) screen gets
+  the award *Soul Collector* for the player with the most collected
+  tags, after the stock awards. A tie goes to the player with more
+  denied tags, then to the lower client number. If nobody collected a
+  tag, there is no award.
+
+The `VG_DogTag: ranking ...` top-3 line at the intermission and
+<<cmd.vg_dogtags,`/vg_dogtags`>> stay as they are. For server admins
+and stats tools the game log gets one line per player at the end of the
+match (<<stats-endpoints-dogtag-log>>).
+
+// Stills from https://github.com/vanguardmod/media (fun-modes/fun-modes-dogtag-*.png,
+// media PR #29); the German edition uses the -de variants taken with the German client.
+// The scoreboard shot is wide and flat, so it gets the full page width in the PDF.
+.Scoreboard with the dog tag column *Tags* between the class/rank icons and XP
+image::fun-modes-dogtag-scoreboard.png[Scoreboard with the Tags column,pdfwidth=100%]
+
+.Weapon stats (`+stats`): the line "Dog tags: 1   Denied: 0" under rank and XP
+image::fun-modes-dogtag-stats.png[Weapon stats with the dog tag line,pdfwidth=60%]
+
+.End-of-match awards: *Soul Collector* is the last line of the roll of honor
+image::fun-modes-dogtag-award.png[Roll of honor with the Soul Collector award,pdfwidth=70%]
+
 [[fun-mode-pack-hurtspeed]]
 === Wounded players are slower
 

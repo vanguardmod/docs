@@ -1244,6 +1244,50 @@ Der eigene Endpoint unter {vg-website} ist das maßgebliche Ziel für Cup-Stats.
 Serveradmins, die reine Fun-Mode-Server betreiben, können zusätzlich
 beliebig viele Endpoints von Drittanbietern ansteuern.
 
+// Source: vanguard feat/dogtag-stats (mod v0.15.0), src/game/g_vg_fun_dogtags.c:
+// the block is written with G_LogPrintf at the start of the intermission,
+// so it is plain games.log output that works today, independent of the
+// stats dispatcher designed above. It sits here because this section is
+// where the manual documents log lines meant for stats tools.
+// German counterpart of the English subsection; keep the id equal.
+[[stats-endpoints-dogtag-log]]
+=== Hundemarken-Statistik im Game-Log
+
+Auf einem Fun-Server mit eingeschalteter <<cvar.vg_fun_dogtags>> (ab
+Mod v0.15.0) bekommt das Game-Log (<<cvar.g_log>>) am Ende jedes
+Matches, zu Beginn der Intermission, einen Hundemarken-Block: eine Zeile
+pro Spieler bei Achse oder Alliierten, danach eine Abschlusszeile. Jede
+Zeile beginnt mit dem üblichen Zeitstempel des Logs, der hier
+weggelassen ist:
+
+[source]
+----
+VG_DogTag: stats client=<clientNum> team=<axis|allies> collected=<n> denied=<n> guid=<guid> mode=fun name=<player name>
+VG_DogTag: stats end players=<number of stats lines>
+----
+
+* `collected` und `denied` zählen nur diese Map: Ein Map-Wechsel oder
+  `map_restart` setzt sie zurück, und beide werden auf `0` – `9999`
+  begrenzt. Ein Spieler, der vor dem Ende gegangen ist, fehlt;
+  Zuschauer fehlen ebenfalls.
+* `guid` ist der 64-stellige Hex-Wert `guid_sha256`, derselbe Schlüssel,
+  den {wg-name} und <<cmd.vg_link,`/vg_link`>> verwenden; `bot` für Bots,
+  `-` für einen Spieler ohne gültige `cl_guid`.
+* `name` ist das letzte Feld und reicht bis zum Zeilenende, ein Name mit
+  Leerzeichen braucht also keine Anführungszeichen.
+* `players` in der Abschlusszeile ist die Zahl der Statistikzeilen davor;
+  so erkennt ein Parser einen vollständigen Block und ein abgeschnittenes
+  Log.
+
+Die Zeilen gibt es nur, solange <<cvar.vg_fun>> und
+<<cvar.vg_fun_dogtags>> `1` sind. Die Zeilen `VG_DogTag:
+confirm|deny|ranking ...` (<<cmd.vg_dogtags>>) bleiben unverändert. Die
+Fun-Rangliste auf der Website kann Hundemarken aus diesen Zeilen
+anzeigen. Im Spiel erreichen die Zählungen die Clients über ein
+zusätzliches Server-Kommando und einen optionalen Configstring-Schlüssel,
+ebenfalls nur bei eingeschalteter Funktion; ältere Client-Module
+ignorieren beides (<<fun-mode-pack-dogtags-stats>>).
+
 [[_wolfguard_server_registration]]
 == WolfGuard-Serverregistrierung
 
