@@ -12,13 +12,14 @@
 |===
 
 Aktiviert den HTTP-Redirect-Weg des Auto-Download-Systems. Bei `1` weist
-der Server einen Client, dem ein Pak fehlt, an, die Datei über einfaches
-HTTP von der URL in <<cvar.sv_wwwBaseURL>> zu holen, statt sie über den
-langsamen UDP-Kanal im Spielprotokoll zu streamen.
+der Server einen Client, dem ein Pak fehlt, an, die Datei über
+HTTP oder HTTPS von der URL in <<cvar.sv_wwwBaseURL>> zu holen, statt sie über den
+langsamen UDP-Kanal im Spielprotokoll zu streamen. Anleitung: <<fastdl>>.
 
 Das erfordert <<cvar.sv_allowDownload>> = `1` und eine funktionierende
-<<cvar.sv_wwwBaseURL>>. Schlägt der HTTP-Abruf fehl, fällt die Engine auf
-UDP zurück, sofern <<cvar.sv_wwwDlDisconnected>> nicht gesetzt ist.
+<<cvar.sv_wwwBaseURL>>. Schlägt der HTTP-Abruf fehl, fällt der Client auf
+den normalen UDP-Download vom Server zurück (außer `sv_wwwFallbackURL` ist
+gesetzt; das schickt ihn stattdessen auf eine Webseite und beendet sein Spiel).
 
 [[_examples_23]]
 ==== Beispiele
@@ -28,7 +29,7 @@ UDP zurück, sofern <<cvar.sv_wwwDlDisconnected>> nicht gesetzt ist.
 ----
 set sv_allowDownload  1
 set sv_wwwDownload    1
-set sv_wwwBaseURL     "http://example.org/etpaks"
+set sv_wwwBaseURL     "https://dl.example.org"
 ----
 
 [[_see_also_76]]

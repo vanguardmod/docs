@@ -169,9 +169,9 @@ image::menus-changelog-newest.png[Changelog,pdfwidth=85%]
 
 [TIP]
 ====
-A first-time download is faster from a HTTP redirect (`sv_wwwDownload`,
-`sv_wwwBaseURL`). If you mirror your PK3s on a web server you should set
-these — UDP-only auto-download is slow.
+A first-time download is much faster from a web space (FastDL,
+`sv_wwwDownload` and `sv_wwwBaseURL`); UDP-only auto-download is slow.
+See <<fastdl>>.
 ====
 
 [[client-language]]
@@ -340,6 +340,142 @@ pinned number such as `2.86.2` and `0.13.1`). `vanguard/local.cfg`, the
 admin database, the {wg-name} files and the logs are kept. To switch the
 profile, change `SERVER_PROFILE` and reinstall. Variables, file ownership and
 troubleshooting are described in the repository's README.
+
+[[fastdl]]
+== FastDL: fast downloads from a web space
+
+A player who misses a PK3 (a new {vg-name} version, a custom map)
+downloads it from the game server itself, through the game's UDP channel
+at a few hundred KB/s; a 20 MB mod PK3 takes minutes. With *FastDL* the
+server redirects the client to a web space instead, and the client fetches
+the file over HTTP or HTTPS at full speed. Any static web hosting works
+(a subdomain of an ordinary web package, Apache, nginx, object storage);
+no PHP and no {etl-name}-aware backend is needed.
+
+[[fastdl-how]]
+=== How it works
+
+When a client asks for a missing file, for example `etmain/mymap.pk3`,
+the server answers with the URL `<sv_wwwBaseURL>/etmain/mymap.pk3`, plus
+the size of its own copy. The client downloads that URL with libcurl
+(TLS 1.2 or newer, up to five redirects followed), then reconnects and
+the pure check compares checksums. Two rules follow from this:
+
+* The file must exist on the web space under *exactly* the name and folder
+  it has on the game server. Web servers and {etl-name} on Linux are
+  case-sensitive: `MyMap.pk3` and `mymap.pk3` are different files.
+* The game server needs the *identical* file too. A map that is only on
+  the web space is never offered; a different version on the web space
+  makes the client fail the checksum check.
+
+The stock paks (`pak0.pk3` to `pak2.pk3`) are never downloaded, with or
+without FastDL; players must own them.
+
+[[fastdl-layout]]
+=== Web space layout
+
+Mirror the server's folders below one base URL:
+
+[source]
+----
+https://dl.example.org/vanguard/vanguard_vX.Y.Z.pk3   the mod PK3 (and zzz_vanguard_modules_vX.Y.Z.pk3 if the release has it)
+https://dl.example.org/etmain/mymap.pk3               custom maps
+https://dl.example.org/etmain/maps.txt                optional: manifest for the Pterodactyl map sync
+----
+
+Keep the mod PK3s of the previous releases for a while: a server you have
+not updated yet still offers the old version, and its players must still
+be able to fetch it. HTTPS is recommended; an HTTP-to-HTTPS redirect on
+the web space does no harm, because the client follows redirects.
+
+[[fastdl-cvars]]
+=== Server settings
+
+[source]
+----
+set sv_allowDownload     "1"                        // required, see below
+set sv_wwwDownload       "1"                        // redirect downloads to the web space
+set sv_wwwBaseURL        "https://dl.example.org"   // no trailing slash
+set sv_wwwDlDisconnected "0"                        // keep the slot while downloading
+----
+
+* <<cvar.sv_allowDownload>> `1` is required: without it the server refuses
+  every download before it even looks at <<cvar.sv_wwwDownload>>.
+* <<cvar.sv_wwwBaseURL>> without a trailing `/`; the engine inserts the
+  slash itself, and a double slash in the path breaks some web servers.
+* <<cvar.sv_wwwDlDisconnected>> `0` keeps the client connected, so nobody
+  takes its slot during the download. The server waits up to
+  `sv_dl_timeout` (300 seconds) for it. `1` frees the slot and lets the
+  client reconnect afterwards.
+* Leave `sv_wwwFallbackURL` empty. When set, a client whose HTTP download
+  failed is sent to that web page and its game quits; without it the
+  client falls back to the normal UDP download from the server.
+* `sv_wwwCheckPath`, found in old ET guides, does not exist in {etl-name};
+  it has no effect.
+
+On the client side nothing is needed: `cl_wwwDownload` defaults to `1`.
+Players who switched off auto-download (`cl_allowDownload 0`) download
+nothing at all.
+
+[[fastdl-maps]]
+=== Custom maps
+
+For every custom map:
+
+. Upload the PK3 to `etmain/` on the web space (file manager, SFTP).
+. Put the same file into `etmain/` of every game server that plays it.
+. Add the map to the rotation (`mapcycle.cfg`, or `local.cfg` on the
+  official profiles) and restart or change the map.
+
+With several game servers, step 2 is easy to get wrong. The
+{vg-name} Pterodactyl egg (v1.1.0 or later, <<pterodactyl>>) automates it:
+set the variable `FASTDL_URL` to the base URL and the server writes the
+four settings above at every start, reads `<FASTDL_URL>/etmain/maps.txt`
+and copies every listed map that is missing or changed into its
+`etmain/`. Each file is checked against its SHA-256 before it replaces
+anything; unsafe file names (paths, anything but `.pk3`), the stock paks
+and the mod's own PK3s are refused. Problems only print
+`WARNING: FastDL: ...` in the console; the server always starts.
+
+`maps.txt` is plain `sha256sum` output, one line per map:
+
+[source]
+----
+3f2c...e91a  mymap.pk3
+----
+
+Regenerate it after every map upload, in a shell on the web space:
+
+[source,bash]
+----
+cd ~/dl.example.org/etmain && sha256sum -- *.pk3 > maps.txt.tmp && mv maps.txt.tmp maps.txt
+----
+
+or with `tools/fastdl-manifest.sh` from the pterodactyl repository, which
+also leaves out names the game servers would refuse. The project's
+official servers regenerate it automatically with a scheduled workflow.
+
+[[fastdl-troubleshooting]]
+=== Troubleshooting
+
+[cols="2,3",options="header"]
+|===
+| Symptom | Cause and fix
+| Downloads are still slow
+| The file is missing on the web space under exactly that name and folder
+  (check case), so the client fell back to UDP. Open the URL
+  `<sv_wwwBaseURL>/vanguard/<pk3>` in a browser.
+| "Could not download ... because autodownloading is disabled"
+| `sv_allowDownload` is `0`. Set it to `1`.
+| Checksum or "pure" error after the download
+| The web space has another version of the file than the game server.
+  Upload the server's file again.
+| `WARNING: FastDL: could not fetch .../etmain/maps.txt` (egg)
+| Web space down, wrong `FASTDL_URL` or no `maps.txt`. The server starts
+  with the maps it has.
+| `WARNING: FastDL: ... checksum mismatch` (egg)
+| `maps.txt` is older than the map file; regenerate it and restart.
+|===
 
 [[config-walkthrough]]
 == Annotated `server.cfg` walkthrough
