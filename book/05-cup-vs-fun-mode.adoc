@@ -1172,14 +1172,14 @@ at the intermission everybody sees the top three.
 |===
 
 // Animation from https://github.com/vanguardmod/media (gifs/fun-modes-dog-tags.gif); how it was
-// recorded is in gifs/INDEX.md (rig DT, own dog tag model, bots kicked after the kill). The PDF cannot
+// recorded is in gifs/INDEX.md (re-recorded for mod v0.14.0 with the brighter allied tag, no HUD). The PDF cannot
 // animate, so it shows a still frame of the GIF (fun-modes-dog-tags-still.png) with a note pointing to the HTML/online version.
 ifdef::backend-pdf[]
-.Walk over the enemy's tag: "Kill confirmed: dog tag collected (2 total)." Animation in the HTML/online version.
+.An Allied tag (light grey-green) and Axis tags (grey) spin above the sand; walking over the Allied tag collects it. Animation in the HTML/online version.
 image::fun-modes-dog-tags-still.png[Dog tags,pdfwidth=80%]
 endif::[]
 ifndef::backend-pdf[]
-.Walk over the enemy's tag: "Kill confirmed: dog tag collected (2 total)."
+.An Allied tag (light grey-green) and Axis tags (grey) spin above the sand; walking over the Allied tag collects it.
 image::fun-modes-dog-tags.gif[Dog tags]
 endif::[]
 

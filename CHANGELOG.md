@@ -13,6 +13,14 @@ the release workflow uses it as the GitHub Release description.
 
 ## [Unreleased]
 
+## [0.10.0] — 2026-12-06
+
+Describes mod v0.14.0 (VanguardMod's own dog tag and clip models with the
+brighter allied tag, the poison vignette, eleven more weapon wars, missile /
+mortar / killer cams, `!war` and `!insanity`, the Venom rotary gun once its
+assets are installed, `!bot` and the BOTS panel). Bundled in the v0.14.0
+server download.
+
 ### Added
 
 - Chapter 2 (both editions): new subsection "Automatic updates on
@@ -103,6 +111,13 @@ the release workflow uses it as the GitHub Release description.
 
 ### Changed
 
+- Cvar page `cg_vg_poisonVignette` (both editions): "Since" is now mod
+  v0.14.0 (was "unreleased (after v0.13.1)").
+- Chapter 3 (both editions): the FUN panel screenshot shows the VENOM
+  buttons in the WEAPON WAR and INSANITY rows; Chapter 5 (both editions):
+  the dog tags GIF and its PDF still are re-recorded with the brighter
+  allied tag, and the killer cam still is re-shot without kill feed or
+  respawn text (media repository).
 - Cvar pages (both editions): `vg_fun_weaponwar` lists the new modes and
   aliases; `vg_fun_weaponwar_ammo_regen` now takes `-1` (never) and `0`
   means the mode's default (mod v0.14.0).
@@ -911,7 +926,8 @@ First manual skeleton (released as a draft only).
 - Build: `Makefile` (`make pdf`, `make html`), PDF theme, `bin/setup`,
   CI that builds the PDF on every push, tag-triggered release workflow.
 
-[Unreleased]: https://github.com/vanguardmod/docs/compare/v0.9.0...HEAD
+[Unreleased]: https://github.com/vanguardmod/docs/compare/v0.10.0...HEAD
+[0.10.0]: https://github.com/vanguardmod/docs/compare/v0.9.0...v0.10.0
 [0.9.0]: https://github.com/vanguardmod/docs/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/vanguardmod/docs/compare/v0.7.1...v0.8.0
 [0.7.1]: https://github.com/vanguardmod/docs/compare/v0.7.0...v0.7.1
