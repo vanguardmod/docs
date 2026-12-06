@@ -13,6 +13,36 @@ the release workflow uses it as the GitHub Release description.
 
 ## [Unreleased]
 
+### Added
+
+- Chapter 3 (both editions): server banners and the level editor of mod
+  v0.16.0. New sections "Server banners (`!banner`)" (`admin-banners`,
+  with `admin-banners-fields`, `admin-banners-placeholders`,
+  `admin-banners-commands`, `admin-banners-file`), "Level editor
+  (`!level`)" (`admin-level-editor`, with `admin-level-editor-rules`,
+  `admin-level-editor-saving`), and the admin menu pages "BANNERS page"
+  (`admin-banners-page`) and "LEVELS page" (`admin-levels-page`), with
+  screenshots from the media repository (`menus-adminbanners-{en,de}.png`,
+  `menus-adminlevels-{en,de}.png`, `banners-positions-{en,de}.png`,
+  `banners-console-{en,de}.png`).
+- Chapter 6 (both editions): cvar pages for `vg_banners`,
+  `vg_banners_interval`, `vg_banners_order` and `vg_banners_file`.
+
+### Changed
+
+- Chapter 3 (both editions): permissions `banner` (`d`) and `leveledit`
+  (`C`, not part of `*`) in the permission table; default levels 4 and 5
+  (`*` without `leveledit`, `* immune leveledit`) with an "Upgrading to
+  mod v0.16.0" note; `!banner`, `!level` and `!setlevel #id` for offline
+  admins in the command table; the bottom row of the admin menu (BANNERS
+  ... / LEVELS ... / CLOSE); phase 3 plan and examples updated.
+- Chapter 2 (both editions): key bindings "Admin Banners" and "Admin
+  Levels" (`vg_adminmenu banners` / `levels`).
+- Chapter 7 (both editions): `vg_adminmenu` lists its arguments `fun`,
+  `banners` and `levels`.
+- Chapter 9 (both editions): the banner cvars of other mods now point to
+  the server banners.
+
 ## [0.11.0] — 2026-12-06
 
 Describes mod v0.15.0 (key bindings page for every VanguardMod command,

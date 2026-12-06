@@ -30,9 +30,22 @@ command with the slot number, which the server checks like a typed one.
 Without an admin level it prints "You have no admin level on this
 server", outside a server "The admin menu works only on a server".
 
+One argument opens a page of the menu directly (each can be bound in
+*Options → Controls → VANGUARDMOD*, <<key-bindings>>):
+
+[cols="1,4",options="header",frame=all]
+|===
+| Argument | Opens
+| `fun` | the FUN panel (<<admin-fun-panel>>; since mod v0.14.0)
+| `banners` | the BANNERS page (<<admin-banners-page>>; since mod v0.16.0)
+| `levels` | the LEVELS page (<<admin-levels-page>>; since mod v0.16.0)
+|===
+
 [[vg_adminmenu-see-also]]
 ==== See also
 
 * <<admin-menu>>
 * <<admin-commands>>
+* <<admin-banners>>
+* <<admin-level-editor>>
 * <<admin-tab-completion>>

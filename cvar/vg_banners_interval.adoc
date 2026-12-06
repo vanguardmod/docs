@@ -1,0 +1,30 @@
+// Source: vanguard feat/admin-banners-levels (mod v0.16.0):
+// src/game/g_cvars.c (gameCvarTable, CVAR_ARCHIVE) and
+// src/game/g_vg_banner.c; design in docs/ADMIN.md "Server banners".
+[[cvar.vg_banners_interval,`vg_banners_interval`]]
+=== vg_banners_interval
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `90`
+| Type          | integer (seconds, 10 to 3600)
+| Flags         | `CVAR_ARCHIVE`
+| Origin        | {vg-name} (admin system)
+| In cup mode   | works the same in Cup and Fun Mode
+| Since         | v0.16.0
+| Scope         | server
+|===
+
+Seconds between two server banners (<<admin-banners>>). Values below 10
+count as 10, values above 3600 as 3600. The first banner of a map comes
+one interval after the map start. If no banner fits the moment (phase,
+mode, team, players), the rotation waits for the next interval.
+
+`!banner interval <seconds>` sets this cvar and starts the new interval
+at once; a change in the console applies after the next banner.
+
+[[vg_banners_interval-see-also]]
+==== See also
+
+* <<admin-banners>>
+* <<cvar.vg_banners_order>>

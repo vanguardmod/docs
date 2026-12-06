@@ -283,7 +283,7 @@ Eine Cvar von {mod-jaymod}, die weder in der Tabelle noch in
 | `g_muteTime` | — | nicht vorhanden | Die Dauer ist ein Argument von `!mute`.
 | `g_kickTime` | — | nicht vorhanden | `!kick` bannt nie; nimm `!ban` mit Dauer.
 | `g_censor`, `g_censorPenalty` | — | nicht vorhanden |
-| `g_banners`, `g_bannerTime`, `g_bannerLocation` | — | nicht vorhanden |
+| `g_banners`, `g_bannerTime`, `g_bannerLocation` | <<cvar.vg_banners_file>>, <<cvar.vg_banners_interval>> | anders | Seit Mod v0.16.0: eigene Banner-Datei mit einer Position pro Banner (<<admin-banners>>); die alten Werte lassen sich nicht übernehmen.
 | `g_killingSpree`, `g_killSpreeLevels`, `g_loseSpreeLevels` | — | nicht vorhanden |
 | `g_playDead`, `g_poisonSyringes`, `g_fear`, `g_glow`, `g_wolfrof` | — | nicht vorhanden |
 | `g_reflectFriendlyFire`, `g_teamDamageRestriction`, `g_teamDamageMinHits` | — | nicht vorhanden |
@@ -460,7 +460,7 @@ aufgeführt. Eine Cvar von {mod-etpub}, die weder in der Tabelle noch in
 | `g_dmgKnife`, `g_dmgPistol`, `g_dmgSMG` und die anderen `g_dmg*`-Cvars pro Waffe | — | nicht vorhanden | Keine Schadenswerte pro Waffe.
 | `g_hitboxes` | — | nicht vorhanden | Ersetzt durch die Multi-Region-Kapseln (<<multiregion-hitbox>>).
 | `g_censor`, `g_censorNames`, `g_censorPenalty`, `g_censorMuteTime`, `g_censorXP`, `g_censorNeil`, `g_censorNeilNames` | — | nicht vorhanden |
-| `g_settings`, `g_spreeOptions`, `g_multikillTime`, `g_firstBloodMsg`, `g_firstBloodMsgPos` | — | nicht vorhanden | Keine Killing Sprees, Multikill-Meldungen oder Banner.
+| `g_settings`, `g_spreeOptions`, `g_multikillTime`, `g_firstBloodMsg`, `g_firstBloodMsgPos` | — | nicht vorhanden | Keine Killing Sprees oder Multikill-Meldungen; Server-Banner: <<admin-banners>> (seit Mod v0.16.0).
 | `g_teamDamageRestriction`, `g_minHits`, `g_autoTempBan`, `g_autoTempBanTime` | — | nicht vorhanden |
 | `g_reflectFriendlyFire`, `g_reflectFFWeapons`, `g_friendlyFireOpts` | — | nicht vorhanden |
 | `g_playDead`, `g_poison`, `g_poisonFlags`, `g_fear`, `g_classChange`, `g_spawnInvul`, `g_alliedSpawnInvul`, `g_axisSpawnInvul`, `g_privateMessages`, `g_shortcuts` | — | nicht vorhanden |

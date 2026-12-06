@@ -245,6 +245,8 @@ Linkshänder) frei und kollidieren deshalb nie mit einer normalen Taste:
 | Admin-FUN-Panel | <<cmd.vg_adminmenu,`vg_adminmenu`>> `fun` | - | nur Admins
 | Admin-Ergebnisse | <<cmd.vg_adminpanel,`vg_adminpanel`>> | - | nur Admins
 | Admin-Chat | <<cmd.vg_adminpanel,`vg_adminpanel`>> `chat` | - | nur Admins
+| Admin-Banner | <<cmd.vg_adminmenu,`vg_adminmenu`>> `banners` | - | nur Admins (seit Mod v0.16.0)
+| Admin-Level | <<cmd.vg_adminmenu,`vg_adminmenu`>> `levels` | - | nur Admins (seit Mod v0.16.0)
 |===
 
 * *Munition abwerfen* ist `vg_drop clip`: Es wirft Ersatzmagazine der

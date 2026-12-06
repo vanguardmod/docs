@@ -1,0 +1,36 @@
+// Source: vanguard feat/admin-banners-levels (mod v0.16.0):
+// src/game/g_cvars.c (gameCvarTable, CVAR_ARCHIVE) and
+// src/game/g_vg_banner.c; design in docs/ADMIN.md "Server banners".
+[[cvar.vg_banners_file,`vg_banners_file`]]
+=== vg_banners_file
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `vg_banners.cfg`
+| Typ           | string (Dateiname)
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name} (Admin-System)
+| Im Cup-Mode   | funktioniert im Cup- und im Fun-Mode gleich
+| Seit          | v0.16.0
+| Bereich       | Server
+|===
+
+Dateiname der Banner-Datei (Format in <<admin-banners-file>>). Relativ
+zum Mod-Ordner im Home-Pfad des Servers (zum Beispiel
+`~/.etlegacy/vanguard/vg_banners.cfg`).
+
+Der Server liest sie bei jedem Mapstart und bei `!banner reload` und
+schreibt sie nach jeder Änderung mit `!banner` oder auf der Seite
+BANNER. Fehlt die Datei, ist das normal: Es gibt keine Banner, bis das
+erste hinzugefügt wird, und dann wird die Datei angelegt.
+
+Es gelten dieselben Namensregeln wie bei <<cvar.vg_adminlevels>>: nur
+Buchstaben, Ziffern, `_`, `.`, `-` und `/`; kein absoluter Pfad, kein
+`..`, kein Name auf `.pk3`, `.so`, `.dll`, `.dylib` oder `.exe`. Ein
+unsicherer Wert wird abgelehnt, und der Standardwert gilt.
+
+[[vg_banners_file-see-also]]
+==== Siehe auch
+
+* <<admin-banners>>
+* <<cvar.vg_adminlevels>>

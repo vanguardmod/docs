@@ -1,0 +1,37 @@
+// Source: vanguard feat/admin-banners-levels (mod v0.16.0):
+// src/game/g_cvars.c (gameCvarTable, CVAR_ARCHIVE) and
+// src/game/g_vg_banner.c; design in docs/ADMIN.md "Server banners".
+[[cvar.vg_banners,`vg_banners`]]
+=== vg_banners
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `1`
+| Type          | bool (`0` or `1`)
+| Flags         | `CVAR_ARCHIVE`
+| Origin        | {vg-name} (admin system)
+| In cup mode   | works the same in Cup and Fun Mode
+| Since         | v0.16.0
+| Scope         | server
+|===
+
+Switches the rotation of the server banners (<<admin-banners>>).
+
+`1` *(default)*::
+  Every <<cvar.vg_banners_interval>> seconds the server shows the next
+  banner whose conditions fit. Without a banners file nothing is shown,
+  so `1` is a safe default.
+
+`0`::
+  No rotation. `!banner test` still shows a single banner, and the list
+  can still be edited.
+
+`!banner on` and `!banner off` set this cvar. It is archived; a value in
+your `server.cfg` wins at the next start. The banners also run with
+<<cvar.vg_admin>> `0`, but then nobody can edit them in the game.
+
+[[vg_banners-see-also]]
+==== See also
+
+* <<admin-banners>>
+* <<cvar.vg_banners_file>>

@@ -32,9 +32,23 @@ getippten prüft. Ohne Admin-Level antwortet er mit „You have no admin
 level on this server“, außerhalb eines Servers mit „The admin menu works
 only on a server“.
 
+Mit einem Argument öffnet sich direkt eine Seite des Menüs (jede lässt
+sich unter *Optionen → Steuerung → VANGUARDMOD* belegen,
+<<key-bindings>>):
+
+[cols="1,4",options="header",frame=all]
+|===
+| Argument | Öffnet
+| `fun` | das Spaß-Panel (<<admin-fun-panel>>; seit Mod v0.14.0)
+| `banners` | die Seite BANNER (<<admin-banners-page>>; seit Mod v0.16.0)
+| `levels` | die Seite LEVEL (<<admin-levels-page>>; seit Mod v0.16.0)
+|===
+
 [[vg_adminmenu-see-also]]
 ==== Siehe auch
 
 * <<admin-menu>>
 * <<admin-commands>>
+* <<admin-banners>>
+* <<admin-level-editor>>
 * <<admin-tab-completion>>

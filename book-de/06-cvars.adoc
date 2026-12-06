@@ -109,6 +109,14 @@ include::../cvar-de/vg_adminlevels.adoc[]
 
 include::../cvar-de/vg_adminlog.adoc[]
 
+include::../cvar-de/vg_banners.adoc[]
+
+include::../cvar-de/vg_banners_file.adoc[]
+
+include::../cvar-de/vg_banners_interval.adoc[]
+
+include::../cvar-de/vg_banners_order.adoc[]
+
 include::../cvar-de/vg_fun.adoc[]
 
 include::../cvar-de/vg_fun_doublejump.adoc[]
