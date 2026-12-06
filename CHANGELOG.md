@@ -15,6 +15,9 @@ the release workflow uses it as the GitHub Release description.
 
 ### Added
 
+- Chapter 6 (both editions): cvar page `cg_vg_poisonVignette`, the client
+  cvar that scales or switches off the new poison vignette (mod
+  vanguard#89); the client cvar group now covers `cg_vg_*` too.
 - Chapter 5 (both editions): dog tags and `/vg_drop clip` describe
   VanguardMod's own models by wahke (team-coloured dog tag that hovers,
   spins and bobs, with a pickup sound; flat MP40/Thompson-style
@@ -34,6 +37,10 @@ the release workflow uses it as the GitHub Release description.
 
 ### Changed
 
+- Chapter 5 (both editions), poison syringes: describes the green poison
+  vignette a poisoned player sees (fade, pulse, under the HUD, widescreen,
+  spectators, never in cup mode) and links `cg_vg_poisonVignette`; the GIF
+  and its PDF still are re-recorded with the vignette (media#18).
 - Chapter 3 (both editions): admin menu screenshots re-shot for mod
   v0.14.0 (BOTS ... button in the MATCH column).
 - Chapter 3 (both editions): ESC menu and admin menu screenshots re-shot

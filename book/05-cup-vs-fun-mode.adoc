@@ -908,6 +908,15 @@ victim finds a health pack, a health cabinet or adrenaline (see
 victim gets a hint who poisoned him. Team mates and bodies get the
 normal syringe (revive). If the poison kills, the medic gets the kill.
 
+While the poison runs, the victim sees a green border around the
+screen (the poison vignette). It fades in and out within a fifth of a
+second, pulses gently, stays under the HUD so health and ammo remain
+readable, and covers the whole screen on widescreen monitors.
+Spectators who follow the victim see it too; the limbo menu,
+intermission and the demo free camera never show it. Each player can
+weaken or switch it off with the client cvar
+<<cvar.cg_vg_poisonVignette>>. In cup mode it never appears.
+
 [cols="3,1,2",options="header"]
 |===
 | Cvar | Default | Range
@@ -925,14 +934,14 @@ normal syringe (revive). If the poison kills, the medic gets the kill.
 |===
 
 // Animation from https://github.com/vanguardmod/media (gifs/fun-modes-poison.gif); how it was
-// recorded is in gifs/INDEX.md (rig C, bots only). The PDF cannot animate, so it shows a still frame
+// recorded is in gifs/INDEX.md (rig P, bots only, re-recorded for the poison vignette). The PDF cannot animate, so it shows a still frame
 // of the GIF (fun-modes-poison-still.png) with a note pointing to the HTML/online version.
 ifdef::backend-pdf[]
-.The victim's view: poisoned by a bot medic, a pain flash and a popup with every tick, 110 down to 75 HP until the poison wears off Animation in the HTML/online version.
+.The victim's view: poisoned by a bot medic, the green poison vignette fades in and pulses, a pain flash with every tick, 110 down to 85 HP until the poison wears off and the vignette fades out Animation in the HTML/online version.
 image::fun-modes-poison-still.png[Poison syringes,pdfwidth=80%]
 endif::[]
 ifndef::backend-pdf[]
-.The victim's view: poisoned by a bot medic, a pain flash and a popup with every tick, 110 down to 75 HP until the poison wears off
+.The victim's view: poisoned by a bot medic, the green poison vignette fades in and pulses, a pain flash with every tick, 110 down to 85 HP until the poison wears off and the vignette fades out
 image::fun-modes-poison.gif[Poison syringes]
 endif::[]
 

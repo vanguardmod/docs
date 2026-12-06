@@ -929,6 +929,16 @@ Opfer erfährt, wer es vergiftet hat. Teamkameraden und Körper bekommen
 die normale Spritze (Wiederbelebung). Tötet das Gift, bekommt der
 Sanitäter den Kill.
 
+Solange das Gift wirkt, sieht das Opfer einen grünen Rand rund um den
+Bildschirm (die Gift-Vignette). Sie blendet in einer Fünftelsekunde
+ein und aus, pulsiert leicht, liegt unter dem HUD, damit Gesundheit
+und Munition lesbar bleiben, und füllt auf Breitbild-Monitoren den
+ganzen Bildschirm. Zuschauer, die dem Opfer folgen, sehen sie auch;
+Limbo-Menü, Intermission und die freie Demo-Kamera zeigen
+sie nie. Jeder Spieler kann sie mit der Client-Cvar
+<<cvar.cg_vg_poisonVignette>> abschwächen oder abschalten. Im
+Cup-Modus erscheint sie nie.
+
 [cols="3,1,2",options="header"]
 |===
 | Cvar | Standard | Bereich
@@ -946,14 +956,14 @@ Sanitäter den Kill.
 |===
 
 // Animation from https://github.com/vanguardmod/media (gifs/fun-modes-poison.gif); how it was
-// recorded is in gifs/INDEX.md (rig C, bots only). The PDF cannot animate, so it shows a still frame
+// recorded is in gifs/INDEX.md (rig P, bots only, re-recorded for the poison vignette). The PDF cannot animate, so it shows a still frame
 // of the GIF (fun-modes-poison-still.png) with a note pointing to the HTML/online version.
 ifdef::backend-pdf[]
-.Aus Sicht des Opfers: von einem Bot-Sanitäter vergiftet, bei jedem Tick ein Schmerzblitz und ein Popup, von 110 auf 75 HP, bis das Gift nachlässt Animation in der HTML-/Online-Version.
+.Aus Sicht des Opfers: von einem Bot-Sanitäter vergiftet, die grüne Gift-Vignette blendet ein und pulsiert, bei jedem Tick ein Schmerzblitz, von 110 auf 85 HP, bis das Gift nachlässt und die Vignette ausblendet Animation in der HTML-/Online-Version.
 image::fun-modes-poison-still.png[Giftspritzen,pdfwidth=80%]
 endif::[]
 ifndef::backend-pdf[]
-.Aus Sicht des Opfers: von einem Bot-Sanitäter vergiftet, bei jedem Tick ein Schmerzblitz und ein Popup, von 110 auf 75 HP, bis das Gift nachlässt
+.Aus Sicht des Opfers: von einem Bot-Sanitäter vergiftet, die grüne Gift-Vignette blendet ein und pulsiert, bei jedem Tick ein Schmerzblitz, von 110 auf 85 HP, bis das Gift nachlässt und die Vignette ausblendet
 image::fun-modes-poison.gif[Giftspritzen]
 endif::[]
 
