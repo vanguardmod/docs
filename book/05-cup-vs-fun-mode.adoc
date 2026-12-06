@@ -705,6 +705,8 @@ its flight path.
 * Every player can switch it off with <<cvar.cg_vgMissileCam>> (same
   bits, default `3`). It can only switch off what the server allows,
   never switch on more.
+  Since v0.15.0 <<cmd.vg_missilecam,`vg_missilecam`>> toggles it from a
+  key (<<key-bindings>>).
 * While the projectile flies, the server keeps it and its surroundings
   in your snapshot (the engine's own portal mechanism, the one the stock
   limbo cameras use), so the picture does not go black when the shell
@@ -733,7 +735,9 @@ are revived, go to limbo or start following someone.
   portal), a frozen picture of where he was a moment ago would be a
   wrong picture. So the normal death view stays and the banner only
   says *Killed by name*.
-* Every player can switch it off with <<cvar.cg_vgKillerCam>> `0`.
+* Every player can switch it off with <<cvar.cg_vgKillerCam>> `0`, since
+  v0.15.0 also from a key with <<cmd.vg_killercam,`vg_killercam`>>
+  (<<key-bindings>>).
 * Fun mode only: for a few seconds a dead player sees what his killer
   sees around him. That is the point of a killer cam, and nothing a cup
   match should have.
@@ -1172,14 +1176,14 @@ at the intermission everybody sees the top three.
 |===
 
 // Animation from https://github.com/vanguardmod/media (gifs/fun-modes-dog-tags.gif); how it was
-// recorded is in gifs/INDEX.md (rig DT, own dog tag model, bots kicked after the kill). The PDF cannot
+// recorded is in gifs/INDEX.md (re-recorded for mod v0.14.0 with the brighter allied tag, no HUD). The PDF cannot
 // animate, so it shows a still frame of the GIF (fun-modes-dog-tags-still.png) with a note pointing to the HTML/online version.
 ifdef::backend-pdf[]
-.Walk over the enemy's tag: "Kill confirmed: dog tag collected (2 total)." Animation in the HTML/online version.
+.An Allied tag (light grey-green) and Axis tags (grey) spin above the sand; walking over the Allied tag collects it. Animation in the HTML/online version.
 image::fun-modes-dog-tags-still.png[Dog tags,pdfwidth=80%]
 endif::[]
 ifndef::backend-pdf[]
-.Walk over the enemy's tag: "Kill confirmed: dog tag collected (2 total)."
+.An Allied tag (light grey-green) and Axis tags (grey) spin above the sand; walking over the Allied tag collects it.
 image::fun-modes-dog-tags.gif[Dog tags]
 endif::[]
 
@@ -1369,6 +1373,10 @@ The switches of `!insanity` (aliases in brackets) and what they set:
   command refuses with a message) and not during the intermission.
 * Every change is announced to all players and written to the admin log
   (`war smoke`, `insanity ammo 1 (vg_fun_infiniteammo 0 -> 3)`).
+  Since mod v0.15.0 the announcement names the switch in each player's
+  language ("insanity: wahke switched on: killer cam"; German players
+  read "Killerkamera"), and so do the `!war` replies ("weapon war: smg"
+  becomes "Waffenkrieg: MP"). The log keeps the command word.
 * *Map settings:* a change during the map normally replaces the map's
   value (<<fun-mode-map-settings>>). If the map still decides, because
   the admin wrote the value the cvar already had, the reply says "this

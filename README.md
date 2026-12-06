@@ -18,10 +18,10 @@ and **German** (`book-de/`, a full translation). See [Editions](#editions).
 ## Status
 
 <!-- Update with every release: it showed v0.7.1 until v0.9.0. -->
-- **Latest release: [v0.9.0](https://github.com/vanguardmod/docs/releases/tag/v0.9.0)**
-  (2026-12-06, describes mod v0.13.x), English and German:
-  `vanguardmod-manual-v0.9.0.pdf`/`.html` and
-  `vanguardmod-manual-v0.9.0-de.pdf`/`-de.html` (plus web bundles).
+- **Latest release: [v0.10.0](https://github.com/vanguardmod/docs/releases/tag/v0.10.0)**
+  (2026-12-06, describes mod v0.14.x), English and German:
+  `vanguardmod-manual-v0.10.0.pdf`/`.html` and
+  `vanguardmod-manual-v0.10.0-de.pdf`/`-de.html` (plus web bundles).
 - Changes since then: see `[Unreleased]` in [`CHANGELOG.md`](CHANGELOG.md).
 - Cross-repo plan and progress: [`ROADMAP.md`](ROADMAP.md).
 
@@ -326,7 +326,7 @@ What changed: [`CHANGELOG.md`](CHANGELOG.md). In short:
 | [vanguardmod/vanguard](https://github.com/vanguardmod/vanguard) | The mod. GPL-3.0-or-later. Releases: <https://github.com/vanguardmod/vanguard/releases> |
 | [vanguardmod/docs](https://github.com/vanguardmod/docs) | The manual, English and German (this repository). Releases: <https://github.com/vanguardmod/docs/releases> |
 | [vanguardmod/server-tools](https://github.com/vanguardmod/server-tools) | Tools for server operators: the config builder (GUI + CLI for `server.cfg`) and the updater `vanguard-update` |
-| [vanguardmod/pterodactyl](https://github.com/vanguardmod/pterodactyl) | Pterodactyl egg and Docker image (`ghcr.io/vanguardmod/gameserver`) for VanguardMod game servers (in preparation). MIT |
+| [vanguardmod/pterodactyl](https://github.com/vanguardmod/pterodactyl) | Pterodactyl egg and Docker image (`ghcr.io/vanguardmod/gameserver`) for VanguardMod game servers. MIT |
 | [vanguardmod/media](https://github.com/vanguardmod/media) | Screenshots and GIFs used by the manual and the website. All rights reserved |
 | [vanguardmod.com](https://vanguardmod.com) | Website. Downloads, online manual, public server list and WolfGuard ban list are being rolled out (the live site still shows "coming soon") |
 

@@ -1,0 +1,42 @@
+// Source: vanguard v0.15.0 (vanguard#99): src/cgame/cg_vg_funcams.c
+// (CG_VG_Missilecam_f, CG_VG_CamSwitch), src/game/bg_vg_funwar.c
+// (vg_CAM_ToggleValue) and src/cgame/cg_consolecmds.c (command table).
+// A client command: the server never sees it.
+[[cmd.vg_missilecam,`vg_missilecam`]]
+=== vg_missilecam
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Privilege     | every player
+| Source        | client console or a key bind (Options → Controls → VANGUARDMOD)
+| Since         | v0.15.0
+| Scope         | client only
+| Syntax        | `vg_missilecam [on\|off]`
+|===
+
+Switches your own missile cam (rocket and mortar) on or off by setting <<cvar.cg_vgMissileCam>>. Without an
+argument it toggles between off (`0`) and on (`3`); `on`/`off`,
+`1`/`0` and `an`/`aus` set the state. It exists so the switch can be
+bound to a key (<<key-bindings>>); the cvar keeps the choice for the
+next start. "On" means both cameras (`3`); for the rocket camera alone
+set <<cvar.cg_vgMissileCam>> `1` by hand (the command then counts it as
+on and switches to off first).
+
+The command prints the result. When the server has the camera off
+(<<cvar.vg_fun_missilecam>>), "on" is still stored and the line says that this
+server has it switched off.
+
+[source,console]
+----
+] /vg_missilecam
+Missile cam: off
+] /vg_missilecam
+Missile cam: on
+----
+
+[[vg_missilecam-see-also]]
+==== See also
+
+* <<fun-mode-missile-cam>>
+* <<cvar.cg_vgMissileCam>>
+* <<key-bindings>>

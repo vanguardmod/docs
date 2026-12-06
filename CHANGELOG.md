@@ -27,6 +27,51 @@ the release workflow uses it as the GitHub Release description.
   a note on network compatibility. Three new screenshots per edition
   (scoreboard, weapon stats, roll of honor; German client for the German
   edition).
+- Chapter 2 (both editions): new subsection "Key bindings"
+  (`key-bindings`) for players, mod v0.15.0 (vanguard#99): the
+  Options → Controls → VANGUARDMOD page, how binding works (mouse and
+  keyboard, BACKSPACE, ESC, conflicts), no default binds, a table of
+  every bindable command with suggested keys free in both stock layouts
+  and the condition each needs; two screenshots per edition from the
+  media repository (`menus-controls-vanguardmod{,-button}-{en,de}.png`).
+
+- Chapter 7 (both editions): command pages `vg_killercam` and
+  `vg_missilecam` (`cmd.vg_killercam`, `cmd.vg_missilecam`), the new
+  client commands that switch the player's own fun cameras.
+
+### Changed
+
+- Chapter 5 (both editions), "Weapon war and insanity commands": the
+  `!insanity` announcement and the `!war` replies name the switch / mode
+  in the player's language since mod v0.15.0 (vanguard#103); before,
+  players saw the raw command word (`killercam`).
+
+- Chapter 5 (both editions): the missile cam and killer cam sections
+  point to the new key-bindable switches `vg_missilecam` / `vg_killercam`.
+
+- Images: the ESC menu screenshot of the admin chapter (`images/menus-esc-admin-{en,de}.png`)
+  re-shot with the released mod v0.14.0, so the version label under the
+  logo matches (it still showed v0.13.1).
+- Official servers (EN + DE): the website's home page now shows the
+  official servers as cards (map, players incl. bots, mode, version,
+  online state, rounds, top players, Connect button and copyable address).
+
+## [0.10.0] — 2026-12-06
+
+Describes mod v0.14.0 (VanguardMod's own dog tag and clip models with the
+brighter allied tag, the poison vignette, eleven more weapon wars, missile /
+mortar / killer cams, `!war` and `!insanity`, the Venom rotary gun once its
+assets are installed, `!bot` and the BOTS panel). Bundled in the v0.14.0
+server download.
+
+### Added
+
+- Chapter 2 (both editions): new subsection "Automatic updates on
+  restart" (`pterodactyl-auto-update`) for the Pterodactyl egg's
+  `AUTO_UPDATE` (egg v1.1.0): checksum-verified mod update and profile
+  refresh at every start, `.vg-previous/` rollback copy, what is never
+  touched, failures only warn, pinned versions never update.
+
 - Chapter 2 (both editions): new section "FastDL: fast downloads from a
   web space" (`fastdl`) for any server admin: how the HTTP redirect works
   (exact, case-sensitive names; the game server needs the identical
@@ -109,6 +154,13 @@ the release workflow uses it as the GitHub Release description.
 
 ### Changed
 
+- Cvar page `cg_vg_poisonVignette` (both editions): "Since" is now mod
+  v0.14.0 (was "unreleased (after v0.13.1)").
+- Chapter 3 (both editions): the FUN panel screenshot shows the VENOM
+  buttons in the WEAPON WAR and INSANITY rows; Chapter 5 (both editions):
+  the dog tags GIF and its PDF still are re-recorded with the brighter
+  allied tag, and the killer cam still is re-shot without kill feed or
+  respawn text (media repository).
 - Cvar pages (both editions): `vg_fun_weaponwar` lists the new modes and
   aliases; `vg_fun_weaponwar_ammo_regen` now takes `-1` (never) and `0`
   means the mode's default (mod v0.14.0).
@@ -919,7 +971,8 @@ First manual skeleton (released as a draft only).
 - Build: `Makefile` (`make pdf`, `make html`), PDF theme, `bin/setup`,
   CI that builds the PDF on every push, tag-triggered release workflow.
 
-[Unreleased]: https://github.com/vanguardmod/docs/compare/v0.9.0...HEAD
+[Unreleased]: https://github.com/vanguardmod/docs/compare/v0.10.0...HEAD
+[0.10.0]: https://github.com/vanguardmod/docs/compare/v0.9.0...v0.10.0
 [0.9.0]: https://github.com/vanguardmod/docs/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/vanguardmod/docs/compare/v0.7.1...v0.8.0
 [0.7.1]: https://github.com/vanguardmod/docs/compare/v0.7.0...v0.7.1
