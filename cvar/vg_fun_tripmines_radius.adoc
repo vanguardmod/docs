@@ -1,0 +1,42 @@
+// Source: vanguard fun mode, trip mines (v0.15.0):
+// src/game/bg_vg_tripmine.c (vg_tm_settings: names, defaults, clamps;
+// gate, wall and wire verdicts, limits, asset list),
+// src/game/g_vg_fun_tripmine.c (registration: CVAR_ARCHIVE through the
+// fun registry, placement, trigger, defuse) and docs/VG_FUN_MODE.md
+// "Trip mines (v0.15.0)". Defaults and ranges are copied from the
+// settings table, which is the only place the game reads them from.
+[[cvar.vg_fun_tripmines_radius,`vg_fun_tripmines_radius`]]
+=== vg_fun_tripmines_radius
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default     | `250`
+| Type        | int (units)
+| Flags       | `CVAR_ARCHIVE`
+| Origin      | {vg-name}
+| In cup mode | ignored; trip mines are off while <<cvar.vg_fun>> is `0`
+| Range       | `16` – `1000` (clamped)
+| Since       | v0.15.0
+| Scope       | server
+|===
+
+Blast radius in units around the mine (the stock landmine has 250). The damage (<<cvar.vg_fun_tripmines_damage>>) falls off towards the edge.
+
+A map can set this value (<<fun-mode-map-settings>>).
+
+More in <<fun-mode-tripmines>>.
+
+[[vg_fun_tripmines_radius-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun_tripmines_radius 300
+----
+
+[[vg_fun_tripmines_radius-see-also]]
+==== See also
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_tripmines>>
+* <<cvar.vg_fun_tripmines_damage>>

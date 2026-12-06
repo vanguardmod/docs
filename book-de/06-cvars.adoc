@@ -551,6 +551,32 @@ include::../cvar-de/vg_fun_venom_heat_recovery.adoc[]
 
 include::../cvar-de/vg_fun_venom_available.adoc[]
 
+// Fun mode: trip mines (mod v0.15.0). Same order as the settings
+// table in VG_FUN_MODE.md; the read-only asset count last.
+include::../cvar-de/vg_fun_tripmines.adoc[]
+
+include::../cvar-de/vg_fun_tripmines_classes.adoc[]
+
+include::../cvar-de/vg_fun_tripmines_arm.adoc[]
+
+include::../cvar-de/vg_fun_tripmines_wire.adoc[]
+
+include::../cvar-de/vg_fun_tripmines_damage.adoc[]
+
+include::../cvar-de/vg_fun_tripmines_radius.adoc[]
+
+include::../cvar-de/vg_fun_tripmines_delay.adoc[]
+
+include::../cvar-de/vg_fun_tripmines_per_player.adoc[]
+
+include::../cvar-de/vg_fun_tripmines_per_team.adoc[]
+
+include::../cvar-de/vg_fun_tripmines_wire_visible.adoc[]
+
+include::../cvar-de/vg_fun_tripmines_charge.adoc[]
+
+include::../cvar-de/vg_fun_tripmines_assets.adoc[]
+
 include::../cvar-de/vg_link.adoc[]
 
 include::../cvar-de/vg_link_enable.adoc[]

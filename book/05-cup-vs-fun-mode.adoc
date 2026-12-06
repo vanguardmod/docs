@@ -385,6 +385,28 @@ was effectively unreachable, so use v0.7.4 or later for double-jump too.
 
 | <<cvar.vg_fun_sprees_step,`vg_fun_sprees_step`>> | `5` | a killing-spree line every N kills (v0.13.0)
 
+| <<cvar.vg_fun_tripmines,`vg_fun_tripmines`>> | `0` | trip mines: `1` engineers (by default) mount a mine on a wall, a wire spans the corridor, enemies set it off (v0.15.0)
+
+| <<cvar.vg_fun_tripmines_arm,`vg_fun_tripmines_arm`>> | `2000` | trip mines: ms from placing to armed (v0.15.0)
+
+| <<cvar.vg_fun_tripmines_charge,`vg_fun_tripmines_charge`>> | `50` | trip mines: percent of the class charge bar one mine costs (v0.15.0)
+
+| <<cvar.vg_fun_tripmines_classes,`vg_fun_tripmines_classes`>> | `4` | trip mines: classes that get one (bitmask, `0` = all) (v0.15.0)
+
+| <<cvar.vg_fun_tripmines_damage,`vg_fun_tripmines_damage`>> | `250` | trip mines: blast damage (v0.15.0)
+
+| <<cvar.vg_fun_tripmines_delay,`vg_fun_tripmines_delay`>> | `500` | trip mines: ms from the click to the blast (v0.15.0)
+
+| <<cvar.vg_fun_tripmines_per_player,`vg_fun_tripmines_per_player`>> | `2` | trip mines: live mines per player (v0.15.0)
+
+| <<cvar.vg_fun_tripmines_per_team,`vg_fun_tripmines_per_team`>> | `6` | trip mines: live mines per team (v0.15.0)
+
+| <<cvar.vg_fun_tripmines_radius,`vg_fun_tripmines_radius`>> | `250` | trip mines: blast radius (v0.15.0)
+
+| <<cvar.vg_fun_tripmines_wire,`vg_fun_tripmines_wire`>> | `512` | trip mines: longest wire in units (v0.15.0)
+
+| <<cvar.vg_fun_tripmines_wire_visible,`vg_fun_tripmines_wire_visible`>> | `1` | trip mines: `1` enemies see the wire (v0.15.0)
+
 | <<cvar.vg_fun_tyranny,`vg_fun_tyranny`>> | `0` | `1` allows the admin fun commands (v0.13.0)
 
 | <<cvar.vg_fun_tyranny_all,`vg_fun_tyranny_all`>> | `0` | allow `all` as target (v0.13.0)
@@ -1363,6 +1385,7 @@ The switches of `!insanity` (aliases in brackets) and what they set:
 | `kick` (`kickdynamite`) | <<cvar.vg_fun_kick>> | bits `16` + `64` (unarmed and armed dynamite; the other kick bits stay)
 | `killercam` | <<cvar.vg_fun_killercam>> | `1`
 | `venom` | <<cvar.vg_fun_venom>> | `1` (the soldiers' mobile MG becomes the Venom); refused while the weapon assets are not installed (<<fun-mode-venom>>)
+| `tripmines` (`tripmine`, `mines`) | <<cvar.vg_fun_tripmines>> | `1` (engineers get trip mines, <<fun-mode-tripmines>>); switching it off removes every placed mine (since v0.15.0)
 |===
 
 * *Whitelist:* the two commands can only set the cvars of these two
@@ -2033,6 +2056,168 @@ Optional files (used when present): rotating barrel models
 `v_venom_barrel.md3` and `venom_barrel.md3`, and the sounds
 `venom_fire_far.wav` (distant loop) and `venom_empty.wav` (empty click).
 
+// Source: vanguard fun mode, trip mines (v0.15.0):
+// src/game/bg_vg_tripmine.c (settings table, gate, wall and wire
+// verdicts, limits, who triggers and who may defuse, charge cost, asset
+// list), src/game/g_vg_fun_tripmine.c (registration, placement, trigger,
+// defuse, removal, /vg_tripmine replies), src/cgame/cg_vg_tripmine.c
+// (drawing, sounds, per-piece stand-ins) and docs/VG_FUN_MODE.md
+// "Trip mines (v0.15.0)". Unlike the Venom the feature needs no asset
+// gate: every piece falls back to stock artwork, so it works on every
+// install and the section has no "available once" warning.
+// Netcode details of VG_FUN_MODE.md are left out on purpose (operator
+// manual); the diagnostic log lines are kept for operators.
+[[fun-mode-tripmines]]
+=== Trip mines
+
+Since mod v0.15.0 an engineer can mount a small mine *on a wall*. After
+a short arming time a thin *wire* spans from the mine across the
+corridor to the opposite wall. An *enemy* who touches the wire hears a
+short *click*, and half a second later the mine *explodes* like a
+landmine. Teammates never set it off. The owner can take it back, an
+enemy engineer can defuse it with the pliers. Kills read "X tripped
+over Y's trip mine" (German players read "X stolperte über Ys
+Stolperdraht-Mine"). Only the general idea of a wall-mounted trip-wire
+mine is borrowed; numbers, rules and the weapon file are {vg-name}'s
+own.
+
+// Still from https://github.com/vanguardmod/media (fun-modes/fun-modes-trip-mine.png).
+// No text in the image, so EN and DE share it. The mine body is the stock
+// landmine stand-in; the rope wires are the owner's delivered textures.
+.Armed trip mines with their wires: placed by an Axis engineer (left, red) and an Allied engineer (right, blue)
+image::fun-modes-trip-mine.png[Armed trip mine with its wire,pdfwidth=80%]
+
+[[fun-mode-tripmines-place]]
+==== Placing a trip mine
+
+*Who gets it:* living players in a team whose class is in
+<<cvar.vg_fun_tripmines_classes>> (default `4`, engineers only), on a
+fun server with <<cvar.vg_fun_tripmines>> `1`. Nobody gets it during a
+weapon war, never on a cup server (<<cvar.vg_fun>> `0`), and bots never
+get it (Omni-bot does not know the mine and ignores it).
+
+*How to place it:* the trip mine sits in *weapon bank 6* next to the
+landmine; <<cmd.vg_tripmine,`/vg_tripmine`>> selects it directly
+(bindable, <<key-bindings>>). Aim at a wall within reach (72 units) and
+fire. The class charge bar pays for it
+(<<cvar.vg_fun_tripmines_charge>> percent of a full bar, default 50;
+the engineer's level-2 skill makes it cheaper, as for the landmine).
+
+*Where it holds:* only on walls of the map itself, not on floors,
+ceilings or steep slopes, not on sky, doors, lifts or other moving
+parts. Straight out from the wall there must be an opposite wall at
+least 16 units and at most <<cvar.vg_fun_tripmines_wire>> units away
+(default 512).
+
+A refused placement costs nothing and says why:
+
+* `Aim at a wall within reach to place the trip mine.`
+* `Trip mines only go on walls, not on floors or ceilings.`
+* `The trip mine cannot be placed here.` (sky, door or other moving part)
+* `No opposite wall within 512 units for the wire.`
+* `Not enough room for the wire here.` (opposite wall closer than 16 units)
+* `You already have 2 trip mines (the limit).` and
+  `Your team already has 6 trip mines (the limit).`
+  (<<cvar.vg_fun_tripmines_per_player>>, <<cvar.vg_fun_tripmines_per_team>>)
+
+[source,console]
+----
+set vg_fun 1                    // then map_restart (vg_fun is latched)
+set vg_fun_tripmines 1          // engineers get a trip mine
+set vg_fun_tripmines_per_team 4 // a little less mine-heavy
+----
+
+<<cmd.vg_funinfo,`/vg_funinfo`>> lists the feature with its limits, for
+example `trip mines (2 per player, 6 per team)`. The `!insanity` switch
+`tripmines` and the *TRIP MINES* button of the admin FUN panel
+(<<admin-fun-panel-war>>) switch it on and off without rcon.
+
+[[fun-mode-tripmines-trigger]]
+==== Wire, blast and defusing
+
+* *Arming.* The mine beeps for <<cvar.vg_fun_tripmines_arm>> ms
+  (default 2 s); only then does the wire appear and react.
+* *Trigger.* An enemy who touches the armed wire hears a click; after
+  <<cvar.vg_fun_tripmines_delay>> ms (default 0.5 s) the mine explodes.
+  Teammates never trigger it.
+* *Blast.* It is centred on the mine, 4 units in front of the wall,
+  with <<cvar.vg_fun_tripmines_damage>> and
+  <<cvar.vg_fun_tripmines_radius>> (default 250 / 250, the landmine's
+  numbers). Someone who touches a long wire far away from the mine only
+  gets part of it; cover between him and the mine (a crate, a pillar)
+  blocks it as for every explosion.
+* *Taking back and defusing.* The owner takes his mine back, an enemy
+  engineer defuses it, both with the pliers (the stock disarm cursor and
+  progress bar); the enemy gets the landmine's 4 XP. A mine that is
+  already triggered can no longer be defused.
+* *Seeing the wire.* The own team and spectators always see the wire of
+  an armed mine; enemies only with <<cvar.vg_fun_tripmines_wire_visible>>
+  `1` (default). With `0` they have to spot the mine on the wall.
+* *Doors.* The wire is traced again four times a second, so a closing
+  door shortens it.
+* *Pause.* A paused match freezes the arming and a running trigger
+  delay; the rest continues after the pause.
+* *Gone when* the owner leaves or changes team, the feature is switched
+  off (<<cvar.vg_fun_tripmines>> `0` or `!insanity tripmines 0`
+  removes every placed mine) or the map ends.
+
+[[fun-mode-tripmines-settings]]
+==== Settings
+
+Every value is clamped to its range and can be set by a map
+(<<fun-mode-map-settings>>).
+
+[cols="3,1,2,4",options="header"]
+|===
+| Cvar | Default | Range | What
+| <<cvar.vg_fun_tripmines>> | `0` | `0` – `1` | master switch (needs <<cvar.vg_fun>> `1`); `!insanity tripmines`
+| <<cvar.vg_fun_tripmines_classes>> | `4` | `0` – `31` | classes that get a trip mine (bitmask: `1` soldier, `2` medic, `4` engineer, `8` field ops, `16` covert ops; `0` = all)
+| <<cvar.vg_fun_tripmines_arm>> | `2000` | `0` – `10000` | ms from placing to armed (beeping meanwhile)
+| <<cvar.vg_fun_tripmines_wire>> | `512` | `16` – `2048` | longest wire in units (the opposite wall must be closer)
+| <<cvar.vg_fun_tripmines_damage>> | `250` | `1` – `1000` | blast damage at the mine (landmine: 250)
+| <<cvar.vg_fun_tripmines_radius>> | `250` | `16` – `1000` | blast radius (landmine: 250)
+| <<cvar.vg_fun_tripmines_delay>> | `500` | `0` – `5000` | ms from the click to the blast
+| <<cvar.vg_fun_tripmines_per_player>> | `2` | `1` – `20` | live mines per player
+| <<cvar.vg_fun_tripmines_per_team>> | `6` | `1` – `64` | live mines per team
+| <<cvar.vg_fun_tripmines_wire_visible>> | `1` | `0` – `1` | enemies see the wire (own team and spectators always do)
+| <<cvar.vg_fun_tripmines_charge>> | `50` | `0` – `100` | percent of the class charge bar one mine costs (`0` = free)
+| <<cvar.vg_fun_tripmines_assets>> | read-only | text | own asset files found at map start, `have/total` of the required ones
+|===
+
+Why these defaults: 2 s of arming lets the placer step away and still
+set a trap behind him while retreating; 512 units cover a wide corridor
+or a door frame, not a whole courtyard; 250 / 250 is the stock
+landmine; the 0.5 s click warns an attentive player; two mines per
+player are enough for a front and a back door, six per team (three
+engineers' worth) are not enough to wall off a map; half a charge bar
+is what the landmine costs.
+
+[[fun-mode-tripmines-assets]]
+==== Asset files and stand-ins
+
+Every piece has its own fallback, so trip mines work on every install
+today and look nicer piece by piece as own files arrive. Server and
+client check the files separately at map start;
+<<cvar.vg_fun_tripmines_assets>> shows how many of the required ones
+the server found.
+
+[cols="2,4,3",options="header"]
+|===
+| Piece | Own file | Stand-in while it is missing
+| World model | `models/vanguard/tripmine/tripmine.md3` (+ `tripmine.tga`, optional `tripmine_led.tga`) | stock landmine model, standing on the wall
+| First-person model | `models/vanguard/tripmine/v_tripmine.md3` (optional) | stock landmine in the landmine hands
+| Wire | `gfx/vanguard/tripwire.tga` (one neutral wire) | the team-coloured rope pair `tripwire_axis.tga` / `tripwire_allies.tga` (ships with v0.15.0), else the stock thin beam tinted steel grey
+| Sounds | `sound/vanguard/tripmine/tripmine_place.wav`, `tripmine_arm.wav`, `tripmine_trigger.wav`, optional `tripmine_defuse.wav` | stock W:ET sounds: door lock clunk, grenade timer tick, dry-fire click, item pickup
+| HUD and kill feed icon | `icons/iconw_tripmine.tga` | the selection icon, else the landmine icon
+| Selection icon | `icons/iconw_tripmine_1_select.tga` (ships with v0.15.0) | landmine selection icon
+| Explosion | none planned | stock landmine blast
+|===
+
+With `developer 1` the server logs placements, refusals and the life
+of each mine (`VG_Tripmine: place ...`, `refuse client=N reason=R`,
+`trigger`, `explode`, `defuse`, `remove`) and once per map the asset
+summary; the client logs which own pieces it found.
+
 [[fun-mode-pack-info]]
 === Which features are on?
 
@@ -2114,7 +2299,9 @@ Write a party-panzer pattern (<<fun-mode-party-panzer>>) with `+`
 between the rows, because `/` is not allowed in a value:
 `vg_fun_partypanzer_pattern 010+111+010`.
 The Venom settings (<<fun-mode-venom-settings>>) are map keys too;
-the read-only <<cvar.vg_fun_venom_available>> is not.
+the read-only <<cvar.vg_fun_venom_available>> is not. The same holds for
+the trip mine settings (<<fun-mode-tripmines-settings>>, since v0.15.0):
+map keys, except the read-only <<cvar.vg_fun_tripmines_assets>>.
 
 A map can *never* set <<cvar.vg_fun>> itself (it cannot turn a cup
 server into a fun server), <<cvar.vg_fun_mapsettings>> (the operator's
