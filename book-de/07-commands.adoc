@@ -24,6 +24,7 @@ Admin-Systems. Zwei Befehle von
 {vg-name} können Spieler auch in ihrer eigenen Konsole eingeben:
 `/wg_status` (alle) und `/wg_players` (nur angemeldete Referees).
 `vg_throwknife`, `/vg_funinfo`, `/vg_playdead`, `/vg_dogtags`, `/vg_drop` und `/vg_adrenother` sind Spielerbefehle für Fun-Server,
+`/vg_killercam` und `/vg_missilecam` schalten die eigenen Fun-Kameras (alle lassen sich unter *Optionen → Steuerung → VANGUARDMOD* auf Tasten legen, <<key-bindings>>),
 `/vg_link` verknüpft einen Spieler mit einem Website-Konto, und Admins
 öffnen das Admin-Menü im Spiel mit `/vg_adminmenu` (<<cmd.vg_adminmenu>>)
 und das Admin-Panel mit `/vg_adminpanel` (<<cmd.vg_adminpanel>>).
@@ -61,7 +62,11 @@ include::../cmd-de/vg_drop.adoc[]
 
 include::../cmd-de/vg_funinfo.adoc[]
 
+include::../cmd-de/vg_killercam.adoc[]
+
 include::../cmd-de/vg_link.adoc[]
+
+include::../cmd-de/vg_missilecam.adoc[]
 
 include::../cmd-de/vg_playdead.adoc[]
 

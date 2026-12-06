@@ -23,6 +23,7 @@ the admin system. Two
 {vg-name} commands can also be typed by players in their own console:
 `/wg_status` (everyone) and `/wg_players` (logged-in referees only),
 `vg_throwknife`, `/vg_funinfo`, `/vg_playdead`, `/vg_dogtags`, `/vg_drop` and `/vg_adrenother` are player commands for fun servers,
+`/vg_killercam` and `/vg_missilecam` switch the player's own fun cameras (all of them can be bound in *Options → Controls → VANGUARDMOD*, <<key-bindings>>),
 `/vg_link` links a player to a website account, and admins open the
 in-game admin menu with `/vg_adminmenu` (<<cmd.vg_adminmenu>>) and the
 admin panel with `/vg_adminpanel` (<<cmd.vg_adminpanel>>).
@@ -57,7 +58,11 @@ include::../cmd/vg_drop.adoc[]
 
 include::../cmd/vg_funinfo.adoc[]
 
+include::../cmd/vg_killercam.adoc[]
+
 include::../cmd/vg_link.adoc[]
+
+include::../cmd/vg_missilecam.adoc[]
 
 include::../cmd/vg_playdead.adoc[]
 

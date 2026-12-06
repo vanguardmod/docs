@@ -13,7 +13,24 @@ the release workflow uses it as the GitHub Release description.
 
 ## [Unreleased]
 
+### Added
+
+- Chapter 2 (both editions): new subsection "Key bindings"
+  (`key-bindings`) for players, mod v0.15.0 (vanguard#99): the
+  Options → Controls → VANGUARDMOD page, how binding works (mouse and
+  keyboard, BACKSPACE, ESC, conflicts), no default binds, a table of
+  every bindable command with suggested keys free in both stock layouts
+  and the condition each needs; two screenshots per edition from the
+  media repository (`menus-controls-vanguardmod{,-button}-{en,de}.png`).
+
+- Chapter 7 (both editions): command pages `vg_killercam` and
+  `vg_missilecam` (`cmd.vg_killercam`, `cmd.vg_missilecam`), the new
+  client commands that switch the player's own fun cameras.
+
 ### Changed
+
+- Chapter 5 (both editions): the missile cam and killer cam sections
+  point to the new key-bindable switches `vg_missilecam` / `vg_killercam`.
 
 - Images: the ESC menu screenshot of the admin chapter (`images/menus-esc-admin-{en,de}.png`)
   re-shot with the released mod v0.14.0, so the version label under the
