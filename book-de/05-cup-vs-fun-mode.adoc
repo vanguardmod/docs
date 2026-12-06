@@ -791,11 +791,11 @@ Packs, Minen und Dynamit begrenzt stattdessen der Ladebalken.
 // recorded is in gifs/INDEX.md (rig F, v0.13.0 release, bots only). The PDF cannot animate, so it shows
 // a still frame of the GIF (fun-modes-infinite-ammo-still.png) with a note pointing to the HTML/online version.
 ifdef::backend-pdf[]
-.5,5 Sekunden Dauerfeuer mit `vg_fun_infiniteammo 3`: der Munitionszähler (unten rechts) bleibt bei 30/90, kein Nachladen Animation in der HTML-/Online-Version.
+.5,5 Sekunden Dauerfeuer mit `vg_fun_infiniteammo 3`: der Munitionszähler (unten links) bleibt bei 30/90, kein Nachladen Animation in der HTML-/Online-Version.
 image::fun-modes-infinite-ammo-still.png[Unendlich Munition,pdfwidth=80%]
 endif::[]
 ifndef::backend-pdf[]
-.5,5 Sekunden Dauerfeuer mit `vg_fun_infiniteammo 3`: der Munitionszähler (unten rechts) bleibt bei 30/90, kein Nachladen
+.5,5 Sekunden Dauerfeuer mit `vg_fun_infiniteammo 3`: der Munitionszähler (unten links) bleibt bei 30/90, kein Nachladen
 image::fun-modes-infinite-ammo.gif[Unendlich Munition]
 endif::[]
 
