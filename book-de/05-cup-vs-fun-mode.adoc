@@ -1359,6 +1359,11 @@ Die Schalter von `!insanity` (Aliase in Klammern) und was sie setzen:
   nicht während der Intermission.
 * Jede Änderung wird allen Spielern angesagt und ins Admin-Log
   geschrieben (`war smoke`, `insanity ammo 1 (vg_fun_infiniteammo 0 -> 3)`).
+  Seit Mod v0.15.0 nennt die Ansage den Schalter in der Sprache jedes
+  Spielers („Insanity: wahke hat eingeschaltet: Killerkamera“; englische
+  Spieler lesen „killer cam“), ebenso die Antworten von `!war`
+  („weapon war: smg“ wird zu „Waffenkrieg: MP“). Im Log steht weiter das
+  Befehlswort.
 * *Map-Einstellungen:* Eine Änderung während der Map ersetzt normalerweise
   den Wert der Map (<<fun-mode-map-settings>>). Entscheidet die Map
   trotzdem weiter, weil der Admin den Wert geschrieben hat, den die Cvar

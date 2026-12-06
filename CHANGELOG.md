@@ -29,6 +29,11 @@ the release workflow uses it as the GitHub Release description.
 
 ### Changed
 
+- Chapter 5 (both editions), "Weapon war and insanity commands": the
+  `!insanity` announcement and the `!war` replies name the switch / mode
+  in the player's language since mod v0.15.0 (vanguard#103); before,
+  players saw the raw command word (`killercam`).
+
 - Chapter 5 (both editions): the missile cam and killer cam sections
   point to the new key-bindable switches `vg_missilecam` / `vg_killercam`.
 

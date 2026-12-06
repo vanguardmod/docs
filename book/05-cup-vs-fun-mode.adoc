@@ -1325,6 +1325,10 @@ The switches of `!insanity` (aliases in brackets) and what they set:
   command refuses with a message) and not during the intermission.
 * Every change is announced to all players and written to the admin log
   (`war smoke`, `insanity ammo 1 (vg_fun_infiniteammo 0 -> 3)`).
+  Since mod v0.15.0 the announcement names the switch in each player's
+  language ("insanity: wahke switched on: killer cam"; German players
+  read "Killerkamera"), and so do the `!war` replies ("weapon war: smg"
+  becomes "Waffenkrieg: MP"). The log keeps the command word.
 * *Map settings:* a change during the map normally replaces the map's
   value (<<fun-mode-map-settings>>). If the map still decides, because
   the admin wrote the value the cvar already had, the reply says "this
