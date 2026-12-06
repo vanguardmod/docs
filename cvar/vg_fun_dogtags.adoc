@@ -1,6 +1,8 @@
 // Source: vanguard fun group D (v0.13.0): src/game/g_vg_fun_d.c
 // (vg_FunD_RegisterCvars defaults, vg_FunD_Refresh clamps) and
 // src/game/g_vg_fun_{playdead,poison,dogtags,hurtspeed}.c (behaviour).
+// v0.15.0 (feat/dogtag-stats): scoreboard column, stats line, award and
+// games.log block, all gated by this cvar (see the linked sections).
 [[cvar.vg_fun_dogtags,`vg_fun_dogtags`]]
 === vg_fun_dogtags
 
@@ -18,6 +20,8 @@
 
 A player killed by an enemy drops a dog tag (the stock mine marker of his team, spinning). An enemy of the victim who walks over it collects it ("kill confirmed"); a team mate of the victim denies it. <<cmd.vg_dogtags,`/vg_dogtags`>> shows the tally per player; the intermission shows the top three. The tally is per map.
 
+Since mod v0.15.0 the counts also show up in the scoreboard (column *Tags*), in the weapon stats and as the *Soul Collector* award at the end of the match, and the game log gets a per-player stats block at the intermission (<<fun-mode-pack-dogtags-stats>>, <<stats-endpoints-dogtag-log>>). With this cvar at `0` none of that is shown or sent.
+
 [[vg_fun_dogtags-example]]
 ==== Example
 
@@ -32,3 +36,5 @@ set vg_fun_dogtags 1
 
 * <<cvar.vg_fun>>
 * <<fun-mode-pack-dogtags>>
+* <<fun-mode-pack-dogtags-stats>>
+* <<stats-endpoints-dogtag-log>>

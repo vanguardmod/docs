@@ -15,6 +15,16 @@ the release workflow uses it as the GitHub Release description.
 
 ### Added
 
+- Chapter 2 and 5, cvar `vg_fun_dogtags`, command `/vg_dogtags` (both
+  editions): dog tags in the player stats (mod v0.15.0). New subsection
+  "Dog tags in the player stats" (`fun-mode-pack-dogtags-stats`): the
+  scoreboard column *Tags*, the `Dog tags: <n>   Denied: <n>` line in the
+  weapon stats and the end-of-match award *Soul Collector* (tie rules, no
+  award without a collected tag), all only while `vg_fun` and
+  `vg_fun_dogtags` are on. New subsection "Dog tag stats in the game log"
+  (`stats-endpoints-dogtag-log`) with the `VG_DogTag: stats ...` block
+  written at the intermission (fields, per-map counts, guid, trailer) and
+  a note on network compatibility.
 - Chapter 2 (both editions): new section "FastDL: fast downloads from a
   web space" (`fastdl`) for any server admin: how the HTTP redirect works
   (exact, case-sensitive names; the game server needs the identical
