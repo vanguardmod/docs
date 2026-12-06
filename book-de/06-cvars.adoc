@@ -555,6 +555,8 @@ include::../cvar-de/vg_link.adoc[]
 
 include::../cvar-de/vg_link_enable.adoc[]
 
+include::../cvar-de/vg_progressdb.adoc[]
+
 [[_w_wg]]
 == W (wg_*)
 

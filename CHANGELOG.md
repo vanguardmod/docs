@@ -15,6 +15,18 @@ the release workflow uses it as the GitHub Release description.
 
 ### Added
 
+- Chapter 2 (both editions): new sections "XP save, prestige and skill
+  rating" (`progress`, with `progress-db`, `progress-engine-db`,
+  `progress-xpsave`, `progress-prestige-rating`, `progress-config`,
+  `progress-backup`, `progress-troubleshooting`) and "Lua scripts"
+  (`lua-scripts`) for mod v0.15.0: own SQLite database `vg_progress.db`
+  instead of the engine's `etl.db` and why, the `g_xpSaver` bits (bit 4
+  needed to keep XP across maps), `g_xpSaverMaxAge 0` = forever,
+  `g_prestige`/`g_skillRating` on by default after the update, example
+  config, backup/reset, log lines; Lua 5.4 without native C modules,
+  `lua_allowedModules`, trust warning for `io`/`os`.
+- New cvar page `vg_progressdb` (`cvar/`, `cvar-de/`), mod v0.15.0.
+
 - Chapter 2 (both editions): new subsection "Automatic updates on
   restart" (`pterodactyl-auto-update`) for the Pterodactyl egg's
   `AUTO_UPDATE` (egg v1.1.0): checksum-verified mod update and profile
@@ -102,6 +114,20 @@ the release workflow uses it as the GitHub Release description.
   GIFs of all eleven new war modes (media repository).
 
 ### Changed
+
+- Mod v0.15.0 builds XP save, prestige, skill rating and Lua: Appendix C
+  (both editions) drops the release-build notes of `g_xpSaver`,
+  `g_xpSaverMaxAge`, `g_prestige`, `g_skillRating`, `lua_modules`,
+  `lua_allowedModules` and `g_luaModuleList` (now described as a module
+  list file) and gives `db_mode`/`db_uri` the new reason (own database);
+  the release-build note, chapter 3's admin note, chapter 7's command
+  note, chapter 9's migration tables and Appendix A's config builder note
+  are updated to match.
+- `tools/gen_reference.py`: the XP saver stub rule only applies where the
+  stub's `#ifndef FEATURE_DBMS` guard is active (old tags with an
+  unguarded stub keep "no effect"); `db_mode`/`db_uri` stay "no effect"
+  with the reason "own database (vg_progressdb)" when the mod registers
+  `vg_progressdb`. Two new unit tests.
 
 - Cvar pages (both editions): `vg_fun_weaponwar` lists the new modes and
   aliases; `vg_fun_weaponwar_ammo_regen` now takes `-1` (never) and `0`

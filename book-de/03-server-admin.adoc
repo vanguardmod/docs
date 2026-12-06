@@ -3,7 +3,7 @@
 // (vanguard PR #54, v0.11.0): bg_vg_admin_proto.{c,h},
 // src/cgame/cg_vg_admin.c, src/ui/ui_vg_admin.c, etmain/ui/vg_admin.menu. Owner
 // decision 2026-12-05: own implementation in the game module, no Lua
-// suite (release builds have FEATURE_LUA=OFF).
+// suite (release builds had FEATURE_LUA=OFF until v0.15.0).
 [[server-admin]]
 = Serveradmin
 
@@ -20,10 +20,11 @@ Rechte-Buchstaben wieder; Dateien, Buchstaben und Details sind aber
 ====
 Das Admin-System ist Teil von v0.10.0. Entschieden am 2026-12-05:
 {vg-name} bekommt eine
-eigene Implementierung statt einer Lua-Suite -- Release-Builds werden ohne
-Lua gebaut (`FEATURE_LUA=OFF`), und ein Admin-System ist zu zentral, um
-von einer optionalen Skriptschicht abzuhängen. Unter v0.9.0 und älter gibt
-es nur rcon und die Referees von {etl-name}.
+eigene Implementierung statt einer Lua-Suite -- Release-Builds wurden
+damals ohne Lua gebaut, und ein Admin-System ist zu zentral, um von einer
+optionalen Skriptschicht abzuhängen. Seit v0.15.0 laufen Lua-Skripte
+wieder (<<lua-scripts>>), das Admin-System braucht sie aber nicht. Unter
+v0.9.0 und älter gibt es nur rcon und die Referees von {etl-name}.
 ====
 
 Was du bekommst:

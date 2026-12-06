@@ -3,7 +3,7 @@
 // (vanguard PR #54, v0.11.0): bg_vg_admin_proto.{c,h},
 // src/cgame/cg_vg_admin.c, src/ui/ui_vg_admin.c, etmain/ui/vg_admin.menu. Owner
 // decision 2026-12-05: own implementation in the game module, no Lua
-// suite (release builds have FEATURE_LUA=OFF).
+// suite (release builds had FEATURE_LUA=OFF until v0.15.0).
 [[server-admin]]
 = Server Admin
 
@@ -20,10 +20,11 @@ idea of permission letters; the files, the letters and the details are
 ====
 The admin system is part of v0.10.0. Decided 2026-12-05:
 {vg-name} has its own
-implementation instead of a Lua suite -- release builds are built without
-Lua (`FEATURE_LUA=OFF`), and an admin system is too central to depend on
-an optional scripting layer. On v0.9.0 and older there are only rcon and
-the {etl-name} referees.
+implementation instead of a Lua suite -- release builds were then built
+without Lua, and an admin system is too central to depend on an optional
+scripting layer. Since v0.15.0 Lua scripts can run again
+(<<lua-scripts>>), but the admin system does not need them. On v0.9.0 and
+older there are only rcon and the {etl-name} referees.
 ====
 
 What you get:

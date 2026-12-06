@@ -100,10 +100,29 @@ BUILD_MACOS = """\
 """
 
 
-def sources(stub: bool = True) -> dict[str, str]:
-    files = {"src/game/g_cvars.c": G_CVARS, "src/db/db_sqlite3.c": DB_C}
+# Shaped like the v0.15.0 stub: comment header, include, body only
+# without FEATURE_DBMS (the real g_xp_saver.c is #ifdef FEATURE_DBMS).
+GUARDED_STUB = """\
+/*
+ * g_xp_saver_stub.c - only used without FEATURE_DBMS.
+ */
+#include "g_local.h"
+
+#ifndef FEATURE_DBMS
+void G_XPSaver_Load(gclient_t *cl)  { (void)cl; }
+#endif
+"""
+
+# v0.15.0 registers the mod's own database file in the game cvar table.
+OWN_DB_ROW = '\t{ &vg_progressdb, "vg_progressdb", "vg_progress.db", 0, 0, qfalse, qfalse },\n};\n'
+
+
+def sources(stub: bool = True, guarded: bool = False, own_db: bool = False) -> dict[str, str]:
+    cvars = G_CVARS.replace("};\n", OWN_DB_ROW) if own_db else G_CVARS
+    files = {"src/game/g_cvars.c": cvars, "src/db/db_sqlite3.c": DB_C}
     if stub:
-        files["src/game/g_xp_saver_stub.c"] = "void G_XPSaver_Load(gclient_t *cl) { }\n"
+        files["src/game/g_xp_saver_stub.c"] = (GUARDED_STUB if guarded else
+                                               "void G_XPSaver_Load(gclient_t *cl) { }\n")
     return files
 
 
@@ -115,8 +134,9 @@ def build_files() -> dict[str, str]:
             ".github/workflows/ci.yml": "cmake -B x -DFEATURE_LUA=ON\n"}
 
 
-def statuses(stub: bool = True, build: dict[str, str] | None = None) -> dict[str, g.Release]:
-    src = sources(stub)
+def statuses(stub: bool = True, build: dict[str, str] | None = None,
+             guarded: bool = False, own_db: bool = False) -> dict[str, g.Release]:
+    src = sources(stub, guarded, own_db)
     etl = g.extract_etl(src)
     ctx = g.build_context(build_files() if build is None else build, src)
     return {n: g.release_status(c, ctx) for n, c in etl.items()}
@@ -168,6 +188,28 @@ class StatusTests(unittest.TestCase):
         b = build_files()
         b[".github/workflows/build-macos.yml"] = BUILD_MACOS.replace("-DFEATURE_DBMS=OFF", "-DFEATURE_DBMS=ON")
         self.assertEqual(statuses(build=b)["db_mode"].status, "yes")
+
+    def test_guarded_stub_follows_feature_dbms(self):
+        # v0.15.0 layout: stub body under #ifndef FEATURE_DBMS. With DBMS
+        # off on every leg it is still the stub that runs ...
+        self.assertEqual(g.stub_guard(GUARDED_STUB), "FEATURE_DBMS")
+        r = statuses(guarded=True)
+        self.assertEqual(r["g_xpSaver"].status, "no_effect")
+        self.assertIn("FEATURE_DBMS=OFF", r["g_xpSaver"].reason)
+        # ... with DBMS on in a release leg the real saver is compiled.
+        b = build_files()
+        b[".github/workflows/build-macos.yml"] = BUILD_MACOS.replace("-DFEATURE_DBMS=OFF", "-DFEATURE_DBMS=ON")
+        self.assertEqual(statuses(build=b, guarded=True)["g_xpSaver"].status, "yes")
+        # An unguarded (pre-v0.15.0) stub keeps "no effect" even then.
+        self.assertEqual(statuses(build=b)["g_xpSaver"].status, "no_effect")
+
+    def test_own_database_keeps_db_cvars_without_effect(self):
+        b = build_files()
+        b[".github/workflows/build-macos.yml"] = BUILD_MACOS.replace("-DFEATURE_DBMS=OFF", "-DFEATURE_DBMS=ON")
+        r = statuses(build=b, guarded=True, own_db=True)
+        self.assertEqual(r["db_mode"].status, "no_effect")
+        self.assertIn("vg_progressdb", r["db_mode"].reason)
+        self.assertEqual(r["g_xpSaver"].status, "yes")
 
     def test_no_workflows_means_no_claims(self):
         r = statuses(build={"CMakeLists.txt": CMAKE})

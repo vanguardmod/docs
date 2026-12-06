@@ -119,11 +119,13 @@ same groups.
 // Appendix C is checked against by tools/gen_reference.py).
 [NOTE]
 ====
-Some fields do nothing on a {vg-name} release build: `lua_modules` and
-`lua_allowedModules` (_Engine, Lua & Debug_), `g_skillRating`,
-`g_prestige`, `g_xpSaver`, `g_xpSaverMaxAge`, `db_mode` and `db_uri`
-(_XP, Skills & Ratings_) and `g_allowBotSwap` (_Bots (Omni-bot)_); the
-Omni-bot fields do nothing on linux-armv7. Since `config-builder-v0.8.0`
+Some fields do nothing on a {vg-name} release build: `db_mode` and
+`db_uri` (_XP, Skills & Ratings_; {vg-name} uses its own database, see
+<<progress-engine-db>>) and `g_allowBotSwap` (_Bots (Omni-bot)_); the
+Omni-bot fields do nothing on linux-armv7. Up to mod v0.14.x this also
+applied to `lua_modules`, `lua_allowedModules`, `g_skillRating`,
+`g_prestige`, `g_xpSaver` and `g_xpSaverMaxAge`, which work since v0.15.0
+(<<progress>>, <<lua-scripts>>). Since `config-builder-v0.8.0`
 the builder shows their names in grey with an orange note (_Not
 available in {vg-name} release builds_, _No effect in {vg-name} release
 builds_ or _Not available in the {vg-name} release build for

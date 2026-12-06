@@ -114,10 +114,13 @@ denselben Gruppen.
 [NOTE]
 ====
 Manche Felder bewirken auf einem Release-Build von {vg-name} nichts:
-`lua_modules` und `lua_allowedModules` (_Engine, Lua & Debug_),
-`g_skillRating`, `g_prestige`, `g_xpSaver`, `g_xpSaverMaxAge`, `db_mode`
-und `db_uri` (_XP, Skills & Ratings_) sowie `g_allowBotSwap` (_Bots
-(Omni-bot)_); die Omni-bot-Felder bewirken auf linux-armv7 nichts. Seit
+`db_mode` und `db_uri` (_XP, Skills & Ratings_; {vg-name} nutzt eine
+eigene Datenbank, siehe <<progress-engine-db>>) sowie `g_allowBotSwap`
+(_Bots (Omni-bot)_); die Omni-bot-Felder bewirken auf linux-armv7
+nichts. Bis Mod-v0.14.x galt das auch für `lua_modules`,
+`lua_allowedModules`, `g_skillRating`, `g_prestige`, `g_xpSaver` und
+`g_xpSaverMaxAge`, die seit v0.15.0 funktionieren (<<progress>>,
+<<lua-scripts>>). Seit
 `config-builder-v0.8.0` zeigt der Builder ihre Namen grau mit einem
 orangen Hinweis (_In {vg-name}-Release-Builds nicht verfügbar_, _In
 {vg-name}-Release-Builds ohne Wirkung_ oder _Im {vg-name}-Release-Build

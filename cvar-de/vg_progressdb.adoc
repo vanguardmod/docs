@@ -1,0 +1,48 @@
+// Source: vanguard v0.15.0 (PR #100): src/game/g_cvars.c (gameCvarTable,
+// CVAR_LATCH | CVAR_ARCHIVE), src/game/g_db.c (G_DB_Init,
+// G_DB_ValidFileName, schema), src/game/g_main.c (cvars set to 0 when the
+// database cannot be opened).
+[[cvar.vg_progressdb,`vg_progressdb`]]
+=== vg_progressdb
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `vg_progress.db`
+| Typ           | string (Dateiname)
+| Flags         | `CVAR_LATCH`, `CVAR_ARCHIVE`
+| Herkunft      | {vg-name} (XP-Save, Prestige, Skill-Rating)
+| Im Cup-Mode   | funktioniert im Cup- und im Fun-Mode gleich
+| Seit          | v0.15.0
+| Bereich       | Server
+|===
+
+Dateiname der eigenen SQLite-Datenbank von {vg-name}. Sie enthält die
+gespeicherten XP (<<etl-cvar.g_xpSaver>>), das Prestige
+(<<etl-cvar.g_prestige>>) und das Skill-Rating
+(<<etl-cvar.g_skillRating>>). Die Datei liegt im Mod-Ordner des
+Home-Pfads, `fs_homepath/<fs_game>/`, zum Beispiel
+`/home/container/vanguard/vg_progress.db` auf Pterodactyl. Fehlt sie,
+legt der Server sie samt Tabellen an. Latched: Eine Änderung wirkt ab
+der nächsten Map.
+
+Erlaubt ist nur ein reiner Dateiname: Buchstaben, Ziffern, `_`, `-` und
+`.`, kein Punkt am Anfang, kein Ordner, und er muss auf `.db` enden. Ein
+leerer oder ungültiger Wert bedeutet: keine Datenbank. Der Server gibt
+eine `^3WARNING`-Zeile aus und setzt <<etl-cvar.g_xpSaver>>,
+<<etl-cvar.g_prestige>> und <<etl-cvar.g_skillRating>> auf `0`
+(`WARNING: g_xpSaver changed to 0`, ...). Geöffnet wird die Datei nur,
+wenn mindestens eines der drei Features an ist.
+
+{vg-name} nutzt die Datenbank der Engine nicht (`etl.db`,
+<<etl-cvar.db_mode>>, <<etl-cvar.db_uri>>); warum, steht in
+<<progress-engine-db>>. Zwei Server dürfen nicht dieselbe Datei nutzen:
+Gib jedem seinen eigenen `fs_homepath` oder seine eigene
+`vg_progressdb`. Sicherung und Zurücksetzen stehen in
+<<progress-backup>>.
+
+[[vg_progressdb-see-also]]
+==== Siehe auch
+
+* <<progress>>
+* <<progress-troubleshooting>>
+* <<etl-server-cvars-progress>>

@@ -507,6 +507,215 @@ official servers regenerate it automatically with a scheduled workflow.
 | `maps.txt` is older than the map file; regenerate it and restart.
 |===
 
+// Source: vanguard v0.15.0 (PR #100): src/game/g_db.c (own database,
+// vg_progressdb, schema 1), src/game/g_xp_saver.c (g_xpSaver bits,
+// g_xpSaverMaxAge 0 = forever, prune per map start), src/game/g_main.c
+// (cvars set to 0 without a database), src/game/g_cvars.c,
+// src/game/g_lua.c (no native Lua modules, luasql preload),
+// cmake/VanguardBundledLibs.cmake (SQLite 3.54.1, Lua 5.4.9, static).
+// Rig-tested by the mod's XP-save/Lua work before the release.
+[[progress]]
+== XP save, prestige and skill rating
+
+Since v0.15.0 the release builds include three {etl-name} features that
+earlier {vg-name} versions left out: *XP save* (players keep their XP
+across reconnects and, if you want, across maps), *prestige* and *skill
+rating*. The game module carries its own SQLite (3.54.1) for them,
+statically linked; you install nothing new.
+
+[IMPORTANT]
+====
+<<etl-cvar.g_prestige>> (default `1`) and <<etl-cvar.g_skillRating>>
+(default `2`) keep their {etl-name} defaults. After the update to v0.15.0
+both are *on* on every server that does not set them. Set them to `0` in
+your config if you do not want them. XP save
+(<<etl-cvar.g_xpSaver>>, default `0`) stays off until you turn it on.
+====
+
+[[progress-db]]
+=== The database file
+
+All three features store their data in one file, named by
+<<cvar.vg_progressdb>> (default `vg_progress.db`), in the mod folder of
+the server's home path: `fs_homepath/<fs_game>/vg_progress.db`, on
+Pterodactyl `/home/container/vanguard/vg_progress.db`. The server creates
+the file and its tables (`xpsave_users`, `prestige_users`,
+`rating_users`, `rating_match`, `rating_maps`; `PRAGMA user_version` 1)
+when it is missing. It is only opened when at least one of the three
+features is on, and every map start logs where it is:
+
+[source]
+----
+VanguardMod database: /home/container/vanguard/vg_progress.db (SQLite 3.54.1, schema 1)
+----
+
+An empty or invalid <<cvar.vg_progressdb>> (anything but a plain file
+name ending in `.db`) means no database; the three features are then
+switched off with a warning (<<progress-troubleshooting>>). Two servers
+must not share the file: give each its own `fs_homepath` or its own
+<<cvar.vg_progressdb>>.
+
+[[progress-engine-db]]
+=== Why not the engine's `etl.db`
+
+The {etl-name} game module keeps this data in the engine's database
+(`etl.db`, set with <<etl-cvar.db_mode>> and <<etl-cvar.db_uri>>).
+{vg-name} does not, for three reasons:
+
+* The engine and the game module each carry their own SQLite copy. Two
+  copies writing one file in one process can corrupt it, because each
+  copy's file locks are invisible to the other (SQLite, "How To Corrupt
+  An SQLite Database File", section 2.2.1).
+* `db_mode 1` (in-memory database) cannot work across two copies at all.
+* {etl-name} 2.86's engine schema (version 4) drops the
+  `prestige_users` table, so newer servers would lose prestige.
+
+So <<etl-cvar.db_mode>> and <<etl-cvar.db_uri>> only control the
+engine's own `etl.db` and have no effect on {vg-name}'s XP save,
+prestige or rating. An existing `etl.db` from an {etl-name} server is
+not imported.
+
+[[progress-xpsave]]
+=== XP save
+
+<<etl-cvar.g_xpSaver>> is a bit mask; add up the values you want:
+
+[cols="1,6",options="header"]
+|===
+| Bit | Meaning
+| `1` | Save a player's XP on disconnect and restore it on connect, by GUID. Required for everything else.
+| `2` | Keep XP over `map_restart`.
+| `4` | Never reset the saved XP (see below).
+| `8` | Duplicate GUID: when a second client connects with the GUID of a player already on the server, the old client is dropped.
+| `16` | Do not save in Stopwatch.
+| `32` | Import old `xpsave/<GUID>.xp` files from the mod folder at every map start. Meant as a one-off: remove the bit after the import.
+|===
+
+Without bit `4` the saved XP is wiped at every new map (Objective,
+Stopwatch, Map voting) and at every new campaign (Campaign mode). Bit
+`1` alone therefore only bridges a reconnect within one map; for XP that
+grows over an evening or longer use `1 + 4` (plus `2` and `8` as you
+like). Nothing is saved during warmup, and bots and clients without a
+GUID are never saved.
+
+<<etl-cvar.g_xpSaver>> is not latched, but the database is opened at
+map start: turning XP save on takes effect from the next map.
+
+<<etl-cvar.g_xpSaverMaxAge>> (default `86400` seconds, one day) deletes
+saves that were not updated for longer, once per map start; the time is
+counted in UTC. `0` keeps saves forever. This differs from {etl-name},
+where `0` expired every save at once.
+
+[[progress-prestige-rating]]
+=== Prestige and skill rating
+
+*Prestige* (<<etl-cvar.g_prestige>>, latched): once a player has
+maxed every skill, the intermission screen offers a button to collect a
+prestige point (client command `imcollectpr`); the skills then start
+again. Prestige is not collected in Campaign, Stopwatch and Last Man
+Standing.
+
+*Skill rating* (<<etl-cvar.g_skillRating>>, latched): `1` rates players
+by match results, `2` (default) also takes the map's side bias into
+account. It is skipped in Stopwatch and Last Man Standing.
+
+[[progress-config]]
+=== Example configuration
+
+[source]
+----
+// XP grows over many maps and survives reconnects, kept for a week
+set g_xpSaver        "15"              // 1 save + 2 map_restart + 4 never reset + 8 drop duplicate GUID
+set g_xpSaverMaxAge  "604800"          // 7 days; 0 = forever
+set g_prestige       "1"               // latched
+set g_skillRating    "2"               // latched; 0 to switch off
+set vg_progressdb    "vg_progress.db"  // latched; the default
+----
+
+The project's official fun server runs `g_xpSaver 15` with
+`g_xpSaverMaxAge 0`. A cup server usually sets all three to `0`.
+
+[[progress-backup]]
+=== Backup and reset
+
+* *Backup*: copy `vg_progress.db` while the server is stopped. A copy
+  taken while it runs can be inconsistent.
+* *Reset* (XP, prestige and rating of all players): stop the server and
+  delete the file; the next map start creates an empty one.
+* *Restore*: stop the server and put the copy back under the same name.
+
+[[progress-troubleshooting]]
+=== Troubleshooting
+
+[cols="2,3",options="header"]
+|===
+| Log line | Cause and fix
+| `VanguardMod database: <path> (SQLite 3.54.1, schema 1)`
+| Normal: the database is open. No such line means none of the three
+  features is on.
+| `WARNING: vg_progressdb is empty - XP save, prestige and skill rating are disabled`
+| <<cvar.vg_progressdb>> is empty. Set a file name and change the map.
+| `WARNING: vg_progressdb '...' must be a plain file name ending in .db ...`
+| The name has a folder, a leading dot or another ending. Use e.g.
+  `vg_progress.db`.
+| `WARNING: g_xpSaver changed to 0` (also `g_prestige`, `g_skillRating`)
+| The database could not be opened; the line above it says why (name,
+  permissions, full disk, a broken file). Fix that and set the cvars
+  again.
+| `G_DB_Init: cannot open ...` or `cannot create the tables in ...`
+| The server cannot write to its mod folder in the home path, or the
+  file is not an SQLite database. Check permissions; restore a backup or
+  delete the file.
+| `XP save: removed N save(s) older than g_xpSaverMaxAge ...`
+| Normal: <<etl-cvar.g_xpSaverMaxAge>> expired old saves at map start.
+| XP is gone after a map change
+| Bit `4` is missing in <<etl-cvar.g_xpSaver>> (see <<progress-xpsave>>).
+|===
+
+[[lua-scripts]]
+== Lua scripts
+
+Since v0.15.0 the release builds also run {etl-name} Lua scripts again,
+with a statically linked Lua 5.4.9. By default no script loads:
+<<etl-cvar.lua_modules>> and <<etl-cvar.g_luaModuleList>> are empty, and
+every map start logs `Lua 5.4 API: no Lua files set`.
+
+[source]
+----
+set lua_modules        "lua/myscript.lua lua/other.lua"   // space-separated, relative to fs_game
+set lua_allowedModules ""                                 // optional SHA-1 allow-list
+----
+
+* File names are relative to the mod folder (`fs_game`, i.e.
+  `vanguard/`). Instead of <<etl-cvar.lua_modules>> you can name a text
+  file listing the scripts in <<etl-cvar.g_luaModuleList>>; when it is
+  set, <<etl-cvar.lua_modules>> is ignored. At most 64 scripts load.
+* <<etl-cvar.lua_allowedModules>> is an optional allow-list of SHA-1
+  checksums; when set, a script whose checksum is not listed is refused
+  (`Lua module [...] disallowed by ACL`).
+* `require` finds pure-Lua modules in `<fs_game>/` and
+  `<fs_game>/lualibs/` (home and base path). Native Lua modules (C
+  libraries, `.so`/`.dll`) are disabled on every platform:
+  `package.loadlib` is `nil` and the two C searchers are removed.
+  `luasql.sqlite3` is built in and needs no file.
+* A loaded script logs `Lua 5.4 API: file '...' loaded into Lua VM`;
+  `lua_status` lists the running scripts.
+* The ETTV module (tvgame) runs Lua the same way.
+
+The script API is {etl-name}'s, documented at
+https://etlegacy-lua-docs.readthedocs.io.
+
+[WARNING]
+====
+Scripts get Lua's full `io` and `os` libraries: they can read and write
+files and run programs with the rights of the server process. Only load
+scripts you have read or whose source you trust.
+====
+
+{vg-name}'s admin system does not need Lua (<<server-admin>>); admin
+suites such as WolfAdmin are not tested with {vg-name} and duplicate
+the built-in `!` commands.
+
 [[config-walkthrough]]
 == Annotated `server.cfg` walkthrough
 
