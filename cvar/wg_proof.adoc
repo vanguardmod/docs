@@ -3,7 +3,7 @@
 // backend does with the token belongs to the closed agent/backend; only
 // the public contract (a token compared with a getstatus query) is
 // described here.
-[[cvar.wg_proof]]
+[[cvar.wg_proof,`wg_proof`]]
 === wg_proof
 
 [cols="1h,4",frame=all,grid=rows]

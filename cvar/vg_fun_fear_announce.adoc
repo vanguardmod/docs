@@ -1,7 +1,7 @@
 // Source: vanguard PR #68 (mod v0.13.0, fun-mode group C):
 // src/game/g_vg_fun_insanity.c (vg_FunC_RegisterCvars, cup default),
 // src/game/g_vg_fun_sprees.c (vg_FunC_SpreesRefresh clamps, announcements)
-[[cvar.vg_fun_fear_announce]]
+[[cvar.vg_fun_fear_announce,`vg_fun_fear_announce`]]
 === vg_fun_fear_announce
 
 [cols="1h,4",frame=all,grid=rows]

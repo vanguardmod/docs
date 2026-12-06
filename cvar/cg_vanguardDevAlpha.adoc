@@ -1,4 +1,4 @@
-[[cvar.cg_vanguardDevAlpha]]
+[[cvar.cg_vanguardDevAlpha,`cg_vanguardDevAlpha`]]
 === cg_vanguardDevAlpha
 
 [cols="1h,4",frame=all,grid=rows]

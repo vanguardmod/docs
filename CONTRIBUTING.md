@@ -39,6 +39,10 @@ steps on every pull request.
 - **Section ids are URLs** on vanguardmod.com. Every heading has an
   explicit id; do not rename existing ids without a reason (and note it
   in the changelog).
+- **Reference anchors carry the name:** a cvar page starts with
+  ``[[cvar.NAME,`NAME`]]`` (commands: ``[[cmd.NAME,`NAME`]]``). Link to
+  it bare, `<<cvar.NAME>>`: the link then shows the name instead of
+  "Section 6.3.117". `make check` fails on an anchor without it.
 - One cvar = one file in `cvar/`, one command = one file in `cmd/`,
   included from `book/06-cvars.adoc` / `book/07-commands.adoc` and the
   same place in `book-de/`.

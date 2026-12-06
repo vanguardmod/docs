@@ -1,4 +1,4 @@
-[[cvar.cg_vanguardDevHitboxes]]
+[[cvar.cg_vanguardDevHitboxes,`cg_vanguardDevHitboxes`]]
 === cg_vanguardDevHitboxes
 
 [cols="1h,4",frame=all,grid=rows]

@@ -1,4 +1,4 @@
-[[cvar.vanguard_diag_dump]]
+[[cvar.vanguard_diag_dump,`vanguard_diag_dump`]]
 === vanguard_diag_dump
 
 [cols="1h,4",frame=all,grid=rows]

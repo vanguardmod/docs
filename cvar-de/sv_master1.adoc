@@ -1,4 +1,4 @@
-[[cvar.sv_master1]]
+[[cvar.sv_master1,`sv_master1`]]
 === sv_master1
 
 [cols="1h,4",frame=all,grid=rows]

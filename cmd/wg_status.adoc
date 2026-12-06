@@ -1,4 +1,4 @@
-[[cmd.wg_status]]
+[[cmd.wg_status,`wg_status`]]
 === wg_status
 
 [cols="1h,4",frame=all,grid=rows]

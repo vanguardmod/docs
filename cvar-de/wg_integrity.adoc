@@ -1,4 +1,4 @@
-[[cvar.wg_integrity]]
+[[cvar.wg_integrity,`wg_integrity`]]
 === wg_integrity
 
 [cols="1h,4",frame=all,grid=rows]

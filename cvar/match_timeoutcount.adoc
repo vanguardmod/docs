@@ -1,4 +1,4 @@
-[[cvar.match_timeoutcount]]
+[[cvar.match_timeoutcount,`match_timeoutcount`]]
 === match_timeoutcount
 
 [cols="1h,4",frame=all,grid=rows]

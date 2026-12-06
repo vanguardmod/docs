@@ -7,7 +7,7 @@
 // profile so it can be set before switching to cup; only the cup branch
 // reads it. The rule table itself lives in <<cup-cvar-rules>> (chapter 05)
 // so it is not duplicated here.
-[[cvar.vanguard_cup_cvarrules]]
+[[cvar.vanguard_cup_cvarrules,`vanguard_cup_cvarrules`]]
 === vanguard_cup_cvarrules
 
 [cols="1h,4",frame=all,grid=rows]

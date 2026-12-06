@@ -53,6 +53,21 @@ the release workflow uses it as the GitHub Release description.
 - Chapter 3 (both editions): admin menu and FUN panel screenshots re-shot
   with the mod v0.13.0 release build (media#14); no chat line, kill feed
   or name shows through the menu window any more.
+- Build: `make check` also fails when a `[[cvar.*]]`, `[[cmd.*]]` or
+  `[[etl-cvar.*]]` anchor lacks its name as reftext
+  (``[[cvar.NAME,`NAME`]]``), with unit tests; README, CONTRIBUTING and
+  CLAUDE.md describe the form.
+
+### Fixed
+
+- All outputs, both editions: a cross-reference to a cvar or command
+  showed the section number ("Section 6.3.117" / "Abschnitt 6.3.117")
+  instead of the name, in every cvar table, the chapters and Appendix B;
+  a reference to an Appendix C row showed `[etl-cvar.NAME]`, one to the
+  release-build note `[etl-server-cvars-release-builds]`. The anchors
+  now carry the name (or a title) as link text, so references show the
+  cvar or command name in monospace. Anchor ids and URLs are unchanged;
+  chapter and section references keep their numbers.
 
 ## [0.9.0] — 2026-12-06
 

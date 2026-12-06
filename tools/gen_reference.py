@@ -435,11 +435,13 @@ ETL_COVERAGE_PREFIXES = ("src/server/", "src/irc/", "src/db/", "src/game/g_cvars
 CLIENT_PREFIXES = ("cg_", "ui_", "r_", "s_", "in_", "cl_", "con_", "vid_")
 
 APPENDIX_C = "book/appendix-c-etl-server-cvars.adoc"
-# One row per line: | [[etl-cvar.NAME]]`NAME` | DEFAULT | explanation
+# One row per line: | [[etl-cvar.NAME,`NAME`]]`NAME` | DEFAULT | explanation
 # (the "cannot be set" table has no default column: group 2 is then None).
 # [ \t] instead of \s: a row must never continue onto the next line.
+# The anchor's reftext (after the comma) is optional here; it is the link
+# text of a bare <<etl-cvar.NAME>>, and tools/check_editions.py enforces it.
 RE_ETL_ROW = re.compile(
-    r"^\|[ \t]*\[\[etl-cvar\.([^\]]+)\]\]`[^`]*`[ \t]*(?:\|[ \t]*(\S[^\n]*?)[ \t]*\|[ \t]*\S)?",
+    r"^\|[ \t]*\[\[etl-cvar\.([^\],]+)(?:,[^\]]*)?\]\]`[^`]*`[ \t]*(?:\|[ \t]*(\S[^\n]*?)[ \t]*\|[ \t]*\S)?",
     re.M)
 
 
@@ -848,7 +850,7 @@ def appendix_c_row_lines(f: Path) -> dict[str, str]:
     if not f.is_file():
         return {}
     return {m.group(1).lower(): m.group(0) for m in
-            re.finditer(r"^\|[ \t]*\[\[etl-cvar\.([^\]]+)\]\][^\n]*", f.read_text(encoding="utf-8"), re.M)}
+            re.finditer(r"^\|[ \t]*\[\[etl-cvar\.([^\],]+)(?:,[^\]]*)?\]\][^\n]*", f.read_text(encoding="utf-8"), re.M)}
 
 
 def release_marks(etl: dict[str, EtlCvar], rel: dict[str, Release],

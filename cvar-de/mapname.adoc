@@ -1,4 +1,4 @@
-[[cvar.mapname]]
+[[cvar.mapname,`mapname`]]
 === mapname
 
 [cols="1h,4",frame=all,grid=rows]

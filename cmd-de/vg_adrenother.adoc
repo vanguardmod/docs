@@ -2,7 +2,7 @@
 // src/game/g_vg_fun_adrenshare.c (vg_FunAdren_Cmd, refusal messages)
 // and src/game/g_cmds_ext.c (command table row).
 // German counterpart of cmd/vg_adrenother.adoc; keep the ids equal.
-[[cmd.vg_adrenother]]
+[[cmd.vg_adrenother,`vg_adrenother`]]
 === vg_adrenother
 
 [cols="1h,4",frame=all,grid=rows]

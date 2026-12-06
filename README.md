@@ -110,8 +110,9 @@ parallel edition. Rules:
 - `tools/check_editions.py` (`make check`, first step of CI and the
   release) fails when a file exists in only one tree (`book`/`book-de`,
   `cvar`/`cvar-de`, `cmd`/`cmd-de`), when the explicit ids of a file pair
-  differ, when a heading has no explicit id, or when the Appendix C rows
-  of the two editions differ (cvar or default).
+  differ, when a heading has no explicit id, when the Appendix C rows
+  of the two editions differ (cvar or default), or when a reference
+  anchor lacks its name as reftext (see below).
 - German style: du-form; cvar/command names, code, console output, file
   names and URLs unchanged; ET terms like Map, Spawn, Warmup, Cup,
   Fun-Mode stay. `.adoc` comments stay English.
@@ -160,6 +161,17 @@ check fails otherwise). Copying the old auto style would collide, so
 name sub-section ids after the page: `[[vg_fun_goomba-examples]]`,
 `[[vg_fun_goomba-see-also]]`. Do not start them with `cvar.`/`cmd.`:
 `tools/gen_reference.py` reads every `[[cvar.NAME` as a page anchor.
+
+**Reference anchors carry their name as reftext:** the page anchor is
+``[[cvar.NAME,`NAME`]]`` (``[[cmd.NAME,`NAME`]]`` for commands), an
+Appendix C row starts ``| [[etl-cvar.NAME,`NAME`]]`NAME` |``. The books
+set `:xrefstyle: short`, so without the reftext a bare `<<cvar.NAME>>`
+renders as "Section 6.3.117" / "Abschnitt 6.3.117" (and a bare
+`<<etl-cvar.NAME>>` as `[etl-cvar.NAME]`). With it, write references
+bare, `<<cvar.NAME>>`: they show the name in monospace in every output
+and both languages, also in the generated Appendix B. Chapter and
+section xrefs keep the numbered short style. `make check` fails on an
+anchor without the reftext.
 
 ## Generated reference (Appendix B)
 

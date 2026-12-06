@@ -29,7 +29,15 @@ with the same explicit ids (phase 2).
 4. keep the German Appendix C tables (translated in book-de/ since
    phase 2) in sync with the English ones: every English row (cvar) must
    exist in German with the same default, and no German row without an
-   English one.
+   English one;
+5. give every reference anchor ([[cvar.NAME]], [[cmd.NAME]] on the
+   reference pages, [[etl-cvar.NAME]] in the Appendix C rows) the reftext
+   `NAME` (monospace name after the comma: [[cvar.NAME,`NAME`]]). The
+   books set :xrefstyle: short, so a bare <<cvar.NAME>> to a numbered
+   section would otherwise render as "Section 6.3.117" / "Abschnitt
+   6.3.117", and to an inline table anchor as "[etl-cvar.NAME]". With the
+   reftext every bare reference shows the name, in all outputs and both
+   languages, and new references need no explicit link text.
 
 Exit status 0 = in sync, 1 = differences (listed on stderr; with
 --github-annotations also as ::error:: annotations). Stdlib only.
@@ -155,13 +163,14 @@ def headings_without_id(path: Path) -> list[tuple[int, str]]:
     return bad
 
 
-# Appendix C: one table row per line, | [[etl-cvar.NAME]]`NAME` | DEFAULT | ...
+# Appendix C: one table row per line, | [[etl-cvar.NAME,`NAME`]]`NAME` | DEFAULT | ...
 # (same shape as RE_ETL_ROW in tools/gen_reference.py; the "cannot be set"
 # table has no default column, so group 2 is then None). [ \t] instead of
-# \s so a row never continues onto the next line.
+# \s so a row never continues onto the next line. The reftext after the
+# comma is optional here; check_ref_anchors (check 5) requires it.
 APPENDIX_C = "appendix-c-etl-server-cvars.adoc"
 RE_ETL_ROW = re.compile(
-    r"^\|[ \t]*\[\[etl-cvar\.([^\]]+)\]\]`[^`]*`[ \t]*(?:\|[ \t]*(\S[^\n]*?)[ \t]*\|[ \t]*\S)?",
+    r"^\|[ \t]*\[\[etl-cvar\.([^\],]+)(?:,[^\]]*)?\]\]`[^`]*`[ \t]*(?:\|[ \t]*(\S[^\n]*?)[ \t]*\|[ \t]*\S)?",
     re.M)
 # The only default-column text the German table may word differently.
 DEFAULT_DE = {"_(empty)_": "_(leer)_"}
@@ -196,6 +205,37 @@ def check_appendix_c(docs: Path, err) -> None:
             err(de, f"Appendix C default of {name} is {de_rows[name]!r}, English has {default!r}")
     for name in sorted(set(de_rows) - {n for n, _ in en_rows}):
         err(de, f"Appendix C row for cvar {name} is not in the English table")
+
+
+# Every [[cvar.*]] / [[cmd.*]] / [[etl-cvar.*]] anchor, with its optional
+# reftext (group 2, None when there is none).
+RE_REF_ANCHOR = re.compile(r"\[\[((?:cvar|cmd|etl-cvar)\.([^\],]+))(?:,([^\]]*))?\]\]")
+
+
+def check_ref_anchors(docs: Path, err) -> None:
+    """Reference anchors must carry the reftext `NAME` (check 5 above).
+    Why the anchor and not every xref: there are ~2,300 bare <<cvar.*>>
+    references in the pages, chapters and the generated Appendix B
+    (tools/gen_reference.py writes <<cvar.NAME>> in its Manual column).
+    Fixing the link text once at the target covers all of them, including
+    the generated appendix and every reference written in the future,
+    while chapter and section xrefs keep the numbered short style.
+    Lines inside verbatim/comment blocks are ignored, comment lines too
+    (the format comments quote the anchor shape)."""
+    for folder in ("book", "book-de", "cvar", "cvar-de", "cmd", "cmd-de"):
+        if not (docs / folder).is_dir():
+            continue
+        for f in sorted((docs / folder).glob("*.adoc")):
+            lines = f.read_text(encoding="utf-8").split("\n")
+            for no, line in strip_verbatim(lines):
+                if line.startswith("//"):
+                    continue
+                for m in RE_REF_ANCHOR.finditer(line):
+                    if m.group(3) != f"`{m.group(2)}`":
+                        err(f, f"line {no}: anchor [[{m.group(1)}]] needs the reftext "
+                               f"`{m.group(2)}`: write [[{m.group(1)},`{m.group(2)}`]] "
+                               f"(otherwise a bare <<{m.group(1)}>> renders as a section "
+                               f"number or as [{m.group(1)}])")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -245,6 +285,7 @@ def main(argv: list[str] | None = None) -> int:
                 err(f, f"line {no}: heading without explicit id: {line.strip()}")
 
     check_appendix_c(docs, err)
+    check_ref_anchors(docs, err)
 
     for file, msg in errors:
         print(f"{file}: {msg}", file=sys.stderr)
@@ -254,7 +295,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"editions out of sync: {len(errors)} problem(s)", file=sys.stderr)
         return 1
     print("editions in sync: book/, cvar/, cmd/ and their German counterparts "
-          "have the same files and ids; Appendix C rows match", file=sys.stderr)
+          "have the same files and ids; Appendix C rows match; reference anchors "
+          "carry their name as reftext", file=sys.stderr)
     return 0
 
 

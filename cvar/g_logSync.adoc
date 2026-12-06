@@ -1,4 +1,4 @@
-[[cvar.g_logSync]]
+[[cvar.g_logSync,`g_logSync`]]
 === g_logSync
 
 [cols="1h,4",frame=all,grid=rows]

@@ -1,4 +1,4 @@
-[[cvar.g_debugHitboxes]]
+[[cvar.g_debugHitboxes,`g_debugHitboxes`]]
 === g_debugHitboxes
 
 [cols="1h,4",frame=all,grid=rows]

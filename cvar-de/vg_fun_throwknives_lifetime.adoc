@@ -1,4 +1,4 @@
-[[cvar.vg_fun_throwknives_lifetime]]
+[[cvar.vg_fun_throwknives_lifetime,`vg_fun_throwknives_lifetime`]]
 === vg_fun_throwknives_lifetime
 
 [cols="1h,4",frame=all,grid=rows]

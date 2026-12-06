@@ -1,4 +1,4 @@
-[[cvar.wg_telemetry_salt]]
+[[cvar.wg_telemetry_salt,`wg_telemetry_salt`]]
 === wg_telemetry_salt
 
 [cols="1h,4",frame=all,grid=rows]

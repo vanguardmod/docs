@@ -3,7 +3,7 @@
 // "refresh" value caught and restored to 1) and docs/WOLFGUARD.md
 // "Global ban list". The list is enforced by the host in every build,
 // with or without the bridge.
-[[cvar.wg_banlist]]
+[[cvar.wg_banlist,`wg_banlist`]]
 === wg_banlist
 
 [cols="1h,4",frame=all,grid=rows]

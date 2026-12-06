@@ -2,7 +2,7 @@
 // src/game/g_vg_fun_a.c (vg_FunA_RegisterCvars registration,
 // vg_FunA_Refresh clamps), src/game/g_vg_fun_livesteal.c (behaviour) and
 // docs/VG_FUN_MODE.md "Fun mode: items & classes".
-[[cvar.vg_fun_livesteal]]
+[[cvar.vg_fun_livesteal,`vg_fun_livesteal`]]
 === vg_fun_livesteal
 
 [cols="1h,4",frame=all,grid=rows]

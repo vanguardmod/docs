@@ -1,4 +1,4 @@
-[[cvar.vg_fun_throwknives_count]]
+[[cvar.vg_fun_throwknives_count,`vg_fun_throwknives_count`]]
 === vg_fun_throwknives_count
 
 [cols="1h,4",frame=all,grid=rows]

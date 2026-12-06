@@ -1,4 +1,4 @@
-[[cvar.sv_fps]]
+[[cvar.sv_fps,`sv_fps`]]
 === sv_fps
 
 [cols="1h,4",frame=all,grid=rows]
