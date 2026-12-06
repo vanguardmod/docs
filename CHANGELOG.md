@@ -13,8 +13,18 @@ the release workflow uses it as the GitHub Release description.
 
 ## [Unreleased]
 
+### Added
+
+- Chapter 6 (both editions): cvar page `cg_vg_poisonVignette`, the client
+  cvar that scales or switches off the new poison vignette (mod
+  vanguard#89); the client cvar group now covers `cg_vg_*` too.
+
 ### Changed
 
+- Chapter 5 (both editions), poison syringes: describes the green poison
+  vignette a poisoned player sees (fade, pulse, under the HUD, widescreen,
+  spectators, never in cup mode) and links `cg_vg_poisonVignette`; the GIF
+  and its PDF still are re-recorded with the vignette (media#18).
 - Chapter 3 (both editions): ESC menu and admin menu screenshots re-shot
   with the mod v0.13.1 release build (media#15): the complete logo under
   the ESC menu, no line above ADMIN, and long answers in LAST RESULTS

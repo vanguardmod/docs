@@ -27,16 +27,18 @@ comes from:
 ====
 
 // Client-side cvars of the cgame module. They sit in their own group because
-// they are set by each player, not by the server admin; the only ones VanguardMod
-// adds are the filters for the vanguard_dev overlay.
+// they are set by each player, not by the server admin: the filters for the
+// vanguard_dev overlay and the strength of the fun mode's poison vignette.
 [[_c_cg_vanguard_client]]
-== C (cg_vanguard*, client)
+== C (cg_vanguard*, cg_vg_*, client)
 
 include::../cvar/cg_vanguardDevAlpha.adoc[]
 
 include::../cvar/cg_vanguardDevHitboxes.adoc[]
 
 include::../cvar/cg_vanguardDevMultibox.adoc[]
+
+include::../cvar/cg_vg_poisonVignette.adoc[]
 
 [[_i_v_vanguard]]
 == I-V (vanguard_*)

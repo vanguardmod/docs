@@ -1,0 +1,36 @@
+// Source: vanguard src/cgame/cg_cvars.c (registration), src/cgame/cg_vg_poison.c
+// (drawing) and src/cgame/cg_vg_poison_core.c (gate, fade, clamp). Added after
+// mod v0.13.1 with the owner's poison vignette artwork.
+[[cvar.cg_vg_poisonVignette]]
+=== cg_vg_poisonVignette
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `1`
+| Type          | float, `0.0` – `1.0`
+| Flags         | `CVAR_ARCHIVE`
+| Origin        | {vg-name} (client game module)
+| Since         | unreleased (after v0.13.1)
+| Scope         | client
+|===
+
+Strength of the green poison vignette, the border a poisoned player
+sees around the screen on a fun server with <<cvar.vg_fun_poison>>:
+`1` is full strength, `0.5` half, `0` switches it off. Values outside
+the range are clamped, so a typo cannot make the screen green. Each
+player sets it for himself; the server cannot force it. In cup mode
+the vignette never appears, whatever this cvar says.
+
+[[cg_vg_poisonVignette-example]]
+==== Example
+
+[source,console]
+----
+seta cg_vg_poisonVignette 0.5
+----
+
+[[cg_vg_poisonVignette-see-also]]
+==== See also
+
+* <<cvar.vg_fun_poison>>
+* <<fun-mode-pack-poison>>
