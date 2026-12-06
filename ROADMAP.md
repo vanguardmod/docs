@@ -1,14 +1,28 @@
 # VanguardMod Roadmap
 
-Status as of **2026-12-04**. This file is the single place that tracks what is planned and what
-is done across all `vanguardmod` repositories.
+Status as of **2026-12-06**. This file tracks what is released, what comes
+next and what is planned across the public `vanguardmod` repositories.
 
-> **Sources.** The roadmap was reconstructed from release notes, changelogs, CLAUDE.md files and
-> inline TODOs. The original phase plans (`PHASE_6_PLAN.md`, `PHASE_6_AUDIT.md`, `DEV_MODE.md`,
-> `docs/notes/*`) live in `vanguard/.notes-private/`. That folder is local-only and was never
-> committed, so this file does not include them. Merge their content here once they are recovered.
+<!-- How this file is kept current (why: the first version sat untouched
+     from 2026-12-04 while seven mod releases shipped, so it described
+     PRs that had long been merged):
+     - Update it with every release of the mod, the manual or a server
+       tool: move the shipped items to "Released", start the next list.
+     - The README guardian sweep checks it too (workspace checklist
+       README-CHECKLIST.md): the date is recent and the "Next release"
+       list matches the merged and open PRs.
+     - Build it from facts (gh release list, gh pr list --state all,
+       RELEASE_NOTES.md "Unreleased", the CHANGELOGs), not from memory.
+     - Public repository: describe WolfGuard only at the level the mod
+       README and the org profile already do; nothing from private repos. -->
 
-Legend: ✅ done · 🔀 done, PR open (waiting for merge) · 🚧 in progress / partially done · ⬜ open · 💤 deferred
+**How this roadmap is maintained:** it is updated with every release and
+checked by the README sweep that runs after each batch of changes, so the
+date above and the "Next release" list follow the merged and open pull
+requests.
+
+Legend: ✅ done (merged) · 🚧 in progress (open or draft PR, or not merged
+yet) · ⏳ waiting for assets · ⬜ planned · 💤 idea / deferred · ❌ rejected
 
 ---
 
@@ -16,175 +30,152 @@ Legend: ✅ done · 🔀 done, PR open (waiting for merge) · 🚧 in progress /
 
 | Milestone | Target | Status |
 |---|---|---|
-| Phase 0 — Foundation (org, build infra, AC plugin interface, branding) | 2026 | 🚧 mostly done; see per-repo sections |
+| Phase 0: foundation (build and release pipeline, branding, WolfGuard hook surface) | 2026 | ✅ |
+| Phase 1: playable mod and anti-cheat groundwork (Cup and Fun mode, admin system, manual, server tools, open WolfGuard side) | 2026 | 🚧 we are here |
 | Public alpha | Q4 2026 | ⬜ |
-| Public beta with WolfGuard Tier 1 | 2027 | ⬜ |
+| Public beta with WolfGuard | 2027 | ⬜ |
 
-The org profile (`.github/profile/README.md`) still says "Phase 0 (we are here)" and shows a 5%
-progress badge. Both are stale. It links to this file as "the full roadmap".
+The mod stays at v0.x (alpha) until the public release.
 
 ---
 
-## vanguard (the mod)
+## Released
 
-### Done (released)
+### Mod ([vanguard](https://github.com/vanguardmod/vanguard))
+
+Full notes per version: [`docs/RELEASE_NOTES.md`](https://github.com/vanguardmod/vanguard/blob/main/docs/RELEASE_NOTES.md)
+and the [GitHub Releases](https://github.com/vanguardmod/vanguard/releases).
 
 | Version | Date | Content |
 |---|---|---|
-| v0.1.0 – v0.3.x | 2026-04-26 – 04-29 | Initial releases, hitbox visualisation and diagnostic builds |
-| v0.4.0 | 2026-04-29 | Phase 6 major release (multi-region hitbox) |
-| v0.4.1 – v0.4.4 | 2026-04-29 – 04-30 | HEAD anchor fixes, strict hitbox, SPDX, build infra and auto-versioning |
-| v0.5.0 | 2026-04-30 | Cup-Mode foundation |
-| v0.5.1 – v0.5.2.4 | 2026-04-30 – 05-02 | Strict-hitbox enforcement, Phase 7.0.1 capsule alignment, Phase 8.0 SIGSEGV hotfix, branding and hitbox quick-wins, release-pipeline fix |
-| v0.6.0 | 2026-05-02 | WolfGuard foundation (null provider, hook surface) |
-| v0.6.1 | 2026-05-02 | Phase 7.3 cup-movement foundation |
-| v0.6.2 | 2026-05-02 | Copyright attribution sweep |
-| v0.7.0.1 | 2026-05-03 | UI: Branding-2 mod-list colour codes, Discord link |
-| v0.7.1 | 2026-05-03 | vg_fun: fall-damage profile |
-| v0.7.1.1 | 2026-05-03 | Performance hotfix (hot-path optimisations) |
-| v0.7.2 | 2026-05-03 | vg_fun: double-jump |
-| v0.7.2.1 | 2026-05-03 | Hotfix: splash damage restored, double-jump trigger |
-| v0.7.2.2 | 2026-05-03 | Diagnostic-first hotfix: registry overflow on map_restart, `PM_CheckJump` diag |
-| v0.7.2.3 | 2026-05-03 | CS_SERVERINFO overflow fix + airborne `VG_DJ[A]` diag (**latest**) |
+| [v0.13.1](https://github.com/vanguardmod/vanguard/releases/tag/v0.13.1) | 2026-12-06 | ESC menu and admin menu fixes (ADMIN entry clickable, full logo, wrapped results, bots no longer movable to the spectators) |
+| [v0.13.0](https://github.com/vanguardmod/vanguard/releases/tag/v0.13.0) | 2026-12-06 | Fun-mode feature groups: items and classes, explosives and projectiles, sprees and insanity switches, play dead, poison syringes, dog tags; admin fun commands and the FUN panel |
+| [v0.12.0](https://github.com/vanguardmod/vanguard/releases/tag/v0.12.0) | 2026-12-05 | Console-free admin panel, ESC menu ADMIN entry, hitbox accuracy |
+| [v0.11.1](https://github.com/vanguardmod/vanguard/releases/tag/v0.11.1) | 2026-12-05 | Admin menu fixes |
+| [v0.11.0](https://github.com/vanguardmod/vanguard/releases/tag/v0.11.0) | 2026-12-05 | Admin menu, German language, map-defined fun settings |
+| [v0.10.0](https://github.com/vanguardmod/vanguard/releases/tag/v0.10.0) | 2026-12-05 | Fun-mode feature pack, admin system, global ban list |
+| [v0.9.0](https://github.com/vanguardmod/vanguard/releases/tag/v0.9.0) | 2026-12-05 | WolfGuard bridge and enforcement, throwing knives |
+| [v0.8.1](https://github.com/vanguardmod/vanguard/releases/tag/v0.8.1) | 2026-12-04 | Cup cvar rules, banner |
+| [v0.8.0](https://github.com/vanguardmod/vanguard/releases/tag/v0.8.0) | 2026-12-04 | WolfGuard phase 1 (open signal collection) and builds for every platform |
+| [v0.7.4](https://github.com/vanguardmod/vanguard/releases/tag/v0.7.4) | 2026-12-04 | Double-jump fixed, tunable fall damage, fast reload |
+| v0.1.0 – v0.7.2.3 | 2026-04 – 2026-05 | Multi-region hitbox, Cup Mode foundation, WolfGuard null provider and hook surface, `vg_fun` foundation, fall-damage profile, double-jump, hotfixes |
 
-Tooling: ✅ `scripts/release.sh` supports four-part versions (`vX.Y.Z.H`).
+### Manual ([docs](https://github.com/vanguardmod/docs))
 
-### Done, waiting for merge (2026-12-04)
+Changes per version: [`CHANGELOG.md`](CHANGELOG.md).
 
-All tested on a local etlded + client test rig (screenshots, rcon, bots) and with every `ci.yml`
-step run locally. Merge order for the stack: #12 → #13 → #15 → #16; #18 sits on #14.
+| Version | Date | Content |
+|---|---|---|
+| [v0.9.0](https://github.com/vanguardmod/docs/releases/tag/v0.9.0) | 2026-12-06 | Mod v0.13.0 fun features and QA fixes |
+| [v0.8.0](https://github.com/vanguardmod/docs/releases/tag/v0.8.0) | 2026-12-05 | Admin panel (mod v0.12.0) |
+| v0.1.0 – v0.7.1 | 2026-12-04 – 2026-12-05 | Book in English and German, cvar and command pages, hitbox, fun mode, admin system, WolfGuard, migration tables, website chapter |
 
-- 🔀 **v0.7.2.4** — airborne double-jump fixed (PR #12). Root cause: `PM_CheckJump` was only
-  reached from `PM_WalkMove`, so mid-air presses never got there.
-- 🔀 **v0.7.2.5** — cgame prediction for double-jump (PR #13). The `vg_fun_*` values reach cgame
-  through a dedicated configstring `CS_VG_FUN` (45), not `CS_SERVERINFO` (that one overflowed in
-  v0.7.2.1/.2). Prediction error during a double-jump dropped from ~120 units to ~0.
-- 🔀 **v0.7.3** — Tier-2 fall damage: `vg_fun_falldmg_delta_*`, `vg_fun_falldmg_kb_*` (PR #15).
-  Server-only, so no configstring sync needed.
-- 🔀 **v0.7.4** — fast reload: `vg_fun_fastreload_multiplier` (PR #16), predicted on both sides.
-- 🔀 **v0.9.0** — fun-mode throwing knives: `vg_fun_throwknives_*`, weapalt or `vg_throwknife`
-  with the knife, pick-up refills, bots do not throw (vanguard PR #36).
-- 🔀 Test server launcher works as documented: executable bit, `vanguard/` symlink, `omnibot_path`,
-  no WET paks in `build/vanguard/` (PR #14).
-- 🔀 `VANGUARD_VERSION` synced to v0.7.2.3 (PR #17).
-- 🔀 `docs/BUILDING.md` rewritten from the real CI/release flow (PR #18).
-- 🔀 Profile dialog: VanguardMod logo and text instead of ET Legacy (PR #19).
+### Server tools ([server-tools](https://github.com/vanguardmod/server-tools))
 
-### Open / next
+Changes per version: [`config-builder/CHANGELOG.md`](https://github.com/vanguardmod/server-tools/blob/main/config-builder/CHANGELOG.md).
 
-- ⬜ Tag releases for the merged stack (v0.7.2.4 … v0.7.4) via `scripts/release.sh` and write their
-  release notes.
-- ⬜ Remove the `VG_DJ` diagnostic prints once the double-jump fix is confirmed on a live server.
-- ⬜ `scripts/bootstrap.sh` and `scripts/release.sh` are committed without the executable bit.
-- ⬜ XP-save (`vg_fun_xpsave_persist_across_maps`) and class modifiers (`vg_fun_classmod_*`) — vg_fun backlog.
-- ⬜ In-game announcement of cup/fun mode on connect (today only serverinfo, console banner, `vg_status`).
-- 💤 Client warning `CG_EntityEvent() es->eventParm < GAMESOUND_MAX` seen once; comes from
-  unmodified upstream code, not reproduced.
-- ⬜ **BOOTSTRAP Step 3**: wire WolfGuard hooks into `qagame` and include `cmake/WolfGuard.cmake` in the active root CMakeLists.
-- ⬜ **BOOTSTRAP Step 4**: protected (native) build.
-- ⬜ `CHANGELOG.yml` upcoming: "Fade in first-person weapon when being revived".
-- ⬜ Release notes for v0.7.2.2 and v0.7.2.3 still say "(TBD)" for the date.
-
-### Planned for v0.8.0
-
-- 💤 Q2: refined AABB short-circuit (tighter-than-player AABB)
-- 💤 Lag-spike z-velocity clamp (needs netem test infra)
-- 💤 Profile-guided optimisation (if needed)
-- 💤 WolfGuard whitelist flag / velocity check (v0.8.x)
-
-### Deferred indefinitely / rejected
-
-- 💤 Triple-jump, per-class jump height, class-based fall modifiers (cup-orthodox)
-- 💤 Jump-pads / map entities (Phase 13+)
-- ❌ Capsule count reduction 15→11 (would regress the Phase 7.0.2 fix)
+| Release | Date | Content |
+|---|---|---|
+| [config-builder v0.9.1](https://github.com/vanguardmod/server-tools/releases/tag/config-builder-v0.9.1) | 2026-12-06 | Cvar search, greyed dependent cvars |
+| [config-builder v0.9.0](https://github.com/vanguardmod/server-tools/releases/tag/config-builder-v0.9.0) | 2026-12-06 | Mod v0.13.0 fun cvars, admin fun rights |
+| config-builder v0.4.0 – v0.8.1 | 2026-12-04 – 2026-12-05 | Release binaries for all platforms, all ETLegacy server cvars, English/German UI, admin system and levels file editor, fun-mode cvars, cup cvar rules |
+| `vanguard-update` | merged 2026-12-04 | Server updater, in the repository; no tagged release yet |
 
 ---
 
-## vanguard-dev (bot-test-mode dev build)
+## Next release
 
-- ✅ Subtree architecture (`upstream/` = vanguard @ `2063f9e`), `build.sh`, `update-upstream.sh`, `verify-clean-upstream.sh`, smoke test, CI
-- ✅ Hook injector `dev/hooks/apply-hooks.py` with idempotent `/* vanguard-dev: ... */` markers
-- 🔀 `dev/hooks/README.md` documenting the marker convention; flaky `smoke.sh` symbol check fixed (PR #1)
-- ⬜ Sync upstream to the latest vanguard (the subtree is at v0.7.2.3 minus the two follow-up chore commits)
+Mod **v0.14.0** and the tool and manual releases that go with it. Items are
+on `main` (✅) or in open pull requests (🚧). Details of the merged mod
+work: `## Unreleased` in
+[`docs/RELEASE_NOTES.md`](https://github.com/vanguardmod/vanguard/blob/main/docs/RELEASE_NOTES.md).
 
----
-
-## wolfguard (proprietary anti-cheat)
-
-- ✅ Design: `vanguard/docs/WOLFGUARD.md` (hook surface, four ban tiers, provider contract, trust boundary)
-- ✅ Null provider in `vanguard/wolfguard/` (community build)
-- ⬜ Real implementation: the `wolfguard` repo holds only an initial commit
-- ⬜ Tier 1 for the public beta (2027)
-
----
-
-## server-tools / config-builder
-
-- ✅ v0.1.0 (2026-05-01)
-- ✅ v0.2.0 / Phase 2 (2026-05-03): cvar database and profiles moved out to YAML, pydantic schema, CLI, GUI split, package layout, admin docs (M4–M11)
-- 🔀 **The GitHub Release for v0.2.0 is missing.** The release workflow read
-  `config-builder/CHANGELOG.md` from inside `working-directory: config-builder`. Fixed in PR #2;
-  after the merge the tag needs a re-run (or a new tag).
-- 🔀 All 21 `vg_fun` cvars in a new "Fun Mode" tab, new `float` cvar type, `public` profile turns on
-  fun mode with the recommended fall damage (PR #3).
-- ⬜ Planned (CHANGELOG "Unreleased"):
-  - Tooltips with full doc and default value on every cvar field
-  - GUI: tkinter → customtkinter
-  - Cross-cvar validation rule engine from `cvars.yaml`
-  - Live profile reload
-  - Per-cvar `requires` field
-  - `since_version` / `deprecated` warnings in the GUI
+| Item | Status | Pull requests |
+|---|---|---|
+| `!bot` command and BOTS panel in the admin menu (Omni-bot control, permission `bot` / letter `I`) | ✅ | vanguard#90, docs#89, server-tools#45, media#20 |
+| Green poison vignette (`cg_vg_poisonVignette`) | ✅ | vanguard#89, docs#90, media#18 |
+| Own dog tag and clip models | ✅ | vanguard#91, docs#91, media#19 |
+| Brighter allied dog tag; own tag after a team switch counts as a deny | ✅ mod and media, 🚧 manual | vanguard#95, media#23, docs#96 (open) |
+| ESC menu version label centred again | ✅ | vanguard#88 |
+| Weapon wars (grenade, riflenade, flamethrower, poison, smoke, binoculars, pliers, …), missile cam for mortar and rockets, killer cam, `!war` / `!insanity` | 🚧 draft | vanguard#92 (draft), docs#92 (open), server-tools#43 (merged) |
+| Venom rotary gun: code only, off until its assets are present | 🚧 draft, ⏳ models and sounds by wahke | vanguard#93 (draft), docs#93 (open), server-tools#48 (open) |
+| Config builder v0.10.0 in Go (native GUI and CLI, with the cvar search) | 🚧 release PR open | server-tools#41, #42, #44, #46, #47 (merged), #49 (open); docs#95, media#21 (merged) |
+| Official servers (Cup, Fun, Insanity/War) | 🚧 | server-tools#50 (open) |
+| "Official" flag on the website's server list | ✅ (staging) | website |
+| Pterodactyl egg and Docker image `ghcr.io/vanguardmod/gameserver` | 🚧 being built, no PR yet | [pterodactyl](https://github.com/vanguardmod/pterodactyl) |
+| Egg download on the website | ⬜ | website |
+| Manual: cvar and command names as link text | ✅ | docs#94 |
 
 ---
 
-## website (vanguardmod.com)
+## Planned
 
-Stack: Laravel 13, Filament 5, Livewire, Reverb, Sanctum, spatie/permission. Work happens on `staging`,
-which is **22+ commits ahead of `main`**.
+### Mod
 
-### Done
+- ⬜ **Hitsounds per body region:** head, helmet, chest, stomach, groin,
+  arm, hand, leg, knee, kill, headshot kill and team hit, with sounds by
+  wahke.
+- ⏳ **Venom and shotgun assets** (models, sounds) by wahke; the Venom code
+  waits for them (see above).
+- ⏳ **Announcer and effect sounds** (asset wishlist).
+- ⬜ Dog tag column in the scoreboard.
+- ⬜ `/vg_link` sends the player name along with the link code.
 
-- ✅ 15 migrations, 14 models; BanResource (Filament) with audit log; EloEngine with tests
-- ✅ Public Bans API `/api/v1/bans`; home landing with live stats (Redis-cached)
-- ✅ i18n EN/DE with localized routes; Plesk deploy script
-- ✅ (staging) Multi-panel admin architecture: role rename, three panels (admin, server-admin, clan-admin), `canAccessPanel`, MyServerResource
-- ✅ (staging) PageContent + `/imprint` and `/privacy` (bilingual, seeded), footer links
-- ✅ (staging) Fortify auth: login, register, reset, verification; role-aware redirect
-- ✅ (staging) Self-healing `member` role in `CreateNewUser` + backfill migration for roleless users
+### Known follow-ups
 
-### Open / next
+- ⬜ Omni-bot ignores kicked and guided projectiles.
+- ⬜ The client's dynamite light and the bots assume a 30 s fuse, also when
+  the fun mode changes it.
+- ⬜ The 3 s self-pickup grace after `/vg_drop` as a cvar.
+- ⬜ Bots knife in Weapon War.
+- ⬜ etlded crashes with `logfile 2`.
+- ⬜ BOTS panel fields refresh only when the panel is reopened.
+- ⬜ Remove the `VG_DJ` double-jump diagnostic prints once the fix is
+  confirmed on a live server.
+- ⬜ Release notes v0.7.2.2: the date still says "TBD".
 
-- 🚧 Seeder: stop creating the local dev admin account on `staging`; removing existing dev accounts there
-  waits for the owner's OK
-- 🚧 `system:seed` command and issue tracker: being built on `staging` (2026-12-04)
-- ⬜ Merge `staging` → `main` (needs an explicit "merge to main")
-- ⬜ Cleanup migration for leftover `.test` users (e.g. `admin@vanguardmod.test`), called "next ticket" in the backfill migration
-- ⬜ Replace the real legal copy in Impressum and Datenschutz (currently placeholders)
-- ⬜ **Next major feature: issue tracker with bidirectional GitHub sync** (decisions are documented in
-  the website's CLAUDE.md on staging; no code yet)
-- ⬜ From the org vision: server browser, live match tracker, player stats, server-owner portal
+### WolfGuard
+
+- ✅ Open side in the mod: hook surface, server-side signal collection and
+  telemetry (v0.8.0), agent bridge and enforcement (v0.9.0), signed global
+  ban list (v0.10.0). See the mod README and chapter 8 of the manual.
+- 🚧 The WolfGuard judging service: a separate, closed agent on the game
+  server for clear-cut cases plus statistical analysis in the
+  vanguardmod.com backend.
+- ⬜ Signed central policy and the "WolfGuard protected" server status.
+- ⬜ Public beta with WolfGuard (2027).
+
+### Website (vanguardmod.com)
+
+- ⬜ Go live (the site still shows "Coming soon"); downloads, server list,
+  leaderboards, player profiles, ban list and appeals are being built.
+- ⬜ Online manual under `vanguardmod.com/{en,de}/docs`.
+
+### Server tools
+
+- ⬜ First tagged release of the updater `vanguard-update`.
+- ⬜ Deploy the official servers once their package is merged.
+
+### Manual
+
+- ⬜ Open owner items in the book: the WolfGuard agent's log lines, the
+  stats dispatcher release, default temp-ban durations, appeal response
+  times, data retention periods.
 
 ---
 
-## docs (this repo)
+## Later / ideas
 
-- ✅ AsciiDoc book skeleton (9 chapters), cvar pages for inherited ETL cvars, installation walkthrough
-- 🔀 vg_fun reference: 20 sub-cvar pages, chapter 05 table filled, wrong facts fixed (PR #1)
-- ⬜ Remaining open TODOs in `book/` (chapter 05 ones are solved by PR #1):
-  - 02 installation: boot banner text, `WolfGuard active` log line, multi-endpoint dispatcher
-  - 03 server-admin: admin-config cvar name/path, full command list, cross-links
-  - 04 hitbox: lag-compensation strategy, sample `VG_DIAG` output
-  - 06 cvars: document VG-specific cvars (Phase 7.x+)
-  - 07 commands: per-command pages
-  - 08 wolfguard: server-key file path, appeal SLA, ban-id format, retention and privacy URL
-  - 09 migration: cvar/command tables for Jaymod, NoQuarter, Silent, ETPub, ETPro, N!tmod
+- 💤 XP save across maps for fun servers (check ETLegacy's `g_xpSaver` first).
+- 💤 Refined AABB short-circuit for the hitbox (tighter than the player box).
+- 💤 Lag-spike z-velocity clamp (needs network-emulation tests).
+- 💤 Profile-guided optimisation, if ever needed.
+- 💤 Live match tracker on the website.
+- 💤 Client warning `CG_EntityEvent() es->eventParm < GAMESOUND_MAX`: seen
+  once, comes from unmodified upstream code, not reproduced.
 
----
+Deferred indefinitely or rejected:
 
-## Housekeeping
-
-- ⬜ Fill or delete the three empty GitHub Projects on the personal account
-- ⬜ Track the open items above as GitHub issues or milestones (all repos currently have zero)
-- ⬜ Update the org profile phase and progress badge
-- ⬜ Code comments: review and extend explanatory comments in VanguardMod-specific code (requested 2026-12-04)
-- ⬜ Merge the `wip/session-end-rule-20261204` branches (docs, vanguard, vanguard-dev, server-tools, wolfguard)
+- 💤 Triple-jump, per-class jump height, class-based fall modifiers (against cup orthodoxy).
+- 💤 Jump pads and other map entities.
+- ❌ Capsule count 15 → 11 (would bring back the capsule-alignment bug).
