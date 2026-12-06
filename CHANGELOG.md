@@ -15,6 +15,12 @@ the release workflow uses it as the GitHub Release description.
 
 ### Added
 
+- Appendix A (both editions): new section "Finding a cvar"
+  (`config-builder-search`) on the config builder's always-visible search
+  (Ctrl+F, all tabs, Enter jumps to the field, Esc clears) with two new
+  screenshots; profile files from the editor (Save profile... / Load
+  profile file...); the admin permission `bot (I)`; greyed fields with
+  "needs X=V" that stay editable.
 - Chapter 6 (both editions): cvar page `cg_vg_poisonVignette`, the client
   cvar that scales or switches off the new poison vignette (mod
   vanguard#89); the client cvar group now covers `cg_vg_*` too.
@@ -43,6 +49,18 @@ the release workflow uses it as the GitHub Release description.
   says explicitly that it holds after a team switch too (the mod's
   pickup now checks the victim's identity before the team); the still
   `fun-modes-dog-tag-model.png` is re-shot with the new allied texture.
+- Appendix A (both editions), config builder: describes
+  `config-builder-v0.10.0`, the native Go program (fast start, nothing to
+  install, command line unchanged). The download table gets an "Editor
+  (GUI)" column: `linux-x86`, `linux-armv7` and `windows-arm64` are
+  command line only (exit code 3 without a subcommand); the Linux editor
+  needs glibc 2.35+ and the OpenGL/X11/Wayland client libraries; the
+  Windows folder zip is gone; other systems build from source with Go
+  instead of running Python. Screenshots re-taken with v0.10.0 (start
+  page, admin levels, cup profile with a validation warning; media
+  `config-builder/`); the GIFs of the former Python editor (language
+  switch, admin levels, export, profile and validation) are replaced by
+  these stills or dropped.
 - Chapter 5 (both editions), poison syringes: describes the green poison
   vignette a poisoned player sees (fade, pulse, under the HUD, widescreen,
   spectators, never in cup mode) and links `cg_vg_poisonVignette`; the GIF

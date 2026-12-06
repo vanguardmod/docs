@@ -40,6 +40,14 @@ Er läuft als Desktop-Programm mit grafischem Editor oder auf der Kommandozeile
 für Skripte, Ansible und CI-Pipelines. Beide Modi verwenden dieselbe Cvar-Datenbank
 und dieselben Profile.
 
+// See the English edition (Go rewrite, config-builder v0.10.0).
+Seit `config-builder-v0.10.0` ist der Builder ein natives, in Go
+geschriebenes Programm. Er startet in unter einer Sekunde und wechselt
+Tabs sofort (die bisherigen Python-Versionen brauchten rund zwei Sekunden
+zum Start und über eine Sekunde für den ersten Besuch des langen Tabs
+_Fun Mode_). Jede Plattform bekommt eine eigenständige Datei, nichts muss
+installiert werden. Die Kommandozeile funktioniert genau wie vorher.
+
 // Facts from server-tools CHANGELOG [0.5.0] and PR #12/#16 (2026-12-04).
 Seit `config-builder-v0.5.0` hat der Editor einen Tab *WolfGuard* mit
 <<cvar.wg_telemetry>> und <<cvar.wg_checks>> ({vg-name} v0.8.0), und der
@@ -64,20 +72,8 @@ Auf der Kommandozeile wählst du die Sprache der Meldungen mit `--lang en`
 oder `--lang de` (oder mit der Umgebungsvariable `VGM_LANG`). Die erzeugte
 `server.cfg` und die Cvar-Namen bleiben immer englisch, egal in welcher Sprache.
 
-// Animation from https://github.com/vanguardmod/media (gifs/config-builder-language-switch.gif); how it was
-// recorded is in gifs/INDEX.md. The PDF cannot animate, so it shows a still frame
-// of the GIF (config-builder-language-switch-still.png) with a note pointing to the HTML/online version.
-ifdef::backend-pdf[]
-.Sprache im laufenden Betrieb wechseln: _Language / Sprache_ -> _Deutsch_ (Config Builder v0.7.0). Animation in der HTML-/Online-Version.
-image::config-builder-language-switch-still.png[Config Builder: Sprache wechseln,pdfwidth=100%]
-endif::[]
-ifndef::backend-pdf[]
-.Sprache im laufenden Betrieb wechseln: _Language / Sprache_ -> _Deutsch_ (Config Builder v0.7.0).
-image::config-builder-language-switch.gif[Config Builder: Sprache wechseln]
-endif::[]
-
 // Screenshot from https://github.com/vanguardmod/media (config-builder/); see its INDEX.md for how it was taken.
-.Der Config Builder (v0.5.0) mit deutscher Oberfläche
+.Der Config Builder (v0.10.0) mit deutscher Oberfläche und dem Cup-Profil: links Suchfeld und Tab-Liste, in der Mitte die Felder des gewählten Tabs, rechts Live-Vorschau und Prüfung
 image::config-builder-identity-de.png[Config Builder,pdfwidth=100%]
 
 // Facts from server-tools PR #18/#19/#20/#22 (2026-12-05), released in
@@ -89,8 +85,8 @@ image::config-builder-identity-de.png[Config Builder,pdfwidth=100%]
 
 Seit `config-builder-v0.6.0` deckt der Editor jede
 serverseitige Cvar von {etl-name} 2.83.2 ab, nicht nur die, die dieses Handbuch
-in <<cvars>> dokumentiert: 334 Cvars in 18 Tabs (seit
-`config-builder-v0.8.0`), als Liste auf der
+in <<cvars>> dokumentiert: rund 490 Cvars in 18 Tabs (Stand
+`config-builder-v0.10.0`), als Liste auf der
 linken Seite des Fensters angezeigt; der ausgewählte Tab ist hervorgehoben. Die Tabs heißen _Server Identity_, _Network & Netcode_,
 _Security & Moderation_, _Server Admin_ (darunter der Editor _Admin levels file_,
 siehe <<config-builder-admin-levels>>), _Warmup & Match_, _Gameplay_, _Teams & Limits_,
@@ -116,9 +112,17 @@ eine davon gesetzt ist. <<etl-server-cvars-release-builds>> erklärt,
 warum.
 ====
 
-* Jedes Feld zeigt unter seiner Eingabe eine kurze Erklärung. Wenn du mit der Maus
-  darüberfährst, siehst du den vollständigen Text mit Standardwert und erlaubtem Bereich bzw.
-  den Flags. Das Formular scrollt mit dem Mausrad.
+* Jedes Feld zeigt unter seiner Eingabe eine kurze Erklärung. Fährst du mit der Maus
+  über den Namen oder die Erklärung oder klickst du auf den (i)-Knopf neben der
+  Eingabe, siehst du den vollständigen Text mit Standardwert, erlaubtem Bereich bzw.
+  den Flags und der {vg-name}-Version, die die Cvar eingeführt hat. Das Formular
+  scrollt mit dem Mausrad.
+* Ein Feld, das nur wirkt, solange eine andere Cvar einen bestimmten Wert hat --
+  zum Beispiel jede `vg_fun_*`-Einstellung, die <<cvar.vg_fun,`vg_fun 1`>> braucht --,
+  zeigt die Bedingung unter seinem Namen, etwa „benötigt vg_fun=1“, in Orange,
+  solange sie nicht erfüllt ist. Seit `config-builder-v0.9.1` ist dann auch sein
+  Name ausgegraut. Das Feld bleibt sichtbar und bearbeitbar; es wird nie
+  ausgeblendet.
 * Passwortfelder sind leer, wenn kein Passwort gesetzt ist. Bei `g_password`,
   `refereePassword` und `shoutcastPassword`, deren Standardwert in {etl-name}
   `none` ist, bedeutet ein leeres Feld dasselbe wie `none` und landet nicht
@@ -166,6 +170,41 @@ Prüfung, weil der Server sie stillschweigend ändern würde).
 und die zwei Schreibweisen sind neu in {vg-name} v0.11.0; siehe <<etl-server-cvars-fun>>.
 ====
 
+// See the English edition (search, config-builder v0.9.1 / v0.10.0).
+[[config-builder-search]]
+=== Eine Cvar finden
+
+Bei rund 490 Cvars ist Scrollen kein Weg, eine zu finden: Allein der Tab
+_Fun Mode (vg_fun)_ ist ein Dutzend Bildschirmhöhen lang. Seit
+`config-builder-v0.10.0` steht über der Tab-Liste ein Suchfeld, das immer
+sichtbar ist. *Strg+F* (unter macOS *Cmd+F*) oder _Datei -> Cvar suchen..._
+setzt den Cursor hinein. Tipp einen Teil eines Cvar-Namens oder seiner
+Erklärung ein: Die Suche läuft über alle Tabs auf einmal und durchsucht den
+Cvar-Namen, die englische und die deutsche Erklärung, die Bezeichnungen von
+Optionen und Flags sowie den Tab-Namen. Alle eingegebenen Wörter müssen
+passen; Treffer im Namen stehen oben.
+
+Während du suchst, ersetzen die Treffer die Tab-Liste. Jeder Treffer zeigt
+den Cvar-Namen mit hervorgehobenem Suchtext, seinen Tab und den Anfang
+seiner Erklärung.
+
+// Screenshot from https://github.com/vanguardmod/media (config-builder/); see its INDEX.md for how it was taken.
+.Suche nach `tyranny`: acht Treffer aus dem Tab _Fun Mode (vg_fun)_ (v0.10.0)
+image::config-builder-search-de.png[Config Builder: Suche,pdfwidth=100%]
+
+Klick auf einen Treffer oder drück *Enter* für den ersten: Der Editor
+öffnet den Tab, scrollt zum Feld, lässt seinen Namen kurz aufleuchten und
+setzt den Cursor in seine Eingabe. *Esc* oder der Knopf *X* leert die Suche
+und zeigt wieder die Tab-Liste.
+
+// Screenshot from https://github.com/vanguardmod/media (config-builder/); see its INDEX.md for how it was taken.
+.Nach Enter: Der Editor ist zu `vg_fun_tyranny` gesprungen und lässt den Namen aufleuchten. Mit `vg_fun 0` (Cup-Profil) sind die Fun-Felder ausgegraut mit „benötigt vg_fun=1“, bleiben aber bearbeitbar (v0.10.0)
+image::config-builder-search-jump-de.png[Config Builder: Suchergebnis,pdfwidth=100%]
+
+`config-builder-v0.9.1` hatte eine erste Version der Suche in einem eigenen
+Fenster (_Datei -> Cvar suchen..._, Strg+F); das zweite Tastenkürzel ist
+*Strg+Q* (*Cmd+Q*) zum Beenden.
+
 // Facts from server-tools PR #25 (2026-12-05, config-builder-v0.7.0):
 // admin system cvars and the vg_adminlevels.cfg editor. Permission table
 // and default levels as in the mod (src/game/g_vg_admin_core.c,
@@ -191,8 +230,9 @@ der Begrüßung (`[n]` wird zum Spielernamen, `[l]` zum Level-Namen);
 darunter ein Haken pro Recht, beschriftet mit Name und Buchstabe
 (`kick (k)`, `ban (b)`, ... `immune (!)`); der Tooltip sagt, was es
 erlaubt. Seit `config-builder-v0.8.0` gehören die Rechte der Phase 2
-dazu: `finger (F)`, `seen (E)`, `adminchat (A)` und `report (T)`. Der
-Editor startet mit den sechs Standard-Leveln aus
+dazu: `finger (F)`, `seen (E)`, `adminchat (A)` und `report (T)`, seit
+`config-builder-v0.10.0` außerdem `bot (I)`, die Omni-Bot-Steuerung von
+{vg-name} v0.14.0 (siehe <<admin-bot-control>>). Der Editor startet mit den sechs Standard-Leveln aus
 <<admin-default-levels>> (seit `config-builder-v0.8.0` die Vorlage der
 Phase 2: Guest hat zusätzlich `report`, Regular `seen`, Moderator
 `finger` und `adminchat`); *Default levels* stellt sie wieder her. Er
@@ -200,17 +240,9 @@ prüft die Level schon beim Bearbeiten: doppelte Level-Nummern, unbekannte
 Rechte, mehr als 32 Level und Texte, die länger sind, als der Server
 annimmt, sind Fehler.
 
-// Animation from https://github.com/vanguardmod/media (gifs/config-builder-admin-levels-de.gif); how it was
-// recorded is in gifs/INDEX.md. The PDF cannot animate, so it shows a still frame
-// of the GIF (config-builder-admin-levels-de-still.png) with a note pointing to the HTML/online version.
-ifdef::backend-pdf[]
-.Admin-Level-Datei: Rechte für Level 1 anhaken; ein zweites Level 3 meldet der Editor als Fehler (v0.7.0). Animation in der HTML-/Online-Version.
-image::config-builder-admin-levels-de-still.png[Config Builder: Admin-Level-Editor,pdfwidth=100%]
-endif::[]
-ifndef::backend-pdf[]
-.Admin-Level-Datei: Rechte für Level 1 anhaken; ein zweites Level 3 meldet der Editor als Fehler (v0.7.0).
-image::config-builder-admin-levels-de.gif[Config Builder: Admin-Level-Editor]
-endif::[]
+// Screenshot from https://github.com/vanguardmod/media (config-builder/); see its INDEX.md for how it was taken.
+.Admin-Level-Datei: das Level Moderator der Standardvorlage mit seinen Rechten (v0.10.0)
+image::config-builder-admin-levels-de.png[Config Builder: Admin-Level-Editor,pdfwidth=100%]
 
 *Export levels file...* speichert die Datei an beliebiger Stelle; *Import
 levels file...* lädt eine vorhandene. Beim Export der `server.cfg` schreibt
@@ -220,18 +252,6 @@ schaltet das ab; mit `vg_admin 0` entfällt es ebenfalls). Liegt dort schon
 eine andere Datei dieses Namens, fragt er vor dem Ersetzen nach. Die
 Admin-Datenbank (`vg_admin.db`: Admins, Bans, Mutes, Verwarnungen) schreibt
 nur der Server; der Builder fasst sie nie an.
-
-// Animation from https://github.com/vanguardmod/media (gifs/config-builder-export-de.gif); how it was
-// recorded is in gifs/INDEX.md. The PDF cannot animate, so it shows a still frame
-// of the GIF (config-builder-export-de-still.png) with a note pointing to the HTML/online version.
-ifdef::backend-pdf[]
-._Exportieren..._ schreibt `server.cfg` und `vg_adminlevels.cfg` in denselben Ordner (v0.7.0). Animation in der HTML-/Online-Version.
-image::config-builder-export-de-still.png[Config Builder: Export,pdfwidth=100%]
-endif::[]
-ifndef::backend-pdf[]
-._Exportieren..._ schreibt `server.cfg` und `vg_adminlevels.cfg` in denselben Ordner (v0.7.0).
-image::config-builder-export-de.gif[Config Builder: Export]
-endif::[]
 
 Auf der Kommandozeile:
 
@@ -257,63 +277,70 @@ der GitHub-Releases-Seite des Server-Tools-Repositorys veröffentlicht:
 
 Nimm das neueste Release, dessen Tag mit `config-builder-` beginnt (das
 Repository enthält mehr als ein Tool, deshalb tragen die Tags jedes Tools dessen Namen;
-die aktuelle Version ist `config-builder-v0.6.0`). Jedes Release hat eine
+die aktuelle Version ist `config-builder-v0.10.0`). Jedes Release hat eine
 eigenständige Datei pro Plattform, benannt
 `vanguard-config-builder-<platform>-v<version>` (plus `.exe` unter Windows);
-eine Python-Installation ist nicht nötig.
+installiert werden muss nichts.
 
-// Platform list and the required/optional split come from server-tools
-// origin/main: .github/workflows/config-builder-release.yml (the "plan" job's
-// platform table: only linux-x64 and windows-x64 have "required": true) and
-// config-builder/README.md (Download). server-tools#14 added the other seven;
-// they are attached when their build succeeds and can be backfilled into an
-// existing release. glibc floors: linux-x64/arm64 are built on Ubuntu 22.04
-// (glibc 2.35), linux-x86/armv7 in a Debian 12 container (glibc 2.36). Keep
-// the "Every release?" column so admins do not expect a file that a given
-// release may not have.
-[cols="2,1,3",options="header",frame=all]
+// See the English edition for the sources of this table (PR #44).
+[cols="2,1,1,3",options="header",frame=all]
 |===
-| Plattform | In jedem Release? | Hinweise
+| Plattform | Editor (GUI) | In jedem Release? | Hinweise
 
-| `linux-x64`     | ja | 64-Bit-Linux für PC/Server; glibc 2.35 oder neuer (Ubuntu 22.04+, Debian 12+)
-| `linux-arm64`   | wenn der Build geklappt hat | 64-Bit-ARM-Linux, zum Beispiel ein Raspberry Pi 3/4/5 mit 64-Bit-OS oder ein ARM-Server; glibc 2.35 oder neuer
-| `linux-x86`     | wenn der Build geklappt hat | 32-Bit-PC-Linux (i386/i686); glibc 2.36 oder neuer (Debian 12+)
-| `linux-armv7`   | wenn der Build geklappt hat | 32-Bit-ARM-Linux (armhf), zum Beispiel ein Raspberry Pi mit 32-Bit-OS; glibc 2.36 oder neuer
-| `windows-x64`   | ja | 64-Bit-Windows
-| `windows-x86`   | wenn der Build geklappt hat | 32-Bit-Windows 10/11
-| `windows-arm64` | wenn der Build geklappt hat | Windows 11 on ARM
-| `macos-arm64`   | wenn der Build geklappt hat | Macs mit Apple Silicon (M1 und neuer)
-| `macos-x64`     | wenn der Build geklappt hat | Macs mit Intel-Prozessor
+| `linux-x64`     | ja | ja | 64-Bit-Linux für PC/Server; glibc 2.35 oder neuer (Ubuntu 22.04+, Debian 12+)
+| `linux-arm64`   | ja | wenn der Build geklappt hat | 64-Bit-ARM-Linux, zum Beispiel ein Raspberry Pi 3/4/5 mit 64-Bit-OS oder ein ARM-Server; glibc 2.35 oder neuer
+| `linux-x86`     | nein, nur Kommandozeile | wenn der Build geklappt hat | 32-Bit-PC-Linux (i386/i686); statisch, jede glibc
+| `linux-armv7`   | nein, nur Kommandozeile | wenn der Build geklappt hat | 32-Bit-ARM-Linux (armhf), zum Beispiel ein Raspberry Pi mit 32-Bit-OS; statisch, jede glibc
+| `windows-x64`   | ja | ja | 64-Bit-Windows
+| `windows-x86`   | ja | wenn der Build geklappt hat | 32-Bit-Windows 10/11
+| `windows-arm64` | nein, nur Kommandozeile | wenn der Build geklappt hat | Windows 11 on ARM
+| `macos-arm64`   | ja | wenn der Build geklappt hat | Macs mit Apple Silicon (M1 und neuer), macOS 11 oder neuer
+| `macos-x64`     | ja | wenn der Build geklappt hat | Macs mit Intel-Prozessor, macOS 11 oder neuer
 |===
 
-// Checked with `gh release view config-builder-v0.5.0` (2026-12-04) and
-// `config-builder-v0.6.0` (2026-12-05): all nine assets are attached to
-// both published releases.
-`config-builder-v0.4.0` war das erste Release mit allen neun Dateien;
-`config-builder-v0.5.0` und `config-builder-v0.6.0` haben sie ebenfalls. Grundsätzlich
-sind nur `linux-x64` und `windows-x64` in jedem Release garantiert. Die
+Nur `linux-x64` und `windows-x64` sind in jedem Release garantiert. Die
 übrigen Dateien werden im selben Release-Lauf gebaut und angehängt, wenn ihr
-Build gelingt; eine fehlende Datei kann später zu einem bestehenden Release hinzugefügt werden.
-Die Release Notes listen genau die Dateien auf, die ein Release tatsächlich hat. Für jedes
-andere System -- BSD, Alpine oder ein anderes musl-basiertes Linux, ein Linux mit
-älterer glibc, andere Prozessoren -- führst du das Tool aus dem Quellcode aus (siehe unten).
+Build gelingt; eine fehlende Datei kann später zu einem bestehenden Release
+hinzugefügt werden. Die Release Notes listen genau die Dateien auf, die ein
+Release tatsächlich hat.
+
+Die drei Dateien *nur für die Kommandozeile* (seit `config-builder-v0.10.0`)
+enthalten jeden Unterbefehl aus <<config-builder-cli>> -- das, was ein Server
+braucht --, aber nicht den grafischen Editor. Ohne Unterbefehl gestartet,
+melden sie „This build of the config builder has no GUI“ (mit `--lang de`
+auf Deutsch) und beenden sich mit Code `3`. Bis `config-builder-v0.9.1`
+hatten diese Plattformen auch den Editor.
+
+Für den Editor unter Linux brauchst du glibc 2.35 oder neuer und die üblichen
+Desktop-Bibliotheken: OpenGL, X11 und die Wayland-Client-Bibliothek. Unter
+Debian und Ubuntu sind das die Pakete `libgl1`, `libx11-6`,
+`libwayland-client0`, `libxcursor1`, `libxrandr2`, `libxinerama1` und
+`libxi6`; jede Desktop-Installation hat sie. Auf einem Server ohne Desktop
+nimmst du die Unterbefehle, die keine dieser Bibliotheken brauchen.
 
 Unter Linux und macOS machst du die Datei nach dem Herunterladen ausführbar, zum
-Beispiel `chmod +x vanguard-config-builder-linux-x64-v0.6.0`. Die macOS-Builds
+Beispiel `chmod +x vanguard-config-builder-linux-x64-v0.10.0`. Die macOS-Builds
 sind nicht von Apple notarisiert; entferne vor dem ersten Start einmal die Download-Quarantäne
 mit `xattr -d com.apple.quarantine <file>` (oder
 erlaube die Datei unter System Settings -> Privacy & Security).
 
 Ohne Argumente gestartet, öffnet das Programm den grafischen Editor; mit einem
 Unterbefehl (siehe <<config-builder-cli>>) läuft es auf der Kommandozeile und
-beendet sich danach. Unter Windows sind die `.exe`-Dateien als grafische Programme gebaut: Die
-Unterbefehle funktionieren, aber ihre Ausgabe erscheint nicht in einem interaktiven
-`cmd`- oder PowerShell-Fenster. Eine Umleitung funktioniert, zum Beispiel
-`vanguard-config-builder-windows-x64-v0.6.0.exe validate server.cfg > result.txt`.
+beendet sich danach. Unter Windows sind die `.exe`-Dateien für x64 und x86 als
+grafische Programme gebaut: Die Unterbefehle funktionieren, aber ihre Ausgabe
+erscheint nicht in einem interaktiven `cmd`- oder PowerShell-Fenster. Eine
+Umleitung funktioniert, zum Beispiel
+`vanguard-config-builder-windows-x64-v0.10.0.exe validate server.cfg > result.txt`.
+Die Datei `windows-arm64` (nur Kommandozeile) ist ein normales
+Konsolenprogramm. Releases vor `config-builder-v0.10.0` boten für Windows x64
+zusätzlich eine `.zip`-„Ordner-Version“ an, die schneller startete; die
+heutige `.exe` startet sofort, die Zip gibt es nicht mehr.
 
-Wer Python bevorzugt, kann das Tool auch aus einem Checkout des
-Repositorys ausführen (Python 3.10 oder neuer, mit Tkinter für den Editor); die
-Datei `config-builder/README.md` im Repository beschreibt diesen Weg.
+Für jedes andere System -- BSD, Alpine oder ein anderes musl-basiertes Linux,
+ein Linux mit älterer glibc, andere Prozessoren -- baust du das Tool mit Go 1.24
+oder neuer aus dem Quellcode; die Datei `config-builder/README.md` im
+Repository beschreibt die Befehle, auch für einen reinen
+Kommandozeilen-Build, der keinen C-Compiler braucht.
 
 [[_profiles]]
 === Profile
@@ -354,6 +381,17 @@ Profil `league`, das von `cup` ausgeht und zwei Werte ändert. Das
 Format, einschließlich Vererbung mit `extends:`, ist in
 `config-builder/docs/PROFILE_FORMAT.md` im Repository beschrieben.
 
+// See the English edition (profile files, config-builder v0.10.0).
+Seit `config-builder-v0.10.0` speichert und lädt der Editor solche Dateien
+selbst: _Profil -> Profil speichern..._ fragt nach Name und Beschreibung
+und schreibt die eingegebenen Werte -- nur die, die vom Standard
+abweichen -- als Profildatei; _Profil -> Profildatei laden..._ wendet
+eine solche Datei wieder an. Eine Datei kann mit `extends: cup` auch auf
+einem mitgelieferten Profil aufbauen, so bleibt „das Cup-Profil plus
+unser Servername“ eine kurze Datei. Die drei mitgelieferten Profile sind
+fest ins Programm eingebaut und stehen immer unter _Profil -> Laden: ..._
+und in der Leiste _Schnellprofil_.
+
 Eine erzeugte Datei enthält nur die Cvars, die das Profil setzt. Seit
 `config-builder-v0.6.0` setzen alle drei Profile den
 Platzhalter `sv_hostname "VanguardMod Server"`; ersetze ihn durch den Namen
@@ -362,17 +400,9 @@ Passwörter -- und die Map-Rotation musst du weiterhin selbst eintragen,
 im Editor oder danach in der Datei. Vergleiche das Ergebnis mit den kommentierten Vorlagen in
 <<config-walkthrough>>.
 
-// Animation from https://github.com/vanguardmod/media (gifs/config-builder-profile-validation-de.gif); how it was
-// recorded is in gifs/INDEX.md. The PDF cannot animate, so it shows a still frame
-// of the GIF (config-builder-profile-validation-de-still.png) with a note pointing to the HTML/online version.
-ifdef::backend-pdf[]
-.Cup-Profil wählen, dann `g_antilag` abwählen: die Validierung warnt, die Vorschau ändert sich (v0.7.0). Animation in der HTML-/Online-Version.
-image::config-builder-profile-validation-de-still.png[Config Builder: Profil und Validierung,pdfwidth=100%]
-endif::[]
-ifndef::backend-pdf[]
-.Cup-Profil wählen, dann `g_antilag` abwählen: die Validierung warnt, die Vorschau ändert sich (v0.7.0).
-image::config-builder-profile-validation-de.gif[Config Builder: Profil und Validierung]
-endif::[]
+// Screenshot from https://github.com/vanguardmod/media (config-builder/); see its INDEX.md for how it was taken.
+.Das Cup-Profil mit abgewähltem `g_antilag`: Die Prüfung warnt vor `sv_fps 40` ohne Antilag, die Vorschau zeigt `g_antilag "0"` (v0.10.0)
+image::config-builder-validation-de.png[Config Builder: Profil und Validierung,pdfwidth=100%]
 
 [[config-builder-cli]]
 === Kommandozeile: erzeugen und prüfen
@@ -463,6 +493,12 @@ als Fehler zählen, sodass auch sie Exit-Code `2` ergeben und `generate` stoppen
 das in CI-Pipelines, die bei jedem Problem fehlschlagen sollen; es entspricht auch dem
 Verhalten von config-builder v0.3.0 und älter, wo jedes Problem
 als Fehler behandelt wurde.
+
+Seit `config-builder-v0.10.0` ist die Kommandozeile Teil des Go-Programms;
+Unterbefehle, Optionen, Meldungen und Exit-Codes sind dieselben wie in den
+früheren Versionen, bestehende Skripte laufen also weiter. Die Dateien nur
+für die Kommandozeile (siehe <<_download>>) beenden sich mit `3`, wenn sie
+ohne Unterbefehl gestartet werden.
 
 Die vollständige Referenz mit Beispielen für Ansible und CI steht in
 `config-builder/docs/CLI_USAGE.md` im Repository.
