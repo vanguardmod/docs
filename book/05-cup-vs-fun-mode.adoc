@@ -2140,9 +2140,16 @@ Stolperdraht-Mine"). Only the general idea of a wall-mounted trip-wire
 mine is borrowed; numbers, rules and the weapon file are {vg-name}'s
 own.
 
+Since v0.16.0 the mine stands *straight on the wall*: its base sits
+flush on the surface (also on slanted walls), the fuse points out of the
+wall, and the wire leaves from the fuse. The wire you see is exactly the
+wire that sets the mine off. (Before v0.16.0 the mine lay on its side,
+half inside the wall.)
+
 // Still from https://github.com/vanguardmod/media (fun-modes/fun-modes-trip-mine.png).
 // No text in the image, so EN and DE share it. The mine body is the stock
 // landmine stand-in; the rope wires are the owner's delivered textures.
+// Re-shot 2026-12-06 with the alignment fix (vanguard#120): mine flush, wire from the fuse.
 .Armed trip mines with their wires: placed by an Axis engineer (left, red) and an Allied engineer (right, blue)
 image::fun-modes-trip-mine.png[Armed trip mine with its wire,pdfwidth=80%]
 
