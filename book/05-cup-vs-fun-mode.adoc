@@ -2033,10 +2033,11 @@ Stolperdraht-Mine"). Only the general idea of a wall-mounted trip-wire
 mine is borrowed; numbers, rules and the weapon file are {vg-name}'s
 own.
 
-// Screenshot slot: a figure (".Caption" line + image:: macro, files in
-// images/, EN and DE variants) goes right here, after the intro and
-// before the first subsection. Added by the media pass; keep the
-// subsection ids below unchanged when it lands.
+// Still from https://github.com/vanguardmod/media (fun-modes/fun-modes-trip-mine.png).
+// No text in the image, so EN and DE share it. The mine body is the stock
+// landmine stand-in; the rope wires are the owner's delivered textures.
+.Armed trip mines with their wires: placed by an Axis engineer (left, red) and an Allied engineer (right, blue)
+image::fun-modes-trip-mine.png[Armed trip mine with its wire,pdfwidth=80%]
 
 [[fun-mode-tripmines-place]]
 ==== Placing a trip mine

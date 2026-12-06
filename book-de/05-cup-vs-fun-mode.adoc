@@ -2097,10 +2097,11 @@ entschärfen. Kills lauten "X stolperte über Ys Stolperdraht-Mine"
 allgemeine Idee einer Wandmine mit Stolperdraht ist übernommen; Zahlen,
 Regeln und die Waffendatei sind {vg-name}s eigene.
 
-// Screenshot slot: a figure (".Caption" line + image:: macro, files in
-// images/, EN and DE variants) goes right here, after the intro and
-// before the first subsection. Added by the media pass; keep the
-// subsection ids below unchanged when it lands.
+// Still from https://github.com/vanguardmod/media (fun-modes/fun-modes-trip-mine.png).
+// No text in the image, so EN and DE share it. The mine body is the stock
+// landmine stand-in; the rope wires are the owner's delivered textures.
+.Scharfe Stolperdraht-Minen mit Draht: von einem Pionier der Achse (links, rot) und der Alliierten (rechts, blau) angebracht
+image::fun-modes-trip-mine.png[Scharfe Stolperdraht-Mine mit Draht,pdfwidth=80%]
 
 [[fun-mode-tripmines-place]]
 ==== Eine Stolperdraht-Mine anbringen
