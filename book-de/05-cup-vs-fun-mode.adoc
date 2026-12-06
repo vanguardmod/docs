@@ -1134,14 +1134,14 @@ endif::[]
 Mit <<cvar.vg_fun_dogtags>> verliert ein von einem Gegner getöteter
 Spieler dort, wo er fiel, eine Hundemarke: VanguardMods eigenes
 Hundemarken-Modell (von wahke) in der Optik seines Teams, grau mit
-rotem AXIS-Schild oder oliv mit blauem ALLIED-Schild. Sie schwebt
+rotem AXIS-Schild oder hell graugrün (oliv) mit blauem ALLIED-Schild. Sie schwebt
 aufrecht über dem Boden, dreht sich und wippt leicht, damit man sie gut
 sieht. Ein Gegner, der darüber läuft, sammelt sie ein ("Kill
 bestätigt", ein Punkt in seiner Zählung und etwas XP, mit einem kurzen
 Aufhebe-Sound); ein Teamkamerad des Opfers kann sie vorher wegnehmen
 ("verhindert"). Das Opfer selbst zählt wie ein Teamkamerad: Nach dem
 Respawn kann es seine eigene Marke verhindern, indem es zu ihr
-zurückläuft. Marken verschwinden nach
+zurückläuft, auch wenn es inzwischen das Team gewechselt hat. Marken verschwinden nach
 <<cvar.vg_fun_dogtags_lifetime>> Sekunden und wenn der Spieler
 wiederbelebt wird. <<cmd.vg_dogtags,`/vg_dogtags`>> zeigt die Zählung
 der Map; in der Intermission sieht jeder die besten drei.
