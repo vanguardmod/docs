@@ -4,7 +4,7 @@
 // asset check, hand-out) and docs/VG_FUN_MODE.md
 // "Fun mode: the Venom rotary gun (v0.14.0)".
 // German counterpart of cvar/<same name>; keep the ids equal.
-[[cvar.vg_fun_venom_ammo]]
+[[cvar.vg_fun_venom_ammo,`vg_fun_venom_ammo`]]
 === vg_fun_venom_ammo
 
 [cols="1h,4",frame=all,grid=rows]

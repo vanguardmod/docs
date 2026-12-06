@@ -6,7 +6,7 @@
 // Read-only: registered CVAR_ROM and written only by the game module's
 // asset check at map start, so it is documented like vg_link (a status
 // value that happens to be a cvar), not like a setting.
-[[cvar.vg_fun_venom_available]]
+[[cvar.vg_fun_venom_available,`vg_fun_venom_available`]]
 === vg_fun_venom_available
 
 [cols="1h,4",frame=all,grid=rows]
