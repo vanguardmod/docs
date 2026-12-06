@@ -15,6 +15,10 @@ the release workflow uses it as the GitHub Release description.
 
 ### Added
 
+- Chapter 5 (both editions), mod v0.13.0: GIFs for fear, instant spawn,
+  no charge cost, playing dead, poison syringes, dog tags and wounded
+  players being slower (HTML shows the GIF, the PDF a still frame), and
+  a still of the dog tag lying in the world (media repository).
 - Chapter 3 "FUN panel" / "Spaß-Panel" (mod v0.13.0, vanguard#76): the
   admin menu's FUN ... button and its panel for the admin fun commands
   (target, "All players", which buttons are active, last results), with
@@ -80,6 +84,8 @@ the release workflow uses it as the GitHub Release description.
 
 ### Changed
 
+- Admin menu and FUN panel screenshots (chapter 3, both editions) cropped
+  to the menu window; the old ones showed a stray chat line below it.
 - Moving hitbox comparison GIF (+ PDF still) re-cut to 16:9 (media#9).
 - Hitbox images (chapter 4, both editions) re-shot with the v0.12.0 overlay:
   standing front, prone side and the moving comparison GIF (+ PDF still);

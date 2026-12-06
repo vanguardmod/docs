@@ -727,6 +727,18 @@ damage and team damage do not count; after the window `/kill` is a
 normal suicide. <<cvar.vg_fun_fear_announce>> adds the popup "X was
 scared to death by Y".
 
+// Animation from https://github.com/vanguardmod/media (gifs/fun-modes-fear.gif); how it was
+// recorded is in gifs/INDEX.md (rig C, bots only). The PDF cannot animate, so it shows a still frame
+// of the GIF (fun-modes-fear-still.png) with a note pointing to the HTML/online version.
+ifdef::backend-pdf[]
+.Two hits from a bot, then `/kill`: "VGTester was scared to death by [BOT]Merki", the obituary credits the bot Animation in the HTML/online version.
+image::fun-modes-fear-still.png[Fear,pdfwidth=80%]
+endif::[]
+ifndef::backend-pdf[]
+.Two hits from a bot, then `/kill`: "VGTester was scared to death by [BOT]Merki", the obituary credits the bot
+image::fun-modes-fear.gif[Fear]
+endif::[]
+
 [[fun-mode-instant-spawn]]
 === Instant spawn
 
@@ -737,6 +749,18 @@ revived, and max lives and Last Man Standing still apply.
 <<cvar.vg_fun_instantspawn_teams>> limits it to one team, for example to
 help the weaker side. The reinforcement timer on the HUD keeps showing
 the normal wave.
+
+// Animation from https://github.com/vanguardmod/media (gifs/fun-modes-instant-spawn.gif); how it was
+// recorded is in gifs/INDEX.md (rig C, bots only). The PDF cannot animate, so it shows a still frame
+// of the GIF (fun-modes-instant-spawn-still.png) with a note pointing to the HTML/online version.
+ifdef::backend-pdf[]
+.Wounded with 18 seconds to the next wave: tapping out puts the player back at the spawn at once Animation in the HTML/online version.
+image::fun-modes-instant-spawn-still.png[Instant spawn,pdfwidth=80%]
+endif::[]
+ifndef::backend-pdf[]
+.Wounded with 18 seconds to the next wave: tapping out puts the player back at the spawn at once
+image::fun-modes-instant-spawn.gif[Instant spawn]
+endif::[]
 
 [[fun-mode-infinite-ammo]]
 === Infinite ammo
@@ -760,6 +784,18 @@ Both this and infinite grenades can fill the map with objects. ET has
 1024 entity slots, and the server stops when they run out, so both
 pause while fewer than <<cvar.vg_fun_nocharge_reserve>> slots are free
 and resume once packs and grenades have disappeared.
+
+// Animation from https://github.com/vanguardmod/media (gifs/fun-modes-no-charge.gif); how it was
+// recorded is in gifs/INDEX.md (rig C, bots only). The PDF cannot animate, so it shows a still frame
+// of the GIF (fun-modes-no-charge-still.png) with a note pointing to the HTML/online version.
+ifdef::backend-pdf[]
+.One health pack with the cvar off (the charge bar bottom right drops), then four more with `vg_fun_nocharge 1`: the bar stays full Animation in the HTML/online version.
+image::fun-modes-no-charge-still.png[No charge cost,pdfwidth=80%]
+endif::[]
+ifndef::backend-pdf[]
+.One health pack with the cvar off (the charge bar bottom right drops), then four more with `vg_fun_nocharge 1`: the bar stays full
+image::fun-modes-no-charge.gif[No charge cost]
+endif::[]
 
 [[fun-mode-crazy-gravity]]
 === Crazy gravity
@@ -826,6 +862,18 @@ so lying down and getting up do not jitter.
 | <<cvar.vg_fun_playdead_bots>> | `1` | `0` – `1`
 |===
 
+// Animation from https://github.com/vanguardmod/media (gifs/fun-modes-play-dead.gif); how it was
+// recorded is in gifs/INDEX.md (rig C, bots only). The PDF cannot animate, so it shows a still frame
+// of the GIF (fun-modes-play-dead-still.png) with a note pointing to the HTML/online version.
+ifdef::backend-pdf[]
+.`/vg_playdead` drops the player into a death animation; he lies still without a weapon in his hands Animation in the HTML/online version.
+image::fun-modes-play-dead-still.png[Playing dead,pdfwidth=80%]
+endif::[]
+ifndef::backend-pdf[]
+.`/vg_playdead` drops the player into a death animation; he lies still without a weapon in his hands
+image::fun-modes-play-dead.gif[Playing dead]
+endif::[]
+
 [[fun-mode-pack-poison]]
 === Poison syringes
 
@@ -852,6 +900,18 @@ normal syringe (revive). If the poison kills, the medic gets the kill.
 | <<cvar.vg_fun_poison_slow>> | `1.0` | `0.3` – `1.0`
 |===
 
+// Animation from https://github.com/vanguardmod/media (gifs/fun-modes-poison.gif); how it was
+// recorded is in gifs/INDEX.md (rig C, bots only). The PDF cannot animate, so it shows a still frame
+// of the GIF (fun-modes-poison-still.png) with a note pointing to the HTML/online version.
+ifdef::backend-pdf[]
+.The victim's view: poisoned by a bot medic, a pain flash and a popup with every tick, 110 down to 75 HP until the poison wears off Animation in the HTML/online version.
+image::fun-modes-poison-still.png[Poison syringes,pdfwidth=80%]
+endif::[]
+ifndef::backend-pdf[]
+.The victim's view: poisoned by a bot medic, a pain flash and a popup with every tick, 110 down to 75 HP until the poison wears off
+image::fun-modes-poison.gif[Poison syringes]
+endif::[]
+
 [[fun-mode-pack-dogtags]]
 === Dog tags
 
@@ -877,6 +937,22 @@ at the intermission everybody sees the top three.
 | <<cvar.vg_fun_dogtags_anydeath>> | `0` | `0` – `1`
 |===
 
+// Animation from https://github.com/vanguardmod/media (gifs/fun-modes-dog-tags.gif); how it was
+// recorded is in gifs/INDEX.md (rig C, bots only). The PDF cannot animate, so it shows a still frame
+// of the GIF (fun-modes-dog-tags-still.png) with a note pointing to the HTML/online version.
+ifdef::backend-pdf[]
+.Kill an enemy, walk over the body: "Kill confirmed: [BOT]Halfwit's dog tag" Animation in the HTML/online version.
+image::fun-modes-dog-tags-still.png[Dog tags,pdfwidth=80%]
+endif::[]
+ifndef::backend-pdf[]
+.Kill an enemy, walk over the body: "Kill confirmed: [BOT]Halfwit's dog tag"
+image::fun-modes-dog-tags.gif[Dog tags]
+endif::[]
+
+// Still from https://github.com/vanguardmod/media (fun-modes/fun-modes-dog-tag-model.png).
+.The tag on the floor: the stock mine marker of the victim's team (here Allied), spinning flat
+image::fun-modes-dog-tag-model.png[Dog tag on the floor,pdfwidth=60%]
+
 [[fun-mode-pack-hurtspeed]]
 === Wounded players are slower
 
@@ -895,6 +971,18 @@ exactly, so movement stays smooth.
 | <<cvar.vg_fun_hurtspeed_floor>> | `0.6` | `0.1` – `1.0`
 | <<cvar.vg_fun_hurtspeed_classes>> | `0` | `0` – `31`
 |===
+
+// Animation from https://github.com/vanguardmod/media (gifs/fun-modes-hurt-speed.gif); how it was
+// recorded is in gifs/INDEX.md (rig C, bots only). The PDF cannot animate, so it shows a still frame
+// of the GIF (fun-modes-hurt-speed-still.png) with a note pointing to the HTML/online version.
+ifdef::backend-pdf[]
+.The same 1.8-second run from the same spot: with 110 HP (top) and with 12 HP (bottom) Animation in the HTML/online version.
+image::fun-modes-hurt-speed-still.png[Hurt speed,pdfwidth=80%]
+endif::[]
+ifndef::backend-pdf[]
+.The same 1.8-second run from the same spot: with 110 HP (top) and with 12 HP (bottom)
+image::fun-modes-hurt-speed.gif[Hurt speed]
+endif::[]
 
 [[fun-mode-pack-group-d-example]]
 === Example: all four together
