@@ -101,6 +101,8 @@ The next mod release after v0.15.0 (number not fixed yet). Items are on
 | Item | Status | Pull requests |
 |---|---|---|
 | Match stats channel: stats-shipper, `POST /api/v1/matches` on vanguardmod.com, egg `STATS_KEY` (the mod side, `VG_Player` / `VG_Match`, shipped in v0.15.0) | 🚧 in progress (stats-shipper v0.1.0 and egg v1.2.0 released, website on staging) | server-tools#59, website#28, pterodactyl#5, docs#112 |
+| Hide 'n Seek fun mode (`vg_fun_hns`, `!hns`): blind seekers, infection, taunts, bots seek; manual chapter, config builder, features page | ✅ merged | vanguard#115, docs#118, server-tools#64, media#37, website#32 |
+| Server banners (`!banner`) and the in-game level editor (`!level`) | ✅ merged (mod), 🚧 manual | vanguard#113, docs#115 |
 | Hitsounds per body region (sounds by wahke) | ⬜ backlog | – |
 | Venom rotary gun assets (models, sounds); the code is released and switches itself on once they are installed | ⏳ assets pending | – |
 | Trip mine model and sounds (the wire textures and the selection icon are delivered; the rest still uses stock W:ET stand-ins) | ⏳ assets pending | – |
