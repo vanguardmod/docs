@@ -836,6 +836,11 @@ Admin-Aktionen sehen.
 
 * Spieler erscheinen mit ihrer Kurz-ID; die volle `guid_sha256` steht in
   der Datenbank. Keine rohen GUIDs, keine IP-Adressen.
+* Seit v0.15.0 steht in `games.log` außerdem pro Spieler eine Zeile mit
+  dem vollen Hash, `VG_Player: client=<n> guid=<hash> team=<team>`, bei
+  jedem Beitritt oder Teamwechsel und am Ende jeder Map. Statistik-Tools
+  wie der Stats-Shipper (<<stats-shipper>>) ordnen die Spieler damit der
+  Website zu. Es ist derselbe pseudonyme Hash, nie die rohe GUID.
 * Namen und Argumente werden vor dem Schreiben bereinigt, damit ein
   präparierter Name keine Log-Zeilen fälschen kann.
 * Nachrichten von `!ac` und Gründe von `!report` stehen in `args`. Ein

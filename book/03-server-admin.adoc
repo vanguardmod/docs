@@ -807,6 +807,11 @@ Commands from the console or rcon show `actor="console"` and
 
 * Players appear with their short id; the full `guid_sha256` is in the
   database. No raw GUIDs, no IP addresses.
+* Since v0.15.0 `games.log` also has one line per player with the full
+  hash, `VG_Player: client=<n> guid=<hash> team=<team>`, at every join or
+  team change and at the end of each map. Stats tools such as the
+  stats-shipper (<<stats-shipper>>) use it to match players to the
+  website. It is the same pseudonymous hash, never the raw GUID.
 * Names and arguments are cleaned before they are written, so a crafted
   name cannot fake log lines.
 * `!ac` messages and `!report` reasons are logged in `args`. A player
