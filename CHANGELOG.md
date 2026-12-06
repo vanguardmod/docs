@@ -18,6 +18,8 @@ the release workflow uses it as the GitHub Release description.
 - Chapter 5 (both editions): GIFs for infinite ammo, XP for damage and
   shootable projectiles (media#16, recorded with the mod v0.13.0
   release); the HTML shows the GIF, the PDF a still frame with a note.
+- Chapter 5 (both editions): infinite-ammo GIF re-cut with the ammo
+  counter inset on the bottom left (media#17); captions say so.
 
 ### Changed
 
