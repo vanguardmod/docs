@@ -315,7 +315,9 @@ the mod is noticed there first. You can pin both versions.
 | `custom` | Your own configs; the installer never touches them | as needed
 |===
 . **Set the variables** in the server's *Startup* tab: `RCON_PASSWORD`
-  (required, at least 8 characters) and `SERVER_NAME`. Leave
+  (required, at least 8 characters) and `SERVER_NAME`; for `cup` also
+  `REFEREE_PASSWORD` and `PRIVATE_PASSWORD` (the profile reserves two
+  private slots). Leave
   `ETL_VERSION` and `VG_VERSION` at `latest` unless you want to pin them.
   Please do not call your server "Official"; that name is reserved for
   the project's own servers.

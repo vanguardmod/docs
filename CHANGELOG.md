@@ -21,6 +21,13 @@ the release workflow uses it as the GitHub Release description.
   the egg, one server per official profile (cup, fun, insanity, custom)
   with suggested limits, the required variables, `local.cfg`, updating by
   reinstall and pinning ETLegacy/VanguardMod versions.
+- Chapter 8 (both editions): new section "Official servers"
+  (`official-servers`): the three servers the project runs (Official
+  Cup, Fun, Insanity/War, ports 27960-27962), the *Official* badge,
+  sorting and filter of the server list, where their configuration lives
+  (server-tools `official-servers/`) and how site admins mark a server
+  official in /admin (*Mark official* / *Remove official*).
+
 - Appendix A (both editions): new section "Finding a cvar"
   (`config-builder-search`) on the config builder's always-visible search
   (Ctrl+F, all tabs, Enter jumps to the field, Esc clears) with two new
