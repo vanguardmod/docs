@@ -23,6 +23,12 @@ server download.
 
 ### Added
 
+- Chapter 2 (both editions): new subsection "Automatic updates on
+  restart" (`pterodactyl-auto-update`) for the Pterodactyl egg's
+  `AUTO_UPDATE` (egg v1.1.0): checksum-verified mod update and profile
+  refresh at every start, `.vg-previous/` rollback copy, what is never
+  touched, failures only warn, pinned versions never update.
+
 - Chapter 2 (both editions): new section "FastDL: fast downloads from a
   web space" (`fastdl`) for any server admin: how the HTTP redirect works
   (exact, case-sensitive names; the game server needs the identical
