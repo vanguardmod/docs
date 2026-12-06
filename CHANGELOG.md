@@ -13,6 +13,12 @@ the release workflow uses it as the GitHub Release description.
 
 ## [Unreleased]
 
+### Changed
+
+- Official servers (EN + DE): the website's home page now shows the
+  official servers as cards (map, players incl. bots, mode, version,
+  online state, rounds, top players, Connect button and copyable address).
+
 ## [0.10.0] — 2026-12-06
 
 Describes mod v0.14.0 (VanguardMod's own dog tag and clip models with the
