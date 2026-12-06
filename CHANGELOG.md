@@ -37,6 +37,12 @@ the release workflow uses it as the GitHub Release description.
 
 ### Changed
 
+- Chapter 5 (both editions): dog tags - the allied tag is now described
+  as light grey-green (wahke brightened its texture for visibility in
+  shadow, vanguard fix/dogtag-allied-visibility), and the own-tag rule
+  says explicitly that it holds after a team switch too (the mod's
+  pickup now checks the victim's identity before the team); the still
+  `fun-modes-dog-tag-model.png` is re-shot with the new allied texture.
 - Chapter 5 (both editions), poison syringes: describes the green poison
   vignette a poisoned player sees (fade, pulse, under the HUD, widescreen,
   spectators, never in cup mode) and links `cg_vg_poisonVignette`; the GIF
