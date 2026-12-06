@@ -1,6 +1,6 @@
 # VanguardMod Roadmap
 
-Status as of **2026-12-06**. This file tracks what is released, what comes
+Status as of **2026-12-06** (after mod v0.15.0). This file tracks what is released, what comes
 next and what is planned across the public `vanguardmod` repositories.
 
 <!-- How this file is kept current (why: the first version sat untouched
@@ -48,6 +48,7 @@ and the [GitHub Releases](https://github.com/vanguardmod/vanguard/releases).
 
 | Version | Date | Content |
 |---|---|---|
+| [v0.15.0](https://github.com/vanguardmod/vanguard/releases/tag/v0.15.0) | 2026-12-06 | Key bindings page (Controls > VANGUARDMOD), XP save, prestige, skill rating and Lua in the release builds (own database `vg_progress.db`), dog tags in the scoreboard, +stats and the Soul Collector award, trip mines, `VG_Player` / `VG_Match` lines in games.log for stats tools, translated `!insanity` / `!war` messages |
 | [v0.14.0](https://github.com/vanguardmod/vanguard/releases/tag/v0.14.0) | 2026-12-06 | Own artwork by wahke (dog tag models with a brighter allied tag, clip models, poison vignette), eleven more weapon wars, missile / mortar / killer cams, `!war` / `!insanity`, Venom rotary gun (once its assets are installed), `!bot` and the BOTS panel |
 | [v0.13.1](https://github.com/vanguardmod/vanguard/releases/tag/v0.13.1) | 2026-12-06 | ESC menu and admin menu fixes (ADMIN entry clickable, full logo, wrapped results, bots no longer movable to the spectators) |
 | [v0.13.0](https://github.com/vanguardmod/vanguard/releases/tag/v0.13.0) | 2026-12-06 | Fun-mode feature groups: items and classes, explosives and projectiles, sprees and insanity switches, play dead, poison syringes, dog tags; admin fun commands and the FUN panel |
@@ -67,6 +68,7 @@ Changes per version: [`CHANGELOG.md`](CHANGELOG.md).
 
 | Version | Date | Content |
 |---|---|---|
+| [v0.11.0](https://github.com/vanguardmod/docs/releases/tag/v0.11.0) | 2026-12-06 | Mod v0.15.0: key bindings, XP save / prestige / skill rating and Lua scripts, dog tag stats, trip mines; match stats with the stats-shipper |
 | [v0.10.0](https://github.com/vanguardmod/docs/releases/tag/v0.10.0) | 2026-12-06 | Mod v0.14.0: weapon wars, cameras, `!war` / `!insanity`, Venom, `!bot`, poison vignette, own models; Pterodactyl, FastDL and automatic updates |
 | [v0.9.0](https://github.com/vanguardmod/docs/releases/tag/v0.9.0) | 2026-12-06 | Mod v0.13.0 fun features and QA fixes |
 | [v0.8.0](https://github.com/vanguardmod/docs/releases/tag/v0.8.0) | 2026-12-05 | Admin panel (mod v0.12.0) |
@@ -78,6 +80,7 @@ Changes per version: [`config-builder/CHANGELOG.md`](https://github.com/vanguard
 
 | Release | Date | Content |
 |---|---|---|
+| [config-builder v0.11.0](https://github.com/vanguardmod/server-tools/releases/tag/config-builder-v0.11.0) | 2026-12-06 | Cvar database for mod v0.15.0: trip mines, `vg_progressdb`, XP save / prestige / skill rating / Lua no longer greyed out |
 | [config-builder v0.10.2](https://github.com/vanguardmod/server-tools/releases/tag/config-builder-v0.10.2) | 2026-12-06 | ET colour-code preview, war / insanity rights |
 | [config-builder v0.10.0](https://github.com/vanguardmod/server-tools/releases/tag/config-builder-v0.10.0) – v0.10.1 | 2026-12-06 | Native Go program (GUI and CLI) with the cvar search; Venom and `bot` rights for mod v0.14.0 |
 | [config-builder v0.9.1](https://github.com/vanguardmod/server-tools/releases/tag/config-builder-v0.9.1) | 2026-12-06 | Cvar search, greyed dependent cvars |
@@ -90,22 +93,19 @@ Changes per version: [`config-builder/CHANGELOG.md`](https://github.com/vanguard
 
 ## Next release
 
-Mod **v0.15.0** and the manual / tool releases that go with it. Items are on
-`main` (✅) or in open pull requests (🚧). Details of the merged mod work:
-`## Unreleased` in
+The next mod release after v0.15.0 (number not fixed yet). Items are on
+`main` (✅), in open pull requests (🚧), waiting for assets (⏳) or planned
+(⬜). Details of merged mod work: `## Unreleased` in
 [`docs/RELEASE_NOTES.md`](https://github.com/vanguardmod/vanguard/blob/main/docs/RELEASE_NOTES.md).
 
 | Item | Status | Pull requests |
 |---|---|---|
-| Dog tags in the scoreboard, +stats panel, awards and games.log stats | 🚧 | vanguard#101, docs#103, media#29 (merged), website#18 (staging) |
-| XP save, prestige, skill rating and Lua in release builds | 🚧 | vanguard#100, docs#108, server-tools#56, website#23 |
-| Key bindings page for VanguardMod commands (Controls > VANGUARDMOD) | 🚧 | vanguard#99, docs#105, media#27, website#20 |
-| Official servers on the website home page | ✅ (staging), 🚧 manual | website#21, docs#107 |
-| Official servers (Cup, Fun, Insanity/War): server package | ✅ merged, ⬜ not deployed yet | server-tools#50, #53, #54, #55 |
-| Pterodactyl egg v1.1.0 (FastDL map sync, automatic updates) and image `ghcr.io/vanguardmod/gameserver` | ✅ released | pterodactyl#1–#4 |
-| Match stats: `VG_Player` GUID-hash line in games.log, stats-shipper, `POST /api/v1/matches`, egg v1.2.0 (`STATS_KEY`), manual section | ✅ merged / released (egg v1.2.0, stats-shipper v0.1.0; website in staging) | vanguard#107, server-tools#59, website#28, pterodactyl#5, docs#112 |
-| Match winner line `VG_Match` in games.log (exact winner for objective maps) | 🚧 | vanguard#109 |
-| FastDL upload of release pk3s and the maps manifest | ✅ | vanguard#98 |
+| Match stats channel: stats-shipper, `POST /api/v1/matches` on vanguardmod.com, egg `STATS_KEY` (the mod side, `VG_Player` / `VG_Match`, shipped in v0.15.0) | 🚧 in progress (stats-shipper v0.1.0 and egg v1.2.0 released, website on staging) | server-tools#59, website#28, pterodactyl#5, docs#112 |
+| Hitsounds per body region (sounds by wahke) | ⬜ backlog | – |
+| Venom rotary gun assets (models, sounds); the code is released and switches itself on once they are installed | ⏳ assets pending | – |
+| Trip mine model and sounds (the wire textures and the selection icon are delivered; the rest still uses stock W:ET stand-ins) | ⏳ assets pending | – |
+| Official servers (Cup, Fun, Insanity/War): server package with XP save, prestige and skill rating profiles | ✅ merged, ⬜ not deployed yet | server-tools#50, #53–#56 |
+| Official servers on the website home page | ✅ staging | website#21, docs#107 |
 
 ---
 
@@ -133,6 +133,11 @@ Mod **v0.15.0** and the manual / tool releases that go with it. Items are on
 - ⬜ Remove the `VG_DJ` double-jump diagnostic prints once the fix is
   confirmed on a live server.
 - ⬜ Release notes v0.7.2.2: the date still says "TBD".
+- ⬜ Trip mines: defusing by an enemy engineer is not yet tested on a
+  live server with two human players (bots do not place mines).
+- ⬜ Manual generator: the Venom and trip mine cvars are not recognised
+  as registered in the mod source (coverage warnings for their cvar
+  pages).
 
 ### WolfGuard
 
@@ -166,7 +171,6 @@ Mod **v0.15.0** and the manual / tool releases that go with it. Items are on
 
 ## Later / ideas
 
-- 💤 XP save across maps for fun servers (check ETLegacy's `g_xpSaver` first).
 - 💤 Refined AABB short-circuit for the hitbox (tighter than the player box).
 - 💤 Lag-spike z-velocity clamp (needs network-emulation tests).
 - 💤 Profile-guided optimisation, if ever needed.
