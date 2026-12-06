@@ -15,6 +15,16 @@ the release workflow uses it as the GitHub Release description.
 
 ### Added
 
+- Chapter 5 and 6 (both editions): the Venom rotary gun of Fun Mode (mod
+  v0.14.0): new section "The Venom rotary gun" (how players get it,
+  settings, sound/heat/bots, required asset files), the twelve
+  `vg_fun_venom*` settings in the locked sub-cvars table, a note in the
+  map keys, and cvar pages for the twelve settings plus the read-only
+  `vg_fun_venom_available`. The gun is available once the weapon assets
+  are installed; the mod does not ship them yet.
+- Chapter 5 and the `vg_fun_weaponwar` cvar page (both editions): the
+  weapon war mode `venom` and the `!insanity` switch `venom`, both
+  available once the Venom's weapon assets are installed.
 - Chapter 2 (both editions): new section "Hosting with Pterodactyl"
   (`pterodactyl`) on the VanguardMod egg and the image
   `ghcr.io/vanguardmod/gameserver` from vanguardmod/pterodactyl: importing
@@ -31,7 +41,6 @@ the release workflow uses it as the GitHub Release description.
   sorting and filter of the server list, where their configuration lives
   (server-tools `official-servers/`) and how site admins mark a server
   official in /admin (*Mark official* / *Remove official*).
-
 - Appendix A (both editions): new section "Finding a cvar"
   (`config-builder-search`) on the config builder's always-visible search
   (Ctrl+F, all tabs, Enter jumps to the field, Esc clears) with two new

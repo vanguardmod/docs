@@ -1,0 +1,52 @@
+// Source: vanguard fun mode, the Venom rotary gun (v0.14.0):
+// src/game/bg_vg_venom.c (vg_venom_settings: names, defaults, clamps;
+// spin, sound states, packing), src/game/g_vg_fun_venom.c (registration,
+// asset check, hand-out) and docs/VG_FUN_MODE.md
+// "Fun mode: the Venom rotary gun (v0.14.0)".
+// Read-only: registered CVAR_ROM and written only by the game module's
+// asset check at map start, so it is documented like vg_link (a status
+// value that happens to be a cvar), not like a setting.
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_venom_available,`vg_fun_venom_available`]]
+=== vg_fun_venom_available
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert | `0`; vom Server bei jedem Mapstart gesetzt
+| Typ          | int (`0` oder `1`), schreibgeschützt
+| Flags        | `CVAR_ROM`
+| Herkunft     | {vg-name}
+| Im Cup-Mode  | wird trotzdem von der Asset-Prüfung gesetzt; die Venom bleibt aus, solange <<cvar.vg_fun>> `0` ist
+| Seit         | v0.14.0
+| Bereich      | Server
+|===
+
+Schreibgeschützt, vom Server gesetzt: `1`, wenn die Asset-Prüfung beim
+Mapstart jede benötigte Venom-Datei gefunden hat (Modell, Sounds, Icons,
+Waffendefinition; die Liste steht in <<fun-mode-venom-assets>>), sonst
+`0`. Solange der Wert `0` ist, verteilt nichts die Venom, und der Server
+antwortet "Venom assets not installed" (im Spiel: "Venom-Assets nicht
+installiert"). Es ist keine Einstellung: `set vg_fun_venom_available 1` schlägt mit
+`vg_fun_venom_available is read only` fehl, und eine Map kann den Wert nicht setzen.
+
+Die Venom ist verfügbar, sobald die Waffen-Assets installiert sind. Mit
+`developer 1` loggt der Server die erste fehlende Datei einmal pro Map:
+
+[source,console]
+----
+VG_Fun: Venom disabled, assets not installed (first missing: ...)
+----
+
+[[vg_fun_venom_available-example]]
+==== Beispiel
+
+[source,console]
+----
+vg_fun_venom_available
+----
+
+[[vg_fun_venom_available-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun_venom>>
+* <<fun-mode-venom>>

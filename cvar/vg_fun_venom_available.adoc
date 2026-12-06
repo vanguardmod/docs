@@ -1,0 +1,50 @@
+// Source: vanguard fun mode, the Venom rotary gun (v0.14.0):
+// src/game/bg_vg_venom.c (vg_venom_settings: names, defaults, clamps;
+// spin, sound states, packing), src/game/g_vg_fun_venom.c (registration,
+// asset check, hand-out) and docs/VG_FUN_MODE.md
+// "Fun mode: the Venom rotary gun (v0.14.0)".
+// Read-only: registered CVAR_ROM and written only by the game module's
+// asset check at map start, so it is documented like vg_link (a status
+// value that happens to be a cvar), not like a setting.
+[[cvar.vg_fun_venom_available,`vg_fun_venom_available`]]
+=== vg_fun_venom_available
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default     | `0`; set by the server at every map start
+| Type        | int (`0` or `1`), read-only
+| Flags       | `CVAR_ROM`
+| Origin      | {vg-name}
+| In cup mode | still set by the asset check; the Venom stays off while <<cvar.vg_fun>> is `0`
+| Since       | v0.14.0
+| Scope       | server
+|===
+
+Read-only, set by the server: `1` when the asset check at map start
+found every required Venom file (model, sounds, icons, weapon
+definition; the list is in <<fun-mode-venom-assets>>), otherwise `0`.
+While it is `0`, nothing hands the Venom out and the server answers
+"Venom assets not installed". It is not a setting: `set vg_fun_venom_available 1`
+fails with `vg_fun_venom_available is read only`, and a map cannot set it.
+
+The Venom is available once the weapon assets are installed. With
+`developer 1` the server logs the first missing file once per map:
+
+[source,console]
+----
+VG_Fun: Venom disabled, assets not installed (first missing: ...)
+----
+
+[[vg_fun_venom_available-example]]
+==== Example
+
+[source,console]
+----
+vg_fun_venom_available
+----
+
+[[vg_fun_venom_available-see-also]]
+==== See also
+
+* <<cvar.vg_fun_venom>>
+* <<fun-mode-venom>>

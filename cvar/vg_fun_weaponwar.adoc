@@ -13,7 +13,7 @@
 | Flags         | `CVAR_ARCHIVE`
 | Origin        | {vg-name}
 | In cup mode   | ignored; the feature is off while <<cvar.vg_fun>> is `0`
-| Range         | empty, `off`, `none`, `panzer`, `sniper`, `rifle`, `knife`; since v0.14.0 also `grenade`, `riflenade`, `flamethrower`, `poison`, `smoke`, `binoculars`, `pliers`, `mortar`, `smg`, `mg`, `pistol`
+| Range         | empty, `off`, `none`, `panzer`, `sniper`, `rifle`, `knife`; since v0.14.0 also `grenade`, `riflenade`, `flamethrower`, `poison`, `smoke`, `binoculars`, `pliers`, `mortar`, `smg`, `mg`, `pistol`, `venom`
 | Since         | v0.10.0 (`off` / `none`: since v0.11.0; the other modes: since v0.14.0)
 | Scope         | server
 |===
@@ -35,6 +35,7 @@ Starts a weapon war: every player spawns with only this weapon plus the knife. E
 `smg`:: MP40 (Allies: Thompson) (since v0.14.0).
 `mg`:: mobile MG42 (Allies: Browning) (since v0.14.0).
 `pistol`:: Luger (Allies: Colt); covert ops keep the silencer (since v0.14.0).
+`venom`:: the Venom rotary gun for both teams; available once the weapon assets are installed, otherwise it runs as no war and `!war venom` refuses (since v0.14.0, <<fun-mode-venom>>).
 
 Aliases (since v0.14.0): `mp40` and `thompson` = `smg`, `nades` = `grenade`, `rnade` = `riflenade`, `flame` = `flamethrower`, `syringe` = `poison`, `arty` = `binoculars`, `luger` and `colt` = `pistol`, `bazooka` = `panzer`. Admins with the `war` permission can also switch the war with `!war` (<<fun-mode-war-insanity>>).
 

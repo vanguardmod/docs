@@ -14,7 +14,7 @@
 | Flags         | `CVAR_ARCHIVE`
 | Herkunft      | {vg-name}
 | Im Cup-Mode   | ignoriert; die Funktion ist aus, solange <<cvar.vg_fun>> `0` ist
-| Wertebereich  | leer, `off`, `none`, `panzer`, `sniper`, `rifle`, `knife`; seit v0.14.0 auch `grenade`, `riflenade`, `flamethrower`, `poison`, `smoke`, `binoculars`, `pliers`, `mortar`, `smg`, `mg`, `pistol`
+| Wertebereich  | leer, `off`, `none`, `panzer`, `sniper`, `rifle`, `knife`; seit v0.14.0 auch `grenade`, `riflenade`, `flamethrower`, `poison`, `smoke`, `binoculars`, `pliers`, `mortar`, `smg`, `mg`, `pistol`, `venom`
 | Seit          | v0.10.0 (`off` / `none`: seit v0.11.0; die anderen Modi: seit v0.14.0)
 | Bereich       | Server
 |===
@@ -36,6 +36,7 @@ Startet einen Waffenkrieg: Jeder Spieler spawnt nur mit dieser Waffe plus dem Me
 `smg`:: MP40 (Allies: Thompson) (seit v0.14.0).
 `mg`:: tragbares MG42 (Allies: Browning) (seit v0.14.0).
 `pistol`:: Luger (Allies: Colt); Covert Ops behalten den Schalldämpfer (seit v0.14.0).
+`venom`:: die Venom-Drehlaufwaffe für beide Teams; verfügbar, sobald die Waffen-Assets installiert sind, sonst läuft kein Krieg und `!war venom` lehnt ab (seit v0.14.0, <<fun-mode-venom>>).
 
 Aliase (seit v0.14.0): `mp40` und `thompson` = `smg`, `nades` = `grenade`, `rnade` = `riflenade`, `flame` = `flamethrower`, `syringe` = `poison`, `arty` = `binoculars`, `luger` und `colt` = `pistol`, `bazooka` = `panzer`. Admins mit dem Recht `war` schalten den Krieg auch mit `!war` um (<<fun-mode-war-insanity>>).
 
