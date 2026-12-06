@@ -43,6 +43,12 @@ the release workflow uses it as the GitHub Release description.
 
 ### Changed
 
+- Chapter 5 (both editions): dog tags - the allied tag is now described
+  as light grey-green (wahke brightened its texture for visibility in
+  shadow, vanguard#95), and the own-tag rule
+  says explicitly that it holds after a team switch too (the mod's
+  pickup now checks the victim's identity before the team); the still
+  `fun-modes-dog-tag-model.png` is re-shot with the new allied texture.
 - Appendix A (both editions), config builder: describes
   `config-builder-v0.10.0`, the native Go program (fast start, nothing to
   install, command line unchanged). The download table gets an "Editor
