@@ -48,6 +48,7 @@ and the [GitHub Releases](https://github.com/vanguardmod/vanguard/releases).
 
 | Version | Date | Content |
 |---|---|---|
+| [v0.14.0](https://github.com/vanguardmod/vanguard/releases/tag/v0.14.0) | 2026-12-06 | Own artwork by wahke (dog tag models with a brighter allied tag, clip models, poison vignette), eleven more weapon wars, missile / mortar / killer cams, `!war` / `!insanity`, Venom rotary gun (once its assets are installed), `!bot` and the BOTS panel |
 | [v0.13.1](https://github.com/vanguardmod/vanguard/releases/tag/v0.13.1) | 2026-12-06 | ESC menu and admin menu fixes (ADMIN entry clickable, full logo, wrapped results, bots no longer movable to the spectators) |
 | [v0.13.0](https://github.com/vanguardmod/vanguard/releases/tag/v0.13.0) | 2026-12-06 | Fun-mode feature groups: items and classes, explosives and projectiles, sprees and insanity switches, play dead, poison syringes, dog tags; admin fun commands and the FUN panel |
 | [v0.12.0](https://github.com/vanguardmod/vanguard/releases/tag/v0.12.0) | 2026-12-05 | Console-free admin panel, ESC menu ADMIN entry, hitbox accuracy |
@@ -66,6 +67,7 @@ Changes per version: [`CHANGELOG.md`](CHANGELOG.md).
 
 | Version | Date | Content |
 |---|---|---|
+| [v0.10.0](https://github.com/vanguardmod/docs/releases/tag/v0.10.0) | 2026-12-06 | Mod v0.14.0: weapon wars, cameras, `!war` / `!insanity`, Venom, `!bot`, poison vignette, own models; Pterodactyl, FastDL and automatic updates |
 | [v0.9.0](https://github.com/vanguardmod/docs/releases/tag/v0.9.0) | 2026-12-06 | Mod v0.13.0 fun features and QA fixes |
 | [v0.8.0](https://github.com/vanguardmod/docs/releases/tag/v0.8.0) | 2026-12-05 | Admin panel (mod v0.12.0) |
 | v0.1.0 – v0.7.1 | 2026-12-04 – 2026-12-05 | Book in English and German, cvar and command pages, hitbox, fun mode, admin system, WolfGuard, migration tables, website chapter |
@@ -76,6 +78,8 @@ Changes per version: [`config-builder/CHANGELOG.md`](https://github.com/vanguard
 
 | Release | Date | Content |
 |---|---|---|
+| [config-builder v0.10.2](https://github.com/vanguardmod/server-tools/releases/tag/config-builder-v0.10.2) | 2026-12-06 | ET colour-code preview, war / insanity rights |
+| [config-builder v0.10.0](https://github.com/vanguardmod/server-tools/releases/tag/config-builder-v0.10.0) – v0.10.1 | 2026-12-06 | Native Go program (GUI and CLI) with the cvar search; Venom and `bot` rights for mod v0.14.0 |
 | [config-builder v0.9.1](https://github.com/vanguardmod/server-tools/releases/tag/config-builder-v0.9.1) | 2026-12-06 | Cvar search, greyed dependent cvars |
 | [config-builder v0.9.0](https://github.com/vanguardmod/server-tools/releases/tag/config-builder-v0.9.0) | 2026-12-06 | Mod v0.13.0 fun cvars, admin fun rights |
 | config-builder v0.4.0 – v0.8.1 | 2026-12-04 – 2026-12-05 | Release binaries for all platforms, all ETLegacy server cvars, English/German UI, admin system and levels file editor, fun-mode cvars, cup cvar rules |
@@ -85,26 +89,20 @@ Changes per version: [`config-builder/CHANGELOG.md`](https://github.com/vanguard
 
 ## Next release
 
-Mod **v0.14.0** and the tool and manual releases that go with it. Items are
-on `main` (✅) or in open pull requests (🚧). Details of the merged mod
-work: `## Unreleased` in
+Mod **v0.15.0** and the manual / tool releases that go with it. Items are on
+`main` (✅) or in open pull requests (🚧). Details of the merged mod work:
+`## Unreleased` in
 [`docs/RELEASE_NOTES.md`](https://github.com/vanguardmod/vanguard/blob/main/docs/RELEASE_NOTES.md).
 
 | Item | Status | Pull requests |
 |---|---|---|
-| `!bot` command and BOTS panel in the admin menu (Omni-bot control, permission `bot` / letter `I`) | ✅ | vanguard#90, docs#89, server-tools#45, media#20 |
-| Green poison vignette (`cg_vg_poisonVignette`) | ✅ | vanguard#89, docs#90, media#18 |
-| Own dog tag and clip models | ✅ | vanguard#91, docs#91, media#19 |
-| Brighter allied dog tag; own tag after a team switch counts as a deny | ✅ | vanguard#95, media#23, docs#96 |
-| ESC menu version label centred again | ✅ | vanguard#88 |
-| Weapon wars (grenade, riflenade, flamethrower, poison, smoke, binoculars, pliers, …), missile cam for mortar and rockets, killer cam, `!war` / `!insanity` | 🚧 draft | vanguard#92 (draft), docs#92 (open), server-tools#43 (merged) |
-| Venom rotary gun: code only, off until its assets are present | 🚧 draft, ⏳ models and sounds by wahke | vanguard#93 (draft), docs#93 (open), server-tools#48 (open) |
-| Config builder v0.10.0 in Go (native GUI and CLI, with the cvar search) | ✅ merged, 🚧 release drafted, not published yet | server-tools#41, #42, #44, #46, #47, #49; docs#95, media#21 |
-| Official servers (Cup, Fun, Insanity/War): server package | ✅ merged, ⬜ not deployed yet | server-tools#50 |
-| "Official" flag on the website's server list | ✅ (staging) | website |
-| Pterodactyl egg and Docker image `ghcr.io/vanguardmod/gameserver` | 🚧 | pterodactyl#1 (open), docs#100 (open) |
-| Egg download on the website | ⬜ | website |
-| Manual: cvar and command names as link text | ✅ | docs#94 |
+| Dog tags in the scoreboard, +stats panel, awards and games.log stats | 🚧 | vanguard#101, docs#103, media#29 (merged), website#18 (staging) |
+| XP save, prestige, skill rating and Lua in release builds | 🚧 | vanguard#100, docs#108, server-tools#56, website#23 |
+| Key bindings page for VanguardMod commands (Controls > VANGUARDMOD) | 🚧 | vanguard#99, docs#105, media#27, website#20 |
+| Official servers on the website home page | ✅ (staging), 🚧 manual | website#21, docs#107 |
+| Official servers (Cup, Fun, Insanity/War): server package | ✅ merged, ⬜ not deployed yet | server-tools#50, #53, #54, #55 |
+| Pterodactyl egg v1.1.0 (FastDL map sync, automatic updates) and image `ghcr.io/vanguardmod/gameserver` | ✅ released | pterodactyl#1–#4 |
+| FastDL upload of release pk3s and the maps manifest | ✅ | vanguard#98 |
 
 ---
 
@@ -116,9 +114,8 @@ work: `## Unreleased` in
   arm, hand, leg, knee, kill, headshot kill and team hit, with sounds by
   wahke.
 - ⏳ **Venom and shotgun assets** (models, sounds) by wahke; the Venom code
-  waits for them (see above).
+  is released (v0.14.0) and switches itself on once they are installed.
 - ⏳ **Announcer and effect sounds** (asset wishlist).
-- ⬜ Dog tag column in the scoreboard.
 - ⬜ `/vg_link` sends the player name along with the link code.
 
 ### Known follow-ups
