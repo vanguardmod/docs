@@ -514,7 +514,9 @@ meldet; alle anderen bekommen „You have no admin level on this server“.
   (FUN ..., öffnet das <<admin-fun-panel>>; nur auf Fun-Servern aktiv).
 * **Letzte Ergebnisse** (seit Mod v0.12.0): unter den Feldern die
   neuesten Antworten des Servers auf deine Befehle, so siehst du das
-  Ergebnis eines Knopfs sofort.
+  Ergebnis eines Knopfs sofort. Seit Mod v0.13.1 geht eine lange
+  Antwort in der nächsten Zeile weiter, statt am rechten Rand
+  abgeschnitten zu werden.
 * **Spiel-Knöpfe:** MAP NEU STARTEN (RESTART THIS MAP), NÄCHSTE MAP
   (LOAD NEXT MAP), TEAMS SPERREN (LOCK BOTH TEAMS), TEAMS ENTSPERREN
   (UNLOCK BOTH TEAMS), TEAMS MISCHEN (SHUFFLE TEAMS), TEAMS TAUSCHEN

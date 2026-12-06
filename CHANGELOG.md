@@ -15,6 +15,10 @@ the release workflow uses it as the GitHub Release description.
 
 ### Changed
 
+- Chapter 3 (both editions): ESC menu and admin menu screenshots re-shot
+  with the mod v0.13.1 release build (media#15): the complete logo under
+  the ESC menu, no line above ADMIN, and long answers in LAST RESULTS
+  wrapped onto the next row; the Last results bullet says so.
 - Chapter 3 (both editions): `!put` no longer moves bots to the
   spectators (mod v0.13.1); the command table says why and what to do
   instead (`bot maxbots`).
