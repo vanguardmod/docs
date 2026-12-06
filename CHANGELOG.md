@@ -61,6 +61,11 @@ the release workflow uses it as the GitHub Release description.
   `cg_vgKillerCam` and `cg_vgMissileCam` (since mod v0.14.0).
 - Chapter 3 (both editions): permissions `war` (`X`) and `insanity`
   (`N`) and the `!war` / `!insanity` rows of the command table.
+- Chapter 3 (both editions): FUN panel - the WEAPON WAR and INSANITY
+  rows of mod v0.14.0 and `/vg_adminmenu fun`, with screenshot.
+- Chapter 5 (both editions): stills of the flamethrower, smoke and
+  mortar wars, the rocket camera and the killer camera, links to the
+  GIFs of all eleven new war modes (media repository).
 
 ### Changed
 

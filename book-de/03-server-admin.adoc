@@ -657,6 +657,36 @@ image::menus-adminfun-de.png[Spaß-Panel,pdfwidth=100%]
 .Ein Level nur mit `pip` und `pop`, `all` auf dem Server aus
 image::menus-adminfun-l3-de.png[Spaß-Panel mit zwei Befehlen,pdfwidth=100%]
 
+// Source: vanguard PR #92 (mod v0.14.0): etmain/ui/vg_adminfun.menu
+// (WEAPON WAR / INSANITY rows), src/ui/ui_vg_admin.c (vgadm_war state),
+// docs/ADMIN.md "FUN panel rows". Screenshot from
+// https://github.com/vanguardmod/media (menus/menus-adminfun-war-*).
+[[admin-fun-panel-war]]
+==== Waffenkrieg- und Insanity-Zeilen (seit v0.14.0)
+
+Seit Mod v0.14.0 hat das Spaß-Panel zwei weitere Zeilen für
+<<fun-mode-war-insanity>>:
+
+* **WAFFENKRIEG (ab dem nächsten Spawn):** ein Knopf pro Kriegsmodus
+  (PANZER ... PISTOLE) und AUS. Ein Knopf sendet `!war <modus>`; der
+  laufende Modus ist grün umrahmt.
+* **INSANITY (Klick schaltet ein/aus):** ein Knopf pro Schalter
+  (SOFORT-SPAWN, MUNITION, OHNE LADEN, MÖRSERKAMERA, RAKETENKAMERA,
+  GELENKT, ZIELSUCHE, HUNDEMARKEN, GIFTSPRITZE, KILLER-HP, KICK,
+  KILLERKAMERA). Ein Klick sendet je nach Zustand
+  `!insanity <name> on` oder `off`; eingeschaltete Schalter sind grün
+  umrahmt.
+
+Die Zeilen brauchen das Recht `war` bzw. `insanity` (`X` / `N` in den
+Admin-Levels) und einen Server mit <<cvar.vg_fun>> 1; sonst sind ihre
+Knöpfe ausgegraut und sagen, was fehlt. Jede Änderung wird wie beim
+Chat-Befehl angesagt und protokolliert, die Rahmen folgen sofort.
+`/vg_adminmenu fun` öffnet das Panel direkt (bindbar, z. B.
+`bind F10 "vg_adminmenu fun"`).
+
+.Das Spaß-Panel mit dem Krieg (MP) und den eingeschalteten Insanity-Schaltern
+image::menus-adminfun-war-de.png[Spaß-Panel mit Krieg und Insanity,pdfwidth=90%]
+
 // Source: vanguard feat/admin-bot-control (mod v0.14.0):
 // etmain/ui/vg_adminbots.menu, src/ui/ui_vg_admin.c; docs/ADMIN.md
 // "BOTS panel". Screenshots from https://github.com/vanguardmod/media

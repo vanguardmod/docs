@@ -597,7 +597,18 @@ and a few aliases work too: `mp40` and `thompson` = `smg`, `nades` =
 | `pistol` | Luger / Colt | covert ops still get the silencer
 |===
 
-// GIF: fun-modes-war-<mode>.gif
+// Stills of https://github.com/vanguardmod/media (gifs/fun-modes-weapon-war-*.gif);
+// the GIFs are only linked to keep the embedded GIF weight per edition small.
+Animations of every new mode: https://github.com/vanguardmod/media/blob/main/gifs/fun-modes-weapon-war-grenade.gif[`grenade`], https://github.com/vanguardmod/media/blob/main/gifs/fun-modes-weapon-war-riflenade.gif[`riflenade`], https://github.com/vanguardmod/media/blob/main/gifs/fun-modes-weapon-war-flamethrower.gif[`flamethrower`], https://github.com/vanguardmod/media/blob/main/gifs/fun-modes-weapon-war-poison.gif[`poison`], https://github.com/vanguardmod/media/blob/main/gifs/fun-modes-weapon-war-smoke.gif[`smoke`], https://github.com/vanguardmod/media/blob/main/gifs/fun-modes-weapon-war-binoculars.gif[`binoculars`], https://github.com/vanguardmod/media/blob/main/gifs/fun-modes-weapon-war-pliers.gif[`pliers`], https://github.com/vanguardmod/media/blob/main/gifs/fun-modes-weapon-war-mortar.gif[`mortar`], https://github.com/vanguardmod/media/blob/main/gifs/fun-modes-weapon-war-smg.gif[`smg`], https://github.com/vanguardmod/media/blob/main/gifs/fun-modes-weapon-war-mg.gif[`mg`], https://github.com/vanguardmod/media/blob/main/gifs/fun-modes-weapon-war-pistol.gif[`pistol`].
+
+.Weapon war `flamethrower`: every class with the flamethrower
+image::fun-modes-weapon-war-flamethrower-still.png[Weapon war flamethrower,pdfwidth=70%]
+
+.Weapon war `smoke`: the smoke cloud is the weapon
+image::fun-modes-weapon-war-smoke-still.png[Weapon war smoke,pdfwidth=70%]
+
+.Weapon war `mortar`: set up, fired, the mortar camera (top left) follows the shell. https://github.com/vanguardmod/media/blob/main/gifs/fun-modes-weapon-war-mortar.gif[Animation]
+image::fun-modes-weapon-war-mortar-still.png[Weapon war mortar,pdfwidth=70%]
 
 The rules of the first four modes apply to all of them: a change takes
 effect at the next spawn; classes stay selectable and keep their
@@ -649,7 +660,7 @@ set vg_fun_killercam 1
 ----
 
 // Source: vanguard v0.14.0, src/game/g_vg_fun_cams.c (server side, the
-// SVF_SELF_PORTAL snapshot portal), src/cgame/cg_vg_funcams.c (client
+// per-client portal entity, SVF_PORTAL + SVF_SINGLECLIENT), src/cgame/cg_vg_funcams.c (client
 // side) and docs/VG_FUN_MODE.md "Missile cam (rocket and mortar)".
 [[fun-mode-missile-cam]]
 === Missile cam (rocket and mortar)
@@ -672,7 +683,9 @@ its flight path.
   limbo cameras use), so the picture does not go black when the shell
   leaves your field of view.
 
-// GIF: fun-modes-missilecam.gif
+// Still of https://github.com/vanguardmod/media (gifs/fun-modes-missile-cam.gif).
+.Rocket camera: the window top left flies with the rocket. https://github.com/vanguardmod/media/blob/main/gifs/fun-modes-missile-cam.gif[Animation]
+image::fun-modes-missile-cam-still.png[Rocket camera,pdfwidth=70%]
 
 // Source: vanguard v0.14.0, src/game/g_vg_fun_cams.c,
 // src/cgame/cg_vg_funcams.c and docs/VG_FUN_MODE.md "Killer cam"; the
@@ -698,7 +711,9 @@ are revived, go to limbo or start following someone.
   sees around him. That is the point of a killer cam, and nothing a cup
   match should have.
 
-// GIF: fun-modes-killercam.gif
+// Still of https://github.com/vanguardmod/media (gifs/fun-modes-killer-cam.gif).
+.Killer camera: the dead player watches his killer from behind. https://github.com/vanguardmod/media/blob/main/gifs/fun-modes-killer-cam.gif[Animation]
+image::fun-modes-killer-cam-still.png[Killer camera,pdfwidth=70%]
 
 [[fun-mode-pack-headshot-instagib]]
 === Headshot-only and instagib
