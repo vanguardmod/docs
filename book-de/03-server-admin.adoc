@@ -339,6 +339,7 @@ Kürzel.
 | `pop` | `O` | `!pop` (nur Fun-Mode, <<fun-mode-admin-commands>>)
 | `burn` | `U` | `!burn` (nur Fun-Mode, <<fun-mode-admin-commands>>)
 | `lol` | `D` | `!lol` (nur Fun-Mode, <<fun-mode-admin-commands>>)
+| `bot` | `I` | `!bot`, die Omni-bot-Steuerung (<<admin-bot-control>>; seit Mod v0.14.0)
 | `immune` | `!` | kann von niemandem außer der Konsole ausgewählt werden
 |===
 
@@ -379,6 +380,17 @@ Rechte. Levels mit `*` bekommen die neuen Rechte `finger`, `seen`,
 `adminchat` und `report` automatisch. Bei den anderen Levels trägst du
 sie selbst ein und führst `!readconfig` aus -- mindestens `report` für
 Level 0, damit Spieler einen Admin rufen können.
+====
+
+[IMPORTANT]
+.Update auf Mod v0.14.0
+====
+Das neue Recht `bot` (`!bot`, Buchstabe `I`) gibt es nur über `*`; nach
+dem Update können also nur die Levels 4 und 5 der Standard-Datei die
+Bots ändern. Sollen Admins auf einem niedrigeren Level Bots verwalten,
+trag `bot` in die `flags` dieses Levels ein und führ `!readconfig` aus.
+Einem `*`-Level nimmst du es mit `letters = *-I` oder `flags = * -bot`
+wieder weg.
 ====
 
 [[managing-acls]]
@@ -458,6 +470,7 @@ Gut zu wissen:
 | `!ac` | `<message>` | Admin-Chat: geht an jeden Spieler, dessen Level `adminchat` hat, und an die Serverkonsole. Auch als `/ac <message>`.
 | `!report` | `<player> <reason>` | Meldet einen Spieler an die anwesenden Admins (alle mit `adminchat`) und ins Admin-Log. Geht auch gegen Admins; nicht gegen dich selbst; eine Meldung pro 30 Sekunden.
 | `!slap`, `!fling`, `!throw`, `!launch`, `!pip`, `!pop`, `!burn`, `!lol` | `<player\|all>` | Spaßbefehle für den Fun-Mode, nur mit <<cvar.vg_fun_tyranny>> `1`; siehe <<fun-mode-admin-commands>>.
+| `!bot` | `[Unterbefehl] ...` | Steuert die Omni-bots: Status, dazuholen, kicken, minbots, maxbots, Schwierigkeit und mehr; siehe <<admin-bot-control>>. Seit Mod v0.14.0.
 |===
 
 Hinweise:
@@ -473,6 +486,55 @@ Hinweise:
 * `!report` sagt dem Spieler, wie viele Admins die Meldung bekommen
   haben, oder dass kein Admin da ist und die Meldung für später geloggt
   wurde.
+
+// Source: vanguard feat/admin-bot-control (mod v0.14.0):
+// src/game/g_vg_admin_bot.c, src/game/g_vg_admin_core.c
+// (vg_Admin_BotParse); docs/ADMIN.md "Bot control (v0.14.0)".
+[[admin-bot-control]]
+=== Bot-Steuerung (`!bot`)
+
+Seit Mod v0.14.0 können Admins die Omni-bots ohne rcon verwalten.
+`!bot` braucht das Recht `bot`; standardmäßig haben es nur die Levels 4
+und 5. Es funktioniert gleich, ob im Chat getippt, an der Konsole
+(`vg_adm bot ...`) oder über das <<admin-bots-panel>> des Admin-Menüs.
+
+[cols="2,3,4",options="header",frame=all]
+|===
+| Befehl | Argumente | Was er tut
+| `!bot` | (keine) oder `status` | Bots pro Team, menschliche Spieler, Slots; minbots, maxbots, Schwierigkeit, Bewegungsgeschick; Team-Ausgleich und Menschen gegen Bots.
+| `!bot add` | `[auto\|axis\|allies] [Klasse]` | Ein Bot mehr. Die Klasse ist `any`, `soldier`, `medic`, `engineer`, `fieldops` oder `covertops`; ohne Team und Klasse wählt Omni-bot.
+| `!bot kick` | `<Bot>` | Kickt einen Bot (Slot-Nummer oder Name). Menschen werden abgelehnt: Für Spieler gibt es `!kick`.
+| `!bot kickall` | | Schaltet minbots und maxbots aus und kickt alle Bots. Ohne das Ausschalten würde Omni-bot nach wenigen Sekunden wieder Bots holen.
+| `!bot minbots`, `!bot maxbots` | `<Zahl>` oder `-1` | Omni-bot hält mindestens *minbots* Bots und füllt den Server mit Bots bis zu *maxbots* Spielern auf (Menschen zählen mit). `-1` schaltet den Wert aus.
+| `!bot difficulty` | `-1` bis `6` | Zielen und Reaktion der Bots; `-1` gibt jedem Bot eine zufällige Schwierigkeit.
+| `!bot moveskill` | `0` bis `4` | Wie sich die Bots im Kampf bewegen; `4` ist zufällig.
+| `!bot balance` | `on\|off` | Omni-bot verschiebt Bots zwischen den Teams, damit sie gleich groß bleiben.
+| `!bot versus` | `axis\|allies [1-10]` oder `off` | Menschen gegen Bots: alle Bots in einem Team, die Menschen im anderen, mit der angegebenen Zahl Bots pro Mensch (Standard 3).
+|===
+
+Gut zu wissen:
+
+* Zahlen außerhalb des Bereichs werden korrigiert statt abgelehnt, und
+  die Antwort sagt es (`9 liegt außerhalb von -1..6, nehme 6`). Alles,
+  was keiner der Unterbefehle oben ist, wird mit dem Aufruf abgelehnt;
+  nichts, was du tippst, landet in der Server-Konsole.
+* Omni-bot koppelt minbots und maxbots: minbots kann nie über maxbots
+  liegen (ist maxbots aus, ist auch minbots aus), maxbots nie unter
+  minbots. `!bot` sagt dir, wenn das deinen Wert ändert.
+* Omni-bot hält die Bot-Anzahl: Nach `!bot kick` holt es eventuell einen
+  neuen Bot, und ein mit `!bot add` über maxbots hinaus geholter Bot
+  geht eventuell wieder. Für eine dauerhafte Änderung senk oder erhöh
+  maxbots. Omni-bot speichert die Einstellungen; sie gelten auch für die
+  nächsten Maps.
+* Für Menschen gegen Bots schalte <<cvar.g_teamForceBalance>> aus;
+  `!bot` erinnert dich daran, wenn es an ist.
+* Jede Änderung wird allen im Chat angesagt (`bot: maxbots von Name auf
+  6 gesetzt`) und im Admin-Log vermerkt. Der Status nicht.
+* Ohne Omni-bot (`omnibot_enable 0`) lautet die Antwort „Omni-bot läuft
+  auf diesem Server nicht.“
+* `!bot` funktioniert auch auf Cup-Servern: Wie `!map` ist es
+  Serververwaltung, kein Spaßbefehl. Wer es benutzen darf, legen die
+  Levels fest.
 
 [[admin-menu]]
 == Admin-Menü im Spiel
@@ -521,7 +583,9 @@ meldet; alle anderen bekommen „You have no admin level on this server“.
   (LOAD NEXT MAP), TEAMS SPERREN (LOCK BOTH TEAMS), TEAMS ENTSPERREN
   (UNLOCK BOTH TEAMS), TEAMS MISCHEN (SHUFFLE TEAMS), TEAMS TAUSCHEN
   (SWAP SIDES), VOTE ABBRECHEN (CANCEL VOTE), VOTE ANNEHMEN (PASS VOTE),
-  SPEC 999 und die Liste MAPS (MAP LIST) der installierten Maps mit MAP
+  SPEC 999, seit Mod v0.14.0 BOTS ... (öffnet das <<admin-bots-panel>>;
+  aktiv, wenn dein Level `bot` hat und der Server Omni-bot laufen lässt)
+  und die Liste MAPS (MAP LIST) der installierten Maps mit MAP
   WECHSELN (CHANGE MAP).
 * **Dein Level entscheidet, was aktiv ist** (seit Mod v0.11.1): Knöpfe
   für Befehle, die dein Level nicht hat, sind ausgegraut; zeigst du auf
@@ -588,6 +652,43 @@ image::menus-adminfun-de.png[Spaß-Panel,pdfwidth=100%]
 
 .Ein Level nur mit `pip` und `pop`, `all` auf dem Server aus
 image::menus-adminfun-l3-de.png[Spaß-Panel mit zwei Befehlen,pdfwidth=100%]
+
+// Source: vanguard feat/admin-bot-control (mod v0.14.0):
+// etmain/ui/vg_adminbots.menu, src/ui/ui_vg_admin.c; docs/ADMIN.md
+// "BOTS panel". Screenshots from https://github.com/vanguardmod/media
+// (menus/menus-adminbots*).
+[[admin-bots-panel]]
+=== BOTS-Panel
+
+Seit Mod v0.14.0 öffnet der Knopf BOTS ... des Admin-Menüs (Taste B)
+anstelle des Admin-Menüs ein Panel für die <<admin-bot-control>>.
+ZURÜCK oder ESC führen zurück ins Admin-Menü.
+
+* **Status:** Die ersten beiden Zeilen zeigen die Bots pro Team, die
+  menschlichen Spieler und die Slots, dann minbots, maxbots,
+  Schwierigkeit, Team-Ausgleich und Menschen gegen Bots. Sie
+  aktualisieren sich von selbst, solange das Panel offen ist.
+* **Bot dazuholen:** Team (automatisch, Achse, Alliierte) und Klasse
+  (beliebig oder eine der fünf) wählen, dann BOT HINZUFÜGEN (ADD BOT,
+  Taste H).
+* **Kicken:** GEWÄHLTEN BOT KICKEN (KICK SELECTED BOT, Taste G) kickt
+  den im Admin-Menü ausgewählten Spieler, wenn er ein Bot ist; ALLE BOTS
+  KICKEN (KICK ALL BOTS, Taste A) ist `!bot kickall`.
+* **Einstellungen:** Min. Bots, Max. Bots und Schwierigkeit sind
+  Auswahlfelder, beim Öffnen auf die Werte des Servers gesetzt;
+  ÜBERNEHMEN (APPLY) daneben sendet den Wert. Team-Ausgleich AN / AUS;
+  Menschen vs. Bots BOTS BEI ACHSE, BOTS BEI ALLIIERTEN oder AUS.
+* **Letzte Ergebnisse:** Jeder Knopf schreibt den gesendeten Befehl
+  (`> !bot maxbots 6`) und darunter die Hinweise des Servers; die
+  Änderung selbst wird allen im Chat angesagt.
+
+Der Knopf BOTS ... ist ausgegraut, wenn dein Level `bot` nicht hat oder
+der Server kein Omni-bot laufen lässt; drückst du ihn, steht da, was
+fehlt. Die Tasten sind die unterstrichenen Buchstaben; mit `cl_lang en`
+sind Beschriftungen und Tasten englisch.
+
+.Das BOTS-Panel nach dem Kicken von Bot #1 und einem neuen Bot
+image::menus-adminbots-de.png[BOTS-Panel,pdfwidth=100%]
 
 [[admin-panel]]
 === Admin-Panel
