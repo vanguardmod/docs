@@ -1,0 +1,25 @@
+// Source: vanguard v0.14.0 fun cameras: src/cgame/cg_cvars.c
+// (registration) and src/cgame/cg_vg_funcams.c (behaviour).
+[[cvar.cg_vgKillerCam,`cg_vgKillerCam`]]
+=== cg_vgKillerCam
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `1`
+| Type          | bool (`0` or `1`)
+| Flags         | `CVAR_ARCHIVE`
+| Origin        | {vg-name} (client game module)
+| Since         | v0.14.0
+| Scope         | client
+|===
+
+The player's own switch for the killer cam. With `1` *(default)* the view follows the killer after a death, if the server runs <<cvar.vg_fun_killercam>>; `0` keeps the normal death view. On a server without the killer cam, and on every cup server, this cvar does nothing.
+
+More in <<fun-mode-killer-cam>>.
+
+[[cg_vgKillerCam-see-also]]
+==== See also
+
+* <<cvar.vg_fun_killercam>>
+* <<cvar.vg_fun_killercam_time>>
+* <<cvar.cg_vgMissileCam>>

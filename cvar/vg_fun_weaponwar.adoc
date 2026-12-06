@@ -1,6 +1,8 @@
 // Source: vanguard fun-mode feature pack (v0.10.0):
 // src/game/g_vanguard.c (vg_Fun_Init registration, cup default) and
 // src/game/g_vg_funmods.c (vg_FunMods_Refresh clamps, behaviour).
+// v0.14.0 modes: src/game/bg_vg_funwar.c (one mode table for server,
+// pmove and !war) and docs/VG_FUN_MODE.md "Weapon wars v0.14.0".
 [[cvar.vg_fun_weaponwar,`vg_fun_weaponwar`]]
 === vg_fun_weaponwar
 
@@ -11,8 +13,8 @@
 | Flags         | `CVAR_ARCHIVE`
 | Origin        | {vg-name}
 | In cup mode   | ignored; the feature is off while <<cvar.vg_fun>> is `0`
-| Range         | empty, `off`, `none`, `panzer`, `sniper`, `rifle`, `knife`
-| Since         | v0.10.0 (`off` / `none`: since v0.11.0)
+| Range         | empty, `off`, `none`, `panzer`, `sniper`, `rifle`, `knife`; since v0.14.0 also `grenade`, `riflenade`, `flamethrower`, `poison`, `smoke`, `binoculars`, `pliers`, `mortar`, `smg`, `mg`, `pistol`, `venom`
+| Since         | v0.10.0 (`off` / `none`: since v0.11.0; the other modes: since v0.14.0)
 | Scope         | server
 |===
 
@@ -22,6 +24,20 @@ Starts a weapon war: every player spawns with only this weapon plus the knife. E
 `sniper`:: K43 (Allies: Garand), scoped.
 `rifle`:: Kar98 (Allies: M1 Carbine), without the rifle-grenade launcher.
 `knife`:: knife only.
+`grenade`:: hand grenades: 4 for every class, +1 every 5 s up to 4 (since v0.14.0).
+`riflenade`:: GPG40 / M7 rifle grenades, the rifle without bullets: 5 grenades, +1 every 5 s (since v0.14.0).
+`flamethrower`:: flamethrower, 200 fuel (since v0.14.0).
+`poison`:: syringe; switches the poison syringes (<<cvar.vg_fun_poison>>) on for this war, every class may poison; 11 syringes, +1 every 5 s (since v0.14.0).
+`smoke`:: covert-ops smoke grenade; the smoke chokes enemies (<<cvar.vg_fun_weaponwar_smoke_damage>>), the charge bar fills 2x faster (since v0.14.0).
+`binoculars`:: every class calls artillery with the binoculars, the charge bar fills 4x faster (since v0.14.0).
+`pliers`:: pliers instead of the knife; a hit on an enemy hurts (<<cvar.vg_fun_weaponwar_pliers_damage>>, <<cvar.vg_fun_weaponwar_pliers_rate>>) (since v0.14.0).
+`mortar`:: mortar; stays in the hand after a shot (since v0.14.0).
+`smg`:: MP40 (Allies: Thompson) (since v0.14.0).
+`mg`:: mobile MG42 (Allies: Browning) (since v0.14.0).
+`pistol`:: Luger (Allies: Colt); covert ops keep the silencer (since v0.14.0).
+`venom`:: the Venom rotary gun for both teams; available once the weapon assets are installed, otherwise it runs as no war and `!war venom` refuses (since v0.14.0, <<fun-mode-venom>>).
+
+Aliases (since v0.14.0): `mp40` and `thompson` = `smg`, `nades` = `grenade`, `rnade` = `riflenade`, `flame` = `flamethrower`, `syringe` = `poison`, `arty` = `binoculars`, `luger` and `colt` = `pistol`, `bazooka` = `panzer`. Admins with the `war` permission can also switch the war with `!war` (<<fun-mode-war-insanity>>).
 
 Classes stay selectable. The class still decides health, skills, charge bars and the tools that keep a map playable: pliers and dynamite (engineer), syringe, adrenaline and med packs (medic), ammo packs (field ops). Everything else that kills (grenades, pistols, mines, satchel, airstrike and artillery) is removed. The panzer works for every class but uses the class charge bar, so a medic who fires a rocket waits for it before the next med pack.
 
@@ -41,6 +57,11 @@ set vg_fun_weaponwar sniper
 
 * <<cvar.vg_fun>>
 * <<cvar.vg_fun_weaponwar_ammo_regen>>
+* <<cvar.vg_fun_weaponwar_charge>>
 * <<cvar.vg_fun_weaponwar_damage>>
+* <<cvar.vg_fun_weaponwar_pliers_damage>>
+* <<cvar.vg_fun_weaponwar_pliers_rate>>
 * <<cvar.vg_fun_weaponwar_reload>>
+* <<cvar.vg_fun_weaponwar_smoke_damage>>
 * <<fun-mode-pack-weapon-wars>>
+* <<fun-mode-weapon-wars-v014>>

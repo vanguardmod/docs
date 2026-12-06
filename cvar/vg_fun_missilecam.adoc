@@ -1,0 +1,36 @@
+// Source: vanguard v0.14.0 fun cameras: src/game/g_vanguard.c
+// (vg_Fun_Init registration, cup default), src/game/g_vg_fun_cams.c
+// (server side) and src/cgame/cg_vg_funcams.c (client side).
+[[cvar.vg_fun_missilecam,`vg_fun_missilecam`]]
+=== vg_fun_missilecam
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `0`
+| Type          | int (bitmask)
+| Flags         | `CVAR_ARCHIVE`
+| Origin        | {vg-name}
+| In cup mode   | ignored; the feature is off while <<cvar.vg_fun>> is `0`
+| Range         | `0` – `3`
+| Since         | v0.14.0
+| Scope         | server
+|===
+
+Missile cam: while a player's own projectile flies, a small picture-in-picture view follows it. `1` rocket (Panzerfaust / Bazooka), `2` mortar shell, `3` both, `0` *(default)* = off. It is {etl-name}'s own HUD component *missile camera* (position and size in the HUD editor), which {etl-name} otherwise shows only with `sv_cheats 1` or in demos. While the projectile flies the server keeps it in the shooter's snapshot, so the picture does not go black. Each player can switch it off with <<cvar.cg_vgMissileCam>>.
+
+More in <<fun-mode-missile-cam>>.
+
+[[vg_fun_missilecam-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun_missilecam 3
+----
+
+[[vg_fun_missilecam-see-also]]
+==== See also
+
+* <<cvar.vg_fun>>
+* <<cvar.cg_vgMissileCam>>
+* <<cvar.vg_fun_rocket_guided>>

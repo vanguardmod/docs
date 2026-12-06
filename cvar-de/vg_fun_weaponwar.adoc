@@ -1,6 +1,8 @@
 // Source: vanguard fun-mode feature pack (v0.10.0):
 // src/game/g_vanguard.c (vg_Fun_Init registration, cup default) and
 // src/game/g_vg_funmods.c (vg_FunMods_Refresh clamps, behaviour).
+// v0.14.0 modes: src/game/bg_vg_funwar.c (one mode table for server,
+// pmove and !war) and docs/VG_FUN_MODE.md "Weapon wars v0.14.0".
 // German counterpart of cvar/<same name>; keep the ids equal.
 [[cvar.vg_fun_weaponwar,`vg_fun_weaponwar`]]
 === vg_fun_weaponwar
@@ -12,8 +14,8 @@
 | Flags         | `CVAR_ARCHIVE`
 | Herkunft      | {vg-name}
 | Im Cup-Mode   | ignoriert; die Funktion ist aus, solange <<cvar.vg_fun>> `0` ist
-| Wertebereich  | leer, `off`, `none`, `panzer`, `sniper`, `rifle`, `knife`
-| Seit          | v0.10.0 (`off` / `none`: seit v0.11.0)
+| Wertebereich  | leer, `off`, `none`, `panzer`, `sniper`, `rifle`, `knife`; seit v0.14.0 auch `grenade`, `riflenade`, `flamethrower`, `poison`, `smoke`, `binoculars`, `pliers`, `mortar`, `smg`, `mg`, `pistol`, `venom`
+| Seit          | v0.10.0 (`off` / `none`: seit v0.11.0; die anderen Modi: seit v0.14.0)
 | Bereich       | Server
 |===
 
@@ -23,6 +25,20 @@ Startet einen Waffenkrieg: Jeder Spieler spawnt nur mit dieser Waffe plus dem Me
 `sniper`:: K43 (Allies: Garand), mit Zielfernrohr.
 `rifle`:: Kar98 (Allies: M1 Carbine), ohne Gewehrgranaten-Aufsatz.
 `knife`:: nur das Messer.
+`grenade`:: Handgranaten: 4 für jede Klasse, +1 alle 5 s bis 4 (seit v0.14.0).
+`riflenade`:: GPG40- / M7-Gewehrgranaten, das Gewehr ohne Kugeln: 5 Granaten, +1 alle 5 s (seit v0.14.0).
+`flamethrower`:: Flammenwerfer, 200 Treibstoff (seit v0.14.0).
+`poison`:: Spritze; schaltet die Giftspritzen (<<cvar.vg_fun_poison>>) für diesen Krieg ein, jede Klasse darf vergiften; 11 Spritzen, +1 alle 5 s (seit v0.14.0).
+`smoke`:: Rauchgranate des Covert Ops; der Rauch erstickt Gegner (<<cvar.vg_fun_weaponwar_smoke_damage>>), der Ladebalken füllt sich 2x so schnell (seit v0.14.0).
+`binoculars`:: jede Klasse ruft mit dem Fernglas Artillerie, der Ladebalken füllt sich 4x so schnell (seit v0.14.0).
+`pliers`:: Zange statt Messer; ein Treffer an einem Gegner verletzt (<<cvar.vg_fun_weaponwar_pliers_damage>>, <<cvar.vg_fun_weaponwar_pliers_rate>>) (seit v0.14.0).
+`mortar`:: Mörser; bleibt nach dem Schuss in der Hand (seit v0.14.0).
+`smg`:: MP40 (Allies: Thompson) (seit v0.14.0).
+`mg`:: tragbares MG42 (Allies: Browning) (seit v0.14.0).
+`pistol`:: Luger (Allies: Colt); Covert Ops behalten den Schalldämpfer (seit v0.14.0).
+`venom`:: die Venom-Drehlaufwaffe für beide Teams; verfügbar, sobald die Waffen-Assets installiert sind, sonst läuft kein Krieg und `!war venom` lehnt ab (seit v0.14.0, <<fun-mode-venom>>).
+
+Aliase (seit v0.14.0): `mp40` und `thompson` = `smg`, `nades` = `grenade`, `rnade` = `riflenade`, `flame` = `flamethrower`, `syringe` = `poison`, `arty` = `binoculars`, `luger` und `colt` = `pistol`, `bazooka` = `panzer`. Admins mit dem Recht `war` schalten den Krieg auch mit `!war` um (<<fun-mode-war-insanity>>).
 
 Die Klassen bleiben wählbar. Die Klasse bestimmt weiterhin Leben, Skills, Ladebalken und die Werkzeuge, mit denen eine Map spielbar bleibt: Zange und Dynamit (Engineer), Spritze, Adrenalin und Medipacks (Sanitäter), Munitionspakete (Field Ops). Alles andere, was tötet (Granaten, Pistolen, Minen, Satchel, Luft- und Artillerieschläge), fällt weg. Die Panzerfaust funktioniert für jede Klasse, nutzt aber den Klassen-Ladebalken: Ein Sanitäter, der eine Rakete abfeuert, wartet darauf, bevor er das nächste Medipack werfen kann.
 
@@ -42,6 +58,11 @@ set vg_fun_weaponwar sniper
 
 * <<cvar.vg_fun>>
 * <<cvar.vg_fun_weaponwar_ammo_regen>>
+* <<cvar.vg_fun_weaponwar_charge>>
 * <<cvar.vg_fun_weaponwar_damage>>
+* <<cvar.vg_fun_weaponwar_pliers_damage>>
+* <<cvar.vg_fun_weaponwar_pliers_rate>>
 * <<cvar.vg_fun_weaponwar_reload>>
+* <<cvar.vg_fun_weaponwar_smoke_damage>>
 * <<fun-mode-pack-weapon-wars>>
+* <<fun-mode-weapon-wars-v014>>

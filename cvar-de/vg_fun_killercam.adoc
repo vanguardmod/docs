@@ -1,0 +1,38 @@
+// Source: vanguard v0.14.0 fun cameras: src/game/g_vanguard.c
+// (vg_Fun_Init registration, cup default), src/game/g_vg_fun_cams.c
+// (server side) and src/cgame/cg_vg_funcams.c (client side).
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_killercam,`vg_fun_killercam`]]
+=== vg_fun_killercam
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `0`
+| Typ           | bool
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name}
+| Im Cup-Mode   | ignoriert; die Funktion ist aus, solange <<cvar.vg_fun>> `0` ist
+| Wertebereich  | `0` / `1`
+| Seit          | v0.14.0
+| Bereich       | Server
+|===
+
+Killer-Cam: `1` = Wird ein Spieler von einem anderen Spieler getötet, folgt seine Sicht <<cvar.vg_fun_killercam_time>> Sekunden lang dem Killer von hinten und etwas oberhalb, mit dem Banner „KILLERKAMERA: Name“ (englisch „KILLER CAM: name“). Sie endet früher bei einer Wiederbelebung, im Limbo oder wenn er jemandem zuschaut. Der Server schickt in dieser Zeit die Umgebung des Killers mit, der Killer ist also auch hinter Wänden zu sehen. Ist der Killer ohnehin nicht im Snapshot (Server verlassen, älterer Server), bleibt die normale Todesansicht, und das Banner sagt nur „Getötet von Name“. Jeder Spieler kann sie mit <<cvar.cg_vgKillerCam>> ausschalten.
+
+Mehr dazu in <<fun-mode-killer-cam>>.
+
+[[vg_fun_killercam-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun_killercam 1
+----
+
+[[vg_fun_killercam-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_killercam_time>>
+* <<cvar.cg_vgKillerCam>>
+* <<cvar.vg_fun_killerhp>>
