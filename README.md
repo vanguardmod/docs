@@ -201,17 +201,21 @@ chapter includes. CI, the release and the web-bundle workflow show these as
 warning annotations; they never fail a build. Run it against a local mod
 checkout with `tools/gen_reference.py --src ../vanguard`.
 
-**Release-build check.** VanguardMod release builds switch some optional
-ETLegacy game features off (`FEATURE_LUA`, `FEATURE_DBMS`,
-`FEATURE_RATING`, `FEATURE_PRESTIGE`; no Omni-bot on linux-armv7), so
-some ETLegacy cvars do not exist on a VanguardMod server or do nothing.
+**Release-build check.** VanguardMod release builds may switch optional
+ETLegacy game features off (up to mod v0.14.x `FEATURE_LUA`,
+`FEATURE_DBMS`, `FEATURE_RATING`, `FEATURE_PRESTIGE`; no Omni-bot on
+linux-armv7), so some ETLegacy cvars do not exist on a VanguardMod server
+or do nothing.
 The generator derives this, without a hand list of cvar names, from the
 `#ifdef` nesting in `src/game/g_cvars.c` and the `-D` flags of every
 `cmake -B` call in the release workflows (`build-all.yml` including its
 matrix, `build-macos.yml`) plus the CMake option defaults. Two "no
 effect" rules are written down in the code with their reason: the XP
-saver stub (`g_xp_saver_stub.c`) and the engine database cvars (`db_*`)
-while `FEATURE_DBMS` is off. Appendix C rows of such cvars must start
+saver stub (`g_xp_saver_stub.c`; since mod v0.15.0 its body is
+`#ifndef FEATURE_DBMS`, so it only counts on legs without that flag) and
+the engine database cvars (`db_*`) while `FEATURE_DBMS` is off or while
+the mod keeps its own database (the `vg_progressdb` cvar exists, v0.15.0
+and later). Appendix C rows of such cvars must start
 with the phrase from `RELEASE_MARK` in both editions
 (`Not available in {vg-name} release builds` /
 `In {vg-name}-Release-Builds nicht verfügbar`, `No effect …` /

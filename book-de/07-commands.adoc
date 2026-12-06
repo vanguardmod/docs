@@ -194,8 +194,9 @@ eine Slot-Nummer oder einen (teilweisen) Spielernamen.
 [NOTE]
 ====
 Einige {etl-name}-Befehle gibt es nur in Builds mit aktivierten optionalen
-Features. Die Release-Builds von {vg-name} sind ohne Lua und ohne das
-Skill-Rating-System konfiguriert, daher sind `lua_status`, `lua_restart`,
-`lua_shutdown`, `lua_init`, `lua_api`, `gLoadLua`, `shuffle_teams_sr`
-und `shuffle_teams_sr_norestart` dort nicht verfügbar.
+Features. Seit v0.15.0 enthalten die Release-Builds von {vg-name} Lua und
+das Skill-Rating-System, daher sind `lua_status`, `lua_restart`,
+`lua_shutdown`, `lua_init`, `lua_api`, `gLoadLua`, `shuffle_teams_sr` und
+`shuffle_teams_sr_norestart` verfügbar (siehe <<lua-scripts>> und
+<<progress>>); Release-Builds bis v0.14.x haben sie nicht.
 ====

@@ -190,8 +190,9 @@ or a (partial) player name.
 [NOTE]
 ====
 Some {etl-name} commands exist only in builds with optional features
-enabled. {vg-name} release builds are configured without Lua and
-without the skill-rating system, so `lua_status`, `lua_restart`,
-`lua_shutdown`, `lua_init`, `lua_api`, `gLoadLua`, `shuffle_teams_sr`
-and `shuffle_teams_sr_norestart` are not available on them.
+enabled. Since v0.15.0 {vg-name} release builds include Lua and the
+skill-rating system, so `lua_status`, `lua_restart`, `lua_shutdown`,
+`lua_init`, `lua_api`, `gLoadLua`, `shuffle_teams_sr` and
+`shuffle_teams_sr_norestart` are available (see <<lua-scripts>> and
+<<progress>>); v0.14.x and older release builds do not have them.
 ====

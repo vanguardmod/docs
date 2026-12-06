@@ -33,9 +33,11 @@ Defaults are the values the server uses when your `server.cfg` does not mention 
 [[etl-server-cvars-release-builds,Note on release builds]]
 [NOTE]
 ====
-{vg-name} release builds are compiled without Lua, without the database
-features (skill rating, prestige) and with an empty XP saver, and the
-linux-armv7 build has no Omni-bot. The rows concerned say so first:
+Since v0.15.0 {vg-name} release builds include Lua, XP save, prestige
+and skill rating (<<progress>>, <<lua-scripts>>); the engine database
+cvars `db_mode` and `db_uri` still do nothing for {vg-name}, which keeps
+its own database. Debug-only and never-compiled cvars are missing, and
+the linux-armv7 build has no Omni-bot. The rows concerned say so first:
 *Not available in {vg-name} release builds* means the cvar does not
 exist on a {vg-name} server (setting it only creates an unused cvar);
 *No effect in {vg-name} release builds* means the cvar exists but the
@@ -337,13 +339,13 @@ XP needed per skill level, skill rating, prestige, saving XP across reconnects, 
 | [[etl-cvar.skill_battlesense,`skill_battlesense`]]`skill_battlesense` | `+20 50 90 140+` | XP needed for battle sense levels 1-4.
 | [[etl-cvar.skill_lightweapons,`skill_lightweapons`]]`skill_lightweapons` | `+20 50 90 140+` | XP needed for light weapons levels 1-4.
 | [[etl-cvar.g_resetXPMapCount,`g_resetXPMapCount`]]`g_resetXPMapCount` | `+0+` | Reset XP after this many maps (with `g_mapConfigs`); 0 = never. Range 0–100.
-| [[etl-cvar.g_skillRating,`g_skillRating`]]`g_skillRating` | `+2+` | *Not available in {vg-name} release builds* (built without skill rating). {etl-name}: Skill rating system (latched, needs the database). Values: `0` Off; `1` On; `2` On, map side bias taken into account.
-| [[etl-cvar.g_prestige,`g_prestige`]]`g_prestige` | `+1+` | *Not available in {vg-name} release builds* (built without prestige). {etl-name}: Prestige system (latched, needs the database). `0`/`1`.
-| [[etl-cvar.g_xpSaver,`g_xpSaver`]]`g_xpSaver` | `+0+` | *No effect in {vg-name} release builds*: accepted, but the XP saver is an empty stub, so XP is not kept across reconnects. {etl-name}: Keep players' XP across reconnects (needs the database). Flags (add up): `1` Save XP on disconnect; `2` Do not reset on map restart; `4` Never reset; `8` Disconnect a duplicate GUID; `16` Not in stopwatch; `32` Import old .xp files.
-| [[etl-cvar.g_xpSaverMaxAge,`g_xpSaverMaxAge`]]`g_xpSaverMaxAge` | `+86400+` | *No effect in {vg-name} release builds* (the XP saver is an empty stub). {etl-name}: Seconds saved XP is kept. Range 0–31536000.
+| [[etl-cvar.g_skillRating,`g_skillRating`]]`g_skillRating` | `+2+` | Skill rating system (latched; in {vg-name} since v0.15.0, stored in <<cvar.vg_progressdb>>, see <<progress>>). Not counted in Stopwatch and LMS. Values: `0` Off; `1` On; `2` On, map side bias taken into account.
+| [[etl-cvar.g_prestige,`g_prestige`]]`g_prestige` | `+1+` | Prestige system (latched; in {vg-name} since v0.15.0, stored in <<cvar.vg_progressdb>>, see <<progress>>): collect a prestige point at intermission once all skills are maxed; not in Campaign, Stopwatch and LMS. `0`/`1`.
+| [[etl-cvar.g_xpSaver,`g_xpSaver`]]`g_xpSaver` | `+0+` | Keep players' XP across reconnects (works in {vg-name} since v0.15.0, stored in <<cvar.vg_progressdb>>; takes effect from the next map; see <<progress-xpsave>>). Flags (add up): `1` Save XP on disconnect, restore on connect; `2` Do not reset on map restart; `4` Never reset (without it saves are wiped at every new map or campaign); `8` Disconnect the old client of a duplicate GUID; `16` Not in stopwatch; `32` Import old xpsave/<GUID>.xp files at map start.
+| [[etl-cvar.g_xpSaverMaxAge,`g_xpSaverMaxAge`]]`g_xpSaverMaxAge` | `+86400+` | Seconds a save is kept after its last update; checked once per map start (UTC). In {vg-name} `0` keeps saves forever ({etl-name}: `0` expires them all). Range 0–31536000.
 | [[etl-cvar.g_countryflags,`g_countryflags`]]`g_countryflags` | `+1+` | GeoIP country flags (latched). Flags (add up): `1` Show country flags (GeoIP); `2` Name the country in the connect message.
-| [[etl-cvar.db_mode,`db_mode`]]`db_mode` | `+2+` | *No effect in {vg-name} release builds*: the server still opens the database, but no {vg-name} feature uses it (rating, prestige and XP save are not built). {etl-name}: SQLite database for rating, prestige and XP save (latched). Values: `0` Off; `1` In memory; `2` File.
-| [[etl-cvar.db_uri,`db_uri`]]`db_uri` | `+etl.db+` | *No effect in {vg-name} release builds* (see `db_mode`). {etl-name}: Database file name below `fs_homepath`; must end in `.db` (latched).
+| [[etl-cvar.db_mode,`db_mode`]]`db_mode` | `+2+` | *No effect in {vg-name} release builds*: only controls the engine's own `etl.db`; since v0.15.0 {vg-name} keeps XP save, prestige and rating in its own file (<<cvar.vg_progressdb>>, reasons in <<progress-engine-db>>), up to v0.14.x those features were not built. {etl-name}: SQLite database for rating, prestige and XP save (latched). Values: `0` Off; `1` In memory; `2` File.
+| [[etl-cvar.db_uri,`db_uri`]]`db_uri` | `+etl.db+` | *No effect in {vg-name} release builds* (see `db_mode`; {vg-name}'s file is <<cvar.vg_progressdb>>). {etl-name}: Database file name below `fs_homepath`; must end in `.db` (latched).
 |===
 
 [[etl-server-cvars-logging]]
@@ -424,8 +426,8 @@ Memory, the watchdog, Lua modules and the debug switches of the game module. `co
 | [[etl-cvar.com_watchdog,`com_watchdog`]]`com_watchdog` | `+60+` | Seconds an idle dedicated server may run without a map before the watchdog runs `com_watchdog_cmd`; 0 = off. Range 0–3600.
 | [[etl-cvar.com_watchdog_cmd,`com_watchdog_cmd`]]`com_watchdog_cmd` | _(empty)_ | Command the watchdog runs; empty = quit (let your service manager restart the server).
 | [[etl-cvar.com_ansiColor,`com_ansiColor`]]`com_ansiColor` | `+1+` | Colour codes as ANSI colours in the server console/terminal. `0`/`1`.
-| [[etl-cvar.lua_modules,`lua_modules`]]`lua_modules` | _(empty)_ | *Not available in {vg-name} release builds* (built without Lua). {etl-name}: Lua modules to load, space-separated (paths relative to `fs_game`).
-| [[etl-cvar.lua_allowedModules,`lua_allowedModules`]]`lua_allowedModules` | _(empty)_ | *Not available in {vg-name} release builds* (built without Lua). {etl-name}: SHA-1 checksums of the Lua modules allowed to load; empty = all.
+| [[etl-cvar.lua_modules,`lua_modules`]]`lua_modules` | _(empty)_ | Lua modules to load, space-separated (paths relative to `fs_game`); in {vg-name} since v0.15.0 (Lua 5.4, no native C modules, see <<lua-scripts>>).
+| [[etl-cvar.lua_allowedModules,`lua_allowedModules`]]`lua_allowedModules` | _(empty)_ | SHA-1 checksums of the Lua modules allowed to load; empty = all (in {vg-name} since v0.15.0).
 | [[etl-cvar.sv_serverTimeReset,`sv_serverTimeReset`]]`sv_serverTimeReset` | `+0+` | Reset the server time on every map change. `0`/`1`.
 | [[etl-cvar.developer,`developer`]]`developer` | `+0+` | Developer messages in the console (very verbose). `0`/`1`.
 | [[etl-cvar.g_debugMove,`g_debugMove`]]`g_debugMove` | `+0+` | Debug: log player movement. Values: `0` Off; `1` Movement details; `2` Extra details.
@@ -548,7 +550,7 @@ These cvars exist, but a `set` line in `server.cfg` does nothing. Some are read-
 | [[etl-cvar.g_userTimeLimit,`g_userTimeLimit`]]`g_userTimeLimit` | runtime override set by referee/vote commands; use timelimit instead
 | [[etl-cvar.g_userAlliedRespawnTime,`g_userAlliedRespawnTime`]]`g_userAlliedRespawnTime` | runtime override set by referee/vote commands; use `g_bluelimbotime` instead
 | [[etl-cvar.g_userAxisRespawnTime,`g_userAxisRespawnTime`]]`g_userAxisRespawnTime` | runtime override set by referee/vote commands; use `g_redlimbotime` instead
-| [[etl-cvar.g_luaModuleList,`g_luaModuleList`]]`g_luaModuleList` | *Not available in {vg-name} release builds* (built without Lua); elsewhere internal: list of loaded Lua modules, written by the game (use `lua_modules`)
+| [[etl-cvar.g_luaModuleList,`g_luaModuleList`]]`g_luaModuleList` | name of a text file (relative to `fs_game`) listing the Lua modules to load; when set, `lua_modules` is ignored. In {vg-name} since v0.15.0, see <<lua-scripts>>
 | [[etl-cvar.nextcampaign,`nextcampaign`]]`nextcampaign` | internal: written by the campaign code
 | [[etl-cvar.sv_killserver,`sv_killserver`]]`sv_killserver` | internal engine flag; use the killserver/quit commands
 | [[etl-cvar.P,`P`]]`P` | internal: player/team list in the serverinfo, written by the game

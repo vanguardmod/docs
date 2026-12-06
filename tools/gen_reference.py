@@ -596,13 +596,20 @@ RELEASE_WORKFLOWS = {
 # (g_allowBotSwap is behind ETLEGACY_DEBUG).
 DEBUG_ONLY_MACROS = ("ETLEGACY_DEBUG",)
 
-# "No effect" rule 1: a feature replaced by no-op stubs. VanguardMod ships
-# src/game/g_xp_saver_stub.c instead of ETLegacy's g_xp_saver.c (renamed
-# to .disabled; it needs the SQLite layer the release build drops). The
+# "No effect" rule 1: a feature replaced by no-op stubs. Up to v0.14.x
+# VanguardMod shipped src/game/g_xp_saver_stub.c instead of ETLegacy's
+# g_xp_saver.c (it needed the SQLite layer the release build dropped). The
 # cvars stay registered (unconditional rows in g_cvars.c), so a config
 # that sets them loads without error, but every G_XPSaver_* call is empty.
 # Keyed by the stub file: the rule switches itself off once the stub is
 # removed again (the real saver restored).
+# Since v0.15.0 both files exist and are both compiled; the stub's body sits
+# in `#ifndef FEATURE_DBMS`, the real saver in `#ifdef FEATURE_DBMS`. So a
+# stub file alone no longer proves "no effect": build_context() records the
+# `#ifndef X` guard around a stub's code (stub_guard()), and release_status()
+# only applies the rule on legs where X is off. Old tags have an unguarded
+# stub and keep their "no effect" mark; the v0.15.0 release legs build with
+# -DFEATURE_DBMS=ON, so g_xpSaver/g_xpSaverMaxAge become available there.
 STUB_FILES = {
     "src/game/g_xp_saver_stub.c": ("g_xpSaver", "g_xpSaverMaxAge"),
 }
@@ -614,8 +621,18 @@ STUB_FILES = {
 # (the engine itself only uses it for client-side server favourites), and
 # those need FEATURE_DBMS in the game module. When every release leg builds
 # the mod with FEATURE_DBMS OFF, the db_* cvars therefore change nothing.
+# Since v0.15.0 the mod builds with FEATURE_DBMS but no longer uses the
+# engine database at all: it opens its own SQLite file, named by the
+# vg_progressdb cvar (src/game/g_db.c; two SQLite copies on one file in one
+# process can corrupt it, and ETLegacy 2.86's engine schema drops
+# prestige_users). db_mode/db_uri then still only steer the engine's own
+# etl.db, i.e. they stay "no effect" for VanguardMod. The own database is
+# detected by OWN_DB_CVAR being registered in the game cvar table, so the
+# rule follows the mod source instead of a version number.
 DB_ENGINE_PREFIX = "src/db/"
 DB_FEATURE = "FEATURE_DBMS"
+OWN_DB_CVAR = "vg_progressdb"
+GAME_CVARS_FILE = "src/game/g_cvars.c"
 
 RE_CMAKE_OPTION = re.compile(r'\boption\(\s*(\w+)\s+"[^"]*"\s+(\w+)\s*\)')
 RE_CMAKE_DEP_OPTION = re.compile(
@@ -674,6 +691,12 @@ class BuildContext:
     options: dict[str, tuple[bool, str | None, bool]]  # name: (default, condition, forced)
     defined: set[str]                             # macros some file defines unconditionally
     src_files: set[str]                           # C source paths (for STUB_FILES)
+    # Per present stub file: the macro of an `#ifndef X` around its code,
+    # or None when the stub is unconditional (pre-v0.15.0). See STUB_FILES.
+    stub_guards: dict[str, str | None] = dataclasses.field(default_factory=dict)
+    # True when the game module registers OWN_DB_CVAR, i.e. keeps its data
+    # in its own SQLite file rather than the engine's (rule 2, v0.15.0+).
+    own_db: bool = False
 
 
 def cmake_options(build: dict[str, str]) -> dict[str, tuple[bool, str | None, bool]]:
@@ -728,6 +751,27 @@ def release_legs(build: dict[str, str]) -> list[tuple[str, dict[str, str]]]:
     return legs
 
 
+def stub_guard(text: str) -> str | None:
+    """Macro X when every code line of a stub sits inside `#ifndef X`.
+
+    Lines outside any #if that are not blank, comments or #include are
+    "code"; one such line means the stub is (partly) unconditional, and
+    None is returned so the "no effect" rule keeps applying, as before.
+    """
+    guards = preprocessor_guards(text)
+    macro: str | None = None
+    for line, g in zip(text.split("\n"), guards):
+        code = re.sub(r"/\*.*?\*/|//.*", "", line).strip()
+        if not code or code.startswith("*") or code.startswith("/*") or code.startswith("#"):
+            continue
+        if not g or g[0][1] or g[0][0] == "?":
+            return None
+        if macro is not None and g[0][0] != macro:
+            return None
+        macro = g[0][0]
+    return macro
+
+
 def build_context(build: dict[str, str], src: dict[str, str]) -> BuildContext:
     defined: set[str] = set()
     for text in src.values():
@@ -736,7 +780,10 @@ def build_context(build: dict[str, str], src: dict[str, str]) -> BuildContext:
         if not path.endswith((".yml", ".yaml")):
             for m in RE_CMAKE_DEFS.finditer(text):
                 defined.update(re.findall(r"-D([A-Za-z_]\w*)", m.group(1)))
-    return BuildContext(release_legs(build), cmake_options(build), defined, set(src))
+    stubs = {p: stub_guard(src[p]) for p in STUB_FILES if p in src}
+    own_db = bool(re.search(r'"%s"' % re.escape(OWN_DB_CVAR), src.get(GAME_CVARS_FILE, "")))
+    return BuildContext(release_legs(build), cmake_options(build), defined, set(src),
+                        stubs, own_db)
 
 
 def option_value(name: str, flags: dict[str, str], ctx: BuildContext, depth: int = 0) -> bool:
@@ -806,10 +853,19 @@ def release_status(c: EtlCvar, ctx: BuildContext | None) -> Release:
                            ", ".join(failing))
     for stub, names in STUB_FILES.items():
         if stub in ctx.src_files and c.name in names:
-            return Release("no_effect", [], stub.rsplit("/", 1)[-1])
-    if (c.location.path.startswith(DB_ENGINE_PREFIX)
-            and not any(option_value(DB_FEATURE, flags, ctx) for _, flags in ctx.legs)):
-        return Release("no_effect", [], f"{DB_FEATURE}=OFF")
+            guard = ctx.stub_guards.get(stub)
+            # Guarded stub (v0.15.0+): only "no effect" where the guard
+            # macro is off on every leg; a leg with it on runs the real code.
+            # Mixed legs count as available (no "partial" for no_effect):
+            # like unknown #if expressions, a doubt never hides a feature.
+            if guard is None or not any(macro_defined(guard, flags, ctx) for _, flags in ctx.legs):
+                reason = stub.rsplit("/", 1)[-1] + (f" ({guard}=OFF)" if guard else "")
+                return Release("no_effect", [], reason)
+    if c.location.path.startswith(DB_ENGINE_PREFIX):
+        if not any(option_value(DB_FEATURE, flags, ctx) for _, flags in ctx.legs):
+            return Release("no_effect", [], f"{DB_FEATURE}=OFF")
+        if ctx.own_db:
+            return Release("no_effect", [], f"own database ({OWN_DB_CVAR}), engine etl.db unused")
     return Release("yes", [], "")
 
 

@@ -78,18 +78,23 @@ Match-Einstellungen funktionieren also weiter. Was sich ändert:
 * Starte den Server mit `+set fs_game vanguard` statt `legacy`
   (<<cvar.fs_game>>); Dateien, die du im Ordner `legacy/` des Home-Pfads
   hattest (Configs, Map-Configs, Rotation), ziehen nach `vanguard/` um.
-* Release-Builds von {vg-name} sind **ohne Lua, ohne Datenbank,
-  Skill-Rating und Prestige** gebaut, und der XP-Saver ist abgeschaltet;
-  die betroffenen Cvars sind in <<etl-server-cvars>> markiert (siehe
-  <<etl-server-cvars-release-builds>>). Lua-Skripte — auch WolfAdmin, die Admin-Suite, die {etl-name} neben der
-  Mod installieren kann — laden nicht. Nimm stattdessen das eingebaute
-  Admin-System (<<server-admin>>); die Befehlstabelle unten ordnet die
-  Befehle von WolfAdmin zu.
+* Seit v0.15.0 enthalten die Release-Builds von {vg-name} wieder **Lua,
+  XP-Save, Prestige und Skill-Rating** (bis v0.14.x fehlten sie). Die
+  Daten liegen in der eigenen Datenbankdatei von {vg-name}
+  (<<cvar.vg_progressdb>>), nicht in der `etl.db` der Engine; eine
+  vorhandene `etl.db` wird also nicht übernommen, und `db_mode`/`db_uri`
+  bewirken für die Mod nichts (<<progress>>). <<etl-cvar.g_prestige>> und
+  <<etl-cvar.g_skillRating>> sind wie in {etl-name} standardmäßig an.
+  Lua-Skripte laden über `lua_modules` (<<lua-scripts>>), native C-Module
+  aber nicht. Lua-Admin-Suiten wie WolfAdmin brauchst du nicht, und sie
+  sind nicht getestet: Nimm das eingebaute Admin-System
+  (<<server-admin>>); die Befehlstabelle unten ordnet die Befehle von
+  WolfAdmin zu.
 * Referee- (`ref`), Vote- (`callvote`) und rcon-Befehle sind die von
   {etl-name}, unverändert.
 
 // Sources: see the English edition (ETLegacy 2.83.2 g_cvars.c,
-// etlegacy.readthedocs.io cvars, vanguard g_cvars.c / g_xp_saver_stub.c /
+// etlegacy.readthedocs.io cvars, vanguard g_cvars.c / g_db.c (v0.15.0) /
 // build-all.yml / g_vanguard.c).
 //   https://github.com/etlegacy/etlegacy/blob/v2.83.2/src/game/g_cvars.c
 //   https://etlegacy.readthedocs.io/en/latest/cvars.html
@@ -108,29 +113,30 @@ Match-Einstellungen funktionieren also weiter. Was sich ändert:
 | Muss auf der Kommandozeile gesetzt werden; wählt das Spielmodul von {vg-name}.
 
 | <<etl-cvar.lua_modules>>, <<etl-cvar.lua_allowedModules>>
-| —
-| nicht vorhanden
-| Release-Builds haben kein Lua; die Cvars werden nicht registriert und
-  kein Lua-Modul (WolfAdmin, Statistik- oder Anti-Spam-Skripte) lädt.
-  Admin: <<server-admin>>.
+| gleicher Name
+| gleich
+| Seit v0.15.0 (bis v0.14.x nicht vorhanden). Nur reine Lua-Skripte,
+  keine nativen C-Module (<<lua-scripts>>). Admin: <<server-admin>>.
 
 | <<etl-cvar.g_xpSaver>>, <<etl-cvar.g_xpSaverMaxAge>>
 | gleicher Name
 | anders
-| Wird angenommen, wirkt aber nicht: Der XP-Saver ist in {vg-name}
-  abgeschaltet, XP bleiben über einen Reconnect nicht erhalten.
+| Wirken seit v0.15.0 (bis v0.14.x ohne Wirkung), gespeichert in
+  <<cvar.vg_progressdb>>. `g_xpSaverMaxAge 0` behält die Stände für immer
+  ({etl-name}: lässt alle verfallen) (<<progress-xpsave>>).
 
 | <<etl-cvar.g_skillRating>>, <<etl-cvar.g_prestige>>
-| —
-| nicht vorhanden
-| Release-Builds haben kein Skill-Rating und kein Prestige; die Cvars
-  werden nicht registriert.
+| gleicher Name
+| gleich
+| Seit v0.15.0 (bis v0.14.x nicht vorhanden), wie in {etl-name}
+  standardmäßig an, gespeichert in <<cvar.vg_progressdb>> (<<progress>>).
 
 | <<etl-cvar.db_mode>>, <<etl-cvar.db_uri>>
 | gleicher Name
 | anders
-| Keine Spielfunktion von {vg-name} nutzt diese Datenbank (sie diente nur
-  Rating, Prestige und XP-Save). Das Admin-System hat eigene Dateien
+| Steuern nur die `etl.db` der Engine; {vg-name} speichert XP-Save,
+  Prestige und Rating in seiner eigenen Datei <<cvar.vg_progressdb>>
+  (<<progress-engine-db>>) und das Admin-System in eigenen Dateien
   (<<cvar.vg_admindb>>).
 
 | <<etl-cvar.g_antilag>>, <<etl-cvar.g_antiwarp>>, <<cvar.sv_fps>>
@@ -255,7 +261,7 @@ Eine Cvar von {mod-jaymod}, die weder in der Tabelle noch in
 | `g_adminLog` | <<cvar.vg_adminlog>> | umbenannt | Eigenes Zeilenformat (<<admin-logging>>).
 | `g_hitmode` und `g_hitmode*` | <<cvar.vanguard_hitbox_mode>> | anders | Keine wählbaren Box-Modelle: Multi-Region-Kapseln an oder aus, dazu <<cvar.vanguard_hitbox_strict>> und die Multiplikatoren `vanguard_dmg_*` (<<multiregion-hitbox>>).
 | `g_bulletmode*` | — | nicht vorhanden |
-| `g_xpSave`, `g_xpSaveTimeout` | — | nicht vorhanden | <<etl-cvar.g_xpSaver>> von {etl-name} gibt es, es wirkt in {vg-name} aber nicht.
+| `g_xpSave`, `g_xpSaveTimeout` | — | nicht vorhanden | Nimm <<etl-cvar.g_xpSaver>> von {etl-name} (wirkt seit {vg-name} v0.15.0, <<progress-xpsave>>).
 | `g_levels_battlesense`, `g_levels_covertops`, `g_levels_engineer`, `g_levels_fieldops`, `g_levels_lightweapons`, `g_levels_medic`, `g_levels_soldier` | `skill_battlesense`, `skill_covertops`, `skill_engineer`, `skill_fieldops`, `skill_lightweapons`, `skill_medic`, <<etl-cvar.skill_soldier>> | umbenannt | XP-Schwellen für die Skill-Stufen 1–4.
 | `g_sk5_*` | — | nicht vorhanden | Keine fünfte Skill-Stufe.
 | `g_LTChargeTime` | <<etl-cvar.g_fieldopsChargeTime>> | umbenannt |
@@ -421,9 +427,9 @@ aufgeführt. Eine Cvar von {mod-etpub}, die weder in der Tabelle noch in
 | `g_maxWarnings`, `g_warningOptions` | <<cvar.vg_admin_warnlimit>> | anders | Verwarnungen werden immer pro Spieler gespeichert. {mod-etpub} kickt bei der Verwarnung nach `g_maxWarnings` (nur mit Flag `8`); {vg-name} kickt, sobald die Zahl die Grenze erreicht, setz also `g_maxWarnings` + 1. Einfacher Kick, kein vorübergehender Ban.
 | `g_warningDecay` | <<cvar.vg_admin_warnexpire>> | anders | In {mod-etpub} Stunden, in {vg-name} eine Dauer mit Einheit (`24` → `1d`).
 | `g_minConnectLevel`, `g_tyranny` | — | nicht vorhanden | {vg-name} hat keine Spaßbefehle, die `g_tyranny` freischalten könnte.
-| `g_XPSave`, `g_XPSaveFile`, `g_XPSaveMaxAge`, `g_XPSaveMaxAge_xp`, `g_XPDecay`, `g_XPDecayRate`, `g_XPDecayFloor`, `g_maxXP`, `g_maxXPResetWarn` | — | nicht vorhanden | <<etl-cvar.g_xpSaver>> von {etl-name} gibt es, es wirkt in {vg-name} aber nicht.
-| `g_killRating`, `g_playerRating`, `g_shuffle_rating`, `g_ATB`, `g_ATB_diff`, `g_ATB_swap`, `g_ATB_offtime`, `g_ATB_rating` | — | nicht vorhanden | Kein Rating und kein aktiver Teamausgleich; Release-Builds haben auch <<etl-cvar.g_skillRating>> von {etl-name} nicht.
-| `lua_modules`, `lua_allowedModules` | — | nicht vorhanden | Release-Builds haben kein Lua (<<migration-legacy>>).
+| `g_XPSave`, `g_XPSaveFile`, `g_XPSaveMaxAge`, `g_XPSaveMaxAge_xp`, `g_XPDecay`, `g_XPDecayRate`, `g_XPDecayFloor`, `g_maxXP`, `g_maxXPResetWarn` | — | nicht vorhanden | Nimm <<etl-cvar.g_xpSaver>> von {etl-name} (wirkt seit {vg-name} v0.15.0, <<progress-xpsave>>).
+| `g_killRating`, `g_playerRating`, `g_shuffle_rating`, `g_ATB`, `g_ATB_diff`, `g_ATB_swap`, `g_ATB_offtime`, `g_ATB_rating` | — | nicht vorhanden | Kein aktiver Teamausgleich; für ein Rating nimm <<etl-cvar.g_skillRating>> von {etl-name} (seit {vg-name} v0.15.0, <<progress-prestige-rating>>).
+| `lua_modules`, `lua_allowedModules` | <<etl-cvar.lua_modules>>, <<etl-cvar.lua_allowedModules>> | gleich | Seit v0.15.0; nur reine Lua-Skripte, keine nativen C-Module (<<lua-scripts>>).
 | `g_floodprotect` | <<cvar.g_floodProtection>> | umbenannt |
 | `g_floodthreshold` | <<cvar.g_floodLimit>> | anders | {mod-etpub}: Nachrichten pro Sekunde; {etl-name}: Befehle in einem Schwall, bevor der Schutz greift.
 | `g_maxConnsPerIP` | <<etl-cvar.sv_ipMaxClients>> | umbenannt | Engine-Cvar; Standard `0` (keine Grenze) statt `4`.
@@ -560,7 +566,7 @@ einzeln, statt zu versuchen, sie in einem Cup-Mode-Profil aufzuzählen.
 | `g_logAdmin` | <<cvar.vg_adminlog>> | umbenannt |
 | `n_SQLiteDBPath` | <<cvar.vg_admindb>> | anders | Die Admin-Daten sind eine einfache Textdatei, kein SQLite.
 | `g_secureShrubPassword` | — | nicht vorhanden |
-| `g_XPSave`, `g_XPSaveMaxAge` | — | nicht vorhanden | <<etl-cvar.g_xpSaver>> von {etl-name} gibt es, es wirkt in {vg-name} aber nicht.
+| `g_XPSave`, `g_XPSaveMaxAge` | — | nicht vorhanden | Nimm <<etl-cvar.g_xpSaver>> von {etl-name} (wirkt seit {vg-name} v0.15.0, <<progress-xpsave>>).
 | `g_realHead` | <<etl-cvar.g_realHead>> | gleich | Kugeltreffer nutzen die Multi-Region-Kapseln, solange <<cvar.vanguard_hitbox_mode>> `1` ist.
 | `g_realBody`, `g_hitboxes` | — | nicht vorhanden | Durch die Multi-Region-Kapseln abgelöst (<<multiregion-hitbox>>).
 |===

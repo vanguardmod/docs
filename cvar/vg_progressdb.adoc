@@ -1,0 +1,46 @@
+// Source: vanguard v0.15.0 (PR #100): src/game/g_cvars.c (gameCvarTable,
+// CVAR_LATCH | CVAR_ARCHIVE), src/game/g_db.c (G_DB_Init,
+// G_DB_ValidFileName, schema), src/game/g_main.c (cvars set to 0 when the
+// database cannot be opened).
+[[cvar.vg_progressdb,`vg_progressdb`]]
+=== vg_progressdb
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `vg_progress.db`
+| Type          | string (file name)
+| Flags         | `CVAR_LATCH`, `CVAR_ARCHIVE`
+| Origin        | {vg-name} (XP save, prestige, skill rating)
+| In cup mode   | works the same in Cup and Fun Mode
+| Since         | v0.15.0
+| Scope         | server
+|===
+
+File name of {vg-name}'s own SQLite database, which holds the saved XP
+(<<etl-cvar.g_xpSaver>>), prestige (<<etl-cvar.g_prestige>>) and skill
+rating (<<etl-cvar.g_skillRating>>). The file lives in the mod folder of
+the server's home path, `fs_homepath/<fs_game>/`, for example
+`/home/container/vanguard/vg_progress.db` on Pterodactyl. The server
+creates it and its tables when it is missing. Latched: a change takes
+effect at the next map.
+
+Only a plain file name is accepted: letters, digits, `_`, `-` and `.`,
+no leading dot, no folder, and it must end in `.db`. An empty or invalid
+value means no database: the server prints a `^3WARNING` line and sets
+<<etl-cvar.g_xpSaver>>, <<etl-cvar.g_prestige>> and
+<<etl-cvar.g_skillRating>> to `0` (`WARNING: g_xpSaver changed to 0`,
+...). The file is only opened when at least one of the three features
+is on.
+
+{vg-name} does not use the engine's database (`etl.db`,
+<<etl-cvar.db_mode>>, <<etl-cvar.db_uri>>); <<progress-engine-db>>
+explains why. Two servers must not share one file: give each its own
+`fs_homepath` or its own `vg_progressdb`. Backup and reset are described
+in <<progress-backup>>.
+
+[[vg_progressdb-see-also]]
+==== See also
+
+* <<progress>>
+* <<progress-troubleshooting>>
+* <<etl-server-cvars-progress>>
