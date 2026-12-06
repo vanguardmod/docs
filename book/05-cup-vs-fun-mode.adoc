@@ -1205,8 +1205,8 @@ like the tally of <<cmd.vg_dogtags,`/vg_dogtags`>>.
   class/rank icons and XP and shows how many enemy tags each player has
   collected on this map. The name column gets a little narrower while
   the column is shown.
-* **Weapon stats** (the `+stats` key, `/wstats` and the end-of-round
-  stats in the console): a line under rank and XP,
+* **Weapon stats** (the `+stats` key, the end-of-round stats and the
+  console text of `/wstats` and `/statsall`): a line under rank and XP,
 +
 [source,console]
 ----
@@ -1222,6 +1222,18 @@ The `VG_DogTag: ranking ...` top-3 line at the intermission and
 <<cmd.vg_dogtags,`/vg_dogtags`>> stay as they are. For server admins
 and stats tools the game log gets one line per player at the end of the
 match (<<stats-endpoints-dogtag-log>>).
+
+// Stills from https://github.com/vanguardmod/media (fun-modes/fun-modes-dogtag-*.png,
+// media PR #29); the German edition uses the -de variants taken with the German client.
+// The scoreboard shot is wide and flat, so it gets the full page width in the PDF.
+.Scoreboard with the dog tag column *Tags* between the class/rank icons and XP
+image::fun-modes-dogtag-scoreboard.png[Scoreboard with the Tags column,pdfwidth=100%]
+
+.Weapon stats (`+stats`): the line "Dog tags: 1   Denied: 0" under rank and XP
+image::fun-modes-dogtag-stats.png[Weapon stats with the dog tag line,pdfwidth=60%]
+
+.End-of-match awards: *Soul Collector* is the last line of the roll of honor
+image::fun-modes-dogtag-award.png[Roll of honor with the Soul Collector award,pdfwidth=70%]
 
 [[fun-mode-pack-hurtspeed]]
 === Wounded players are slower

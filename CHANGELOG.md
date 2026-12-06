@@ -24,7 +24,9 @@ the release workflow uses it as the GitHub Release description.
   `vg_fun_dogtags` are on. New subsection "Dog tag stats in the game log"
   (`stats-endpoints-dogtag-log`) with the `VG_DogTag: stats ...` block
   written at the intermission (fields, per-map counts, guid, trailer) and
-  a note on network compatibility.
+  a note on network compatibility. Three new screenshots per edition
+  (scoreboard, weapon stats, roll of honor; German client for the German
+  edition).
 - Chapter 2 (both editions): new section "FastDL: fast downloads from a
   web space" (`fastdl`) for any server admin: how the HTTP redirect works
   (exact, case-sensitive names; the game server needs the identical
@@ -153,6 +155,8 @@ the release workflow uses it as the GitHub Release description.
 
 ### Fixed
 
+- Cvar `vg_fun_dogtags` (both editions): the tag is VanguardMod's own
+  dog tag model by wahke, not the stock mine marker.
 - Cvar pages `sv_wwwDownload` and `sv_wwwBaseURL` (both editions): HTTPS
   works (not only plain HTTP); a failed HTTP download falls back to the UDP
   download (the old text tied that to `sv_wwwDlDisconnected`, which it is

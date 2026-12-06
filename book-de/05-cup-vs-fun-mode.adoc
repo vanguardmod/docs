@@ -1237,8 +1237,9 @@ zusätzlichen Daten. Gezählt wird pro Map, wie bei
   den Klassen-/Rang-Symbolen und XP und zeigt, wie viele gegnerische
   Marken jeder Spieler auf dieser Map eingesammelt hat. Solange die
   Spalte sichtbar ist, wird die Namensspalte etwas schmaler.
-* **Waffenstatistik** (die `+stats`-Taste, `/wstats` und die
-  Statistik am Rundenende in der Konsole): eine Zeile unter Rang und XP,
+* **Waffenstatistik** (die `+stats`-Taste, die Statistik am Rundenende
+  und die Konsolenausgabe von `/wstats` und `/statsall`): eine Zeile
+  unter Rang und XP,
 +
 [source,console]
 ----
@@ -1255,6 +1256,18 @@ Die Zeile `VG_DogTag: ranking ...` mit den besten drei in der
 Intermission und <<cmd.vg_dogtags,`/vg_dogtags`>> bleiben, wie sie
 sind. Für Serveradmins und Statistik-Tools bekommt das Game-Log am
 Matchende eine Zeile pro Spieler (<<stats-endpoints-dogtag-log>>).
+
+// Stills from https://github.com/vanguardmod/media (fun-modes/fun-modes-dogtag-*.png,
+// media PR #29); the German edition uses the -de variants taken with the German client.
+// The scoreboard shot is wide and flat, so it gets the full page width in the PDF.
+.Scoreboard mit der Hundemarken-Spalte *Marken* zwischen den Klassen-/Rang-Symbolen und XP
+image::fun-modes-dogtag-scoreboard-de.png[Scoreboard mit der Spalte Marken,pdfwidth=100%]
+
+.Waffenstatistik (`+stats`): die Zeile „Hundemarken: 3   Verhindert: 0“ unter Rang und XP
+image::fun-modes-dogtag-stats-de.png[Waffenstatistik mit der Hundemarken-Zeile,pdfwidth=60%]
+
+.Auszeichnungen am Matchende: *Seelensammler* ist die letzte Zeile der Ehrenliste
+image::fun-modes-dogtag-award-de.png[Ehrenliste mit der Auszeichnung Seelensammler,pdfwidth=70%]
 
 [[fun-mode-pack-hurtspeed]]
 === Verwundete sind langsamer

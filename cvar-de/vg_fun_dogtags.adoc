@@ -19,7 +19,7 @@
 | Bereich       | Server
 |===
 
-Ein von einem Gegner getöteter Spieler verliert eine Hundemarke (die normale Minenmarkierung seines Teams, drehend). Ein Gegner des Opfers, der darüber läuft, sammelt sie ein ("Kill bestätigt"); ein Teamkamerad des Opfers verhindert es. <<cmd.vg_dogtags,`/vg_dogtags`>> zeigt die Zählung pro Spieler; die Intermission zeigt die besten drei. Gezählt wird pro Map.
+Ein von einem Gegner getöteter Spieler verliert eine Hundemarke (VanguardMods eigenes Hundemarken-Modell von wahke in der Optik seines Teams, schwebend und drehend). Ein Gegner des Opfers, der darüber läuft, sammelt sie ein ("Kill bestätigt"); ein Teamkamerad des Opfers verhindert es. <<cmd.vg_dogtags,`/vg_dogtags`>> zeigt die Zählung pro Spieler; die Intermission zeigt die besten drei. Gezählt wird pro Map.
 
 Seit Mod v0.15.0 erscheinen die Zählungen auch im Scoreboard (Spalte *Marken*), in der Waffenstatistik und als Auszeichnung *Seelensammler* am Matchende, und das Game-Log bekommt in der Intermission einen Statistikblock pro Spieler (<<fun-mode-pack-dogtags-stats>>, <<stats-endpoints-dogtag-log>>). Steht diese Cvar auf `0`, wird davon nichts angezeigt oder gesendet.
 
