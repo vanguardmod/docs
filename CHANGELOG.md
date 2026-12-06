@@ -15,6 +15,12 @@ the release workflow uses it as the GitHub Release description.
 
 ### Added
 
+- Chapter 2 (both editions): new section "Hosting with Pterodactyl"
+  (`pterodactyl`) on the VanguardMod egg and the image
+  `ghcr.io/vanguardmod/gameserver` from vanguardmod/pterodactyl: importing
+  the egg, one server per official profile (cup, fun, insanity, custom)
+  with suggested limits, the required variables, `local.cfg`, updating by
+  reinstall and pinning ETLegacy/VanguardMod versions.
 - Appendix A (both editions): new section "Finding a cvar"
   (`config-builder-search`) on the config builder's always-visible search
   (Ctrl+F, all tabs, Enter jumps to the field, Esc clears) with two new
