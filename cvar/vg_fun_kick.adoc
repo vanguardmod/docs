@@ -11,7 +11,7 @@
 | Flags       | `CVAR_ARCHIVE`
 | Origin      | {vg-name}
 | In cup mode | ignored; the feature is off while <<cvar.vg_fun>> is `0`
-| Range       | `0` – `63` (bitmask)
+| Range       | `0` – `127` (bitmask)
 | Since       | v0.13.0
 | Scope       | server
 |===
@@ -24,8 +24,9 @@ Add the bits; `0` = off:
 * `2` – Rifle grenades
 * `4` – Smoke grenades
 * `8` – Airstrike canisters
-* `16` – Dynamite
+* `16` – Unarmed dynamite
 * `32` – Satchel charges
+* `64` – Armed dynamite (may bypass objective announcements; a kick ends the plant, see <<fun-mode-kick>>)
 
 More in <<fun-mode-kick>>.
 

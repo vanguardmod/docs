@@ -17,7 +17,7 @@
 | Bereich       | Server
 |===
 
-`1`: Teamkameraden des Opfers können seine Marke wegnehmen ("verhindert"). `0`: Nur Gegner heben Marken auf. Von einer Map setzbar (<<fun-mode-map-settings>>).
+`1`: Teamkameraden des Opfers und das Opfer selbst nach seinem Respawn können seine Marke wegnehmen ("verhindert"). `0`: Nur Gegner heben Marken auf. Von einer Map setzbar (<<fun-mode-map-settings>>).
 
 [[vg_fun_dogtags_deny-example]]
 ==== Beispiel

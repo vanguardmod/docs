@@ -12,7 +12,7 @@
 | Flags        | `CVAR_ARCHIVE`
 | Herkunft     | {vg-name}
 | Im Cup-Mode  | ignoriert; die Funktion ist aus, solange <<cvar.vg_fun>> `0` ist
-| Wertebereich | `0` – `63` (Bitmaske)
+| Wertebereich | `0` – `127` (Bitmaske)
 | Seit         | v0.13.0
 | Bereich      | Server
 |===
@@ -25,8 +25,9 @@ Bits addieren; `0` = aus:
 * `2` – Gewehrgranaten
 * `4` – Rauchgranaten
 * `8` – Luftschlag-Kanister
-* `16` – Dynamit
+* `16` – Unscharfes Dynamit
 * `32` – Sprengladungen (Satchel)
+* `64` – Scharfes Dynamit (kann Ziel-Ansagen umgehen; ein Kick beendet das Legen, siehe <<fun-mode-kick>>)
 
 Mehr dazu in <<fun-mode-kick>>.
 

@@ -16,7 +16,7 @@
 | Scope         | server
 |===
 
-`1`: team mates of the victim can take his tag away ("denied"). `0`: only enemies pick tags up. A map can set it (<<fun-mode-map-settings>>).
+`1`: team mates of the victim, and the victim himself after his respawn, can take his tag away ("denied"). `0`: only enemies pick tags up. A map can set it (<<fun-mode-map-settings>>).
 
 [[vg_fun_dogtags_deny-example]]
 ==== Example
