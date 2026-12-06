@@ -1,0 +1,35 @@
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_hns_minplayers,`vg_fun_hns_minplayers`]]
+=== vg_fun_hns_minplayers
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert | `2`
+| Typ          | int
+| Flags        | `CVAR_ARCHIVE`
+| Herkunft     | {vg-name}
+| Im Cup-Mode  | ignoriert; Verstecken ist aus, solange <<cvar.vg_fun>> `0` ist
+| Wertebereich | `2` – `64` (begrenzt)
+| Seit         | v0.16.0
+| Bereich      | Server
+|===
+
+Spieler in den Teams, die für eine Runde nötig sind (und mindestens ein Versteckter und ein Sucher). Bis dahin spielen alle frei und die Statuszeile zeigt "warte auf Spieler".
+
+Eine Map kann diesen Wert setzen (<<fun-mode-map-settings>>).
+
+Mehr dazu in <<fun-mode-hns>>.
+
+[[vg_fun_hns_minplayers-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun_hns_minplayers 4
+----
+
+[[vg_fun_hns_minplayers-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun_hns>>
+* <<cvar.vg_fun_hns_seekers>>

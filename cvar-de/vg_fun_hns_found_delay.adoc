@@ -1,0 +1,35 @@
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_hns_found_delay,`vg_fun_hns_found_delay`]]
+=== vg_fun_hns_found_delay
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert | `2000`
+| Typ          | int (ms)
+| Flags        | `CVAR_ARCHIVE`
+| Herkunft     | {vg-name}
+| Im Cup-Mode  | ignoriert; Verstecken ist aus, solange <<cvar.vg_fun>> `0` ist
+| Wertebereich | `0` – `10000` (begrenzt)
+| Seit         | v0.16.0
+| Bereich      | Server
+|===
+
+Millisekunden vom Tod eines Versteckten bis "gefunden". Ein Sanitäter unter den Versteckten (<<cvar.vg_fun_hns_hider_tools>> `1`), der ihn rechtzeitig wiederbelebt, hält ihn im Spiel. Wer selbst ins Limbo geht, ist sofort gefunden.
+
+Eine Map kann diesen Wert setzen (<<fun-mode-map-settings>>).
+
+Mehr dazu in <<fun-mode-hns>>.
+
+[[vg_fun_hns_found_delay-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun_hns_found_delay 0
+----
+
+[[vg_fun_hns_found_delay-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun_hns_infect>>
+* <<cvar.vg_fun_hns_hider_tools>>

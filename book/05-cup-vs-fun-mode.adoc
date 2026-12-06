@@ -313,6 +313,64 @@ was effectively unreachable, so use v0.7.4 or later for double-jump too.
 
 | <<cvar.vg_fun_headshotonly,`vg_fun_headshotonly`>> | `0` | `1` = only headshots hurt players (since v0.10.0)
 
+| <<cvar.vg_fun_hns,`vg_fun_hns`>> | `0` | Hide 'n Seek: `1` rounds of hiding and seeking (v0.16.0)
+
+| <<cvar.vg_fun_hns_blind,`vg_fun_hns_blind`>> | `1` | Hide 'n Seek: seekers see nothing while the hiders hide (v0.16.0)
+
+| <<cvar.vg_fun_hns_bots,`vg_fun_hns_bots`>> | `1` | Hide 'n Seek: Omni-bots `0` kicked, `1` seekers, `2` both (v0.16.0)
+
+| <<cvar.vg_fun_hns_endtime,`vg_fun_hns_endtime`>> | `8` | Hide 'n Seek: seconds between two rounds (v0.16.0)
+
+| <<cvar.vg_fun_hns_found_delay,`vg_fun_hns_found_delay`>> | `2000` | Hide 'n Seek: ms from a hider's death to "found" (v0.16.0)
+
+| <<cvar.vg_fun_hns_hider_speed,`vg_fun_hns_hider_speed`>> | `110` | Hide 'n Seek: hiders' speed in percent (v0.16.0)
+
+| <<cvar.vg_fun_hns_hider_tools,`vg_fun_hns_hider_tools`>> | `0` | Hide 'n Seek: hiders keep their class tools (v0.16.0)
+
+| <<cvar.vg_fun_hns_hider_weapon,`vg_fun_hns_hider_weapon`>> | `"knife"` | Hide 'n Seek: hiders' loadout (v0.16.0)
+
+| <<cvar.vg_fun_hns_hidetime,`vg_fun_hns_hidetime`>> | `60` | Hide 'n Seek: seconds of the hide phase (v0.16.0)
+
+| <<cvar.vg_fun_hns_infect,`vg_fun_hns_infect`>> | `1` | Hide 'n Seek: found hiders become seekers (v0.16.0)
+
+| <<cvar.vg_fun_hns_maxrounds,`vg_fun_hns_maxrounds`>> | `0` | Hide 'n Seek: end the map after N rounds, `0` = timelimit only (v0.16.0)
+
+| <<cvar.vg_fun_hns_minplayers,`vg_fun_hns_minplayers`>> | `2` | Hide 'n Seek: players needed for a round (v0.16.0)
+
+| <<cvar.vg_fun_hns_ping_time,`vg_fun_hns_ping_time`>> | `3000` | Hide 'n Seek: ms a radar ping stays visible (v0.16.0)
+
+| <<cvar.vg_fun_hns_seeker_respawn,`vg_fun_hns_seeker_respawn`>> | `3000` | Hide 'n Seek: ms a dead seeker waits (v0.16.0)
+
+| <<cvar.vg_fun_hns_seeker_speed,`vg_fun_hns_seeker_speed`>> | `100` | Hide 'n Seek: seekers' speed in percent (v0.16.0)
+
+| <<cvar.vg_fun_hns_seeker_weapon,`vg_fun_hns_seeker_weapon`>> | `"class"` | Hide 'n Seek: seekers' loadout (v0.16.0)
+
+| <<cvar.vg_fun_hns_seekers,`vg_fun_hns_seekers`>> | `2` | Hide 'n Seek: seekers per round (pick mode), `0` = team mode (v0.16.0)
+
+| <<cvar.vg_fun_hns_seekerteam,`vg_fun_hns_seekerteam`>> | `1` | Hide 'n Seek: team that seeks first (v0.16.0)
+
+| <<cvar.vg_fun_hns_seektime,`vg_fun_hns_seektime`>> | `300` | Hide 'n Seek: seconds of the seek phase (v0.16.0)
+
+| <<cvar.vg_fun_hns_survive_interval,`vg_fun_hns_survive_interval`>> | `30` | Hide 'n Seek: seconds per survive interval (v0.16.0)
+
+| <<cvar.vg_fun_hns_swap,`vg_fun_hns_swap`>> | `1` | Hide 'n Seek: the seeking team alternates every round (v0.16.0)
+
+| <<cvar.vg_fun_hns_taunt,`vg_fun_hns_taunt`>> | `1` | Hide 'n Seek: taunts, bit 1 sound, bit 2 radar ping (v0.16.0)
+
+| <<cvar.vg_fun_hns_taunt_interval,`vg_fun_hns_taunt_interval`>> | `30` | Hide 'n Seek: seconds between two taunts (v0.16.0)
+
+| <<cvar.vg_fun_hns_taunt_sound,`vg_fun_hns_taunt_sound`>> | `"sound/world/rooster.wav"` | Hide 'n Seek: taunt sound (v0.16.0)
+
+| <<cvar.vg_fun_hns_taunt_start,`vg_fun_hns_taunt_start`>> | `60` | Hide 'n Seek: seconds of seeking before the first taunt (v0.16.0)
+
+| <<cvar.vg_fun_hns_xp_find,`vg_fun_hns_xp_find`>> | `5` | Hide 'n Seek: XP per found hider (v0.16.0)
+
+| <<cvar.vg_fun_hns_xp_round,`vg_fun_hns_xp_round`>> | `10` | Hide 'n Seek: XP for every surviving hider of a won round (v0.16.0)
+
+| <<cvar.vg_fun_hns_xp_seekwin,`vg_fun_hns_xp_seekwin`>> | `2` | Hide 'n Seek: XP for every seeker when all are found (v0.16.0)
+
+| <<cvar.vg_fun_hns_xp_survive,`vg_fun_hns_xp_survive`>> | `1` | Hide 'n Seek: XP per survived interval (v0.16.0)
+
 | <<cvar.vg_fun_infiniteammo,`vg_fun_infiniteammo`>> | `0` | infinite reserve (`1`) and/or clip (`2`) (v0.13.0)
 
 | <<cvar.vg_fun_infiniteammo_explosives,`vg_fun_infiniteammo_explosives`>> | `0` | `1` includes grenades (v0.13.0)
@@ -1386,6 +1444,7 @@ The switches of `!insanity` (aliases in brackets) and what they set:
 | `killercam` | <<cvar.vg_fun_killercam>> | `1`
 | `venom` | <<cvar.vg_fun_venom>> | `1` (the soldiers' mobile MG becomes the Venom); refused while the weapon assets are not installed (<<fun-mode-venom>>)
 | `tripmines` (`tripmine`, `mines`) | <<cvar.vg_fun_tripmines>> | `1` (engineers get trip mines, <<fun-mode-tripmines>>); switching it off removes every placed mine (since v0.15.0)
+| `hns` (`hideandseek`, `hidenseek`) | <<cvar.vg_fun_hns>> | `1` (rounds of Hide 'n Seek, <<fun-mode-hns>>; also `!hns on\|off`); switching it off cancels the round and restores the teams (since v0.16.0)
 |===
 
 * *Whitelist:* the two commands can only set the cvars of these two
@@ -2223,6 +2282,171 @@ of each mine (`VG_Tripmine: place ...`, `refuse client=N reason=R`,
 `trigger`, `explode`, `defuse`, `remove`) and once per map the asset
 summary; the client logs which own pieces it found.
 
+// Source: vanguard fun mode Hide 'n Seek (v0.16.0, feat/fun-hns):
+// src/game/bg_vg_hns.c (settings table, round state machine, team
+// assignment, respawn and damage rules, XP and taunt ticks, map winner),
+// src/game/g_vg_fun_hns.c (rounds, infection, taunts, bots, log lines),
+// src/cgame/cg_vg_hns.c (blindfold, status line, banner, radar pings)
+// and docs/VG_FUN_MODE.md "Hide 'n Seek (v0.16.0)". Screenshots from
+// https://github.com/vanguardmod/media (fun-modes/fun-modes-hns-*),
+// scaled to 960x540; the German edition uses the -de variants.
+[[fun-mode-hns]]
+=== Hide 'n Seek
+
+Since mod v0.16.0 a fun server can play *Hide 'n Seek* (German players
+read "Verstecken"): one team hides, the other seeks. Switch it on with
+<<cvar.vg_fun_hns>> `1`, `!hns on`, `!insanity hns on` or the
+*HIDE+SEEK* button of the admin FUN panel (<<admin-fun-panel-war>>).
+The mode is {vg-name}'s own: no code, config, map script or text of
+another mod's Hide 'n Seek was used.
+
+[[fun-mode-hns-round]]
+==== A round
+
+. *Hide* (<<cvar.vg_fun_hns_hidetime>>, default 60 s): everybody is
+  respawned. The hiders run off with a *knife* (default,
+  <<cvar.vg_fun_hns_hider_weapon>>) and 10 % more speed. The seekers are
+  *frozen* (no moving, turning or shooting, like the stock match pause)
+  and *blind*: a black screen with the countdown. The server does not
+  even send them the hiders, so a modified client sees nobody either.
+  Nobody can hurt anybody in this phase.
+. *Seek* (<<cvar.vg_fun_hns_seektime>>, default 300 s): the seekers hunt
+  with their class weapons. A hider who dies is *found*; with infection
+  (<<cvar.vg_fun_hns_infect>> `1`, default) he joins the seekers and
+  respawns after 3 s, otherwise he waits for the next round. Dead
+  seekers respawn after <<cvar.vg_fun_hns_seeker_respawn>> ms. Friendly
+  fire is off; hiders can fight back with their knife but cannot pick up
+  weapons.
+. *End* (<<cvar.vg_fun_hns_endtime>>, default 8 s): a banner shows who
+  won. The *seekers* win when every hider is found, the *hiders* when
+  the seek time runs out with one of them alive. The next round starts
+  by itself.
+
+.A seeker during the hide phase: black screen, release countdown, number of hiders
+image::fun-modes-hns-blind.png[Seeker blindfold with countdown,pdfwidth=80%]
+
+Every player sees a status line at the top: his role, the countdown,
+the hiders left. The stock announcer says "prepare" at the hide and
+"fight" at the seek phase; the stock tick counts the last five seconds
+of hiding.
+
+[[fun-mode-hns-teams]]
+==== Who seeks
+
+Roles are teams. The seeking team starts as
+<<cvar.vg_fun_hns_seekerteam>> (Axis) and alternates every round
+(<<cvar.vg_fun_hns_swap>>).
+
+* *Pick mode* (<<cvar.vg_fun_hns_seekers>> `N`, default 2): at every
+  round start N players are moved to the seeking team, everybody else
+  hides. Whoever sought least often on this map is picked first.
+* *Team mode* (<<cvar.vg_fun_hns_seekers>> `0`): everybody keeps his
+  team. Players moved by infection go back to their own team for the
+  next round.
+
+A round needs <<cvar.vg_fun_hns_minplayers>> players and at least one
+hider and one seeker. During a round nobody can switch between Axis and
+Allies (spectator is always allowed). Somebody who joins while the
+hiders hide becomes a hider; later he joins the seekers (pick mode) or
+waits for the next round (a hider in team mode).
+
+*Bots* cannot hide, they run their map goals, but as seekers they do
+exactly the right thing. <<cvar.vg_fun_hns_bots>> `1` (default) makes
+every bot a seeker, `0` kicks them while the mode runs, `2` lets them
+play both roles. Omni-bot's settings are restored afterwards.
+
+[[fun-mode-hns-taunts]]
+==== Taunts, XP and the map
+
+*Taunts against camping* (<<cvar.vg_fun_hns_taunt>>): after
+<<cvar.vg_fun_hns_taunt_start>> seconds of seeking and then every
+<<cvar.vg_fun_hns_taunt_interval>> seconds every hidden hider gives
+himself away, by a sound at his position (bit `1`, the stock rooster,
+<<cvar.vg_fun_hns_taunt_sound>>) and / or a red radar-ping marker with
+the distance on the seekers' screens (bit `2`, for
+<<cvar.vg_fun_hns_ping_time>> ms).
+
+.A seeker right after a taunt: radar pings at the three hiders
+image::fun-modes-hns-radar-ping.png[Radar pings at the hiders,pdfwidth=80%]
+
+*XP* (battle sense): <<cvar.vg_fun_hns_xp_find>> per found hider for
+the seeker, <<cvar.vg_fun_hns_xp_survive>> per
+<<cvar.vg_fun_hns_survive_interval>> seconds a hider survives,
+<<cvar.vg_fun_hns_xp_round>> for every surviving hider of a won round,
+<<cvar.vg_fun_hns_xp_seekwin>> for every seeker when all are found.
+
+*The map.* Objectives cannot end the map while the mode runs. The
+map's timelimit ends it as usual (a seek phase running then counts as a
+hiders' win), or <<cvar.vg_fun_hns_maxrounds>>. The team with more
+round wins is the map winner; a tie keeps the map's own winner. Map
+rotation and campaigns go on as usual.
+
+.Round end banner
+image::fun-modes-hns-round-end.png[The hiders win,pdfwidth=80%]
+
+*Switching it off* cancels the running round, puts every player back on
+the team he had before the first round and gives the hiders their class
+weapons back. Hide 'n Seek writes no other cvar: friendly fire,
+respawn waves and the objective win are overridden in code while it
+runs. Not available in Last Man Standing.
+
+[[fun-mode-hns-admin]]
+==== Admin command and log
+
+`!hns` (permission `insanity`, <<privileges>>) shows the state:
+switch, round, phase, time left, seeking team, hiders left, round wins.
+`!hns on|off` switches the mode like `!insanity hns`, `!hns restart`
+cancels the running round (for example when a hider is stuck in a
+wall); the next one starts after the short pause.
+
+`games.log` gets `VG_HnS:` lines with slots, fixed words and integers
+(never a name): `begin`, `round=N start`, `seek`, `found hider=N
+seeker=N mod=N t=N`, `taunt`, `end winner=hiders|seekers|none
+reason=time|allfound|abort|maptime`, one `score client=N role=...
+finds=N xp=N` line per player and round, and `stop`. Slots map to GUID
+hashes through the `VG_Player:` lines. The full format is in the mod's
+`docs/VG_FUN_MODE.md`.
+
+[[fun-mode-hns-settings]]
+==== Settings
+
+Every value is clamped to its range and, except the taunt sound, can be
+set by a map (<<fun-mode-map-settings>>).
+
+[cols="3,1,2,4",options="header"]
+|===
+| Cvar | Default | Range | What
+| <<cvar.vg_fun_hns>> | `0` | `0` – `1` | `1` rounds of hiding and seeking
+| <<cvar.vg_fun_hns_hidetime>> | `60` | `5` – `600` | seconds of the hide phase
+| <<cvar.vg_fun_hns_seektime>> | `300` | `30` – `3600` | seconds of the seek phase
+| <<cvar.vg_fun_hns_endtime>> | `8` | `3` – `60` | seconds between two rounds
+| <<cvar.vg_fun_hns_maxrounds>> | `0` | `0` – `100` | end the map after N rounds, `0` = timelimit only
+| <<cvar.vg_fun_hns_minplayers>> | `2` | `2` – `64` | players needed for a round
+| <<cvar.vg_fun_hns_seekers>> | `2` | `0` – `32` | seekers per round (pick mode), `0` = team mode
+| <<cvar.vg_fun_hns_seekerteam>> | `1` | `1` (Axis) or `2` (Allies) | team that seeks first
+| <<cvar.vg_fun_hns_swap>> | `1` | `0` – `1` | the seeking team alternates every round
+| <<cvar.vg_fun_hns_infect>> | `1` | `0` – `1` | found hiders become seekers
+| <<cvar.vg_fun_hns_found_delay>> | `2000` | `0` – `10000` | ms from a hider's death to "found"
+| <<cvar.vg_fun_hns_seeker_respawn>> | `3000` | `0` – `30000` | ms a dead seeker waits
+| <<cvar.vg_fun_hns_blind>> | `1` | `0` – `1` | seekers see nothing while the hiders hide
+| <<cvar.vg_fun_hns_hider_speed>> | `110` | `50` – `200` | hiders' speed in percent
+| <<cvar.vg_fun_hns_seeker_speed>> | `100` | `50` – `200` | seekers' speed in percent
+| <<cvar.vg_fun_hns_hider_tools>> | `0` | `0` – `1` | hiders keep their class tools
+| <<cvar.vg_fun_hns_hider_weapon>> | `knife` | a weapon-war word (<<cvar.vg_fun_weaponwar>>) or `class` | hiders' loadout
+| <<cvar.vg_fun_hns_seeker_weapon>> | `class` | `class` or a weapon-war word (<<cvar.vg_fun_weaponwar>>) | seekers' loadout
+| <<cvar.vg_fun_hns_taunt>> | `1` | `0` – `3` | taunts, bit 1 sound, bit 2 radar ping
+| <<cvar.vg_fun_hns_taunt_interval>> | `30` | `5` – `300` | seconds between two taunts
+| <<cvar.vg_fun_hns_taunt_start>> | `60` | `0` – `3600` | seconds of seeking before the first taunt
+| <<cvar.vg_fun_hns_taunt_sound>> | `sound/world/rooster.wav` | a path `sound/...wav` or `.ogg` | taunt sound
+| <<cvar.vg_fun_hns_ping_time>> | `3000` | `500` – `10000` | ms a radar ping stays visible
+| <<cvar.vg_fun_hns_xp_find>> | `5` | `0` – `100` | XP per found hider
+| <<cvar.vg_fun_hns_xp_survive>> | `1` | `0` – `100` | XP per survived interval
+| <<cvar.vg_fun_hns_survive_interval>> | `30` | `5` – `600` | seconds per survive interval
+| <<cvar.vg_fun_hns_xp_round>> | `10` | `0` – `100` | XP for every surviving hider of a won round
+| <<cvar.vg_fun_hns_xp_seekwin>> | `2` | `0` – `100` | XP for every seeker when all are found
+| <<cvar.vg_fun_hns_bots>> | `1` | `0` – `2` | Omni-bots `0` kicked, `1` seekers, `2` both
+|===
+
 [[fun-mode-pack-info]]
 === Which features are on?
 
@@ -2306,7 +2530,9 @@ between the rows, because `/` is not allowed in a value:
 The Venom settings (<<fun-mode-venom-settings>>) are map keys too;
 the read-only <<cvar.vg_fun_venom_available>> is not. The same holds for
 the trip mine settings (<<fun-mode-tripmines-settings>>, since v0.15.0):
-map keys, except the read-only <<cvar.vg_fun_tripmines_assets>>.
+map keys, except the read-only <<cvar.vg_fun_tripmines_assets>>. The
+Hide 'n Seek settings (<<fun-mode-hns-settings>>, since v0.16.0) are map
+keys too, except <<cvar.vg_fun_hns_taunt_sound>>.
 
 A map can *never* set <<cvar.vg_fun>> itself (it cannot turn a cup
 server into a fun server), <<cvar.vg_fun_mapsettings>> (the operator's

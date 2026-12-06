@@ -1,0 +1,43 @@
+// Source: vanguard fun mode Hide 'n Seek (v0.16.0):
+// src/game/bg_vg_hns.c (settings table: names, defaults, clamps; round
+// state machine, team assignment, respawn / damage rules, XP ticks),
+// src/game/g_vg_fun_hns.c (registration: CVAR_ARCHIVE through the fun
+// registry; rounds, infection, taunts, bots) and docs/VG_FUN_MODE.md
+// "Hide 'n Seek (v0.16.0)". Defaults and ranges are copied from the
+// settings table, which is the only place the game reads them from.
+[[cvar.vg_fun_hns_taunt,`vg_fun_hns_taunt`]]
+=== vg_fun_hns_taunt
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default     | `1`
+| Type        | int (bitmask)
+| Flags       | `CVAR_ARCHIVE`
+| Origin      | {vg-name}
+| In cup mode | ignored; Hide 'n Seek is off while <<cvar.vg_fun>> is `0`
+| Range       | `0` – `3` (clamped)
+| Since       | v0.16.0
+| Scope       | server
+|===
+
+Taunts against camping, from <<cvar.vg_fun_hns_taunt_start>> seconds of seeking on and then every <<cvar.vg_fun_hns_taunt_interval>> seconds: bit `1` plays <<cvar.vg_fun_hns_taunt_sound>> at every hidden hider (everybody hears it with direction and distance), bit `2` shows the seekers a red radar-ping marker with the distance at every hider for <<cvar.vg_fun_hns_ping_time>> ms. `0` = no taunts.
+
+A map can set this value (<<fun-mode-map-settings>>).
+
+More in <<fun-mode-hns>>.
+
+[[vg_fun_hns_taunt-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun_hns_taunt 3   // sound and radar ping
+----
+
+[[vg_fun_hns_taunt-see-also]]
+==== See also
+
+* <<cvar.vg_fun_hns_taunt_interval>>
+* <<cvar.vg_fun_hns_taunt_start>>
+* <<cvar.vg_fun_hns_taunt_sound>>
+* <<cvar.vg_fun_hns_ping_time>>

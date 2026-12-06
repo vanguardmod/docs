@@ -1,0 +1,36 @@
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_hns_hider_weapon,`vg_fun_hns_hider_weapon`]]
+=== vg_fun_hns_hider_weapon
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert | `"knife"`
+| Typ          | string (Wort)
+| Flags        | `CVAR_ARCHIVE`
+| Herkunft     | {vg-name}
+| Im Cup-Mode  | ignoriert; Verstecken ist aus, solange <<cvar.vg_fun>> `0` ist
+| Wertebereich | ein Waffenkrieg-Wort (<<cvar.vg_fun_weaponwar>>) oder `class`
+| Seit         | v0.16.0
+| Bereich      | Server
+|===
+
+Die Ausrüstung der Versteckten: `knife` (Standard), jedes Waffenkrieg-Wort (`pistol`, `smg`, `grenade`, ...) oder `class` für die normalen Klassenwaffen. Ein unbekanntes Wort bedeutet Messer, ein Tippfehler gibt den Versteckten also nie ein MG. Versteckte können während einer Runde keine Waffen aufheben.
+
+Eine Map kann diesen Wert setzen (<<fun-mode-map-settings>>).
+
+Mehr dazu in <<fun-mode-hns>>.
+
+[[vg_fun_hns_hider_weapon-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun_hns_hider_weapon pistol
+----
+
+[[vg_fun_hns_hider_weapon-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun_hns_seeker_weapon>>
+* <<cvar.vg_fun_hns_hider_tools>>
+* <<cvar.vg_fun_weaponwar>>

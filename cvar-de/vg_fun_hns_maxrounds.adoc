@@ -1,0 +1,35 @@
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_hns_maxrounds,`vg_fun_hns_maxrounds`]]
+=== vg_fun_hns_maxrounds
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert | `0`
+| Typ          | int
+| Flags        | `CVAR_ARCHIVE`
+| Herkunft     | {vg-name}
+| Im Cup-Mode  | ignoriert; Verstecken ist aus, solange <<cvar.vg_fun>> `0` ist
+| Wertebereich | `0` – `100` (begrenzt)
+| Seit         | v0.16.0
+| Bereich      | Server
+|===
+
+Beendet die Map nach so vielen Runden; `0` = nur das Zeitlimit der Map beendet sie. Runden werden pro Map gezählt (auch Runden vor einem Aus- und Wiedereinschalten). Das Team mit mehr Rundensiegen gewinnt die Map; bei Gleichstand bleibt der eigene Sieger der Map.
+
+Eine Map kann diesen Wert setzen (<<fun-mode-map-settings>>).
+
+Mehr dazu in <<fun-mode-hns>>.
+
+[[vg_fun_hns_maxrounds-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun_hns_maxrounds 6
+----
+
+[[vg_fun_hns_maxrounds-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun_hns>>
+* <<cvar.vg_fun_hns_swap>>

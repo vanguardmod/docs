@@ -1,0 +1,35 @@
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_hns_taunt_start,`vg_fun_hns_taunt_start`]]
+=== vg_fun_hns_taunt_start
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert | `60`
+| Typ          | int (Sekunden)
+| Flags        | `CVAR_ARCHIVE`
+| Herkunft     | {vg-name}
+| Im Cup-Mode  | ignoriert; Verstecken ist aus, solange <<cvar.vg_fun>> `0` ist
+| Wertebereich | `0` – `3600` (begrenzt)
+| Seit         | v0.16.0
+| Bereich      | Server
+|===
+
+Sekunden Suche vor dem ersten Lockruf; gibt den Versteckten einen ruhigen Start.
+
+Eine Map kann diesen Wert setzen (<<fun-mode-map-settings>>).
+
+Mehr dazu in <<fun-mode-hns>>.
+
+[[vg_fun_hns_taunt_start-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun_hns_taunt_start 90
+----
+
+[[vg_fun_hns_taunt_start-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun_hns_taunt>>
+* <<cvar.vg_fun_hns_taunt_interval>>

@@ -1,0 +1,41 @@
+// Source: vanguard fun mode Hide 'n Seek (v0.16.0):
+// src/game/bg_vg_hns.c (settings table: names, defaults, clamps; round
+// state machine, team assignment, respawn / damage rules, XP ticks),
+// src/game/g_vg_fun_hns.c (registration: CVAR_ARCHIVE through the fun
+// registry; rounds, infection, taunts, bots) and docs/VG_FUN_MODE.md
+// "Hide 'n Seek (v0.16.0)". Defaults and ranges are copied from the
+// settings table, which is the only place the game reads them from.
+[[cvar.vg_fun_hns_xp_round,`vg_fun_hns_xp_round`]]
+=== vg_fun_hns_xp_round
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default     | `10`
+| Type        | int (XP)
+| Flags       | `CVAR_ARCHIVE`
+| Origin      | {vg-name}
+| In cup mode | ignored; Hide 'n Seek is off while <<cvar.vg_fun>> is `0`
+| Range       | `0` – `100` (clamped)
+| Since       | v0.16.0
+| Scope       | server
+|===
+
+XP for every hider still alive when the hiders win the round. `0` = none.
+
+A map can set this value (<<fun-mode-map-settings>>).
+
+More in <<fun-mode-hns>>.
+
+[[vg_fun_hns_xp_round-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun_hns_xp_round 20
+----
+
+[[vg_fun_hns_xp_round-see-also]]
+==== See also
+
+* <<cvar.vg_fun_hns_xp_survive>>
+* <<cvar.vg_fun_hns_xp_seekwin>>

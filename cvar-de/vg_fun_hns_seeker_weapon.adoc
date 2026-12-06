@@ -1,0 +1,35 @@
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_hns_seeker_weapon,`vg_fun_hns_seeker_weapon`]]
+=== vg_fun_hns_seeker_weapon
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert | `"class"`
+| Typ          | string (Wort)
+| Flags        | `CVAR_ARCHIVE`
+| Herkunft     | {vg-name}
+| Im Cup-Mode  | ignoriert; Verstecken ist aus, solange <<cvar.vg_fun>> `0` ist
+| Wertebereich | `class` oder ein Waffenkrieg-Wort (<<cvar.vg_fun_weaponwar>>)
+| Seit         | v0.16.0
+| Bereich      | Server
+|===
+
+Die Ausrüstung der Sucher: `class` (Standard; die normalen Klassenwaffen, ein laufender Waffenkrieg eingeschlossen) oder ein Waffenkrieg-Wort, zum Beispiel `sniper` oder `panzer`.
+
+Eine Map kann diesen Wert setzen (<<fun-mode-map-settings>>).
+
+Mehr dazu in <<fun-mode-hns>>.
+
+[[vg_fun_hns_seeker_weapon-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun_hns_seeker_weapon sniper
+----
+
+[[vg_fun_hns_seeker_weapon-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun_hns_hider_weapon>>
+* <<cvar.vg_fun_weaponwar>>
