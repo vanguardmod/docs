@@ -1,0 +1,26 @@
+// Source: vanguard v0.14.0 fun cameras: src/cgame/cg_cvars.c
+// (registration) and src/cgame/cg_vg_funcams.c (behaviour).
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.cg_vgKillerCam,`cg_vgKillerCam`]]
+=== cg_vgKillerCam
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `1`
+| Typ           | bool (`0` oder `1`)
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name} (Client-Spielmodul)
+| Seit          | v0.14.0
+| Bereich       | Client
+|===
+
+Der eigene Schalter des Spielers für die Killer-Cam. Mit `1` *(Standard)* folgt die Sicht nach dem Tod dem Killer, wenn der Server <<cvar.vg_fun_killercam>> nutzt; `0` behält die normale Todesansicht. Auf einem Server ohne Killer-Cam und auf jedem Cup-Server bewirkt diese Cvar nichts.
+
+Mehr dazu in <<fun-mode-killer-cam>>.
+
+[[cg_vgKillerCam-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun_killercam>>
+* <<cvar.vg_fun_killercam_time>>
+* <<cvar.cg_vgMissileCam>>

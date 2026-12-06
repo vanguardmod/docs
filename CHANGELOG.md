@@ -21,6 +21,10 @@ the release workflow uses it as the GitHub Release description.
   the egg, one server per official profile (cup, fun, insanity, custom)
   with suggested limits, the required variables, `local.cfg`, updating by
   reinstall and pinning ETLegacy/VanguardMod versions.
+- Appendix A (both editions): colour-code preview of config-builder
+  v0.10.2 (`config-builder-color-preview`), the admin rights `war (X)`
+  and `insanity (N)` in the levels editor; config builder screenshot
+  re-shot with v0.10.2 (from the media repo).
 - Chapter 8 (both editions): new section "Official servers"
   (`official-servers`): the three servers the project runs (Official
   Cup, Fun, Insanity/War, ports 27960-27962), the *Official* badge,
@@ -53,9 +57,33 @@ the release workflow uses it as the GitHub Release description.
   release); the HTML shows the GIF, the PDF a still frame with a note.
 - Chapter 5 (both editions): infinite-ammo GIF re-cut with the ammo
   counter inset on the bottom left (media#17); captions say so.
+- Chapter 5 (both editions): the eleven weapon-war modes of mod v0.14.0
+  (`grenade`, `riflenade`, `flamethrower`, `poison`, `smoke`,
+  `binoculars`, `pliers`, `mortar`, `smg`, `mg`, `pistol`) with a
+  mode/weapon/rules table, aliases, charge and refill rules; new sections
+  for the missile cam (rocket and mortar), the killer cam (with its
+  "Killed by" fallback) and the `!war` / `!insanity` admin commands
+  (command and switch tables). Locked sub-cvar table extended.
+- Cvar pages (both editions): `vg_fun_weaponwar_charge`,
+  `vg_fun_weaponwar_pliers_damage`, `vg_fun_weaponwar_pliers_rate`,
+  `vg_fun_weaponwar_smoke_damage`, `vg_fun_missilecam`,
+  `vg_fun_killercam`, `vg_fun_killercam_time` and the client cvars
+  `cg_vgKillerCam` and `cg_vgMissileCam` (since mod v0.14.0).
+- Chapter 3 (both editions): permissions `war` (`X`) and `insanity`
+  (`N`) and the `!war` / `!insanity` rows of the command table.
+- Chapter 3 (both editions): FUN panel - the WEAPON WAR and INSANITY
+  rows of mod v0.14.0 and `/vg_adminmenu fun`, with screenshot.
+- Chapter 5 (both editions): stills of the flamethrower, smoke and
+  mortar wars, the rocket camera and the killer camera, links to the
+  GIFs of all eleven new war modes (media repository).
 
 ### Changed
 
+- Cvar pages (both editions): `vg_fun_weaponwar` lists the new modes and
+  aliases; `vg_fun_weaponwar_ammo_regen` now takes `-1` (never) and `0`
+  means the mode's default (mod v0.14.0).
+- Chapter 6 (both editions): the client-cvar group is titled
+  "C (cg_vanguard*, cg_vg*, client)"; its id is unchanged.
 - Chapter 5 (both editions): dog tags - the allied tag is now described
   as light grey-green (wahke brightened its texture for visibility in
   shadow, vanguard#95), and the own-tag rule

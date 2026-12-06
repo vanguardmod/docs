@@ -28,15 +28,21 @@ comes from:
 
 // Client-side cvars of the cgame module. They sit in their own group because
 // they are set by each player, not by the server admin: the filters for the
-// vanguard_dev overlay and the strength of the fun mode's poison vignette.
+// vanguard_dev overlay (cg_vanguard*), the strength of the fun mode's poison
+// vignette and, since mod v0.14.0, the opt-outs for the fun cameras (cg_vg*).
+// The id stays _c_cg_vanguard_client (public URL).
 [[_c_cg_vanguard_client]]
-== C (cg_vanguard*, cg_vg_*, client)
+== C (cg_vanguard*, cg_vg*, client)
 
 include::../cvar/cg_vanguardDevAlpha.adoc[]
 
 include::../cvar/cg_vanguardDevHitboxes.adoc[]
 
 include::../cvar/cg_vanguardDevMultibox.adoc[]
+
+include::../cvar/cg_vgKillerCam.adoc[]
+
+include::../cvar/cg_vgMissileCam.adoc[]
 
 include::../cvar/cg_vg_poisonVignette.adoc[]
 
@@ -171,6 +177,20 @@ include::../cvar/vg_fun_weaponwar_ammo_regen.adoc[]
 include::../cvar/vg_fun_weaponwar_damage.adoc[]
 
 include::../cvar/vg_fun_weaponwar_reload.adoc[]
+
+include::../cvar/vg_fun_weaponwar_charge.adoc[]
+
+include::../cvar/vg_fun_weaponwar_pliers_damage.adoc[]
+
+include::../cvar/vg_fun_weaponwar_pliers_rate.adoc[]
+
+include::../cvar/vg_fun_weaponwar_smoke_damage.adoc[]
+
+include::../cvar/vg_fun_missilecam.adoc[]
+
+include::../cvar/vg_fun_killercam.adoc[]
+
+include::../cvar/vg_fun_killercam_time.adoc[]
 
 include::../cvar/vg_fun_headshotonly.adoc[]
 

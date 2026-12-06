@@ -327,6 +327,10 @@ was effectively unreachable, so use v0.7.4 or later for double-jump too.
 
 | <<cvar.vg_fun_instantspawn_teams,`vg_fun_instantspawn_teams`>> | `0` | both teams, Axis or Allies only (v0.13.0)
 
+| <<cvar.vg_fun_killercam,`vg_fun_killercam`>> | `0` | `1` = killer cam: after a death the view follows the killer (v0.14.0)
+
+| <<cvar.vg_fun_killercam_time,`vg_fun_killercam_time`>> | `3` | seconds of the killer cam, `1`–`10` (v0.14.0)
+
 | <<cvar.vg_fun_killerhp,`vg_fun_killerhp`>> | `0` | killer health and distance on death, bitmask (v0.13.0)
 
 | <<cvar.vg_fun_killerhp_unitspermetre,`vg_fun_killerhp_unitspermetre`>> | `40` | game units per metre for the distance (v0.13.0)
@@ -334,6 +338,8 @@ was effectively unreachable, so use v0.7.4 or later for double-jump too.
 | <<cvar.vg_fun_knockback,`vg_fun_knockback`>> | `1.0` | knockback factor, `0`–`10` (since v0.10.0)
 
 | <<cvar.vg_fun_lowgrav,`vg_fun_lowgrav`>> | `1.0` | player gravity factor, `0.1`–`1.0` (since v0.10.0)
+
+| <<cvar.vg_fun_missilecam,`vg_fun_missilecam`>> | `0` | missile cam behind the own rocket (`1`) and/or mortar shell (`2`) (v0.14.0)
 
 | <<cvar.vg_fun_nocharge,`vg_fun_nocharge`>> | `0` | `1` keeps the charge bar full (v0.13.0)
 
@@ -395,13 +401,21 @@ was effectively unreachable, so use v0.7.4 or later for double-jump too.
 
 | <<cvar.vg_fun_tyranny_slap_kill,`vg_fun_tyranny_slap_kill`>> | `0` | `!slap` may kill (v0.13.0)
 
-| <<cvar.vg_fun_weaponwar,`vg_fun_weaponwar`>> | empty | `panzer`, `sniper`, `rifle` or `knife` = weapon war (since v0.10.0); `off` = none (since v0.11.0)
+| <<cvar.vg_fun_weaponwar,`vg_fun_weaponwar`>> | empty | `panzer`, `sniper`, `rifle` or `knife` = weapon war (since v0.10.0); `off` = none (since v0.11.0); eleven more modes such as `smoke` or `pliers` (since v0.14.0)
 
-| <<cvar.vg_fun_weaponwar_ammo_regen,`vg_fun_weaponwar_ammo_regen`>> | `0` | seconds between free war-weapon clips (since v0.10.0)
+| <<cvar.vg_fun_weaponwar_ammo_regen,`vg_fun_weaponwar_ammo_regen`>> | `0` | seconds between free war-weapon clips (since v0.10.0); `0` = the mode's default, `-1` = never (since v0.14.0)
+
+| <<cvar.vg_fun_weaponwar_charge,`vg_fun_weaponwar_charge`>> | `0` | charge-time factor of the class bar during a war, `0` = the mode's default (v0.14.0)
 
 | <<cvar.vg_fun_weaponwar_damage,`vg_fun_weaponwar_damage`>> | `1.0` | war-weapon damage factor (since v0.10.0)
 
+| <<cvar.vg_fun_weaponwar_pliers_damage,`vg_fun_weaponwar_pliers_damage`>> | `25` | pliers war: damage of one pliers hit (v0.14.0)
+
+| <<cvar.vg_fun_weaponwar_pliers_rate,`vg_fun_weaponwar_pliers_rate`>> | `500` | pliers war: ms between two pliers hits (v0.14.0)
+
 | <<cvar.vg_fun_weaponwar_reload,`vg_fun_weaponwar_reload`>> | `1.0` | war-weapon reload time factor, `0.1`–`3.0` (since v0.10.0)
+
+| <<cvar.vg_fun_weaponwar_smoke_damage,`vg_fun_weaponwar_smoke_damage`>> | `5` | smoke war: HP per second inside an enemy smoke cloud (v0.14.0)
 
 |===
 
@@ -536,7 +550,8 @@ pistols, mines, airstrikes and the other class weapons are removed.
 <<cvar.vg_fun_weaponwar_ammo_regen>> hands out free clips of the war
 weapon, <<cvar.vg_fun_weaponwar_damage>> and
 <<cvar.vg_fun_weaponwar_reload>> tune its damage and reload time. Bots
-play along with the weapon they get.
+play along with the weapon they get. Since mod v0.14.0 there are eleven
+more modes, from grenades to pliers: <<fun-mode-weapon-wars-v014>>.
 
 .Weapon war `panzer`: every class spawns with the Panzerfaust only
 image::fun-modes-weapon-war-panzer.png[Weapon war,pdfwidth=85%]
@@ -545,6 +560,160 @@ image::fun-modes-weapon-war-panzer.png[Weapon war,pdfwidth=85%]
 // itself is only linked to keep the embedded GIF weight per edition small.
 .Weapon war `panzer`: a rocket into the pillars. https://github.com/vanguardmod/media/blob/main/gifs/fun-modes-weapon-war-panzer.gif[Animation]
 image::fun-modes-weapon-war-panzer-still.png[Weapon war panzer,pdfwidth=100%]
+
+// Source: vanguard v0.14.0, src/game/bg_vg_funwar.c (one mode table read
+// by the server, the client's pmove and !war), src/game/g_vg_funmods.c and
+// docs/VG_FUN_MODE.md, section "Weapon wars, cameras, !war and !insanity
+// (v0.14.0)". The cvar pages carry the exact ranges.
+[[fun-mode-weapon-wars-v014]]
+==== More war modes (since v0.14.0)
+
+Since mod v0.14.0 <<cvar.vg_fun_weaponwar>> knows eleven more modes.
+All modes live in one table that the server, the client's movement
+prediction and `!war` (<<fun-mode-war-insanity>>) read, so a mode word
+means exactly the same everywhere. Upper or lower case does not matter,
+and a few aliases work too: `mp40` and `thompson` = `smg`, `nades` =
+`grenade`, `rnade` = `riflenade`, `flame` = `flamethrower`, `syringe` =
+`poison`, `arty` = `binoculars`, `luger` and `colt` = `pistol`,
+`bazooka` = `panzer`.
+
+[cols="1,2,4",options="header",frame=all]
+|===
+| Mode | Weapon (Axis / Allies) | Rules
+| `panzer` | Panzerfaust / Bazooka | stays in the hand after a shot (since v0.10.0)
+| `sniper` | K43 / Garand with scope | no special rules (since v0.10.0)
+| `rifle` | Kar98 / M1 Carbine *without* rifle grenades | no special rules (since v0.10.0)
+| `knife` | knife only | no special rules (since v0.10.0)
+| `grenade` | hand grenades | 4 grenades for *every* class (the soldier's amount, not the class limit), +1 every 5 s up to 4
+| `riflenade` | GPG40 / M7 rifle grenades | the rifle has no bullets; 5 grenades, +1 every 5 s up to 5. After the last grenade the game switches to the empty rifle: press the weapon-alt key to get the launcher back. Works even with `team_riflegrenades 0`, because the admin chose this war
+| `flamethrower` | flamethrower | 200 fuel (stock)
+| `poison` | syringe | switches <<fun-mode-pack-poison>> on for this war (every other poison setting stays as it is); every class may poison; 11 syringes, +1 every 5 s
+| `smoke` | covert-ops smoke grenade | *choking smoke*: enemies of the thrower inside the cloud lose <<cvar.vg_fun_weaponwar_smoke_damage>> HP per second (a wall in between protects them); the charge bar fills 2x faster
+| `binoculars` | binoculars | *every class* calls artillery with the binoculars (stock: field ops only); the charge bar fills 4x faster; the stock team limit `team_maxArtillery` stays
+| `pliers` | pliers *instead of* the knife | a pliers hit on an enemy deals <<cvar.vg_fun_weaponwar_pliers_damage>> damage every <<cvar.vg_fun_weaponwar_pliers_rate>> ms; building, defusing and repairing work as usual
+| `mortar` | mortar | stays in the hand after a shot (stock: switches away when empty)
+| `smg` | MP40 / Thompson | no special rules
+| `mg` | mobile MG42 / Browning | no special rules
+| `pistol` | Luger / Colt | covert ops still get the silencer
+|===
+
+// Stills of https://github.com/vanguardmod/media (gifs/fun-modes-weapon-war-*.gif);
+// the GIFs are only linked to keep the embedded GIF weight per edition small.
+Animations of every new mode: https://github.com/vanguardmod/media/blob/main/gifs/fun-modes-weapon-war-grenade.gif[`grenade`], https://github.com/vanguardmod/media/blob/main/gifs/fun-modes-weapon-war-riflenade.gif[`riflenade`], https://github.com/vanguardmod/media/blob/main/gifs/fun-modes-weapon-war-flamethrower.gif[`flamethrower`], https://github.com/vanguardmod/media/blob/main/gifs/fun-modes-weapon-war-poison.gif[`poison`], https://github.com/vanguardmod/media/blob/main/gifs/fun-modes-weapon-war-smoke.gif[`smoke`], https://github.com/vanguardmod/media/blob/main/gifs/fun-modes-weapon-war-binoculars.gif[`binoculars`], https://github.com/vanguardmod/media/blob/main/gifs/fun-modes-weapon-war-pliers.gif[`pliers`], https://github.com/vanguardmod/media/blob/main/gifs/fun-modes-weapon-war-mortar.gif[`mortar`], https://github.com/vanguardmod/media/blob/main/gifs/fun-modes-weapon-war-smg.gif[`smg`], https://github.com/vanguardmod/media/blob/main/gifs/fun-modes-weapon-war-mg.gif[`mg`], https://github.com/vanguardmod/media/blob/main/gifs/fun-modes-weapon-war-pistol.gif[`pistol`].
+
+.Weapon war `flamethrower`: every class with the flamethrower
+image::fun-modes-weapon-war-flamethrower-still.png[Weapon war flamethrower,pdfwidth=70%]
+
+.Weapon war `smoke`: the smoke cloud is the weapon
+image::fun-modes-weapon-war-smoke-still.png[Weapon war smoke,pdfwidth=70%]
+
+.Weapon war `mortar`: set up, fired, the mortar camera (top left) follows the shell. https://github.com/vanguardmod/media/blob/main/gifs/fun-modes-weapon-war-mortar.gif[Animation]
+image::fun-modes-weapon-war-mortar-still.png[Weapon war mortar,pdfwidth=70%]
+
+The rules of the first four modes apply to all of them: a change takes
+effect at the next spawn; classes stay selectable and keep their
+health, skills, charge bar and the tools that keep a map playable
+(pliers, dynamite, syringe, adrenaline, med packs, ammo packs);
+everything else that kills is removed.
+
+* <<cvar.vg_fun_weaponwar_damage>> scales only the war weapon's damage.
+  In the pliers war that is the pliers hit, in the binocular war the
+  artillery, in the smoke war the choking and in the poison war the
+  poison ticks.
+* <<cvar.vg_fun_weaponwar_reload>> scales the war weapon's reload time.
+* <<cvar.vg_fun_weaponwar_ammo_regen>> sets the refill: `0` uses the
+  mode's default (off for the firearm modes, every 5 s for `grenade`,
+  `riflenade` and `poison`), `-1` never refills.
+* <<cvar.vg_fun_weaponwar_charge>> makes the class charge bar fill
+  faster during a war, for every class tool: a medic in a binocular war
+  gets his med packs back faster too. `0` uses the mode's default
+  (`binoculars` 0.25, `smoke` 0.5, all others 1.0).
+
+*Why every class can hold every weapon:* in {etl-name} the player
+animations belong to the weapon type, in one animation script shared by
+all classes, and the charge-bar checks look at the weapon's skill
+(panzer = soldier bar, smoke = covert-ops bar), not at the class. The
+three real class checks a war needs are taken care of: artillery with
+binoculars (field ops only in stock), the poison syringe and the pliers
+damage. Dropped weapons follow the stock pickup rules: a class may only
+pick up its own primary weapons, unless <<cvar.vg_fun_pickany>> is on.
+
+*Pliers and smoke kills:* a pliers kill counts as a knife kill ("was
+stabbed by"), a smoke kill as a smoke-bomb kill. A new kind of death
+would have to be added to every table of the game (client, Lua scripts,
+Omni-bot, stats); the goomba stomp reuses the crush death for the same
+reason.
+
+*Bots:* Omni-bots fight with the war weapon they hold; see the release
+notes for which modes they handle well.
+
+*Not available:* a shotgun war and a Venom war would need new weapons
+(models, sounds, icons) that {etl-name} does not have. The mode table
+is prepared for them once the assets exist.
+
+[source,console]
+----
+set vg_fun 1
+set vg_fun_weaponwar smoke
+set vg_fun_missilecam 3
+set vg_fun_killercam 1
+----
+
+// Source: vanguard v0.14.0, src/game/g_vg_fun_cams.c (server side, the
+// per-client portal entity, SVF_PORTAL + SVF_SINGLECLIENT), src/cgame/cg_vg_funcams.c (client
+// side) and docs/VG_FUN_MODE.md "Missile cam (rocket and mortar)".
+[[fun-mode-missile-cam]]
+=== Missile cam (rocket and mortar)
+
+<<cvar.vg_fun_missilecam>> (since v0.14.0) is a bitmask: `1` rocket
+(Panzerfaust / Bazooka), `2` mortar shell, `3` both. While your own
+rocket or shell flies, a small picture-in-picture view follows it along
+its flight path.
+
+* It is {etl-name}'s own HUD component *missile camera*: you move and
+  resize it in the HUD editor; by default it sits top left. {etl-name}
+  itself shows it only with `sv_cheats 1` or in demos; {vg-name} also
+  shows it when the server allows the projectile type. A custom HUD
+  that hides the component hides the cam too.
+* Every player can switch it off with <<cvar.cg_vgMissileCam>> (same
+  bits, default `3`). It can only switch off what the server allows,
+  never switch on more.
+* While the projectile flies, the server keeps it and its surroundings
+  in your snapshot (the engine's own portal mechanism, the one the stock
+  limbo cameras use), so the picture does not go black when the shell
+  leaves your field of view.
+
+// Still of https://github.com/vanguardmod/media (gifs/fun-modes-missile-cam.gif).
+.Rocket camera: the window top left flies with the rocket. https://github.com/vanguardmod/media/blob/main/gifs/fun-modes-missile-cam.gif[Animation]
+image::fun-modes-missile-cam-still.png[Rocket camera,pdfwidth=70%]
+
+// Source: vanguard v0.14.0, src/game/g_vg_fun_cams.c,
+// src/cgame/cg_vg_funcams.c and docs/VG_FUN_MODE.md "Killer cam"; the
+// "Killed by" fallback is a decision of that release, not a bug.
+[[fun-mode-killer-cam]]
+=== Killer cam
+
+With <<cvar.vg_fun_killercam>> `1` (since v0.14.0), after another
+player kills you, your view switches to a chase camera behind and
+slightly above your killer for <<cvar.vg_fun_killercam_time>> seconds
+(default 3), with the banner *KILLER CAM: name*. It ends early when you
+are revived, go to limbo or start following someone.
+
+* During that time the server sends you the killer's surroundings (the
+  same portal as the missile cam), so you see him even behind walls.
+* *If there is nothing to film:* when the killer is not in your
+  snapshot anyway (he disconnected, or the server is older and has no
+  portal), a frozen picture of where he was a moment ago would be a
+  wrong picture. So the normal death view stays and the banner only
+  says *Killed by name*.
+* Every player can switch it off with <<cvar.cg_vgKillerCam>> `0`.
+* Fun mode only: for a few seconds a dead player sees what his killer
+  sees around him. That is the point of a killer cam, and nothing a cup
+  match should have.
+
+// Still of https://github.com/vanguardmod/media (gifs/fun-modes-killer-cam.gif).
+.Killer camera: the dead player watches his killer from behind. https://github.com/vanguardmod/media/blob/main/gifs/fun-modes-killer-cam.gif[Animation]
+image::fun-modes-killer-cam-still.png[Killer camera,pdfwidth=70%]
 
 [[fun-mode-pack-headshot-instagib]]
 === Headshot-only and instagib
@@ -1075,6 +1244,61 @@ player (or for everybody, if <<cvar.vg_fun_tyranny_all>> is on).
 // itself is only linked to keep the embedded GIF weight per edition small.
 .`!pop` knocks the helmet off, `!launch` sends the player flying. https://github.com/vanguardmod/media/blob/main/gifs/fun-modes-admin-fun.gif[Animation]
 image::fun-modes-admin-fun-still.png[Admin fun commands,pdfwidth=60%]
+
+// Source: vanguard v0.14.0, src/game/g_vg_fun_admin.c (!war, !insanity),
+// src/game/bg_vg_funwar.c (mode table and switch whitelist) and
+// docs/VG_FUN_MODE.md / docs/ADMIN.md "!war and !insanity".
+[[fun-mode-war-insanity]]
+=== Weapon war and insanity commands
+
+Since mod v0.14.0 two admin commands switch the weapon war and the
+popular "insanity" settings without rcon. Unlike the toys above they
+have no target and hurt nobody: they change server settings, as rcon
+does. So they need fun mode but not <<cvar.vg_fun_tyranny>>.
+
+[cols="2,1,3",options="header",frame=all]
+|===
+| Command | Permission (letter) | What it does
+| `!war` | `war` (`X`) | shows the running war and all mode words
+| `!war <mode\|off>` | `war` (`X`) | sets <<cvar.vg_fun_weaponwar>> (from the next spawn) and announces it; the modes are in <<fun-mode-weapon-wars-v014>>
+| `!insanity` | `insanity` (`N`) | lists the switches with their state
+| `!insanity <name>` | `insanity` (`N`) | shows one switch
+| `!insanity <name> <0\|1>` | `insanity` (`N`) | switches it (`on`/`off` and `an`/`aus` work too) and announces it
+|===
+
+The switches of `!insanity` (aliases in brackets) and what they set:
+
+[cols="2,2,3",options="header",frame=all]
+|===
+| Name | Cvar | On sets
+| `instantspawn` (`spawn`) | <<cvar.vg_fun_instantspawn>> | `1`
+| `ammo` (`unlimitedammo`) | <<cvar.vg_fun_infiniteammo>> | `3` (reserve and clip)
+| `nocharge` (`unlimitedcharge`) | <<cvar.vg_fun_nocharge>> | `1`
+| `mortarcam` | <<cvar.vg_fun_missilecam>> | bit `2`
+| `rocketcam` (`panzercam`) | <<cvar.vg_fun_missilecam>> | bit `1`
+| `guided` | <<cvar.vg_fun_rocket_guided>> | `1` (switching it off leaves homing alone)
+| `homing` | <<cvar.vg_fun_rocket_guided>> | `2`
+| `dogtags` | <<cvar.vg_fun_dogtags>> | `1`
+| `poison` | <<cvar.vg_fun_poison>> | `1`
+| `killerhp` (`attackerhealth`) | <<cvar.vg_fun_killerhp>> | bit `1` (the killer's health)
+| `kick` (`kickdynamite`) | <<cvar.vg_fun_kick>> | bits `16` + `64` (unarmed and armed dynamite; the other kick bits stay)
+| `killercam` | <<cvar.vg_fun_killercam>> | `1`
+|===
+
+* *Whitelist:* the two commands can only set the cvars of these two
+  tables; a cvar name is never taken from the admin. All other settings
+  of a feature (damage, delays, ...) stay as you configured them.
+* *Gates:* the permission (<<privileges>>; neither is in a default level
+  below `*`), fun mode (on a cup server with <<cvar.vg_fun>> `0` the
+  command refuses with a message) and not during the intermission.
+* Every change is announced to all players and written to the admin log
+  (`war smoke`, `insanity ammo 1 (vg_fun_infiniteammo 0 -> 3)`).
+* *Map settings:* a change during the map normally replaces the map's
+  value (<<fun-mode-map-settings>>). If the map still decides, because
+  the admin wrote the value the cvar already had, the reply says "this
+  map's settings keep ..." instead of pretending success.
+* The FUN panel of the admin menu (<<admin-fun-panel>>) has one button
+  per war mode and per switch; the active ones are highlighted.
 
 // Source: vanguard fun group B, explosives & projectiles (v0.13.0),
 // src/game/g_vg_fun_explosives.c and docs/VG_FUN_MODE.md ("Fun mode:

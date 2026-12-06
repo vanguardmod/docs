@@ -77,8 +77,23 @@ selects the language of the messages. The generated `server.cfg` and the
 cvar names always stay English, whatever the language.
 
 // Screenshot from https://github.com/vanguardmod/media (config-builder/); see its INDEX.md for how it was taken.
-.The config builder (v0.10.0) with the cup profile: search field and tab list on the left, the fields of the selected tab in the middle, the live preview and validation on the right
+.The config builder (v0.10.2): search field and tab list on the left, the fields of the selected tab in the middle with the colour preview under server name and MOTD lines, the live preview and validation on the right
 image::config-builder-identity.png[Config builder,pdfwidth=100%]
+
+// Facts from server-tools PR #52 (config-builder-v0.10.2): colour preview.
+[[config-builder-color-preview]]
+Since `config-builder-v0.10.2` every field whose text the game shows
+with colour codes (<<cvar.sv_hostname>>, <<cvar.g_motd>>, the MOTD lines
+`server_motd0` to `server_motd5`, <<cvar.sv_fullmsg>>,
+<<cvar.sv_tempbanmessage>>, <<cvar.sv_etltv_clientname>>) has a dark
+strip below it (*In game:*) that draws the text in the game's colours
+while you type: `^1Vanguard^7Mod` shows a red "Vanguard" and a white
+"Mod". The strip follows the engine's rules: the 32 colours of
+{etl-name} including the extended codes `^:` to `^O`, lower-case letters
+act like upper-case ones (`^a` = `^A`), `^^` shows a single `^`, `^*`
+returns to white, and a `^` before a space or at the end is shown as is.
+The admin level greeting uses the same preview (see
+<<config-builder-admin-levels>>).
 
 // Facts from server-tools PR #18/#19/#20/#22 (2026-12-05), released in
 // config-builder-v0.6.0. Tab list = categories in
@@ -233,12 +248,16 @@ The entry *Admin levels file* below the tab edits the levels file
 (`vg_adminlevels.cfg`, see <<admin-files>>): a list of levels on the
 left; number, name and greeting of the selected level on the right, with
 a preview of the greeting (`[n]` becomes the player name, `[l]` the
-level name); below them one check box per permission, labelled with its
+level name; since `config-builder-v0.10.2` drawn in the game's colours,
+see <<config-builder-color-preview>>); below them one check box per permission, labelled with its
 name and letter (`kick (k)`, `ban (b)`, ... `immune (!)`); hovering
 shows what it grants. Since `config-builder-v0.8.0` the list includes
 the phase 2 rights `finger (F)`, `seen (E)`, `adminchat (A)` and
 `report (T)`, and since `config-builder-v0.10.0` `bot (I)`, the
-Omni-bot control of {vg-name} v0.14.0 (see <<admin-bot-control>>). The
+Omni-bot control of {vg-name} v0.14.0 (see <<admin-bot-control>>), and
+since `config-builder-v0.10.2` `war (X)` and `insanity (N)`, the
+weapon war and insanity switches of the fun mode (see
+<<fun-mode-war-insanity>>). The
 editor starts with the six default levels of
 <<admin-default-levels>> (since `config-builder-v0.8.0` the phase 2
 template: Guest also has `report`, Regular `seen`, Moderator `finger`
