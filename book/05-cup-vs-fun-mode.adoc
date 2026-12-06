@@ -949,9 +949,11 @@ endif::[]
 === Dog tags
 
 With <<cvar.vg_fun_dogtags>>, a player killed by an enemy drops a dog
-tag where he fell: the stock mine marker of his team, standing upright
-and spinning. An enemy who walks over it collects it ("kill confirmed",
-one point on his tally and a little XP); a team mate of the victim can
+tag where he fell: VanguardMod's own dog tag model (by wahke) in his
+team's look, grey with a red AXIS label or olive with a blue ALLIED
+label. It hovers upright above the ground, spins and bobs gently, so
+it is easy to spot. An enemy who walks over it collects it ("kill confirmed",
+one point on his tally and a little XP, with a short pickup sound); a team mate of the victim can
 take it away first ("denied"). The victim himself counts like a team
 mate: after his respawn he can deny his own tag by walking back to it.
 Tags vanish after
@@ -973,20 +975,20 @@ at the intermission everybody sees the top three.
 |===
 
 // Animation from https://github.com/vanguardmod/media (gifs/fun-modes-dog-tags.gif); how it was
-// recorded is in gifs/INDEX.md (rig C, bots only). The PDF cannot animate, so it shows a still frame
-// of the GIF (fun-modes-dog-tags-still.png) with a note pointing to the HTML/online version.
+// recorded is in gifs/INDEX.md (rig DT, own dog tag model, bots kicked after the kill). The PDF cannot
+// animate, so it shows a still frame of the GIF (fun-modes-dog-tags-still.png) with a note pointing to the HTML/online version.
 ifdef::backend-pdf[]
-.Kill an enemy, walk over the body: "Kill confirmed: [BOT]Halfwit's dog tag" Animation in the HTML/online version.
+.Walk over the enemy's tag: "Kill confirmed: dog tag collected (2 total)." Animation in the HTML/online version.
 image::fun-modes-dog-tags-still.png[Dog tags,pdfwidth=80%]
 endif::[]
 ifndef::backend-pdf[]
-.Kill an enemy, walk over the body: "Kill confirmed: [BOT]Halfwit's dog tag"
+.Walk over the enemy's tag: "Kill confirmed: dog tag collected (2 total)."
 image::fun-modes-dog-tags.gif[Dog tags]
 endif::[]
 
 // Still from https://github.com/vanguardmod/media (fun-modes/fun-modes-dog-tag-model.png).
-.The tag on the floor: the stock mine marker of the victim's team (here Allied), standing upright and spinning
-image::fun-modes-dog-tag-model.png[Dog tag on the floor,pdfwidth=60%]
+.The two dog tags in the game: Axis (left) and Allies (right), hovering upright
+image::fun-modes-dog-tag-model.png[Axis and Allied dog tag,pdfwidth=80%]
 
 [[fun-mode-pack-hurtspeed]]
 === Wounded players are slower
@@ -1323,8 +1325,10 @@ all).
   pistols or both.
 * `/vg_drop nade` tosses <<cvar.vg_fun_drop_nades>> grenades,
   `/vg_drop clip` drops <<cvar.vg_fun_drop_clips>> magazines of the
-  weapon in your hands (taken from your reserve, shown as the stock
-  ammo pack). Without an argument: grenades if a grenade is in your
+  weapon in your hands (taken from your reserve). The clip lies flat on
+  the ground as VanguardMod's own magazine model (by wahke) in the
+  dropper's team look: an MP40-style magazine for the Axis, a
+  Thompson-style one for the Allies. Without an argument: grenades if a grenade is in your
   hand, else the weapon. Short forms: `w`, `n`/`g`, `c`/`ammo`. Bind it,
   for example `bind g "vg_drop nade"`.
 * *Rules:* alive, on a team, weapon ready (not while firing,
@@ -1355,16 +1359,31 @@ all).
 |===
 
 // Animation from https://github.com/vanguardmod/media (gifs/fun-modes-drop-items.gif); how it was
-// recorded is in gifs/INDEX.md (rig C, bots only). The PDF cannot animate, so it shows a still frame
-// of the GIF (fun-modes-drop-items-still.png) with a note pointing to the HTML/online version.
+// recorded is in gifs/INDEX.md (rig DT, no bots on the server). The PDF cannot animate, so it shows a
+// still frame of the GIF (fun-modes-drop-items-still.png) with a note pointing to the HTML/online version.
 ifdef::backend-pdf[]
-.A soldier drops a grenade, a magazine and his MP40 Animation in the HTML/online version.
+.An Allied soldier drops a grenade, a magazine and his Thompson Animation in the HTML/online version.
 image::fun-modes-drop-items-still.png[Drop items,pdfwidth=100%]
 endif::[]
 ifndef::backend-pdf[]
-.A soldier drops a grenade, a magazine and his MP40
+.An Allied soldier drops a grenade, a magazine and his Thompson
 image::fun-modes-drop-items.gif[Drop items]
 endif::[]
+
+// Animation from https://github.com/vanguardmod/media (gifs/fun-modes-clip-pickup.gif); recorded with a
+// second test client as the Axis player (rig DT, see gifs/INDEX.md). PDF: still frame plus note.
+ifdef::backend-pdf[]
+.An Axis player drops a clip, an Allied player walks over it: "Picked up an Ammo Pack", reserve 60 to 90 Animation in the HTML/online version.
+image::fun-modes-clip-pickup-still.png[Clip changes hands,pdfwidth=100%]
+endif::[]
+ifndef::backend-pdf[]
+.An Axis player drops a clip, an Allied player walks over it: "Picked up an Ammo Pack", reserve 60 to 90
+image::fun-modes-clip-pickup.gif[Clip changes hands]
+endif::[]
+
+// Still from https://github.com/vanguardmod/media (fun-modes/fun-modes-clip-model.png).
+.The two clip models on the ground: Axis (left) and Allies (right)
+image::fun-modes-clip-model.png[Axis and Allied clip,pdfwidth=80%]
 
 [[fun-mode-pickany]]
 ==== Any class picks up any weapon

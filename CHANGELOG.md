@@ -18,6 +18,12 @@ the release workflow uses it as the GitHub Release description.
 - Chapter 6 (both editions): cvar page `cg_vg_poisonVignette`, the client
   cvar that scales or switches off the new poison vignette (mod
   vanguard#89); the client cvar group now covers `cg_vg_*` too.
+- Chapter 5 (both editions): dog tags and `/vg_drop clip` describe
+  VanguardMod's own models by wahke (team-coloured dog tag that hovers,
+  spins and bobs, with a pickup sound; flat MP40/Thompson-style
+  magazines); new close-up stills of both teams' tags and clips and a
+  new GIF of a dropped clip changing hands; the dog tags and drop items
+  GIFs re-recorded with the new models (media#19).
 - Chapter 3 (both editions): bot control for admins (mod v0.14.0):
   the `!bot` command with its subcommands, the new permission `bot`
   (letter `I`, by default only levels 4 and 5) with an upgrade note,
