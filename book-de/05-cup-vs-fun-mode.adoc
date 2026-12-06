@@ -1221,6 +1221,58 @@ endif::[]
 .Die beiden Hundemarken im Spiel: Achse (links) und Alliierte (rechts), aufrecht schwebend
 image::fun-modes-dog-tag-model.png[Hundemarke der Achse und der Alliierten,pdfwidth=80%]
 
+// Source: vanguard feat/dogtag-stats (mod v0.15.0): the server sends the
+// per-map counts in an extra server command and an optional configstring
+// key, and only while vg_fun and vg_fun_dogtags are both 1; the cgame adds
+// the scoreboard column, the stats line and the award from that data.
+// Nothing of this exists in cup mode, so cup scoreboards stay stock.
+// German counterpart of the English subsection; keep the id equal.
+[[fun-mode-pack-dogtags-stats]]
+==== Hundemarken in der Spielerstatistik
+
+Seit Mod v0.15.0 tauchen die eingesammelten Marken auch dort auf, wo
+Spieler ihre Statistik ansehen. All das erscheint nur, solange
+<<cvar.vg_fun>> und <<cvar.vg_fun_dogtags>> beide `1` sind; ist die
+Funktion aus, ändert sich nichts und der Server sendet keine
+zusätzlichen Daten. Gezählt wird pro Map, wie bei
+<<cmd.vg_dogtags,`/vg_dogtags`>>.
+
+* **Scoreboard (kbd:[TAB]):** Eine neue Spalte *Marken* steht zwischen
+  den Klassen-/Rang-Symbolen und XP und zeigt, wie viele gegnerische
+  Marken jeder Spieler auf dieser Map eingesammelt hat. Solange die
+  Spalte sichtbar ist, wird die Namensspalte etwas schmaler.
+* **Waffenstatistik** (die `+stats`-Taste, die Statistik am Rundenende
+  und die Konsolenausgabe von `/wstats` und `/statsall`): eine Zeile
+  unter Rang und XP,
++
+[source,console]
+----
+Hundemarken: 7   Verhindert: 1
+----
+* **Auszeichnungen am Matchende:** Der Intermission-Bildschirm
+  (Debriefing) bekommt nach den normalen Auszeichnungen die
+  Auszeichnung *Seelensammler* für den Spieler mit den meisten
+  eingesammelten Marken. Bei Gleichstand gewinnt, wer mehr Marken
+  verhindert hat, danach die niedrigere Client-Nummer. Hat niemand eine
+  Marke eingesammelt, gibt es keine Auszeichnung.
+
+Die Zeile `VG_DogTag: ranking ...` mit den besten drei in der
+Intermission und <<cmd.vg_dogtags,`/vg_dogtags`>> bleiben, wie sie
+sind. Für Serveradmins und Statistik-Tools bekommt das Game-Log am
+Matchende eine Zeile pro Spieler (<<stats-endpoints-dogtag-log>>).
+
+// Stills from https://github.com/vanguardmod/media (fun-modes/fun-modes-dogtag-*.png,
+// media PR #29); the German edition uses the -de variants taken with the German client.
+// The scoreboard shot is wide and flat, so it gets the full page width in the PDF.
+.Scoreboard mit der Hundemarken-Spalte *Marken* zwischen den Klassen-/Rang-Symbolen und XP
+image::fun-modes-dogtag-scoreboard-de.png[Scoreboard mit der Spalte Marken,pdfwidth=100%]
+
+.Waffenstatistik (`+stats`): die Zeile „Hundemarken: 3   Verhindert: 0“ unter Rang und XP
+image::fun-modes-dogtag-stats-de.png[Waffenstatistik mit der Hundemarken-Zeile,pdfwidth=60%]
+
+.Auszeichnungen am Matchende: *Seelensammler* ist die letzte Zeile der Ehrenliste
+image::fun-modes-dogtag-award-de.png[Ehrenliste mit der Auszeichnung Seelensammler,pdfwidth=70%]
+
 [[fun-mode-pack-hurtspeed]]
 === Verwundete sind langsamer
 

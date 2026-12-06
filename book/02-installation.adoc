@@ -1231,6 +1231,46 @@ The first-party endpoint at {vg-website} is the canonical sink for cup
 stats. Server admins running fun-mode-only servers may additionally point
 at any number of third-party endpoints.
 
+// Source: vanguard feat/dogtag-stats (mod v0.15.0), src/game/g_vg_fun_dogtags.c:
+// the block is written with G_LogPrintf at the start of the intermission,
+// so it is plain games.log output that works today, independent of the
+// stats dispatcher designed above. It sits here because this section is
+// where the manual documents log lines meant for stats tools.
+[[stats-endpoints-dogtag-log]]
+=== Dog tag stats in the game log
+
+On a fun server with <<cvar.vg_fun_dogtags>> on (mod v0.15.0 and
+later), the game log (<<cvar.g_log>>) gets a dog tag block at the end of
+every match, at the start of the intermission: one line per player on
+Axis or Allies, then a trailer. Each line starts with the usual log
+timestamp, which is omitted here:
+
+[source]
+----
+VG_DogTag: stats client=<clientNum> team=<axis|allies> collected=<n> denied=<n> guid=<guid> mode=fun name=<player name>
+VG_DogTag: stats end players=<number of stats lines>
+----
+
+* `collected` and `denied` count this map only: a map load or
+  `map_restart` resets them, and both are clamped to `0` – `9999`.
+  A player who left before the end is not listed; spectators are not
+  listed either.
+* `guid` is the 64-character hex `guid_sha256`, the same key {wg-name}
+  and <<cmd.vg_link,`/vg_link`>> use; `bot` for bots, `-` for a player
+  without a valid `cl_guid`.
+* `name` is the last field and runs to the end of the line, so a name
+  with blanks needs no quoting.
+* `players` in the trailer is the number of stats lines before it, so a
+  parser can tell a complete block from a cut-off log.
+
+The lines exist only while <<cvar.vg_fun>> and
+<<cvar.vg_fun_dogtags>> are `1`. The `VG_DogTag: confirm|deny|ranking
+...` lines (<<cmd.vg_dogtags>>) stay unchanged. The fun leaderboard on
+the website can list dog tags from these lines. In-game, the counts reach
+the clients in an extra server command and an optional configstring key,
+again only while the feature is on; older client modules ignore both
+(<<fun-mode-pack-dogtags-stats>>).
+
 [[_wolfguard_server_registration]]
 == WolfGuard server registration
 

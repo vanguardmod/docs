@@ -1,6 +1,7 @@
 // Source: vanguard fun group D (v0.13.0): src/game/g_vg_fun_dogtags.c
 // (vg_DogTags_Cmd, vg_DT_PrintRanking) and src/game/g_cmds_ext.c
 // (command table row, usable at any time: it only prints).
+// v0.15.0 (feat/dogtag-stats): cross-reference to the stats/log additions.
 [[cmd.vg_dogtags,`vg_dogtags`]]
 === vg_dogtags
 
@@ -28,8 +29,15 @@ The tally starts at zero on every map. At the start of the
 intermission every player also gets a top-3 line, and the game log
 gets `VG_DogTag: confirm|deny|ranking ...` lines for stats tools.
 
+Since mod v0.15.0 the same counts also appear in the scoreboard, the
+weapon stats and the end-of-match awards (<<fun-mode-pack-dogtags-stats>>),
+and the game log gets a `VG_DogTag: stats ...` block at the end of the
+match (<<stats-endpoints-dogtag-log>>). This command is unchanged.
+
 [[vg_dogtags-see-also]]
 ==== See also
 
 * <<fun-mode-pack-dogtags>>
 * <<cvar.vg_fun_dogtags>>
+* <<fun-mode-pack-dogtags-stats>>
+* <<stats-endpoints-dogtag-log>>

@@ -15,6 +15,18 @@ the release workflow uses it as the GitHub Release description.
 
 ### Added
 
+- Chapter 2 and 5, cvar `vg_fun_dogtags`, command `/vg_dogtags` (both
+  editions): dog tags in the player stats (mod v0.15.0). New subsection
+  "Dog tags in the player stats" (`fun-mode-pack-dogtags-stats`): the
+  scoreboard column *Tags*, the `Dog tags: <n>   Denied: <n>` line in the
+  weapon stats and the end-of-match award *Soul Collector* (tie rules, no
+  award without a collected tag), all only while `vg_fun` and
+  `vg_fun_dogtags` are on. New subsection "Dog tag stats in the game log"
+  (`stats-endpoints-dogtag-log`) with the `VG_DogTag: stats ...` block
+  written at the intermission (fields, per-map counts, guid, trailer) and
+  a note on network compatibility. Three new screenshots per edition
+  (scoreboard, weapon stats, roll of honor; German client for the German
+  edition).
 - Chapter 2 (both editions): new subsection "Key bindings"
   (`key-bindings`) for players, mod v0.15.0 (vanguard#99): the
   Options → Controls → VANGUARDMOD page, how binding works (mouse and
@@ -195,6 +207,8 @@ server download.
 
 ### Fixed
 
+- Cvar `vg_fun_dogtags` (both editions): the tag is VanguardMod's own
+  dog tag model by wahke, not the stock mine marker.
 - Cvar pages `sv_wwwDownload` and `sv_wwwBaseURL` (both editions): HTTPS
   works (not only plain HTTP); a failed HTTP download falls back to the UDP
   download (the old text tied that to `sv_wwwDlDisconnected`, which it is
