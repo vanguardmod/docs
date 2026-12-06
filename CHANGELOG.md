@@ -13,6 +13,10 @@ the release workflow uses it as the GitHub Release description.
 
 ## [Unreleased]
 
+## [0.12.0] — 2026-12-06
+
+Describes mod v0.16.0 (released 2026-12-06).
+
 ### Added
 
 - Chapter 3 (both editions): server banners and the level editor of mod
@@ -1119,7 +1123,8 @@ First manual skeleton (released as a draft only).
 - Build: `Makefile` (`make pdf`, `make html`), PDF theme, `bin/setup`,
   CI that builds the PDF on every push, tag-triggered release workflow.
 
-[Unreleased]: https://github.com/vanguardmod/docs/compare/v0.11.0...HEAD
+[Unreleased]: https://github.com/vanguardmod/docs/compare/v0.12.0...HEAD
+[0.12.0]: https://github.com/vanguardmod/docs/compare/v0.11.0...v0.12.0
 [0.11.0]: https://github.com/vanguardmod/docs/compare/v0.10.0...v0.11.0
 [0.10.0]: https://github.com/vanguardmod/docs/compare/v0.9.0...v0.10.0
 [0.9.0]: https://github.com/vanguardmod/docs/compare/v0.8.0...v0.9.0
