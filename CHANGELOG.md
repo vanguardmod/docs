@@ -15,6 +15,12 @@ the release workflow uses it as the GitHub Release description.
 
 ### Added
 
+- Chapter 2 (both editions): new section "Hosting with Pterodactyl"
+  (`pterodactyl`) on the VanguardMod egg and the image
+  `ghcr.io/vanguardmod/gameserver` from vanguardmod/pterodactyl: importing
+  the egg, one server per official profile (cup, fun, insanity, custom)
+  with suggested limits, the required variables, `local.cfg`, updating by
+  reinstall and pinning ETLegacy/VanguardMod versions.
 - Appendix A (both editions): colour-code preview of config-builder
   v0.10.2 (`config-builder-color-preview`), the admin rights `war (X)`
   and `insanity (N)` in the levels editor; config builder screenshot
