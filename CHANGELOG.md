@@ -15,6 +15,13 @@ the release workflow uses it as the GitHub Release description.
 
 ### Added
 
+- Chapter 8 (both editions): new section "Official servers"
+  (`official-servers`): the three servers the project runs (Official
+  Cup, Fun, Insanity/War, ports 27960-27962), the *Official* badge,
+  sorting and filter of the server list, where their configuration lives
+  (server-tools `official-servers/`) and how site admins mark a server
+  official in /admin (*Mark official* / *Remove official*).
+
 - Appendix A (both editions): new section "Finding a cvar"
   (`config-builder-search`) on the config builder's always-visible search
   (Ctrl+F, all tabs, Enter jumps to the field, Esc clears) with two new
@@ -43,6 +50,12 @@ the release workflow uses it as the GitHub Release description.
 
 ### Changed
 
+- Chapter 5 (both editions): dog tags - the allied tag is now described
+  as light grey-green (wahke brightened its texture for visibility in
+  shadow, vanguard#95), and the own-tag rule
+  says explicitly that it holds after a team switch too (the mod's
+  pickup now checks the victim's identity before the team); the still
+  `fun-modes-dog-tag-model.png` is re-shot with the new allied texture.
 - Appendix A (both editions), config builder: describes
   `config-builder-v0.10.0`, the native Go program (fast start, nothing to
   install, command line unchanged). The download table gets an "Editor

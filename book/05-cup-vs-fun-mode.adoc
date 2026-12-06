@@ -950,12 +950,13 @@ endif::[]
 
 With <<cvar.vg_fun_dogtags>>, a player killed by an enemy drops a dog
 tag where he fell: VanguardMod's own dog tag model (by wahke) in his
-team's look, grey with a red AXIS label or olive with a blue ALLIED
-label. It hovers upright above the ground, spins and bobs gently, so
+team's look, grey with a red AXIS label or light grey-green (olive)
+with a blue ALLIED label. It hovers upright above the ground, spins and bobs gently, so
 it is easy to spot. An enemy who walks over it collects it ("kill confirmed",
 one point on his tally and a little XP, with a short pickup sound); a team mate of the victim can
 take it away first ("denied"). The victim himself counts like a team
-mate: after his respawn he can deny his own tag by walking back to it.
+mate: after his respawn he can deny his own tag by walking back to it,
+even if he has switched team in the meantime.
 Tags vanish after
 <<cvar.vg_fun_dogtags_lifetime>> seconds and when the player is
 revived. <<cmd.vg_dogtags,`/vg_dogtags`>> shows the tally of the map;
