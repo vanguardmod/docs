@@ -292,7 +292,7 @@ nor in <<etl-server-cvars>> does not exist in {vg-name}.
 | `g_muteTime` | — | not available | The duration is an argument of `!mute`.
 | `g_kickTime` | — | not available | `!kick` never bans; use `!ban` with a duration.
 | `g_censor`, `g_censorPenalty` | — | not available |
-| `g_banners`, `g_bannerTime`, `g_bannerLocation` | — | not available |
+| `g_banners`, `g_bannerTime`, `g_bannerLocation` | <<cvar.vg_banners_file>>, <<cvar.vg_banners_interval>> | different | Since mod v0.16.0: own banner file with a position per banner (<<admin-banners>>); the old values cannot be taken over.
 | `g_killingSpree`, `g_killSpreeLevels`, `g_loseSpreeLevels` | — | not available |
 | `g_playDead`, `g_poisonSyringes`, `g_fear`, `g_glow`, `g_wolfrof` | — | not available |
 | `g_reflectFriendlyFire`, `g_teamDamageRestriction`, `g_teamDamageMinHits` | — | not available |
@@ -479,7 +479,7 @@ neither in the table nor in <<etl-server-cvars>> does not exist in
 | `g_dmgKnife`, `g_dmgPistol`, `g_dmgSMG` and the other per-weapon `g_dmg*` cvars | — | not available | No per-weapon damage settings.
 | `g_hitboxes` | — | not available | Superseded by the multi-region capsules (<<multiregion-hitbox>>).
 | `g_censor`, `g_censorNames`, `g_censorPenalty`, `g_censorMuteTime`, `g_censorXP`, `g_censorNeil`, `g_censorNeilNames` | — | not available |
-| `g_settings`, `g_spreeOptions`, `g_multikillTime`, `g_firstBloodMsg`, `g_firstBloodMsgPos` | — | not available | No killing sprees, multikill messages or banners.
+| `g_settings`, `g_spreeOptions`, `g_multikillTime`, `g_firstBloodMsg`, `g_firstBloodMsgPos` | — | not available | No killing sprees or multikill messages; server banners: <<admin-banners>> (since mod v0.16.0).
 | `g_teamDamageRestriction`, `g_minHits`, `g_autoTempBan`, `g_autoTempBanTime` | — | not available |
 | `g_reflectFriendlyFire`, `g_reflectFFWeapons`, `g_friendlyFireOpts` | — | not available |
 | `g_playDead`, `g_poison`, `g_poisonFlags`, `g_fear`, `g_classChange`, `g_spawnInvul`, `g_alliedSpawnInvul`, `g_axisSpawnInvul`, `g_privateMessages`, `g_shortcuts` | — | not available |

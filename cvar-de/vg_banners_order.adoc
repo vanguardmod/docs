@@ -1,0 +1,36 @@
+// Source: vanguard feat/admin-banners-levels (mod v0.16.0):
+// src/game/g_cvars.c (gameCvarTable, CVAR_ARCHIVE) and
+// src/game/g_vg_banner.c; design in docs/ADMIN.md "Server banners".
+[[cvar.vg_banners_order,`vg_banners_order`]]
+=== vg_banners_order
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert  | `0`
+| Typ           | Ganzzahl (`0` oder `1`)
+| Flags         | `CVAR_ARCHIVE`
+| Herkunft      | {vg-name} (Admin-System)
+| Im Cup-Mode   | funktioniert im Cup- und im Fun-Mode gleich
+| Seit          | v0.16.0
+| Bereich       | Server
+|===
+
+Reihenfolge der Server-Banner (<<admin-banners>>).
+
+`0` *(Standardwert)*::
+  In der Reihenfolge der Liste (der Banner-Datei); nach dem letzten geht
+  es oben wieder los.
+
+`1`::
+  Zufällig. Das letzte Banner kommt nicht gleich noch einmal, solange
+  ein anderes passt.
+
+Banner, deren Bedingungen gerade nicht passen, werden in beiden Fällen
+übersprungen. `!banner order seq` und `!banner order random` setzen
+diese Cvar.
+
+[[vg_banners_order-see-also]]
+==== Siehe auch
+
+* <<admin-banners>>
+* <<cvar.vg_banners_interval>>

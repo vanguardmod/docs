@@ -246,6 +246,8 @@ left-handed), so they never collide with a stock key:
 | Admin Fun Panel | <<cmd.vg_adminmenu,`vg_adminmenu`>> `fun` | - | admins only
 | Admin Results | <<cmd.vg_adminpanel,`vg_adminpanel`>> | - | admins only
 | Admin Chat | <<cmd.vg_adminpanel,`vg_adminpanel`>> `chat` | - | admins only
+| Admin Banners | <<cmd.vg_adminmenu,`vg_adminmenu`>> `banners` | - | admins only (since mod v0.16.0)
+| Admin Levels | <<cmd.vg_adminmenu,`vg_adminmenu`>> `levels` | - | admins only (since mod v0.16.0)
 |===
 
 * *Drop ammo* is `vg_drop clip`: it drops spare magazines of the weapon

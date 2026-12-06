@@ -1,0 +1,36 @@
+// Source: vanguard feat/admin-banners-levels (mod v0.16.0):
+// src/game/g_cvars.c (gameCvarTable, CVAR_ARCHIVE) and
+// src/game/g_vg_banner.c; design in docs/ADMIN.md "Server banners".
+[[cvar.vg_banners_file,`vg_banners_file`]]
+=== vg_banners_file
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default       | `vg_banners.cfg`
+| Type          | string (file name)
+| Flags         | `CVAR_ARCHIVE`
+| Origin        | {vg-name} (admin system)
+| In cup mode   | works the same in Cup and Fun Mode
+| Since         | v0.16.0
+| Scope         | server
+|===
+
+File name of the banners file (format in <<admin-banners-file>>).
+Relative to the mod folder in the server's home path (for example
+`~/.etlegacy/vanguard/vg_banners.cfg`).
+
+The server reads it at every map start and on `!banner reload`, and
+writes it after every change made with `!banner` or the BANNERS page. A
+missing file is normal: there are no banners until the first one is
+added, and the file is created then.
+
+The same name rules as for <<cvar.vg_adminlevels>> apply: only letters,
+digits, `_`, `.`, `-` and `/`; no absolute path, no `..`, no
+`.pk3`, `.so`, `.dll`, `.dylib` or `.exe` name. An unsafe value is
+refused and the default is used.
+
+[[vg_banners_file-see-also]]
+==== See also
+
+* <<admin-banners>>
+* <<cvar.vg_adminlevels>>
