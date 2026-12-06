@@ -13,6 +13,13 @@ the release workflow uses it as the GitHub Release description.
 
 ## [Unreleased]
 
+## [0.9.0] — 2026-12-06
+
+Describes mod v0.13.0 (fun-mode feature groups: explosives & projectiles,
+sprees and insanity, admin fun commands with the FUN panel, play dead,
+poison syringes, dog tags, items & classes). Bundled in the v0.13.0
+server download.
+
 ### Changed
 
 - Chapter 5 and the cvar pages (both editions), mod v0.13.0 QA fixes:
@@ -21,6 +28,14 @@ the release workflow uses it as the GitHub Release description.
   the "defused" message. The dog tag now stands upright (new still from
   media#13), and the victim himself may deny his own tag after his
   respawn (`vg_fun_dogtags_deny`).
+- Admin menu and FUN panel screenshots (chapter 3, both editions) cropped
+  to the menu window; the old ones showed a stray chat line below it.
+- Moving hitbox comparison GIF (+ PDF still) re-cut to 16:9 (media#9).
+- Hitbox images (chapter 4, both editions) re-shot with the v0.12.0 overlay:
+  standing front, prone side and the moving comparison GIF (+ PDF still);
+  a sentence says so. Chapter 3: screenshot of the ESC menu with the ADMIN
+  entry per edition. Changelog (chapter 2) and `/wg_status` (chapter 8)
+  screenshots refreshed from the v0.12.0 release build (media#8).
 
 ### Added
 
@@ -90,17 +105,6 @@ the release workflow uses it as the GitHub Release description.
   (`vg_fun_playdead*`, `vg_fun_poison*`, `vg_fun_dogtags*`,
   `vg_fun_hurtspeed*`, EN + DE, chapter 6) and the player commands
   `vg_playdead` and `vg_dogtags` (EN + DE, chapter 7).
-
-### Changed
-
-- Admin menu and FUN panel screenshots (chapter 3, both editions) cropped
-  to the menu window; the old ones showed a stray chat line below it.
-- Moving hitbox comparison GIF (+ PDF still) re-cut to 16:9 (media#9).
-- Hitbox images (chapter 4, both editions) re-shot with the v0.12.0 overlay:
-  standing front, prone side and the moving comparison GIF (+ PDF still);
-  a sentence says so. Chapter 3: screenshot of the ESC menu with the ADMIN
-  entry per edition. Changelog (chapter 2) and `/wg_status` (chapter 8)
-  screenshots refreshed from the v0.12.0 release build (media#8).
 
 ## [0.8.0] — 2026-12-05
 
@@ -756,7 +760,9 @@ First manual skeleton (released as a draft only).
 - Build: `Makefile` (`make pdf`, `make html`), PDF theme, `bin/setup`,
   CI that builds the PDF on every push, tag-triggered release workflow.
 
-[Unreleased]: https://github.com/vanguardmod/docs/compare/v0.7.1...HEAD
+[Unreleased]: https://github.com/vanguardmod/docs/compare/v0.9.0...HEAD
+[0.9.0]: https://github.com/vanguardmod/docs/compare/v0.8.0...v0.9.0
+[0.8.0]: https://github.com/vanguardmod/docs/compare/v0.7.1...v0.8.0
 [0.7.1]: https://github.com/vanguardmod/docs/compare/v0.7.0...v0.7.1
 [0.7.0]: https://github.com/vanguardmod/docs/compare/v0.6.1...v0.7.0
 [0.6.1]: https://github.com/vanguardmod/docs/compare/v0.6.0...v0.6.1
