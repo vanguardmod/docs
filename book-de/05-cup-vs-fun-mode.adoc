@@ -722,6 +722,8 @@ auf ihrer Flugbahn.
 * Jeder Spieler kann sie mit <<cvar.cg_vgMissileCam>> ausschalten
   (dieselben Bits, Standard `3`). Sie kann nur ausschalten, was der
   Server erlaubt, nie mehr einschalten.
+  Seit v0.15.0 schaltet <<cmd.vg_missilecam,`vg_missilecam`>> sie per
+  Taste um (<<key-bindings>>).
 * Solange das Geschoss fliegt, hält der Server es und seine Umgebung in
   deinem Snapshot (mit dem eigenen Portal-Mechanismus der Engine, den
   auch die Limbo-Kameras nutzen). Das Bild wird also nicht schwarz,
@@ -752,7 +754,9 @@ du wiederbelebt wirst, ins Limbo gehst oder jemandem zuschaust.
   und hat kein Portal), wäre ein eingefrorenes Bild davon, wo er eben
   noch war, ein falsches Bild. Deshalb bleibt die normale Todesansicht,
   und das Banner sagt nur *Getötet von Name*.
-* Jeder Spieler kann sie mit <<cvar.cg_vgKillerCam>> `0` ausschalten.
+* Jeder Spieler kann sie mit <<cvar.cg_vgKillerCam>> `0` ausschalten,
+  seit v0.15.0 auch per Taste mit <<cmd.vg_killercam,`vg_killercam`>>
+  (<<key-bindings>>).
 * Nur im Fun-Mode: Ein toter Spieler sieht ein paar Sekunden lang, was
   sein Killer um sich herum sieht. Genau darum geht es bei einer
   Killer-Cam, und in einem Cup-Match hat das nichts zu suchen.

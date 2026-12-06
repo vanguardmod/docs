@@ -200,6 +200,66 @@ Bann-Gründe im Dialog „Server Disconnected“ (die Engine zeigt sie an, nicht
 die Mod), WolfGuard-Bann-Meldungen und Texte, die ein Server-Admin selbst
 schreibt (Begrüßungen, Gründe).
 
+[[key-bindings]]
+=== Tastenbelegung
+
+// German counterpart of the "Key bindings" section in book/02-installation.adoc.
+Seit v0.15.0 hat jeder {vg-name}-Befehl, den man als Spieler auf einer
+Taste haben will, eine eigene Seite im Steuerungsmenü: *ESC → Optionen →
+Steuerung → VANGUARDMOD* (Tastatur: `O`, `C`, `V`). Sie funktioniert wie
+das normale Steuerungsmenü: Zeile anklicken oder mit den Pfeiltasten
+bzw. TAB auswählen und ENTER drücken, dann die Taste drücken. Die
+Rücktaste löscht die Zeile, ESC bricht ab. Eine Taste, die schon zu einem
+anderen Befehl gehört, wandert zum neuen, genau wie bei den normalen
+Tasten.
+
+// Screenshots from https://github.com/vanguardmod/media (menus/); see its INDEX.md.
+.Optionen → Steuerung hat einen vierten Knopf, VANGUARDMOD
+image::menus-controls-vanguardmod-button-de.png[Steuerungsmenü,pdfwidth=85%]
+
+.Die Tastenseite VANGUARDMOD mit den vorgeschlagenen Tasten
+image::menus-controls-vanguardmod-de.png[Tastenbelegung,pdfwidth=85%]
+
+*Ab Werk ist nichts belegt.* {vg-name} nimmt dir nie eine Taste weg, und
+der Knopf STANDARD im Steuerungsmenü lässt diese Zeilen leer. Die
+vorgeschlagenen Tasten sind in beiden Standard-Belegungen (Rechts- und
+Linkshänder) frei und kollidieren deshalb nie mit einer normalen Taste:
+
+[cols="3,3,2,3",options=header]
+|===
+| Menüzeile | Befehl | Vorschlag | Wirkt, wenn
+
+| Munition (Magazin) | <<cmd.vg_drop,`vg_drop`>> `clip` | `MOUSE5` | der Server Magazine erlaubt (<<cvar.vg_fun_drop>> Bit 4)
+| Waffe abwerfen | <<cmd.vg_drop,`vg_drop`>> `weapon` | `KP_DEL` | <<cvar.vg_fun_drop>> Bit 1
+| Granate abwerfen | <<cmd.vg_drop,`vg_drop`>> `nade` | `KP_PGUP` | <<cvar.vg_fun_drop>> Bit 2
+| Adrenalin geben | <<cmd.vg_adrenother,`vg_adrenother`>> | `KP_STAR` | <<cvar.vg_fun_adrenshare>> Bit 2, als Sanitäter
+| Messer werfen | <<cmd.vg_throwknife,`vg_throwknife`>> | `MOUSE4` | <<cvar.vg_fun_throwknives>>
+| Tot stellen | <<cmd.vg_playdead,`vg_playdead`>> | `KP_SLASH` | <<cvar.vg_fun_playdead>>
+| Benutze (Aktiviere) | `+activate` (normal) | normal `F` | immer
+| Aktive Spaßfunktionen | <<cmd.vg_funinfo,`vg_funinfo`>> | `F5` | immer
+| Hundemarken | <<cmd.vg_dogtags,`vg_dogtags`>> | `F6` | <<cvar.vg_fun_dogtags>>
+| Killerkamera an/aus | <<cmd.vg_killercam,`vg_killercam`>> | - | dein eigener Schalter
+| Geschosskamera an/aus | <<cmd.vg_missilecam,`vg_missilecam`>> | - | dein eigener Schalter
+| Admin-Menü | <<cmd.vg_adminmenu,`vg_adminmenu`>> | `F8` | nur Admins
+| Admin-FUN-Panel | <<cmd.vg_adminmenu,`vg_adminmenu`>> `fun` | - | nur Admins
+| Admin-Ergebnisse | <<cmd.vg_adminpanel,`vg_adminpanel`>> | - | nur Admins
+| Admin-Chat | <<cmd.vg_adminpanel,`vg_adminpanel`>> `chat` | - | nur Admins
+|===
+
+* *Munition abwerfen* ist `vg_drop clip`: Es wirft Ersatzmagazine der
+  Waffe in deiner Hand als Aufsammel-Gegenstand für Mitspieler ab (siehe
+  <<cmd.vg_drop>>).
+* Die Fun-Mode-Tasten lassen sich überall belegen. Auf einem Server, der
+  die Funktion aus hat, antwortet der Server mit einer Zeile "... ist auf
+  diesem Server aus" in deiner Sprache, statt nichts zu tun.
+* Schubsen, Granaten wegkicken, Körper ziehen und Uniformen stehlen haben
+  keinen eigenen Befehl: Sie nutzen die normale Benutzen-Taste, die die
+  Seite zur Bequemlichkeit noch einmal zeigt.
+* Die Admin-Zeilen öffnen die Menüs nur für Spieler mit Admin-Level; bei
+  allen anderen öffnet sich nichts.
+* Von Hand in der Konsole geht es weiterhin, zum Beispiel
+  `/bind MOUSE5 "vg_drop clip"`; die Seite zeigt auch solche Belegungen.
+
 [[_quick_install]]
 == Schnellinstallation
 
