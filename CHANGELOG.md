@@ -15,6 +15,11 @@ the release workflow uses it as the GitHub Release description.
 
 ### Added
 
+- Chapter 3 (both editions): bot control for admins (mod v0.14.0):
+  the `!bot` command with its subcommands, the new permission `bot`
+  (letter `I`, by default only levels 4 and 5) with an upgrade note,
+  the BOTS ... button of the admin menu and the new BOTS panel section
+  with screenshots (media `menus/menus-adminbots-*`).
 - Chapter 5 (both editions): GIFs for infinite ammo, XP for damage and
   shootable projectiles (media#16, recorded with the mod v0.13.0
   release); the HTML shows the GIF, the PDF a still frame with a note.
@@ -23,6 +28,8 @@ the release workflow uses it as the GitHub Release description.
 
 ### Changed
 
+- Chapter 3 (both editions): admin menu screenshots re-shot for mod
+  v0.14.0 (BOTS ... button in the MATCH column).
 - Chapter 3 (both editions): ESC menu and admin menu screenshots re-shot
   with the mod v0.13.1 release build (media#15): the complete logo under
   the ESC menu, no line above ADMIN, and long answers in LAST RESULTS
