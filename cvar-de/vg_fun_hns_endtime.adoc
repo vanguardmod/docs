@@ -1,0 +1,35 @@
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_hns_endtime,`vg_fun_hns_endtime`]]
+=== vg_fun_hns_endtime
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert | `8`
+| Typ          | int (Sekunden)
+| Flags        | `CVAR_ARCHIVE`
+| Herkunft     | {vg-name}
+| Im Cup-Mode  | ignoriert; Verstecken ist aus, solange <<cvar.vg_fun>> `0` ist
+| Wertebereich | `3` – `60` (begrenzt)
+| Seit         | v0.16.0
+| Bereich      | Server
+|===
+
+Sekunden zwischen zwei Runden: das Runden-Banner (wer gewonnen hat, wie viele überlebt haben) bleibt stehen, dann beginnt die nächste Runde von selbst.
+
+Eine Map kann diesen Wert setzen (<<fun-mode-map-settings>>).
+
+Mehr dazu in <<fun-mode-hns>>.
+
+[[vg_fun_hns_endtime-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun_hns_endtime 5
+----
+
+[[vg_fun_hns_endtime-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun_hns>>
+* <<cvar.vg_fun_hns_seektime>>

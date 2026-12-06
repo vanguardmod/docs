@@ -1,0 +1,37 @@
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_hns_taunt,`vg_fun_hns_taunt`]]
+=== vg_fun_hns_taunt
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert | `1`
+| Typ          | int (Bitmaske)
+| Flags        | `CVAR_ARCHIVE`
+| Herkunft     | {vg-name}
+| Im Cup-Mode  | ignoriert; Verstecken ist aus, solange <<cvar.vg_fun>> `0` ist
+| Wertebereich | `0` – `3` (begrenzt)
+| Seit         | v0.16.0
+| Bereich      | Server
+|===
+
+Lockrufe gegen Camper, ab <<cvar.vg_fun_hns_taunt_start>> Sekunden Suche und dann alle <<cvar.vg_fun_hns_taunt_interval>> Sekunden: Bit `1` spielt <<cvar.vg_fun_hns_taunt_sound>> bei jedem versteckten Spieler (alle hören es mit Richtung und Entfernung), Bit `2` zeigt den Suchern für <<cvar.vg_fun_hns_ping_time>> ms eine rote Radar-Markierung mit der Entfernung bei jedem Versteckten. `0` = keine Lockrufe.
+
+Eine Map kann diesen Wert setzen (<<fun-mode-map-settings>>).
+
+Mehr dazu in <<fun-mode-hns>>.
+
+[[vg_fun_hns_taunt-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun_hns_taunt 3   // sound and radar ping
+----
+
+[[vg_fun_hns_taunt-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun_hns_taunt_interval>>
+* <<cvar.vg_fun_hns_taunt_start>>
+* <<cvar.vg_fun_hns_taunt_sound>>
+* <<cvar.vg_fun_hns_ping_time>>

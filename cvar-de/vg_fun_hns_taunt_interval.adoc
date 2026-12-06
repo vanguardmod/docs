@@ -1,0 +1,35 @@
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_hns_taunt_interval,`vg_fun_hns_taunt_interval`]]
+=== vg_fun_hns_taunt_interval
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert | `30`
+| Typ          | int (Sekunden)
+| Flags        | `CVAR_ARCHIVE`
+| Herkunft     | {vg-name}
+| Im Cup-Mode  | ignoriert; Verstecken ist aus, solange <<cvar.vg_fun>> `0` ist
+| Wertebereich | `5` – `300` (begrenzt)
+| Seit         | v0.16.0
+| Bereich      | Server
+|===
+
+Sekunden zwischen zwei Lockrufen.
+
+Eine Map kann diesen Wert setzen (<<fun-mode-map-settings>>).
+
+Mehr dazu in <<fun-mode-hns>>.
+
+[[vg_fun_hns_taunt_interval-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun_hns_taunt_interval 20
+----
+
+[[vg_fun_hns_taunt_interval-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun_hns_taunt>>
+* <<cvar.vg_fun_hns_taunt_start>>

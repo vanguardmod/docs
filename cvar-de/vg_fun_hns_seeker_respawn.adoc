@@ -1,0 +1,34 @@
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_hns_seeker_respawn,`vg_fun_hns_seeker_respawn`]]
+=== vg_fun_hns_seeker_respawn
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert | `3000`
+| Typ          | int (ms)
+| Flags        | `CVAR_ARCHIVE`
+| Herkunft     | {vg-name}
+| Im Cup-Mode  | ignoriert; Verstecken ist aus, solange <<cvar.vg_fun>> `0` ist
+| Wertebereich | `0` – `30000` (begrenzt)
+| Seit         | v0.16.0
+| Bereich      | Server
+|===
+
+Millisekunden, die ein toter Sucher (oder ein angesteckter Versteckter) in der Suchphase im Limbo wartet, bevor er neu spawnt. Die normalen Verstärkungswellen gelten während einer Runde nicht.
+
+Eine Map kann diesen Wert setzen (<<fun-mode-map-settings>>).
+
+Mehr dazu in <<fun-mode-hns>>.
+
+[[vg_fun_hns_seeker_respawn-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun_hns_seeker_respawn 5000
+----
+
+[[vg_fun_hns_seeker_respawn-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun_hns_infect>>

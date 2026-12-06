@@ -1,0 +1,36 @@
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_hns_infect,`vg_fun_hns_infect`]]
+=== vg_fun_hns_infect
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert | `1`
+| Typ          | int
+| Flags        | `CVAR_ARCHIVE`
+| Herkunft     | {vg-name}
+| Im Cup-Mode  | ignoriert; Verstecken ist aus, solange <<cvar.vg_fun>> `0` ist
+| Wertebereich | `0` – `1` (begrenzt)
+| Seit         | v0.16.0
+| Bereich      | Server
+|===
+
+`1` (Ansteckung): ein gefundener Versteckter wechselt ins suchende Team und spawnt nach <<cvar.vg_fun_hns_seeker_respawn>> ms neu. `0`: er bleibt bis zum Rundenende im Limbo (und schaut seinem Team zu).
+
+Eine Map kann diesen Wert setzen (<<fun-mode-map-settings>>).
+
+Mehr dazu in <<fun-mode-hns>>.
+
+[[vg_fun_hns_infect-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun_hns_infect 0
+----
+
+[[vg_fun_hns_infect-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun_hns>>
+* <<cvar.vg_fun_hns_found_delay>>
+* <<cvar.vg_fun_hns_seeker_respawn>>

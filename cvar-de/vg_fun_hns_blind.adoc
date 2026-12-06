@@ -1,0 +1,34 @@
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_hns_blind,`vg_fun_hns_blind`]]
+=== vg_fun_hns_blind
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert | `1`
+| Typ          | int
+| Flags        | `CVAR_ARCHIVE`
+| Herkunft     | {vg-name}
+| Im Cup-Mode  | ignoriert; Verstecken ist aus, solange <<cvar.vg_fun>> `0` ist
+| Wertebereich | `0` – `1` (begrenzt)
+| Seit         | v0.16.0
+| Bereich      | Server
+|===
+
+`1`: in der Versteckphase sehen die Sucher einen schwarzen Bildschirm mit dem Countdown, und der Server schickt ihnen nicht einmal die Positionen der Versteckten (ein veränderter Client, der das Schwarz entfernt, sieht trotzdem niemanden). `0`: die Sucher sind nur eingefroren und können zusehen, wohin die Versteckten laufen.
+
+Eine Map kann diesen Wert setzen (<<fun-mode-map-settings>>).
+
+Mehr dazu in <<fun-mode-hns>>.
+
+[[vg_fun_hns_blind-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun_hns_blind 0
+----
+
+[[vg_fun_hns_blind-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun_hns_hidetime>>

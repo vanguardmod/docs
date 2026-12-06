@@ -1,0 +1,35 @@
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_hns_hider_tools,`vg_fun_hns_hider_tools`]]
+=== vg_fun_hns_hider_tools
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert | `0`
+| Typ          | int
+| Flags        | `CVAR_ARCHIVE`
+| Herkunft     | {vg-name}
+| Im Cup-Mode  | ignoriert; Verstecken ist aus, solange <<cvar.vg_fun>> `0` ist
+| Wertebereich | `0` – `1` (begrenzt)
+| Seit         | v0.16.0
+| Bereich      | Server
+|===
+
+`1`: Versteckte behalten ihre Klassen-Werkzeuge (Spritze, Zange, ...) neben der Versteckten-Waffe, ein Sanitäter kann also einen Versteckten innerhalb von <<cvar.vg_fun_hns_found_delay>> wiederbeleben. `0`: nur die Versteckten-Waffe.
+
+Eine Map kann diesen Wert setzen (<<fun-mode-map-settings>>).
+
+Mehr dazu in <<fun-mode-hns>>.
+
+[[vg_fun_hns_hider_tools-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun_hns_hider_tools 1
+----
+
+[[vg_fun_hns_hider_tools-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun_hns_hider_weapon>>
+* <<cvar.vg_fun_hns_found_delay>>

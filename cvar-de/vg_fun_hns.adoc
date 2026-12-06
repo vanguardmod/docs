@@ -1,0 +1,37 @@
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_hns,`vg_fun_hns`]]
+=== vg_fun_hns
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert | `0`
+| Typ          | int
+| Flags        | `CVAR_ARCHIVE`
+| Herkunft     | {vg-name}
+| Im Cup-Mode  | ignoriert; Verstecken ist aus, solange <<cvar.vg_fun>> `0` ist
+| Wertebereich | `0` – `1` (begrenzt)
+| Seit         | v0.16.0
+| Bereich      | Server
+|===
+
+Hauptschalter von Verstecken (Hide 'n Seek): `1` macht jede Map zu Runden aus Verstecken und Suchen. Ein Team versteckt sich, während das andere eingefroren und blind ist, dann jagen die Sucher; gefundene Versteckte schließen sich ihnen an (<<cvar.vg_fun_hns_infect>>). Braucht <<cvar.vg_fun>> `1`; nicht in Last Man Standing. Auch `!hns on|off` und der `!insanity`-Schalter `hns` (Aliase `hideandseek`, `hidenseek`). Ausschalten bricht die laufende Runde ab, setzt jeden Spieler in das Team zurück, das er vor der ersten Runde hatte, und gibt den Versteckten ihre Klassenwaffen zurück; keine andere Cvar wird geändert.
+
+Eine Map kann diesen Wert setzen (<<fun-mode-map-settings>>).
+
+Mehr dazu in <<fun-mode-hns>>.
+
+[[vg_fun_hns-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun 1               // then map_restart (vg_fun is latched)
+set vg_fun_hns 1
+----
+
+[[vg_fun_hns-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_hns_seekers>>
+* <<cvar.vg_fun_hns_bots>>

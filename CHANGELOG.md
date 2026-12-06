@@ -13,6 +13,22 @@ the release workflow uses it as the GitHub Release description.
 
 ## [Unreleased]
 
+### Added
+
+- Chapter 5 (both editions), new section "Hide 'n Seek" / "Verstecken
+  (Hide 'n Seek)" (`fun-mode-hns` with `-round`, `-teams`, `-taunts`,
+  `-admin`, `-settings`) for mod v0.16.0: the round (hide phase with
+  frozen, blind seekers, seek phase, infection, round end), pick and team
+  mode, bots, taunts and radar pings, XP, the map end, switching off,
+  `!hns` and the `VG_HnS` log lines, a settings table; three screenshots
+  per edition from the media repository (blindfold, radar ping, round
+  banner, scaled to 960x540). The 29 `vg_fun_hns*` rows in the locked
+  sub-cvar table, the `!insanity hns` row and the map-key note.
+- Chapter 6: 29 cvar pages `vg_fun_hns*` (English `cvar/`, German
+  `cvar-de/`).
+- Chapter 3: `!hns` in the permission and command tables, the
+  HIDE+SEEK / VERSTECK button of the FUN panel.
+
 ## [0.11.0] — 2026-12-06
 
 Describes mod v0.15.0 (key bindings page for every VanguardMod command,

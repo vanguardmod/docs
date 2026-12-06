@@ -1,0 +1,38 @@
+// Source: vanguard fun mode Hide 'n Seek (v0.16.0):
+// src/game/bg_vg_hns.c (settings table: names, defaults, clamps; round
+// state machine, team assignment, respawn / damage rules, XP ticks),
+// src/game/g_vg_fun_hns.c (registration: CVAR_ARCHIVE through the fun
+// registry; rounds, infection, taunts, bots) and docs/VG_FUN_MODE.md
+// "Hide 'n Seek (v0.16.0)". Defaults and ranges are copied from the
+// settings table, which is the only place the game reads them from.
+[[cvar.vg_fun_hns_taunt_sound,`vg_fun_hns_taunt_sound`]]
+=== vg_fun_hns_taunt_sound
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default     | `"sound/world/rooster.wav"`
+| Type        | string
+| Flags       | `CVAR_ARCHIVE`
+| Origin      | {vg-name}
+| In cup mode | ignored; Hide 'n Seek is off while <<cvar.vg_fun>> is `0`
+| Range       | a path `sound/...wav` or `.ogg`
+| Since       | v0.16.0
+| Scope       | server; maps cannot set it
+|===
+
+The taunt sound (bit `1` of <<cvar.vg_fun_hns_taunt>>). Default: the stock W:ET rooster that every client has. Any `.wav` or `.ogg` under `sound/` that the clients have; anything else falls back to the rooster. Maps cannot set it (the operator chooses the sounds).
+
+More in <<fun-mode-hns>>.
+
+[[vg_fun_hns_taunt_sound-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun_hns_taunt_sound sound/osp/fight.wav
+----
+
+[[vg_fun_hns_taunt_sound-see-also]]
+==== See also
+
+* <<cvar.vg_fun_hns_taunt>>

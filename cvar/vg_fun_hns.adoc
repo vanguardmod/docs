@@ -1,0 +1,43 @@
+// Source: vanguard fun mode Hide 'n Seek (v0.16.0):
+// src/game/bg_vg_hns.c (settings table: names, defaults, clamps; round
+// state machine, team assignment, respawn / damage rules, XP ticks),
+// src/game/g_vg_fun_hns.c (registration: CVAR_ARCHIVE through the fun
+// registry; rounds, infection, taunts, bots) and docs/VG_FUN_MODE.md
+// "Hide 'n Seek (v0.16.0)". Defaults and ranges are copied from the
+// settings table, which is the only place the game reads them from.
+[[cvar.vg_fun_hns,`vg_fun_hns`]]
+=== vg_fun_hns
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Default     | `0`
+| Type        | int
+| Flags       | `CVAR_ARCHIVE`
+| Origin      | {vg-name}
+| In cup mode | ignored; Hide 'n Seek is off while <<cvar.vg_fun>> is `0`
+| Range       | `0` – `1` (clamped)
+| Since       | v0.16.0
+| Scope       | server
+|===
+
+Master switch of Hide 'n Seek: `1` turns every map into rounds of hiding and seeking. One team hides while the other is frozen and blind, then the seekers hunt; found hiders join them (<<cvar.vg_fun_hns_infect>>). Needs <<cvar.vg_fun>> `1`; not in Last Man Standing. Also `!hns on|off` and the `!insanity` switch `hns` (aliases `hideandseek`, `hidenseek`). Switching it off cancels the running round, puts every player back on the team he had before the first round and gives the hiders their class weapons back; no other cvar is changed.
+
+A map can set this value (<<fun-mode-map-settings>>).
+
+More in <<fun-mode-hns>>.
+
+[[vg_fun_hns-example]]
+==== Example
+
+[source,console]
+----
+set vg_fun 1               // then map_restart (vg_fun is latched)
+set vg_fun_hns 1
+----
+
+[[vg_fun_hns-see-also]]
+==== See also
+
+* <<cvar.vg_fun>>
+* <<cvar.vg_fun_hns_seekers>>
+* <<cvar.vg_fun_hns_bots>>

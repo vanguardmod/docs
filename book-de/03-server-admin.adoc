@@ -341,7 +341,7 @@ Kürzel.
 | `burn` | `U` | `!burn` (nur Fun-Mode, <<fun-mode-admin-commands>>)
 | `lol` | `D` | `!lol` (nur Fun-Mode, <<fun-mode-admin-commands>>)
 | `war` | `X` | `!war` (seit v0.14.0, nur Fun-Mode, <<fun-mode-war-insanity>>)
-| `insanity` | `N` | `!insanity` (seit v0.14.0, nur Fun-Mode, <<fun-mode-war-insanity>>)
+| `insanity` | `N` | `!insanity` (seit v0.14.0, nur Fun-Mode, <<fun-mode-war-insanity>>); `!hns` (seit v0.16.0, <<fun-mode-hns-admin>>)
 | `bot` | `I` | `!bot`, die Omni-bot-Steuerung (<<admin-bot-control>>; seit Mod v0.14.0)
 | `immune` | `!` | kann von niemandem außer der Konsole ausgewählt werden
 |===
@@ -475,6 +475,7 @@ Gut zu wissen:
 | `!slap`, `!fling`, `!throw`, `!launch`, `!pip`, `!pop`, `!burn`, `!lol` | `<player\|all>` | Spaßbefehle für den Fun-Mode, nur mit <<cvar.vg_fun_tyranny>> `1`; siehe <<fun-mode-admin-commands>>.
 | `!war` | `[mode\|off]` | Zeigt oder setzt den Waffenkrieg (seit v0.14.0, nur Fun-Mode); siehe <<fun-mode-war-insanity>>.
 | `!insanity` | `[name] [0\|1]` | Listet, zeigt oder schaltet die Insanity-Einstellungen (seit v0.14.0, nur Fun-Mode); siehe <<fun-mode-war-insanity>>.
+| `!hns` | `[on\|off\|restart]` | Zeigt den Zustand von Verstecken, schaltet es oder startet die Runde neu (seit v0.16.0, nur Fun-Mode); siehe <<fun-mode-hns-admin>>.
 | `!bot` | `[Unterbefehl] ...` | Steuert die Omni-bots: Status, dazuholen, kicken, minbots, maxbots, Schwierigkeit und mehr; siehe <<admin-bot-control>>. Seit Mod v0.14.0.
 |===
 
@@ -680,6 +681,10 @@ Seit Mod v0.14.0 hat das Spaß-Panel zwei weitere Zeilen für
   nach Zustand
   `!insanity <name> on` oder `off`; eingeschaltete Schalter sind grün
   umrahmt.
+* **VERSTECK** (seit v0.16.0, letzter Knopf der Waffenkrieg-Zeile):
+  schaltet Verstecken (<<fun-mode-hns>>) ein und aus wie `!insanity hns`;
+  braucht das Recht `insanity` und ist grün umrahmt, solange der Modus
+  läuft.
 
 Die Zeilen brauchen das Recht `war` bzw. `insanity` (`X` / `N` in den
 Admin-Levels) und einen Server mit <<cvar.vg_fun>> 1; sonst sind ihre

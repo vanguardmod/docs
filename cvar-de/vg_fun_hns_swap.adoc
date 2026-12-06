@@ -1,0 +1,35 @@
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_hns_swap,`vg_fun_hns_swap`]]
+=== vg_fun_hns_swap
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert | `1`
+| Typ          | int
+| Flags        | `CVAR_ARCHIVE`
+| Herkunft     | {vg-name}
+| Im Cup-Mode  | ignoriert; Verstecken ist aus, solange <<cvar.vg_fun>> `0` ist
+| Wertebereich | `0` – `1` (begrenzt)
+| Seit         | v0.16.0
+| Bereich      | Server
+|===
+
+`1`: das suchende Team wechselt jede Runde (ungerade Runden <<cvar.vg_fun_hns_seekerteam>>, gerade Runden das andere Team). `0`: immer sucht dasselbe Team.
+
+Eine Map kann diesen Wert setzen (<<fun-mode-map-settings>>).
+
+Mehr dazu in <<fun-mode-hns>>.
+
+[[vg_fun_hns_swap-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun_hns_swap 0
+----
+
+[[vg_fun_hns_swap-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun_hns_seekerteam>>
+* <<cvar.vg_fun_hns_maxrounds>>

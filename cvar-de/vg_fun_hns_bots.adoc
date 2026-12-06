@@ -1,0 +1,35 @@
+// German counterpart of cvar/<same name>; keep the ids equal.
+[[cvar.vg_fun_hns_bots,`vg_fun_hns_bots`]]
+=== vg_fun_hns_bots
+
+[cols="1h,4",frame=all,grid=rows]
+|===
+| Standardwert | `1`
+| Typ          | int
+| Flags        | `CVAR_ARCHIVE`
+| Herkunft     | {vg-name}
+| Im Cup-Mode  | ignoriert; Verstecken ist aus, solange <<cvar.vg_fun>> `0` ist
+| Wertebereich | `0` – `2` (begrenzt)
+| Seit         | v0.16.0
+| Bereich      | Server
+|===
+
+Was Omni-Bots tun (sie können sich nicht verstecken, sie verfolgen ihre Map-Ziele): `1` (Standard) Bots suchen immer und zählen zu <<cvar.vg_fun_hns_seekers>>; `0` jeder Bot wird gekickt, solange der Modus läuft (Omni-Bots `minbots`/`maxbots` werden auf `-1` gesetzt, damit er nicht nachfüllt); `2` Bots spielen beide Rollen (Tests, reine Bot-Server). Omni-Bots eigener Team-Ausgleich ist aus, solange der Modus läuft; seine alten `minbots`/`maxbots`/`balanceteams` werden wiederhergestellt, wenn der Modus endet oder sich diese Einstellung ändert.
+
+Eine Map kann diesen Wert setzen (<<fun-mode-map-settings>>).
+
+Mehr dazu in <<fun-mode-hns>>.
+
+[[vg_fun_hns_bots-example]]
+==== Beispiel
+
+[source,console]
+----
+set vg_fun_hns_bots 0   // humans only
+----
+
+[[vg_fun_hns_bots-see-also]]
+==== Siehe auch
+
+* <<cvar.vg_fun_hns>>
+* <<cvar.vg_fun_hns_seekers>>
